@@ -59,13 +59,18 @@ const user    = await requireAuth(supabase);
 const profile = await getProfile(user.id);
 
 let activeConvoId = null;
-let msgSub        = null;
 let allConvos     = [];
+let unreadCounts  = {};
 
-renderNavbar();
-await initNotifications(supabase, user.id);
-loadConversations();
-loadChatAd(); // single call
+// ── Helpers ───────────────────────────────────
+const conversationId = (a, b) => [a, b].sort().join('_');
+const looksEncrypted = (t) => /^[A-Za-z0-9+\/=\s]{24,}$/.test(String(t || ''));
+
+function previewOf(msg) {
+  if (msg?.media_url) return '📎 Media';
+  if (looksEncrypted(msg?.text)) return '🔒 Message';
+  return esc(msg?.text ?? '');
+}
 
 // ── Navbar ───────────────────────────────────
 function renderNavbar() {
@@ -133,60 +138,91 @@ async function loadChatAd() {
 
 // ── Conversations ─────────────────────────────
 async function loadConversations() {
+  const list = document.getElementById('convos-list');
   try {
-    const { data } = await supabase
+    // Step 1: my messages, newest first (messages has no created_at — use timestamp)
+    const { data: msgs, error: msgError } = await supabase
       .from('messages')
-      .select('*, sender:profiles!messages_sender_id_fkey(id,username,profile_image), receiver:profiles!messages_receiver_id_fkey(id,username,profile_image)')
+      .select('id,sender_id,receiver_id,conversation_id,text,media_url,is_seen,timestamp')
       .or(`sender_id.eq.${user.id},receiver_id.eq.${user.id}`)
-      .order('created_at', { ascending: false });
+      .order('timestamp', { ascending: false })
+      .limit(300);
+    if (msgError) throw msgError;
 
     const seen = new Map();
-    for (const m of (data ?? [])) {
-      const other = m.sender_id === user.id ? m.receiver : m.sender;
-      if (!other) continue;
-      if (!seen.has(other.id)) seen.set(other.id, { partner: other, lastMsg: m });
+    const partnerIds = [];
+    for (const m of (msgs ?? [])) {
+      const otherId = m.sender_id === user.id ? m.receiver_id : m.sender_id;
+      if (!seen.has(otherId)) { seen.set(otherId, { id: otherId, lastMsg: m }); partnerIds.push(otherId); }
     }
-    allConvos = [...seen.values()];
+
+    // Step 2: profiles for the partners (own try/catch, graceful fallback)
+    const profilesById = {};
+    if (partnerIds.length) {
+      try {
+        const { data: profs } = await supabase.from('profiles')
+          .select('id,username,profile_image')
+          .in('id', partnerIds);
+        for (const p of (profs ?? [])) profilesById[p.id] = p;
+      } catch (e) { console.warn('profiles fetch failed:', e); }
+    }
+
+    // Step 3: unread counts per sender
+    unreadCounts = {};
+    try {
+      const { data: unread } = await supabase.from('messages')
+        .select('sender_id')
+        .eq('receiver_id', user.id)
+        .eq('is_seen', false)
+        .limit(500);
+      for (const u of (unread ?? [])) unreadCounts[u.sender_id] = (unreadCounts[u.sender_id] ?? 0) + 1;
+    } catch (e) { console.warn('unread fetch failed:', e); }
+
+    allConvos = partnerIds.map(id => ({
+      id,
+      username:    profilesById[id]?.username    ?? id.slice(0, 8),
+      profile_image: profilesById[id]?.profile_image ?? null,
+      lastMsg:      seen.get(id).lastMsg,
+      unread:       unreadCounts[id] ?? 0,
+    }));
+
+    if (!allConvos.length) {
+      list.innerHTML = `<div class="empty-state" style="padding:40px;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:.3"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <p>No conversations yet</p></div>`;
+      return;
+    }
     renderConvos(allConvos);
   } catch (e) {
-    // FK alias may not match — fallback: fetch messages without join
-    console.warn('convos join failed, trying fallback:', e);
-    const { data } = await supabase.from('messages')
-      .select('*')
-      .or(`sender_id.eq.${user.id},receiver_id.eq.${user.id}`)
-      .order('created_at', { ascending: false });
-    const seen = new Map();
-    for (const m of (data ?? [])) {
-      const otherId = m.sender_id === user.id ? m.receiver_id : m.sender_id;
-      if (!seen.has(otherId)) seen.set(otherId, { partner: { id: otherId, username: otherId.slice(0,8), profile_image: null }, lastMsg: m });
-    }
-    allConvos = [...seen.values()];
-    renderConvos(allConvos);
+    console.warn('loadConversations failed:', e);
+    list.innerHTML = `<div class="empty-state" style="padding:40px;">
+      <p>Couldn't load conversations.<br>${esc(e.message ?? '')}</p>
+      <button class="btn btn-secondary btn-sm" onclick="loadConversations()">Retry</button></div>`;
   }
 }
+window.loadConversations = loadConversations;
 
 function renderConvos(convos) {
   const list = document.getElementById('convos-list');
   if (!convos.length) {
-    list.innerHTML = `<div class="empty-state" style="padding:40px;">
-      <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:.3"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-      <p>No conversations yet</p></div>`;
+    list.innerHTML = `<div class="empty-state" style="padding:40px;"><p>No matching conversations</p></div>`;
     return;
   }
-  list.innerHTML = convos.map(({ partner, lastMsg }) => `
-  <div class="chat-item ${activeConvoId === partner.id ? 'active' : ''}" id="ci-${partner.id}"
-       onclick="openConvo('${partner.id}','${esc(partner.username)}','${esc(partner.profile_image ?? '')}')">
-    <img class="avatar avatar-md avatar-circle" src="${avatarUrl(partner.profile_image, partner.username)}" alt="">
+  list.innerHTML = convos.map(c => `
+  <div class="chat-item ${activeConvoId === c.id ? 'active' : ''}" id="ci-${c.id}"
+       onclick="openConvo('${c.id}','${esc(c.username)}','${esc(c.profile_image ?? '')}')">
+    <img class="avatar avatar-md avatar-circle" src="${avatarUrl(c.profile_image, c.username)}" alt="">
     <div class="chat-item-info">
-      <div class="chat-item-name">${esc(partner.username)}</div>
-      <div class="chat-item-preview">${esc(lastMsg.text ?? (lastMsg.media_url ? 'Media' : ''))}</div>
+      <div class="chat-item-name">${esc(c.username)}</div>
+      <div class="chat-item-preview">${previewOf(c.lastMsg)}</div>
     </div>
-    <div class="chat-item-time">${timeAgo(lastMsg.created_at)}</div>
+    <div class="chat-item-time">${timeAgo(c.lastMsg.timestamp)}</div>
+    ${c.unread > 0 ? `<div class="chat-item-badge" id="cb-${c.id}">${c.unread > 99 ? '99+' : c.unread}</div>` : ''}
   </div>`).join('');
 }
 
 window.filterConvos = (q) => {
-  renderConvos(allConvos.filter(c => c.partner.username.toLowerCase().includes(q.toLowerCase())));
+  renderConvos(allConvos.filter(c => c.username.toLowerCase().includes(q.toLowerCase())));
 };
 
 // ── Open thread ───────────────────────────────
@@ -195,6 +231,12 @@ window.openConvo = async (partnerId, partnerName, partnerAvatar) => {
   document.querySelectorAll('.chat-item').forEach(el => el.classList.remove('active'));
   document.getElementById(`ci-${partnerId}`)?.classList.add('active');
   document.getElementById('chat-layout').classList.add('show-thread');
+
+  const c = allConvos.find(x => x.id === partnerId);
+  if (c) { c.unread = 0; }
+  const badge = document.getElementById(`cb-${partnerId}`);
+  if (badge) badge.remove();
+  unreadCounts[partnerId] = 0;
 
   const thread = document.getElementById('chat-thread-col');
   thread.innerHTML = `
@@ -206,7 +248,9 @@ window.openConvo = async (partnerId, partnerName, partnerAvatar) => {
       <div style="font-size:12px;color:var(--text-muted);">Active</div>
     </div>
   </div>
-  <div class="chat-messages" id="messages-container"></div>
+  <div class="chat-messages" id="messages-container">
+    <div class="loading-center"><div class="spinner"></div></div>
+  </div>
   <div class="chat-input-row">
     <textarea class="input" id="msg-input" placeholder="Write a message…" rows="1"
       onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMsg()}"
@@ -216,29 +260,36 @@ window.openConvo = async (partnerId, partnerName, partnerAvatar) => {
 
   if (window.innerWidth <= 768) document.getElementById('back-btn').style.display = 'flex';
   loadMessages(partnerId);
-
-  msgSub?.unsubscribe();
-  msgSub = supabase.channel(`chat_${user.id}_${partnerId}`)
-    .on('postgres_changes', {
-      event: 'INSERT', schema: 'public', table: 'messages',
-      filter: `receiver_id=eq.${user.id}`,
-    }, (payload) => {
-      if (payload.new.sender_id === partnerId) appendMessage(payload.new, false);
-    }).subscribe();
+  markSeen(partnerId);
 };
 
 window.backToList = () => document.getElementById('chat-layout').classList.remove('show-thread');
 
+async function markSeen(partnerId) {
+  try {
+    await supabase.from('messages')
+      .update({ is_seen: true })
+      .eq('receiver_id', user.id)
+      .eq('sender_id', partnerId)
+      .eq('is_seen', false);
+  } catch (e) { console.warn('mark seen failed:', e); }
+}
+
 async function loadMessages(partnerId) {
-  const { data } = await supabase.from('messages').select('*')
-    .or(`and(sender_id.eq.${user.id},receiver_id.eq.${partnerId}),and(sender_id.eq.${partnerId},receiver_id.eq.${user.id})`)
-    .order('created_at', { ascending: true }).limit(80);
   const container = document.getElementById('messages-container');
   if (!container) return;
-  container.innerHTML = '';
-  (data ?? []).forEach(m => appendMessage(m, m.sender_id === user.id));
-  container.scrollTop = container.scrollHeight;
-  supabase.from('messages').update({ is_read: true }).eq('receiver_id', user.id).eq('sender_id', partnerId).then(() => {});
+  try {
+    const { data, error } = await supabase.from('messages').select('*')
+      .eq('conversation_id', conversationId(user.id, partnerId))
+      .order('timestamp', { ascending: true }).limit(200);
+    if (error) throw error;
+    container.innerHTML = '';
+    (data ?? []).forEach(m => appendMessage(m, m.sender_id === user.id));
+    container.scrollTop = container.scrollHeight;
+  } catch (e) {
+    console.warn('loadMessages failed:', e);
+    container.innerHTML = `<div class="empty-state" style="padding:32px;"><p>Couldn't load messages.</p></div>`;
+  }
 }
 
 function appendMessage(msg, isOwn) {
@@ -247,27 +298,79 @@ function appendMessage(msg, isOwn) {
   const div = document.createElement('div');
   div.className = `chat-bubble ${isOwn ? 'bubble-out' : 'bubble-in'}`;
   if (msg.media_url) {
-    div.innerHTML = `<img src="${esc(msg.media_url)}" style="max-width:200px;border-radius:12px;display:block;margin-bottom:4px;" onerror="this.style.display='none'"><span>${esc(msg.text ?? '')}</span>`;
+    if (String(msg.media_type ?? '').startsWith('image/')) {
+      div.innerHTML = `<img src="${esc(msg.media_url)}" style="max-width:200px;border-radius:12px;display:block;margin-bottom:4px;" onerror="this.style.display='none'">`;
+    } else {
+      div.innerHTML = `<a href="${esc(msg.media_url)}" target="_blank" style="font-weight:700;">📎 ${esc(msg.file_name ?? 'Media file')}</a>`;
+    }
+    if (msg.text && !looksEncrypted(msg.text)) div.innerHTML += `<span>${esc(msg.text)}</span>`;
   } else {
-    div.textContent = msg.text ?? '';
+    div.textContent = looksEncrypted(msg.text) ? '🔒 Message' : (msg.text ?? '');
   }
-  div.title = new Date(msg.created_at).toLocaleTimeString();
+  div.title = new Date(msg.timestamp).toLocaleTimeString();
   container.appendChild(div);
   container.scrollTop = container.scrollHeight;
 }
 
 window.sendMsg = async () => {
   const input = document.getElementById('msg-input');
+  if (!input || !activeConvoId) return;
   const text = input.value.trim();
-  if (!text || !activeConvoId) return;
+  if (!text) return;
   input.value = '';
   input.style.height = 'auto';
+  const now = new Date().toISOString();
   const { error } = await supabase.from('messages').insert({
-    sender_id: user.id, receiver_id: activeConvoId, text, is_read: false,
+    conversation_id: conversationId(user.id, activeConvoId),
+    sender_id: user.id,
+    receiver_id: activeConvoId,
+    text,
+    is_seen: false,
+    timestamp: now,
   });
   if (error) { toast(error.message, 'error'); return; }
-  appendMessage({ sender_id: user.id, text, created_at: new Date().toISOString() }, true);
+  appendMessage({ text, timestamp: now, sender_id: user.id }, true);
+  // refresh the conversation entry (last message + order)
+  const c = allConvos.find(x => x.id === activeConvoId);
+  if (c) {
+    c.lastMsg = { text, timestamp: now };
+    renderConvos(sortedConvos());
+  }
 };
+
+function sortedConvos() {
+  return [...allConvos].sort((a, b) =>
+    new Date(b.lastMsg?.timestamp ?? 0) - new Date(a.lastMsg?.timestamp ?? 0));
+}
+
+// ── Realtime: one inbox channel for all incoming messages ──
+supabase.channel(`chat_inbox_${user.id}`)
+  .on('postgres_changes', {
+    event: 'INSERT', schema: 'public', table: 'messages',
+    filter: `receiver_id=eq.${user.id}`,
+  }, (payload) => {
+    const m = payload.new;
+    if (activeConvoId && m.sender_id === activeConvoId) {
+      appendMessage(m, false);
+      markSeen(m.sender_id);
+    } else {
+      loadConversations();
+    }
+  }).subscribe();
+
+// ── Init ─────────────────────────────────────
+renderNavbar();
+await initNotifications(supabase, user.id);
+loadChatAd(); // single call
+
+const to = new URLSearchParams(location.search).get('to');
+if (to) {
+  try {
+    const p = await getProfile(to);
+    if (p) openConvo(to, p.username, p.profile_image);
+  } catch (e) { console.warn('deep-link profile failed:', e); }
+}
+loadConversations();
 </script>
 </body>
 </html>

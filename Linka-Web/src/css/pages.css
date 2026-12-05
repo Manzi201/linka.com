@@ -319,6 +319,47 @@
 }
 .chat-input-row .input { resize: none; border-radius: var(--r-lg); padding: 10px 16px; max-height: 120px; }
 
+/* ── Ads card ──────────────────────────────── */
+.ads-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform .2s var(--ease), box-shadow .2s var(--ease);
+  margin-bottom: 12px;
+}
+.ads-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.ads-card img { width: 100%; height: 120px; object-fit: cover; display: block; }
+.ads-card-info { padding: 10px 12px; }
+.ads-card-title { font-size: 13px; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ads-card-badge {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+
+/* ── Chat unread badge ────────────────────── */
+.chat-item-badge {
+  flex-shrink: 0;
+  background: var(--gradient-primary);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  min-width: 20px;
+  height: 20px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 6px;
+  margin-left: 6px;
+}
+
 /* ── Profile page ───────────────────────────── */
 .profile-banner {
   height: 200px;

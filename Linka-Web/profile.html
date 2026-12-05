@@ -340,6 +340,16 @@ function renderSettings(container) {
         ${LogOut} Sign Out
       </button>
     </div>
+    ${profile?.role === 'admin' ? `
+    <div class="card" style="padding:20px;border-color:rgba(255,0,138,.2);background:rgba(255,0,138,.03);">
+      <h3 style="font-weight:900;font-size:15px;color:var(--linka-pink);margin-bottom:12px;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:4px;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Admin
+      </h3>
+      <a href="admin.html" class="btn" style="background:var(--gradient-primary);color:#fff;width:100%;justify-content:center;text-decoration:none;">
+        Open Admin Panel
+      </a>
+    </div>` : ''}
   </div>`;
 }
 

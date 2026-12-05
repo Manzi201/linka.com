@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — Linka</title>
+  <link rel="icon" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="src/css/variables.css">
+  <link rel="stylesheet" href="src/css/base.css">
+  <link rel="stylesheet" href="src/css/navbar.css">
+  <link rel="stylesheet" href="src/css/pages.css">
+  <style>
+    .admin-layout { display:grid; grid-template-columns:240px 1fr; gap:0; min-height:calc(100vh - var(--nav-h)); }
+    .admin-sidebar {
+      border-right:1px solid var(--border);
+      padding:24px 12px;
+      position:sticky; top:var(--nav-h);
+      height:calc(100vh - var(--nav-h));
+      overflow-y:auto;
+      background:var(--surface);
+    }
+    .admin-nav-item {
+      display:flex; align-items:center; gap:10px;
+      padding:10px 14px; border-radius:var(--r-md);
+      font-size:14px; font-weight:600;
+      color:var(--text-secondary);
+      cursor:pointer; transition:all .15s;
+      margin-bottom:2px;
+      border:none; background:none; width:100%; text-align:left;
+      font-family:inherit;
+    }
+    .admin-nav-item:hover { background:var(--surface-2); color:var(--text-primary); }
+    .admin-nav-item.active { background:rgba(255,0,138,.08); color:var(--linka-pink); font-weight:800; }
+    .admin-nav-item svg { width:18px; height:18px; flex-shrink:0; stroke:currentColor; }
+    .admin-main { padding:32px; overflow-y:auto; }
+    .admin-section { display:none; }
+    .admin-section.active { display:block; }
+    .stat-card {
+      background:var(--surface);
+      border:1px solid var(--border);
+      border-radius:20px;
+      padding:24px;
+      display:flex; flex-direction:column; gap:8px;
+    }
+    .stat-card-num { font-size:36px; font-weight:900; }
+    .stat-card-label { font-size:13px; color:var(--text-secondary); font-weight:600; }
+    .stat-card-trend { font-size:12px; color:#10B981; font-weight:700; }
+    .admin-table { width:100%; border-collapse:collapse; }
+    .admin-table th {
+      text-align:left; font-size:11px; font-weight:800; text-transform:uppercase;
+      letter-spacing:.5px; color:var(--text-muted);
+      padding:8px 12px; border-bottom:2px solid var(--border);
+    }
+    .admin-table td { padding:12px; border-bottom:1px solid var(--border); font-size:14px; }
+    .admin-table tr:hover td { background:var(--surface-2); }
+    .role-badge {
+      display:inline-flex; align-items:center; gap:4px;
+      padding:3px 10px; border-radius:999px;
+      font-size:11px; font-weight:800; text-transform:uppercase;
+    }
+    .role-admin  { background:rgba(255,0,138,.1); color:var(--linka-pink); }
+    .role-seller { background:rgba(255,122,0,.1); color:var(--linka-orange); }
+    .role-user   { background:rgba(100,116,139,.1); color:var(--text-secondary); }
+    @media (max-width:768px) {
+      .admin-layout { grid-template-columns:1fr; }
+      .admin-sidebar { display:none; }
+    }
+  </style>
+</head>
+<body>
+<nav class="navbar" id="navbar"></nav>
+
+<main class="page-root">
+  <div class="admin-layout">
+
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+      <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:var(--text-muted);padding:0 14px 12px;">Admin Panel</div>
+      <button class="admin-nav-item active" data-section="overview" onclick="showSection('overview',this)">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        Overview
+      </button>
+      <button class="admin-nav-item" data-section="users" onclick="showSection('users',this)">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Users
+      </button>
+      <button class="admin-nav-item" data-section="products" onclick="showSection('products',this)">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        Products
+      </button>
+      <button class="admin-nav-item" data-section="orders" onclick="showSection('orders',this)">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="16.5" y1="9.4" x2="7.5" y2="4.21"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+        Orders
+      </button>
+      <button class="admin-nav-item" data-section="ads" onclick="showSection('ads',this)">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 19-9-9 19-2-8-8-2z"/></svg>
+        Ads
+      </button>
+      <button class="admin-nav-item" data-section="reports" onclick="showSection('reports',this)">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+        Reports
+      </button>
+    </aside>
+
+    <!-- Main content -->
+    <div class="admin-main">
+
+      <!-- Overview -->
+      <div class="admin-section active" id="section-overview">
+        <h1 style="font-size:24px;font-weight:900;margin-bottom:4px;">Overview</h1>
+        <p style="color:var(--text-secondary);font-size:14px;margin-bottom:28px;">Platform health at a glance</p>
+        <div class="grid-4" id="overview-stats" style="margin-bottom:32px;">
+          <div class="stat-card skeleton" style="height:100px;"></div>
+          <div class="stat-card skeleton" style="height:100px;"></div>
+          <div class="stat-card skeleton" style="height:100px;"></div>
+          <div class="stat-card skeleton" style="height:100px;"></div>
+        </div>
+        <div class="card" style="padding:24px;">
+          <h3 style="font-size:16px;font-weight:900;margin-bottom:16px;">Recent Users</h3>
+          <div id="recent-users-table"><div class="loading-center"><div class="spinner"></div></div></div>
+        </div>
+      </div>
+
+      <!-- Users -->
+      <div class="admin-section" id="section-users">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:12px;">
+          <div>
+            <h1 style="font-size:24px;font-weight:900;">Users</h1>
+            <p style="color:var(--text-secondary);font-size:14px;">Manage platform users and roles</p>
+          </div>
+          <input class="input" id="user-search" placeholder="Search users…" style="width:240px;" oninput="filterUsers(this.value)">
+        </div>
+        <div class="card" style="padding:0;overflow:hidden;">
+          <div id="users-table"><div class="loading-center" style="padding:48px;"><div class="spinner"></div></div></div>
+        </div>
+      </div>
+
+      <!-- Products -->
+      <div class="admin-section" id="section-products">
+        <h1 style="font-size:24px;font-weight:900;margin-bottom:4px;">Products</h1>
+        <p style="color:var(--text-secondary);font-size:14px;margin-bottom:24px;">All marketplace listings</p>
+        <div class="card" style="padding:0;overflow:hidden;">
+          <div id="products-table"><div class="loading-center" style="padding:48px;"><div class="spinner"></div></div></div>
+        </div>
+      </div>
+
+      <!-- Orders -->
+      <div class="admin-section" id="section-orders">
+        <h1 style="font-size:24px;font-weight:900;margin-bottom:4px;">Orders</h1>
+        <p style="color:var(--text-secondary);font-size:14px;margin-bottom:24px;">All platform orders</p>
+        <div class="card" style="padding:0;overflow:hidden;">
+          <div id="orders-table"><div class="loading-center" style="padding:48px;"><div class="spinner"></div></div></div>
+        </div>
+      </div>
+
+      <!-- Ads -->
+      <div class="admin-section" id="section-ads">
+        <h1 style="font-size:24px;font-weight:900;margin-bottom:4px;">Ads</h1>
+        <p style="color:var(--text-secondary);font-size:14px;margin-bottom:24px;">Active advertisements</p>
+        <div id="ads-grid" class="grid-auto"></div>
+      </div>
+
+      <!-- Reports -->
+      <div class="admin-section" id="section-reports">
+        <h1 style="font-size:24px;font-weight:900;margin-bottom:4px;">Reports</h1>
+        <p style="color:var(--text-secondary);font-size:14px;margin-bottom:24px;">Flagged content</p>
+        <div class="empty-state">
+          <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:.3"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+          <h3>No reports</h3>
+          <p>No flagged content at this time.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<div id="toast-container"></div>
+
+<script type="module">
+import { supabase, getProfile, signOut } from './src/js/supabase.js';
+import { toast, avatarUrl, esc, timeAgo, initTheme, toggleTheme, requireAuth } from './src/js/utils.js';
+import { Home, ShoppingBag, Building2, MessageCircle, User, Sun, Moon, LogOut } from './src/js/icons.js';
+import { initNotifications } from './src/js/notifications.js';
+
+initTheme();
+const user = await requireAuth(supabase);
+const profile = await getProfile(user.id);
+
+// Guard — only admin
+if (!profile || profile.role !== 'admin') {
+  toast('Access denied. Admin only.', 'error');
+  setTimeout(() => { window.location.href = 'index.html'; }, 1500);
+  throw new Error('Not admin');
+}
+
+renderNavbar();
+await initNotifications(supabase, user.id);
+loadOverview();
+
+// ── Navbar ───────────────────────────────────
+function renderNavbar() {
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  document.getElementById('navbar').innerHTML = `
+  <div class="container">
+    <a href="index.html" class="nav-logo"><img src="assets/logo.png" onerror="this.style.display='none'"><span>Linka</span></a>
+    <nav class="nav-links">
+      <a href="index.html" class="nav-link">${Home} Feed</a>
+      <a href="marketplace.html" class="nav-link">${ShoppingBag} Marketplace</a>
+      <a href="admin.html" class="nav-link active" style="color:var(--linka-pink);">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Admin
+      </a>
+    </nav>
+    <div class="nav-right">
+      <button class="theme-toggle" onclick="window._t()">${isDark ? Sun : Moon}</button>
+      <button class="nav-avatar-btn" onclick="location.href='profile.html'">
+        <img src="${avatarUrl(profile?.profile_image, profile?.username)}" alt="">
+        <span>${esc(profile?.username ?? 'Admin')}</span>
+      </button>
+      <button class="nav-sign-out" onclick="window._signOut()" title="Sign out">${LogOut}</button>
+    </div>
+    <button class="nav-hamburger" id="hamburger" onclick="toggleDrawer()"><span></span><span></span><span></span></button>
+  </div>
+  <div class="nav-drawer" id="nav-drawer">
+    <a href="index.html" class="nav-link">${Home} Feed</a>
+    <a href="marketplace.html" class="nav-link">${ShoppingBag} Marketplace</a>
+    <a href="profile.html" class="nav-link">${User} Profile</a>
+  </div>`;
+}
+window._t = () => { const t = toggleTheme(); const btn = document.querySelector('.theme-toggle'); if (btn) btn.innerHTML = t === 'dark' ? Sun : Moon; };
+window._signOut = signOut;
+window.toggleDrawer = () => { document.getElementById('hamburger').classList.toggle('open'); document.getElementById('nav-drawer').classList.toggle('open'); };
+
+// ── Section navigation ────────────────────────
+const loaded = new Set();
+window.showSection = (name, el) => {
+  document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.admin-nav-item').forEach(b => b.classList.remove('active'));
+  document.getElementById('section-' + name).classList.add('active');
+  el.classList.add('active');
+  if (!loaded.has(name)) { loaded.add(name); lazyLoad(name); }
+};
+
+function lazyLoad(name) {
+  if (name === 'users')    loadUsers();
+  if (name === 'products') loadProducts();
+  if (name === 'orders')   loadOrders();
+  if (name === 'ads')      loadAds();
+}
+
+// ── Overview ──────────────────────────────────
+async function loadOverview() {
+  const [users, products, orders, ads] = await Promise.all([
+    supabase.from('profiles').select('id', { count: 'exact', head: true }),
+    supabase.from('products').select('id', { count: 'exact', head: true }),
+    supabase.from('orders').select('id', { count: 'exact', head: true }),
+    supabase.from('ads').select('id', { count: 'exact', head: true }).eq('is_active', true),
+  ]);
+  const stats = [
+    { label: 'Total Users',    value: users.count ?? 0,    color: '#6366F1' },
+    { label: 'Products',       value: products.count ?? 0,  color: '#FF7A00' },
+    { label: 'Orders',         value: orders.count ?? 0,    color: '#FF008A' },
+    { label: 'Active Ads',     value: ads.count ?? 0,       color: '#10B981' },
+  ];
+  document.getElementById('overview-stats').innerHTML = stats.map(s => `
+  <div class="stat-card">
+    <div class="stat-card-num" style="color:${s.color};">${s.value.toLocaleString()}</div>
+    <div class="stat-card-label">${s.label}</div>
+  </div>`).join('');
+
+  // Recent users table
+  const { data } = await supabase.from('profiles').select('id,username,full_name,profile_image,role,created_at')
+    .order('created_at', { ascending: false }).limit(8);
+  renderUsersTable('recent-users-table', data ?? []);
+}
+
+// ── Users ─────────────────────────────────────
+let allUsers = [];
+async function loadUsers() {
+  const { data } = await supabase.from('profiles')
+    .select('id,username,full_name,email,profile_image,role,is_verified,followers_count,created_at')
+    .order('created_at', { ascending: false });
+  allUsers = data ?? [];
+  renderUsersTable('users-table', allUsers);
+}
+
+window.filterUsers = (q) => {
+  const filtered = allUsers.filter(u =>
+    (u.username ?? '').toLowerCase().includes(q.toLowerCase()) ||
+    (u.email ?? '').toLowerCase().includes(q.toLowerCase())
+  );
+  renderUsersTable('users-table', filtered);
+};
+
+function renderUsersTable(containerId, users) {
+  if (!users.length) {
+    document.getElementById(containerId).innerHTML = '<div class="empty-state" style="padding:40px;"><p>No users found</p></div>';
+    return;
+  }
+  document.getElementById(containerId).innerHTML = `
+  <div style="overflow-x:auto;">
+  <table class="admin-table">
+    <thead><tr>
+      <th>User</th><th>Email</th><th>Role</th><th>Followers</th><th>Joined</th><th>Actions</th>
+    </tr></thead>
+    <tbody>${users.map(u => `
+    <tr>
+      <td style="display:flex;align-items:center;gap:10px;">
+        <img src="${avatarUrl(u.profile_image, u.username)}" style="width:36px;height:36px;border-radius:50%;object-fit:cover;">
+        <div>
+          <div style="font-weight:800;font-size:13px;">${esc(u.username ?? 'Unknown')}</div>
+          <div style="font-size:11px;color:var(--text-muted);">${esc(u.full_name ?? '')}</div>
+        </div>
+      </td>
+      <td style="font-size:13px;color:var(--text-secondary);">${esc(u.email ?? '—')}</td>
+      <td><span class="role-badge role-${u.role ?? 'user'}">${u.role ?? 'user'}</span></td>
+      <td style="font-size:13px;">${u.followers_count ?? 0}</td>
+      <td style="font-size:12px;color:var(--text-muted);">${timeAgo(u.created_at)}</td>
+      <td>
+        <select class="input" style="font-size:12px;padding:4px 8px;" onchange="changeRole('${u.id}',this.value)">
+          <option ${u.role==='user'?'selected':''} value="user">User</option>
+          <option ${u.role==='seller'?'selected':''} value="seller">Seller</option>
+          <option ${u.role==='admin'?'selected':''} value="admin">Admin</option>
+        </select>
+      </td>
+    </tr>`).join('')}
+    </tbody>
+  </table></div>`;
+}
+
+window.changeRole = async (userId, role) => {
+  const { error } = await supabase.from('profiles').update({ role }).eq('id', userId);
+  if (error) toast('Failed to update role', 'error');
+  else toast(`Role updated to ${role}`, 'success');
+};
+
+// ── Products ──────────────────────────────────
+async function loadProducts() {
+  const { data } = await supabase.from('products')
+    .select('id,name,price,category,seller_id,created_at,images')
+    .order('created_at', { ascending: false }).limit(50);
+  if (!data?.length) { document.getElementById('products-table').innerHTML = '<div class="empty-state" style="padding:40px;"><p>No products</p></div>'; return; }
+  document.getElementById('products-table').innerHTML = `
+  <div style="overflow-x:auto;">
+  <table class="admin-table">
+    <thead><tr><th>Product</th><th>Price</th><th>Category</th><th>Listed</th><th>Actions</th></tr></thead>
+    <tbody>${data.map(p => `
+    <tr>
+      <td style="display:flex;align-items:center;gap:10px;">
+        <img src="${esc(p.images?.[0]??'')}" style="width:40px;height:40px;border-radius:8px;object-fit:cover;background:var(--surface-2);">
+        <span style="font-weight:700;font-size:13px;">${esc(p.name)}</span>
+      </td>
+      <td style="font-weight:800;color:var(--linka-pink);">${Number(p.price).toLocaleString()} RWF</td>
+      <td><span class="badge badge-orange" style="text-transform:none;">${esc(p.category??'Other')}</span></td>
+      <td style="font-size:12px;color:var(--text-muted);">${timeAgo(p.created_at)}</td>
+      <td>
+        <button class="btn btn-secondary btn-sm" style="color:#EF4444;border-color:rgba(239,68,68,.2);"
+                onclick="deleteProduct('${p.id}')">Delete</button>
+      </td>
+    </tr>`).join('')}
+    </tbody>
+  </table></div>`;
+}
+
+window.deleteProduct = async (id) => {
+  if (!confirm('Delete this product?')) return;
+  await supabase.from('products').delete().eq('id', id);
+  toast('Product deleted', 'success');
+  loadProducts();
+};
+
+// ── Orders ────────────────────────────────────
+async function loadOrders() {
+  const { data } = await supabase.from('orders')
+    .select('id,buyer_id,product_id,status,payment_status,quantity,created_at,products(name),buyer:profiles!orders_buyer_id_fkey(username)')
+    .order('created_at', { ascending: false }).limit(50);
+  if (!data?.length) { document.getElementById('orders-table').innerHTML = '<div class="empty-state" style="padding:40px;"><p>No orders</p></div>'; return; }
+  document.getElementById('orders-table').innerHTML = `
+  <div style="overflow-x:auto;">
+  <table class="admin-table">
+    <thead><tr><th>Order ID</th><th>Buyer</th><th>Product</th><th>Qty</th><th>Payment</th><th>Date</th></tr></thead>
+    <tbody>${data.map(o => {
+      const payColor = o.payment_status==='paid' ? '#10B981' : o.payment_status==='failed' ? '#EF4444' : '#F59E0B';
+      return `
+    <tr>
+      <td style="font-size:11px;color:var(--text-muted);font-family:monospace;">${o.id.slice(0,8)}…</td>
+      <td style="font-weight:700;font-size:13px;">${esc(o.buyer?.username ?? '—')}</td>
+      <td style="font-size:13px;">${esc(o.products?.name ?? '—')}</td>
+      <td>${o.quantity ?? 1}</td>
+      <td><span class="badge" style="background:${payColor}22;color:${payColor};">${o.payment_status ?? 'unpaid'}</span></td>
+      <td style="font-size:12px;color:var(--text-muted);">${timeAgo(o.created_at)}</td>
+    </tr>`;}).join('')}
+    </tbody>
+  </table></div>`;
+}
+
+// ── Ads ───────────────────────────────────────
+async function loadAds() {
+  const { data } = await supabase.from('ads').select('*').order('start_date', { ascending: false }).limit(20);
+  if (!data?.length) { document.getElementById('ads-grid').innerHTML = '<div class="empty-state"><p>No ads</p></div>'; return; }
+  document.getElementById('ads-grid').innerHTML = data.map(ad => `
+  <div class="card" style="overflow:hidden;">
+    <img src="${esc(ad.image_url??'')}" style="width:100%;height:160px;object-fit:cover;background:var(--surface-2);" onerror="this.style.background='var(--surface-2)'">
+    <div style="padding:14px;">
+      <div style="font-weight:800;margin-bottom:4px;">${esc(ad.title??'')}</div>
+      <div style="font-size:11px;color:var(--text-muted);margin-bottom:8px;">${ad.start_date?.slice(0,10) ?? ''} → ${ad.end_date?.slice(0,10) ?? ''}</div>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <span class="badge ${ad.is_active?'badge-green':'badge-orange'}">${ad.is_active?'Active':'Inactive'}</span>
+        <button class="btn btn-secondary btn-sm" style="color:#EF4444;" onclick="deleteAd('${ad.id}')">Delete</button>
+      </div>
+    </div>
+  </div>`).join('');
+}
+
+window.deleteAd = async (id) => {
+  if (!confirm('Delete this ad?')) return;
+  await supabase.from('ads').delete().eq('id', id);
+  toast('Ad deleted', 'success');
+  loadAds();
+};
+</script>
+</body>
+</html>

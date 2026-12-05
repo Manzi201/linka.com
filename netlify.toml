@@ -2,12 +2,25 @@
   base    = "Linka-Web"
   publish = "Linka-Web"
 
+# Redirect root → login
 [[redirects]]
-  from = "/"
-  to   = "/login.html"
+  from   = "/"
+  to     = "/login.html"
   status = 302
 
+# Let static files (CSS, JS, images) pass through — no redirect
+# Only redirect unknown HTML routes to login
 [[redirects]]
-  from = "/*"
-  to   = "/:splat"
+  from   = "/:page.html"
+  to     = "/:page.html"
+  status = 200
+
+[[redirects]]
+  from   = "/src/*"
+  to     = "/src/:splat"
+  status = 200
+
+[[redirects]]
+  from   = "/assets/*"
+  to     = "/assets/:splat"
   status = 200

@@ -1,0 +1,13 @@
+[build]
+  base    = "Linka-Web"
+  publish = "Linka-Web"
+
+[[redirects]]
+  from = "/"
+  to   = "/login.html"
+  status = 302
+
+[[redirects]]
+  from = "/*"
+  to   = "/:splat"
+  status = 200

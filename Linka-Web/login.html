@@ -1,183 +1,660 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Login — Linka</title>
+  <title>Linka — Sign In</title>
   <link rel="icon" href="assets/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="src/css/variables.css">
-  <link rel="stylesheet" href="src/css/base.css">
   <style>
-    body { display: flex; min-height: 100vh; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --pink:   #FF008A;
+      --orange: #FF7A00;
+      --navy:   #1E293B;
+      --grad:   linear-gradient(135deg, #FF7A00, #FF008A);
+      --r:      20px;
+    }
+
+    /* ── Full-page background ─────────────────── */
+    body {
+      min-height: 100vh;
+      font-family: 'Inter', sans-serif;
+      background: #0a0f1e;
+      display: flex;
+      align-items: stretch;
+      overflow: hidden;
+    }
+
+    /* ── Left panel — Kigali photo ───────────────*/
+    .visual {
+      flex: 1.1;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 48px;
+      overflow: hidden;
+    }
+
+    .visual-bg {
+      position: absolute;
+      inset: 0;
+      background: url('assets/auth_bg.jpg') center center / cover no-repeat;
+      filter: brightness(.75);
+      z-index: 0;
+    }
+
+    /* gradient overlay so text pops */
+    .visual::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(10,15,30,.1) 0%,
+        rgba(10,15,30,.7) 60%,
+        rgba(10,15,30,.95) 100%
+      );
+      z-index: 1;
+    }
+
+    .visual-content {
+      position: relative;
+      z-index: 2;
+      color: #fff;
+    }
+
+    .brand {
+      font-size: 52px;
+      font-weight: 900;
+      letter-spacing: -2px;
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .tagline {
+      font-size: 16px;
+      color: rgba(255,255,255,.7);
+      font-weight: 500;
+      margin-bottom: 36px;
+    }
+
+    .features {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .feat {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: rgba(255,255,255,.9);
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .feat-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(255,255,255,.12);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+      border: 1px solid rgba(255,255,255,.15);
+    }
+
+    /* location chip */
+    .location-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,.12);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      color: rgba(255,255,255,.9);
+      margin-bottom: 20px;
+    }
+
+    /* ── Right panel — glass card ─────────────── */
+    .form-panel {
+      width: 480px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 24px;
+      background: rgba(10,15,30,.96);
+      border-left: 1px solid rgba(255,255,255,.06);
+      position: relative;
+      overflow-y: auto;
+    }
+
+    /* subtle glow top-right */
+    .form-panel::before {
+      content: '';
+      position: absolute;
+      top: -120px;
+      right: -120px;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,0,138,.18), transparent 70%);
+      pointer-events: none;
+    }
+
+    .form-box {
+      width: 100%;
+      max-width: 380px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* logo top */
+    .logo-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 36px;
+    }
+
+    .logo-row img {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+    }
+
+    .logo-row span {
+      font-size: 22px;
+      font-weight: 900;
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Tab switcher */
+    .tabs {
+      display: flex;
+      gap: 0;
+      background: rgba(255,255,255,.06);
+      border-radius: var(--r);
+      padding: 4px;
+      margin-bottom: 32px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 10px;
+      border-radius: calc(var(--r) - 4px);
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      color: rgba(255,255,255,.4);
+      transition: all .2s;
+      font-family: inherit;
+    }
+
+    .tab-btn.active {
+      background: var(--grad);
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(255,0,138,.3);
+    }
+
+    /* Form heading */
+    .form-title {
+      font-size: 26px;
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: -.5px;
+      margin-bottom: 6px;
+    }
+
+    .form-sub {
+      font-size: 14px;
+      color: rgba(255,255,255,.45);
+      margin-bottom: 28px;
+      font-weight: 500;
+    }
+
+    /* Fields */
+    .form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      color: rgba(255,255,255,.5);
+      margin-bottom: 6px;
+      letter-spacing: .4px;
+      text-transform: uppercase;
+    }
+
+    .field-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .field-row .field-label { margin-bottom: 0; }
+
+    .forgot-link {
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-decoration: none;
+    }
+
+    .input-wrap {
+      position: relative;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 16px;
+      pointer-events: none;
+      opacity: .5;
+    }
+
+    .field-input {
+      width: 100%;
+      padding: 14px 14px 14px 42px;
+      background: rgba(255,255,255,.07);
+      border: 1.5px solid rgba(255,255,255,.1);
+      border-radius: var(--r);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      font-family: inherit;
+      transition: border-color .2s, background .2s, box-shadow .2s;
+      outline: none;
+    }
+
+    .field-input::placeholder {
+      color: rgba(255,255,255,.25);
+      font-weight: 500;
+    }
+
+    .field-input:focus {
+      border-color: var(--pink);
+      background: rgba(255,0,138,.06);
+      box-shadow: 0 0 0 3px rgba(255,0,138,.12);
+    }
+
+    /* Submit button */
+    .submit-btn {
+      width: 100%;
+      padding: 16px;
+      border-radius: var(--r);
+      border: none;
+      background: var(--grad);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 900;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(255,0,138,.3);
+      transition: transform .15s, box-shadow .15s, opacity .15s;
+      margin-top: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .submit-btn:hover  { transform: translateY(-1px); box-shadow: 0 12px 32px rgba(255,0,138,.4); }
+    .submit-btn:active { transform: translateY(0); }
+    .submit-btn:disabled { opacity: .6; cursor: not-allowed; transform: none; }
+
+    /* Divider */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: rgba(255,255,255,.2);
+      font-size: 12px;
+      font-weight: 700;
+      margin: 4px 0;
+    }
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(255,255,255,.08);
+    }
+
+    /* Switch link */
+    .switch-row {
+      text-align: center;
+      font-size: 13px;
+      color: rgba(255,255,255,.4);
+      margin-top: 20px;
+      font-weight: 600;
+    }
+    .switch-row a {
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    /* Error message */
+    .error-msg {
+      background: rgba(239,68,68,.12);
+      border: 1px solid rgba(239,68,68,.3);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13px;
+      color: #FCA5A5;
+      font-weight: 600;
+      display: none;
+    }
+    .error-msg.show { display: block; }
+
+    /* Toast */
+    #toast-container {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .toast {
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: rgba(30,41,59,.95);
+      border: 1px solid rgba(255,255,255,.1);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 8px 32px rgba(0,0,0,.4);
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+      min-width: 240px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: slideUp .25s ease both;
+    }
+    @keyframes slideUp { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+
+    /* ── Responsive ──────────────────────────── */
+    @media (max-width: 900px) {
+      body { flex-direction: column; overflow: auto; }
+      .visual { flex: none; height: 240px; padding: 24px; justify-content: flex-end; }
+      .features { display: none; }
+      .form-panel { width: 100%; border-left: none; border-top: 1px solid rgba(255,255,255,.06); padding: 32px 20px 48px; }
+    }
+
+    @media (max-width: 480px) {
+      .brand { font-size: 36px; }
+      .form-box { max-width: 100%; }
+    }
   </style>
 </head>
 <body>
 
-<div class="auth-page" style="width:100%;min-height:100vh;">
-
-  <!-- Left visual panel -->
-  <div class="auth-visual">
-    <div class="auth-visual-content">
-      <div class="auth-visual-logo">Linka</div>
-      <p class="auth-visual-tagline">The Super App for Rwanda & Beyond</p>
-      <div class="auth-visual-features">
-        <div class="auth-feature">
-          <div class="auth-feature-icon">🏠</div>
-          <span>Marketplace &amp; Real Estate</span>
-        </div>
-        <div class="auth-feature">
-          <div class="auth-feature-icon">💬</div>
-          <span>Real-time Chat</span>
-        </div>
-        <div class="auth-feature">
-          <div class="auth-feature-icon">🎥</div>
-          <span>Social Feed &amp; Videos</span>
-        </div>
-        <div class="auth-feature">
-          <div class="auth-feature-icon">💳</div>
-          <span>MTN MoMo &amp; Airtel Pay</span>
-        </div>
+<!-- ═══ LEFT — Kigali visual ════════════════ -->
+<div class="visual">
+  <div class="visual-bg"></div>
+  <div class="visual-content">
+    <div class="location-chip">📍 Kigali, Rwanda</div>
+    <div class="brand">Linka</div>
+    <p class="tagline">The Super App for Rwanda & Beyond</p>
+    <div class="features">
+      <div class="feat">
+        <div class="feat-icon">🛍️</div>
+        <span>Marketplace & Real Estate</span>
+      </div>
+      <div class="feat">
+        <div class="feat-icon">💬</div>
+        <span>Real-time Chat & Calls</span>
+      </div>
+      <div class="feat">
+        <div class="feat-icon">🎥</div>
+        <span>Social Feed & Short Videos</span>
+      </div>
+      <div class="feat">
+        <div class="feat-icon">💳</div>
+        <span>MTN MoMo & Airtel Money</span>
       </div>
     </div>
   </div>
+</div>
 
-  <!-- Right form panel -->
-  <div class="auth-form-panel">
-    <div class="auth-form-box fade-up">
-      <!-- Tabs -->
-      <div style="display:flex;border-bottom:2px solid var(--border);margin-bottom:28px;">
-        <button id="tab-login" onclick="switchTab('login')"
-          style="flex:1;padding:12px;font-weight:800;font-size:15px;border-bottom:2px solid var(--linka-pink);color:var(--linka-pink);margin-bottom:-2px;">
-          Sign In
+<!-- ═══ RIGHT — Auth form ═════════════════════ -->
+<div class="form-panel">
+  <div class="form-box">
+
+    <!-- Logo -->
+    <div class="logo-row">
+      <img src="assets/logo.png" alt="Linka" onerror="this.style.display='none'">
+      <span>Linka</span>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <button class="tab-btn active" id="tab-login"  onclick="switchTab('login')">Sign In</button>
+      <button class="tab-btn"        id="tab-signup" onclick="switchTab('signup')">Create Account</button>
+    </div>
+
+    <!-- ── LOGIN ── -->
+    <div id="form-login">
+      <h1 class="form-title">Welcome back 👋</h1>
+      <p class="form-sub">Sign in to your Linka account</p>
+
+      <div class="error-msg" id="login-error"></div>
+
+      <form class="form" onsubmit="handleLogin(event)">
+        <div>
+          <label class="field-label">Email</label>
+          <div class="input-wrap">
+            <span class="input-icon">✉️</span>
+            <input class="field-input" type="email" id="l-email" placeholder="you@example.com" required autocomplete="email">
+          </div>
+        </div>
+        <div>
+          <div class="field-row">
+            <label class="field-label">Password</label>
+            <a href="forgot.html" class="forgot-link">Forgot password?</a>
+          </div>
+          <div class="input-wrap">
+            <span class="input-icon">🔒</span>
+            <input class="field-input" type="password" id="l-pass" placeholder="••••••••" required autocomplete="current-password">
+          </div>
+        </div>
+        <button type="submit" class="submit-btn" id="login-btn">
+          <span>Sign In</span> →
         </button>
-        <button id="tab-signup" onclick="switchTab('signup')"
-          style="flex:1;padding:12px;font-weight:800;font-size:15px;border-bottom:2px solid transparent;color:var(--text-muted);">
-          Create Account
-        </button>
-      </div>
+      </form>
 
-      <!-- LOGIN FORM -->
-      <div id="form-login">
-        <h1 class="auth-title">Welcome back</h1>
-        <p class="auth-subtitle">Sign in to your Linka account</p>
-        <form class="auth-form" id="login-form" onsubmit="handleLogin(event)">
-          <div class="form-group" id="fg-email-login">
-            <label class="form-label">Email</label>
-            <input class="input" type="email" id="login-email" placeholder="you@example.com" required>
-            <span class="form-error" id="err-email-login"></span>
-          </div>
-          <div class="form-group" id="fg-pass-login">
-            <label class="form-label" style="display:flex;justify-content:space-between;">
-              Password
-              <a href="forgot.html" style="color:var(--linka-pink);font-weight:700;font-size:12px;">Forgot?</a>
-            </label>
-            <input class="input" type="password" id="login-pass" placeholder="••••••••" required>
-            <span class="form-error" id="err-pass-login"></span>
-          </div>
-          <button type="submit" class="btn btn-primary btn-lg" style="width:100%;margin-top:8px;" id="login-btn">
-            Sign In
-          </button>
-        </form>
-      </div>
-
-      <!-- SIGNUP FORM -->
-      <div id="form-signup" style="display:none;">
-        <h1 class="auth-title">Join Linka</h1>
-        <p class="auth-subtitle">Create your account — it's free</p>
-        <form class="auth-form" id="signup-form" onsubmit="handleSignup(event)">
-          <div class="form-group">
-            <label class="form-label">Username</label>
-            <input class="input" type="text" id="signup-username" placeholder="yourname" required>
-          </div>
-          <div class="form-group">
-            <label class="form-label">Full Name</label>
-            <input class="input" type="text" id="signup-fullname" placeholder="Your full name">
-          </div>
-          <div class="form-group">
-            <label class="form-label">Email</label>
-            <input class="input" type="email" id="signup-email" placeholder="you@example.com" required>
-          </div>
-          <div class="form-group">
-            <label class="form-label">Password</label>
-            <input class="input" type="password" id="signup-pass" placeholder="Min 6 characters" required minlength="6">
-          </div>
-          <button type="submit" class="btn btn-primary btn-lg" style="width:100%;margin-top:8px;" id="signup-btn">
-            Create Account
-          </button>
-        </form>
-      </div>
-
-      <!-- Bottom note -->
-      <p style="font-size:12px;color:var(--text-muted);text-align:center;margin-top:20px;line-height:1.6;">
-        By continuing, you agree to Linka's Terms of Service and Privacy Policy.
+      <p class="switch-row">
+        Don't have an account? <a onclick="switchTab('signup')">Create one</a>
       </p>
     </div>
+
+    <!-- ── SIGNUP ── -->
+    <div id="form-signup" style="display:none;">
+      <h1 class="form-title">Join Linka 🚀</h1>
+      <p class="form-sub">Create your free account today</p>
+
+      <div class="error-msg" id="signup-error"></div>
+
+      <form class="form" onsubmit="handleSignup(event)">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div>
+            <label class="field-label">Username</label>
+            <div class="input-wrap">
+              <span class="input-icon">@</span>
+              <input class="field-input" type="text" id="s-user" placeholder="yourname" required autocomplete="username">
+            </div>
+          </div>
+          <div>
+            <label class="field-label">Full Name</label>
+            <div class="input-wrap">
+              <span class="input-icon">👤</span>
+              <input class="field-input" type="text" id="s-name" placeholder="Your name" autocomplete="name">
+            </div>
+          </div>
+        </div>
+        <div>
+          <label class="field-label">Email</label>
+          <div class="input-wrap">
+            <span class="input-icon">✉️</span>
+            <input class="field-input" type="email" id="s-email" placeholder="you@example.com" required autocomplete="email">
+          </div>
+        </div>
+        <div>
+          <label class="field-label">Password</label>
+          <div class="input-wrap">
+            <span class="input-icon">🔒</span>
+            <input class="field-input" type="password" id="s-pass" placeholder="Min 6 characters" required minlength="6" autocomplete="new-password">
+          </div>
+        </div>
+        <button type="submit" class="submit-btn" id="signup-btn">
+          <span>Create Account</span> →
+        </button>
+      </form>
+
+      <p class="switch-row">
+        Already have an account? <a onclick="switchTab('login')">Sign in</a>
+      </p>
+    </div>
+
+    <!-- Footer note -->
+    <p style="font-size:11px;color:rgba(255,255,255,.2);text-align:center;margin-top:28px;line-height:1.6;font-weight:500;">
+      By continuing you agree to Linka's Terms & Privacy Policy.<br>
+      © 2026 Linka App Ltd.
+    </p>
+
   </div>
 </div>
 
 <div id="toast-container"></div>
 
 <script type="module">
-import { supabase } from './src/js/supabase.js';
-import { toast, initTheme } from './src/js/utils.js';
-initTheme();
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
-// ── Check if already logged in ──────────────
-supabase.auth.getSession().then(({ data: { session } }) => {
-  if (session) window.location.href = '/index.html';
-});
+const supabase = createClient(
+  'https://xspvldealkcmxxmsomil.supabase.co',
+  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhzcHZsZGVhbGtjbXh4bXNvbWlsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ5MzY4OTgsImV4cCI6MjA5MDUxMjg5OH0.SJO2QyY8AEsCRG2Lt1IRMB6F-TOcXLyOVI1pHs1N9ZM'
+);
+
+// Redirect if already logged in
+const { data: { session } } = await supabase.auth.getSession();
+if (session) window.location.href = '/index.html';
 
 // ── Tab switch ───────────────────────────────
 window.switchTab = (tab) => {
   const isLogin = tab === 'login';
   document.getElementById('form-login').style.display  = isLogin ? 'block' : 'none';
   document.getElementById('form-signup').style.display = isLogin ? 'none'  : 'block';
-  document.getElementById('tab-login').style.borderBottomColor  = isLogin ? 'var(--linka-pink)' : 'transparent';
-  document.getElementById('tab-signup').style.borderBottomColor = isLogin ? 'transparent' : 'var(--linka-pink)';
-  document.getElementById('tab-login').style.color  = isLogin ? 'var(--linka-pink)' : 'var(--text-muted)';
-  document.getElementById('tab-signup').style.color = isLogin ? 'var(--text-muted)' : 'var(--linka-pink)';
+  document.getElementById('tab-login').classList.toggle('active', isLogin);
+  document.getElementById('tab-signup').classList.toggle('active', !isLogin);
 };
+
+// ── Toast ────────────────────────────────────
+function toast(msg, type = 'info') {
+  const icons = { success: '✅', error: '❌', info: 'ℹ️' };
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.style.borderLeft = `4px solid ${type === 'success' ? '#10B981' : type === 'error' ? '#EF4444' : '#3B82F6'}`;
+  el.innerHTML = `<span>${icons[type]}</span><span>${msg}</span>`;
+  document.getElementById('toast-container').appendChild(el);
+  setTimeout(() => { el.style.opacity = '0'; el.style.transition = '.3s'; setTimeout(() => el.remove(), 300); }, 3500);
+}
+
+function showError(id, msg) {
+  const el = document.getElementById(id);
+  el.textContent = '⚠️  ' + msg;
+  el.classList.add('show');
+}
+function clearError(id) {
+  document.getElementById(id).classList.remove('show');
+}
 
 // ── Login ────────────────────────────────────
 window.handleLogin = async (e) => {
   e.preventDefault();
+  clearError('login-error');
   const btn = document.getElementById('login-btn');
-  btn.textContent = 'Signing in…'; btn.disabled = true;
-  const email = document.getElementById('login-email').value;
-  const pass  = document.getElementById('login-pass').value;
+  btn.innerHTML = '<span style="opacity:.7">Signing in…</span>';
+  btn.disabled = true;
 
-  const { error } = await supabase.auth.signInWithPassword({ email, password: pass });
+  const { error } = await supabase.auth.signInWithPassword({
+    email:    document.getElementById('l-email').value.trim(),
+    password: document.getElementById('l-pass').value,
+  });
+
   if (error) {
-    toast(error.message, 'error');
-    btn.textContent = 'Sign In'; btn.disabled = false;
+    showError('login-error', error.message);
+    btn.innerHTML = '<span>Sign In</span> →';
+    btn.disabled = false;
   } else {
-    window.location.href = '/index.html';
+    btn.innerHTML = '✅ Success!';
+    setTimeout(() => { window.location.href = '/index.html'; }, 600);
   }
 };
 
 // ── Signup ───────────────────────────────────
 window.handleSignup = async (e) => {
   e.preventDefault();
+  clearError('signup-error');
   const btn = document.getElementById('signup-btn');
-  btn.textContent = 'Creating…'; btn.disabled = true;
-  const username = document.getElementById('signup-username').value.trim();
-  const fullname = document.getElementById('signup-fullname').value.trim();
-  const email    = document.getElementById('signup-email').value.trim();
-  const pass     = document.getElementById('signup-pass').value;
+  btn.innerHTML = '<span style="opacity:.7">Creating account…</span>';
+  btn.disabled = true;
 
   const { error } = await supabase.auth.signUp({
-    email, password: pass,
-    options: { data: { username, full_name: fullname } }
+    email:    document.getElementById('s-email').value.trim(),
+    password: document.getElementById('s-pass').value,
+    options: {
+      data: {
+        username:  document.getElementById('s-user').value.trim(),
+        full_name: document.getElementById('s-name').value.trim(),
+      }
+    }
   });
+
+  btn.innerHTML = '<span>Create Account</span> →';
+  btn.disabled = false;
+
   if (error) {
-    toast(error.message, 'error');
-    btn.textContent = 'Create Account'; btn.disabled = false;
+    showError('signup-error', error.message);
   } else {
-    toast('Account created! Check your email to confirm.', 'success');
+    toast('Account created! Check your email to confirm. 🎉', 'success');
     setTimeout(() => switchTab('login'), 2000);
-    btn.textContent = 'Create Account'; btn.disabled = false;
   }
 };
 </script>

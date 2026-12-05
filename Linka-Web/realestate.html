@@ -98,6 +98,7 @@
 import { supabase, getCurrentUser, getProfile, signOut } from './src/js/supabase.js';
 import { toast, timeAgo, avatarUrl, esc, whatsappLink, initTheme, toggleTheme, requireAuth, debounce } from './src/js/utils.js';
 import { Home, ShoppingBag, Building2, MessageCircle, User, Sun, Moon, LogOut, MapPin, Bed, Bath, Maximize2, Instagram, Twitter, Facebook, Download } from './src/js/icons.js';
+import { initNotifications } from './src/js/notifications.js';
 
 initTheme();
 const user  = await requireAuth(supabase);
@@ -112,6 +113,7 @@ let searchQ = '';
 let catFilter = '';
 
 renderNavbar();
+await initNotifications(supabase, user.id);
 load();
 renderFooter();
 window.addEventListener('scroll', () => { if (window.innerHeight + scrollY >= document.body.offsetHeight - 300 && !loading && !done) load(); });

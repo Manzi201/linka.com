@@ -146,12 +146,14 @@ import {
   Grid, CheckCircle, AlertCircle, Clock, MapPin, Phone,
   Heart, Share2, Camera, Download, Instagram, Twitter, Facebook
 } from './src/js/icons.js';
+import { initNotifications } from './src/js/notifications.js';
 
 initTheme();
 const user = await requireAuth(supabase);
 let profile = await getProfile(user.id);
 
 renderNavbar();
+await initNotifications(supabase, user.id);
 renderProfile();
 loadTab('posts');
 renderFooter();

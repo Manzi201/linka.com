@@ -88,10 +88,17 @@
 
 <div id="toast-container"></div>
 
+<!-- User profile modal -->
+<div class="modal-backdrop" id="modal-user-profile" onclick="if(event.target.id==='modal-user-profile')document.getElementById('modal-user-profile').classList.remove('open')">
+  <div class="modal" style="max-width:600px;max-height:90vh;overflow-y:auto;padding:0;" onclick="event.stopPropagation()"></div>
+</div>
+
 <script type="module">
 import { supabase, getCurrentUser, getProfile, signOut } from './src/js/supabase.js';
 import { toast, timeAgo, avatarUrl, esc, fmtPrice, whatsappLink, initTheme, toggleTheme, requireAuth, debounce } from './src/js/utils.js';
 import { Home, ShoppingBag, Building2, MessageCircle, User, Heart, Sun, Moon, LogOut, X, ShoppingCart, Star, MapPin, Instagram, Twitter, Facebook, Download } from './src/js/icons.js';
+import { initNotifications } from './src/js/notifications.js';
+import { openUserProfile, toggleFollow } from './src/js/userProfile.js';
 
 initTheme();
 const user = await requireAuth(supabase);
@@ -107,6 +114,9 @@ let loading = false;
 let done = false;
 
 renderNavbar();
+await initNotifications(supabase, user.id);
+window._toggleFollow = (targetId, currentId, isFollowing) => toggleFollow(supabase, targetId, currentId, isFollowing);
+window._openUserProfile = (uid) => openUserProfile(supabase, uid, user.id);
 renderCategoryChips();
 loadProducts();
 renderFooter();
@@ -215,7 +225,7 @@ function renderProductCard(p) {
         <span class="product-price">${Number(p.price).toLocaleString()} RWF</span>
         ${p.old_price ? `<span class="product-price-old">${Number(p.old_price).toLocaleString()}</span>` : ''}
       </div>
-      <div class="product-seller">${MapPin} ${esc(p.location ?? 'Rwanda')}</div>
+      <div class="product-seller" style="cursor:pointer;" onclick="event.stopPropagation();window._openUserProfile && window._openUserProfile('${esc(p.seller_id ?? '')}')">${MapPin} ${esc(p.location ?? 'Rwanda')}</div>
       ${p.seller_phone ? `
       <button class="product-whatsapp-btn" onclick="event.stopPropagation();openWhatsApp('${p.id}')">
         ${MessageCircle} Order via WhatsApp

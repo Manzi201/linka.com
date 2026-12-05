@@ -24,6 +24,7 @@
         <div class="chat-search">
           <input class="input" placeholder="Search conversations…" oninput="filterConvos(this.value)" id="convo-search">
         </div>
+        <div id="chat-ad-slot"></div>
         <div id="convos-list">
           <div class="loading-center"><div class="spinner"></div></div>
         </div>
@@ -47,7 +48,7 @@
 import { supabase, getCurrentUser, getProfile, signOut } from './src/js/supabase.js';
 import { toast, timeAgo, avatarUrl, esc, initTheme, toggleTheme, requireAuth } from './src/js/utils.js';
 import { Home, ShoppingBag, Building2, MessageCircle, User, Sun, Moon, LogOut } from './src/js/icons.js';
-import { Home, ShoppingBag, Building2, MessageCircle, User, Sun, Moon, LogOut } from './src/js/icons.js';
+import { initNotifications } from './src/js/notifications.js';
 
 initTheme();
 const user = await requireAuth(supabase);
@@ -58,7 +59,9 @@ let msgSub = null;
 let allConvos = [];
 
 renderNavbar();
+await initNotifications(supabase, user.id);
 loadConversations();
+loadChatAd();
 
 function renderNavbar() {
   const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
@@ -224,6 +227,42 @@ window.sendMsg = async () => {
   if (error) { toast(error.message, 'error'); return; }
   appendMessage({ sender_id: user.id, text, created_at: new Date().toISOString() }, true);
 };
+
+async function loadChatAd() {
+  const today = new Date().toISOString().slice(0, 10);
+  const { data } = await supabase
+    .from('ads')
+    .select('id, title, image_url, target_url')
+    .eq('is_active', true)
+    .lte('start_date', today)
+    .gte('end_date', today)
+    .limit(1)
+    .maybeSingle();
+
+  const slot = document.getElementById('chat-ad-slot');
+  if (!slot) return;
+  if (!data) { slot.innerHTML = ''; return; }
+
+  slot.innerHTML = `
+  <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;
+              border-bottom:1px solid var(--border);cursor:pointer;
+              transition:background .15s;"
+       onmouseover="this.style.background='var(--surface-2)'"
+       onmouseout="this.style.background=''"
+       onclick="window.open('${esc(data.target_url ?? '#')}','_blank')">
+    <img src="${esc(data.image_url ?? '')}"
+         style="width:60px;height:60px;border-radius:12px;object-fit:cover;flex-shrink:0;"
+         onerror="this.style.background='var(--surface-2)'">
+    <div style="flex:1;min-width:0;">
+      <div style="font-size:13px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+        ${esc(data.title ?? '')}
+      </div>
+      <span style="font-size:10px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;">
+        Sponsored
+      </span>
+    </div>
+  </div>`;
+}
 </script>
 </body>
 </html>

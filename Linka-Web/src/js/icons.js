@@ -53,3 +53,5 @@ export const MapPinSm = svg16(`<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1
 export const CheckSm  = svg16(`<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>`);
 export const AlertSm  = svg16(`<circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>`);
 export const ClockSm  = svg16(`<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>`);
+
+export const Bell     = svg(`<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>`);

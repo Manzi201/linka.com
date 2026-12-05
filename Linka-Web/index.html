@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Linka — Social Feed</title>
+  <link rel="icon" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="src/css/variables.css">
+  <link rel="stylesheet" href="src/css/base.css">
+  <link rel="stylesheet" href="src/css/navbar.css">
+  <link rel="stylesheet" href="src/css/pages.css">
+</head>
+<body>
+
+<!-- ═══════ NAVBAR ═══════ -->
+<nav class="navbar" id="navbar"></nav>
+
+<!-- ═══════ MAIN ═══════ -->
+<main class="page-root">
+  <div class="container">
+    <div class="feed-layout">
+
+      <!-- Left sidebar -->
+      <aside class="feed-left-col">
+        <div class="card" style="padding:20px;" id="sidebar-profile-card">
+          <div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;">
+            <div class="skeleton" style="width:72px;height:72px;border-radius:20px;"></div>
+            <div class="skeleton" style="width:120px;height:16px;"></div>
+            <div class="skeleton" style="width:80px;height:12px;"></div>
+          </div>
+        </div>
+        <div style="margin-top:16px;display:flex;flex-direction:column;gap:4px;" id="sidebar-nav"></div>
+      </aside>
+
+      <!-- Center feed -->
+      <section>
+        <!-- Create post -->
+        <div class="card" id="create-post-card" style="padding:16px;margin-bottom:20px;">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <img id="create-post-avatar" class="avatar avatar-md avatar-circle" src="" alt="">
+            <div class="input" style="cursor:pointer;color:var(--text-muted);" onclick="openCreatePost()">
+              What's on your mind?
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="openCreatePost()">Post</button>
+          </div>
+        </div>
+
+        <!-- Stories -->
+        <div class="stories-row" id="stories-row">
+          <div class="story-item" style="opacity:.4;">
+            <div style="width:60px;height:60px;border-radius:50%;background:var(--surface-2);"></div>
+            <span class="story-name">Loading…</span>
+          </div>
+        </div>
+
+        <!-- Posts -->
+        <div id="posts-feed">
+          <div class="loading-center"><div class="spinner"></div></div>
+        </div>
+        <div id="posts-load-more" style="text-align:center;padding:16px;"></div>
+      </section>
+
+      <!-- Right sidebar -->
+      <aside class="feed-right-col">
+        <div class="card" style="padding:20px;">
+          <h3 style="font-size:14px;font-weight:900;margin-bottom:16px;">Suggested Sellers</h3>
+          <div id="suggested-sellers" style="display:flex;flex-direction:column;gap:12px;"></div>
+        </div>
+        <div class="card" style="padding:20px;margin-top:16px;">
+          <h3 style="font-size:14px;font-weight:900;margin-bottom:12px;">Trending Products</h3>
+          <div id="trending-products" style="display:flex;flex-direction:column;gap:10px;"></div>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+</main>
+
+<!-- Create Post Modal -->
+<div class="modal-backdrop" id="modal-create-post">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 style="font-weight:900;">Create Post</h2>
+      <button onclick="closeModal('modal-create-post')" style="color:var(--text-muted);font-size:20px;">✕</button>
+    </div>
+    <div class="modal-body">
+      <div style="display:flex;align-items:flex-start;gap:12px;">
+        <img id="post-modal-avatar" class="avatar avatar-md avatar-circle" src="" alt="">
+        <textarea class="input" id="post-content" placeholder="Share something with the community…" rows="4"
+          style="resize:none;line-height:1.6;"></textarea>
+      </div>
+      <div style="margin-top:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
+          📷 Photo
+          <input type="file" accept="image/*" id="post-image-input" style="display:none;" multiple>
+        </label>
+        <div id="post-image-preview" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+      </div>
+      <button class="btn btn-primary" style="width:100%;margin-top:16px;" onclick="submitPost()">
+        Publish Post
+      </button>
+    </div>
+  </div>
+</div>
+
+<div id="toast-container"></div>
+
+<script type="module">
+import { supabase, getCurrentUser, getProfile, signOut } from './src/js/supabase.js';
+import { toast, timeAgo, avatarUrl, esc, initTheme, toggleTheme, requireAuth } from './src/js/utils.js';
+
+initTheme();
+
+let currentUser = null;
+let currentProfile = null;
+let postOffset = 0;
+const PAGE = 10;
+let loadingPosts = false;
+let noMorePosts = false;
+const uploadedImageUrls = [];
+
+// ── Init ─────────────────────────────────────
+const user = await requireAuth(supabase);
+if (!user) throw new Error('redirect');
+currentUser = user;
+currentProfile = await getProfile(user.id);
+
+renderNavbar();
+renderSidebarProfile();
+renderSidebarNav();
+loadStories();
+loadPosts();
+loadSuggested();
+loadTrending();
+
+// Infinite scroll
+window.addEventListener('scroll', () => {
+  if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 300) {
+    if (!loadingPosts && !noMorePosts) loadPosts();
+  }
+});
+
+// ── Navbar ───────────────────────────────────
+function renderNavbar() {
+  document.getElementById('navbar').innerHTML = `
+  <div class="container">
+    <a href="index.html" class="nav-logo">
+      <img src="assets/logo.png" alt="Linka" onerror="this.style.display='none'">
+      <span>Linka</span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html"       class="nav-link active">🏠 Feed</a>
+      <a href="marketplace.html" class="nav-link">🛍️ Marketplace</a>
+      <a href="realestate.html"  class="nav-link">🏘️ Real Estate</a>
+      <a href="chat.html"        class="nav-link">💬 Chat</a>
+    </nav>
+    <div class="nav-right">
+      <button class="theme-toggle" onclick="window._toggleTheme()" title="Toggle theme">🌙</button>
+      <button class="nav-avatar-btn" onclick="window.location.href='profile.html'">
+        <img src="${avatarUrl(currentProfile?.profile_image, currentProfile?.username)}" alt="">
+        <span>${esc(currentProfile?.username ?? 'Me')}</span>
+      </button>
+      <button class="btn btn-secondary btn-sm" onclick="window._signOut()">Sign out</button>
+    </div>
+    <button class="nav-hamburger" id="hamburger" onclick="toggleDrawer()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="nav-drawer" id="nav-drawer">
+    <a href="index.html"       class="nav-link active">🏠 Feed</a>
+    <a href="marketplace.html" class="nav-link">🛍️ Marketplace</a>
+    <a href="realestate.html"  class="nav-link">🏘️ Real Estate</a>
+    <a href="chat.html"        class="nav-link">💬 Chat</a>
+    <a href="profile.html"     class="nav-link">👤 Profile</a>
+  </div>`;
+}
+window._toggleTheme = () => { const t = toggleTheme(); document.querySelector('.theme-toggle').textContent = t === 'dark' ? '☀️' : '🌙'; };
+window._signOut = signOut;
+window.toggleDrawer = () => {
+  document.getElementById('hamburger').classList.toggle('open');
+  document.getElementById('nav-drawer').classList.toggle('open');
+};
+
+// ── Sidebar profile ──────────────────────────
+function renderSidebarProfile() {
+  const p = currentProfile;
+  document.getElementById('sidebar-profile-card').innerHTML = `
+  <div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;">
+    <a href="profile.html">
+      <img class="avatar avatar-lg" src="${avatarUrl(p?.profile_image, p?.username)}" alt="${esc(p?.username)}">
+    </a>
+    <div>
+      <div style="font-weight:900;font-size:15px;">${esc(p?.full_name ?? p?.username ?? 'User')}</div>
+      <div style="font-size:12px;color:var(--text-muted);">@${esc(p?.username ?? '')}</div>
+    </div>
+    <div style="display:flex;gap:24px;width:100%;justify-content:center;padding-top:8px;border-top:1px solid var(--border);">
+      <div style="text-align:center;"><div style="font-weight:900;font-size:16px;">${p?.followers_count ?? 0}</div><div style="font-size:11px;color:var(--text-muted);">Followers</div></div>
+      <div style="text-align:center;"><div style="font-weight:900;font-size:16px;">${p?.following_count ?? 0}</div><div style="font-size:11px;color:var(--text-muted);">Following</div></div>
+    </div>
+  </div>`;
+  document.getElementById('create-post-avatar').src = avatarUrl(p?.profile_image, p?.username);
+  document.getElementById('post-modal-avatar').src  = avatarUrl(p?.profile_image, p?.username);
+}
+
+function renderSidebarNav() {
+  document.getElementById('sidebar-nav').innerHTML = `
+  <a href="marketplace.html" class="btn btn-secondary" style="justify-content:flex-start;gap:10px;">🛍️ Marketplace</a>
+  <a href="realestate.html"  class="btn btn-secondary" style="justify-content:flex-start;gap:10px;">🏘️ Real Estate</a>
+  <a href="chat.html"        class="btn btn-secondary" style="justify-content:flex-start;gap:10px;">💬 Messages</a>
+  <a href="profile.html"     class="btn btn-secondary" style="justify-content:flex-start;gap:10px;">👤 My Profile</a>`;
+}
+
+// ── Stories ──────────────────────────────────
+async function loadStories() {
+  const { data } = await supabase
+    .from('profiles')
+    .select('id, username, profile_image')
+    .limit(12)
+    .order('created_at', { ascending: false });
+  if (!data?.length) return;
+  document.getElementById('stories-row').innerHTML = data.map(p => `
+  <div class="story-item" onclick="">
+    <div class="story-ring">
+      <img src="${avatarUrl(p.profile_image, p.username)}" alt="${esc(p.username)}">
+    </div>
+    <span class="story-name">${esc(p.username)}</span>
+  </div>`).join('');
+}
+
+// ── Posts ────────────────────────────────────
+async function loadPosts() {
+  if (loadingPosts || noMorePosts) return;
+  loadingPosts = true;
+  const { data } = await supabase
+    .from('posts')
+    .select('*, profiles(username, profile_image, is_verified)')
+    .order('created_at', { ascending: false })
+    .range(postOffset, postOffset + PAGE - 1);
+
+  if (!data || data.length < PAGE) noMorePosts = true;
+  postOffset += (data?.length ?? 0);
+  loadingPosts = false;
+
+  const container = document.getElementById('posts-feed');
+  if (postOffset === data?.length && container.querySelector('.spinner')) {
+    container.innerHTML = '';
+  }
+  if (!data?.length && postOffset === 0) {
+    container.innerHTML = `<div class="empty-state"><span style="font-size:48px;">📭</span><h3>No posts yet</h3><p>Be the first to share something!</p></div>`;
+    return;
+  }
+  (data ?? []).forEach(post => container.insertAdjacentHTML('beforeend', renderPost(post)));
+  if (noMorePosts) document.getElementById('posts-load-more').innerHTML = `<p style="color:var(--text-muted);font-size:13px;padding:8px;">You've seen it all 🎉</p>`;
+}
+
+function renderPost(post) {
+  const profile = post.profiles ?? {};
+  const media = Array.isArray(post.media_urls) ? post.media_urls : [];
+  return `
+  <div class="card post-card fade-up" id="post-${post.id}">
+    <div class="post-header">
+      <img class="avatar avatar-md avatar-circle" src="${avatarUrl(profile.profile_image, profile.username)}" alt="${esc(profile.username)}">
+      <div class="post-header-info">
+        <div class="post-username">${esc(profile.username ?? 'User')}
+          ${profile.is_verified ? ' <span style="color:#007AFF;font-size:14px;">✓</span>' : ''}
+        </div>
+        <div class="post-time">${timeAgo(post.created_at)}</div>
+      </div>
+    </div>
+    ${media.length ? `<img class="post-media" src="${esc(media[0])}" alt="post" loading="lazy" onerror="this.style.display='none'">` : ''}
+    ${post.content ? `<div class="post-caption">${esc(post.content)}</div>` : ''}
+    <div class="post-actions">
+      <button class="post-action-btn" onclick="likePost('${post.id}',this)">
+        ❤️ <span>${post.likes ?? 0}</span>
+      </button>
+      <button class="post-action-btn">💬 <span>${post.comments ?? 0}</span></button>
+      <button class="post-action-btn" onclick="sharePost('${post.id}')">↗️ Share</button>
+    </div>
+  </div>`;
+}
+
+// ── Like ─────────────────────────────────────
+window.likePost = async (postId, btn) => {
+  btn.classList.toggle('liked');
+  const countEl = btn.querySelector('span');
+  const inc = btn.classList.contains('liked') ? 1 : -1;
+  countEl.textContent = Number(countEl.textContent) + inc;
+  await supabase.from('posts').update({ likes: Number(countEl.textContent) }).eq('id', postId);
+};
+
+window.sharePost = (id) => {
+  navigator.clipboard?.writeText(`${location.origin}/index.html#post-${id}`);
+  toast('Link copied!', 'success');
+};
+
+// ── Create post ──────────────────────────────
+window.openCreatePost = () => document.getElementById('modal-create-post').classList.add('open');
+window.closeModal = (id) => document.getElementById(id).classList.remove('open');
+
+document.getElementById('post-image-input').addEventListener('change', async (e) => {
+  const preview = document.getElementById('post-image-preview');
+  for (const file of e.target.files) {
+    const path = `posts/${Date.now()}_${file.name}`;
+    await supabase.storage.from('ads').upload(path, file);
+    const url = supabase.storage.from('ads').getPublicUrl(path).data.publicUrl;
+    uploadedImageUrls.push(url);
+    preview.insertAdjacentHTML('beforeend', `<img src="${url}" style="width:60px;height:60px;object-fit:cover;border-radius:8px;">`);
+  }
+});
+
+window.submitPost = async () => {
+  const content = document.getElementById('post-content').value.trim();
+  if (!content && !uploadedImageUrls.length) { toast('Write something first!', 'error'); return; }
+  const { error } = await supabase.from('posts').insert({
+    user_id: currentUser.id,
+    content,
+    media_urls: uploadedImageUrls,
+    likes: 0,
+    comments: 0,
+  });
+  if (error) { toast(error.message, 'error'); return; }
+  toast('Posted!', 'success');
+  closeModal('modal-create-post');
+  document.getElementById('post-content').value = '';
+  document.getElementById('post-image-preview').innerHTML = '';
+  uploadedImageUrls.length = 0;
+  postOffset = 0; noMorePosts = false;
+  document.getElementById('posts-feed').innerHTML = '<div class="loading-center"><div class="spinner"></div></div>';
+  loadPosts();
+};
+
+// ── Suggested sellers ─────────────────────────
+async function loadSuggested() {
+  const { data } = await supabase.from('profiles')
+    .select('id, username, profile_image, is_verified')
+    .eq('role', 'seller').limit(5);
+  document.getElementById('suggested-sellers').innerHTML = (data ?? []).map(p => `
+  <div style="display:flex;align-items:center;gap:10px;">
+    <img class="avatar avatar-sm avatar-circle" src="${avatarUrl(p.profile_image, p.username)}" alt="">
+    <div style="flex:1;min-width:0;">
+      <div style="font-size:13px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(p.username)}</div>
+      ${p.is_verified ? '<div style="font-size:11px;color:#007AFF;">✓ Verified</div>' : ''}
+    </div>
+    <button class="btn btn-secondary btn-sm">Follow</button>
+  </div>`).join('') || '<div class="empty-state" style="padding:16px;"><p>No sellers yet</p></div>';
+}
+
+// ── Trending products ─────────────────────────
+async function loadTrending() {
+  const { data } = await supabase.from('products')
+    .select('id, name, price, images').limit(4).order('created_at', { ascending: false });
+  document.getElementById('trending-products').innerHTML = (data ?? []).map(p => `
+  <a href="marketplace.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;">
+    <img class="avatar avatar-sm" src="${p.images?.[0] ?? ''}" style="border-radius:8px;" onerror="this.style.background='var(--surface-2)'">
+    <div style="flex:1;min-width:0;">
+      <div style="font-size:12px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(p.name)}</div>
+      <div style="font-size:12px;color:var(--linka-pink);font-weight:900;">${Number(p.price).toLocaleString()} RWF</div>
+    </div>
+  </a>`).join('') || '<p style="font-size:13px;color:var(--text-muted);">No products yet</p>';
+}
+</script>
+</body>
+</html>

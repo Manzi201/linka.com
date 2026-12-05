@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Real Estate — Linka</title>
+  <link rel="icon" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="src/css/variables.css">
+  <link rel="stylesheet" href="src/css/base.css">
+  <link rel="stylesheet" href="src/css/navbar.css">
+  <link rel="stylesheet" href="src/css/pages.css">
+</head>
+<body>
+<nav class="navbar" id="navbar"></nav>
+
+<main class="page-root">
+<div class="container">
+
+  <!-- Header -->
+  <div style="padding:32px 0 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;">
+    <div>
+      <h1 style="font-size:32px;font-weight:900;letter-spacing:-.5px;">🏘️ Real Estate</h1>
+      <p style="color:var(--text-secondary);font-size:14px;margin-top:4px;">Houses, Apartments &amp; Land in Rwanda</p>
+    </div>
+    <div style="display:flex;gap:8px;">
+      <input class="input" placeholder="Search location, title…" id="re-search" oninput="onSearch(this.value)" style="width:240px;">
+      <select class="input" id="re-filter" onchange="onFilter(this.value)" style="width:150px;">
+        <option value="">All Types</option>
+        <option>For Rent</option><option>For Sale</option><option>Land</option>
+      </select>
+      <button class="btn btn-primary" onclick="openListModal()">+ List Property</button>
+    </div>
+  </div>
+
+  <!-- Grid -->
+  <div class="grid-auto" id="houses-grid">
+    <div class="loading-center" style="grid-column:1/-1;"><div class="spinner"></div></div>
+  </div>
+  <div id="houses-end" style="text-align:center;padding:24px;"></div>
+
+</div>
+</main>
+
+<!-- Detail modal -->
+<div class="modal-backdrop" id="modal-house" onclick="closePropModal(event)">
+  <div class="modal" style="max-width:720px;" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <h2 id="modal-house-title" style="font-weight:900;"></h2>
+      <button onclick="closeModal('modal-house')" style="font-size:20px;color:var(--text-muted);">✕</button>
+    </div>
+    <div id="modal-house-body"></div>
+  </div>
+</div>
+
+<!-- List modal -->
+<div class="modal-backdrop" id="modal-list">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 style="font-weight:900;">List Property</h2>
+      <button onclick="closeModal('modal-list')" style="font-size:20px;color:var(--text-muted);">✕</button>
+    </div>
+    <div class="modal-body">
+      <form id="list-form" onsubmit="handleList(event)" style="display:flex;flex-direction:column;gap:14px;">
+        <input class="input" id="l-title"    placeholder="Title (e.g. 3BR House in Kimironko) *" required>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <input class="input" id="l-price" type="number" placeholder="Price (RWF) *" required>
+          <select class="input" id="l-cat">
+            <option value="For Rent">For Rent</option>
+            <option value="For Sale">For Sale</option>
+            <option value="Land">Land</option>
+          </select>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;">
+          <input class="input" id="l-beds"  type="number" placeholder="Bedrooms" min="0">
+          <input class="input" id="l-baths" type="number" placeholder="Bathrooms" min="0">
+          <input class="input" id="l-area"  type="number" placeholder="Area (m²)">
+        </div>
+        <input class="input" id="l-loc"  placeholder="Location *" required>
+        <textarea class="input" id="l-desc" rows="3" placeholder="Description" style="resize:none;"></textarea>
+        <input class="input" id="l-phone" type="tel" placeholder="Contact WhatsApp number">
+        <div>
+          <label class="form-label">Photos *</label>
+          <input type="file" class="input" id="l-images" accept="image/*" multiple required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;" id="list-btn">List Property</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div id="toast-container"></div>
+
+<script type="module">
+import { supabase, getCurrentUser, getProfile, signOut } from './src/js/supabase.js';
+import { toast, timeAgo, avatarUrl, esc, whatsappLink, initTheme, toggleTheme, requireAuth, debounce } from './src/js/utils.js';
+
+initTheme();
+const user  = await requireAuth(supabase);
+const profile = await getProfile(user.id);
+
+let houses = [];
+let page = 0;
+const PER = 16;
+let loading = false;
+let done = false;
+let searchQ = '';
+let catFilter = '';
+
+renderNavbar();
+load();
+window.addEventListener('scroll', () => { if (window.innerHeight + scrollY >= document.body.offsetHeight - 300 && !loading && !done) load(); });
+
+function renderNavbar() {
+  document.getElementById('navbar').innerHTML = `
+  <div class="container">
+    <a href="index.html" class="nav-logo"><img src="assets/logo.png" onerror="this.style.display='none'"><span>Linka</span></a>
+    <nav class="nav-links">
+      <a href="index.html" class="nav-link">🏠 Feed</a>
+      <a href="marketplace.html" class="nav-link">🛍️ Marketplace</a>
+      <a href="realestate.html" class="nav-link active">🏘️ Real Estate</a>
+      <a href="chat.html" class="nav-link">💬 Chat</a>
+    </nav>
+    <div class="nav-right">
+      <button class="theme-toggle" onclick="window._t()">🌙</button>
+      <button class="nav-avatar-btn" onclick="location.href='profile.html'">
+        <img src="${avatarUrl(profile?.profile_image, profile?.username)}" alt=""><span>${esc(profile?.username ?? 'Me')}</span>
+      </button>
+    </div>
+    <button class="nav-hamburger" id="hamburger" onclick="toggleDrawer()"><span></span><span></span><span></span></button>
+  </div>
+  <div class="nav-drawer" id="nav-drawer">
+    <a href="index.html" class="nav-link">🏠 Feed</a>
+    <a href="marketplace.html" class="nav-link">🛍️ Marketplace</a>
+    <a href="realestate.html" class="nav-link active">🏘️ Real Estate</a>
+    <a href="chat.html" class="nav-link">💬 Chat</a>
+    <a href="profile.html" class="nav-link">👤 Profile</a>
+  </div>`;
+}
+window._t = () => { const t = toggleTheme(); document.querySelector('.theme-toggle').textContent = t==='dark'?'☀️':'🌙'; };
+window.toggleDrawer = () => { document.getElementById('hamburger').classList.toggle('open'); document.getElementById('nav-drawer').classList.toggle('open'); };
+
+function reset() { houses = []; page = 0; done = false; document.getElementById('houses-grid').innerHTML = '<div class="loading-center" style="grid-column:1/-1;"><div class="spinner"></div></div>'; document.getElementById('houses-end').innerHTML = ''; }
+window.onSearch = debounce((q) => { searchQ = q.toLowerCase(); reset(); load(); }, 400);
+window.onFilter = (v) => { catFilter = v; reset(); load(); };
+
+async function load() {
+  if (loading || done) return;
+  loading = true;
+  let q = supabase.from('houses').select('*').order('created_at', { ascending: false }).range(page * PER, (page + 1) * PER - 1);
+  if (catFilter) q = q.eq('category', catFilter);
+  if (searchQ)   q = q.or(`title.ilike.%${searchQ}%,location.ilike.%${searchQ}%`);
+  const { data } = await q;
+  loading = false;
+  if (!data || data.length < PER) done = true;
+  page++;
+  const grid = document.getElementById('houses-grid');
+  if (page === 1) grid.innerHTML = '';
+  if (!data?.length && page === 1) {
+    grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><span style="font-size:48px;">🏘️</span><h3>No listings yet</h3></div>`;
+    return;
+  }
+  (data ?? []).forEach(h => { houses.push(h); grid.insertAdjacentHTML('beforeend', renderCard(h)); });
+  if (done) document.getElementById('houses-end').innerHTML = '<p style="color:var(--text-muted);font-size:13px;">All properties loaded ✓</p>';
+}
+
+function renderCard(h) {
+  const img = h.images?.[0] ?? '';
+  const metaIcons = [
+    h.bedrooms  ? `🛏 ${h.bedrooms} beds`   : '',
+    h.bathrooms ? `🚿 ${h.bathrooms} baths` : '',
+    h.area      ? `📐 ${h.area}m²`          : '',
+  ].filter(Boolean).join(' · ');
+  return `
+  <div class="card house-card fade-up" onclick="openHouse('${h.id}')">
+    <div class="house-img-wrap">
+      <img src="${esc(img)}" alt="${esc(h.title)}" loading="lazy" style="width:100%;height:220px;object-fit:cover;" onerror="this.style.background='var(--surface-2)'">
+      <div style="position:absolute;top:10px;left:10px;"><span class="badge ${h.category==='For Sale'?'badge-pink':'badge-blue'}">${esc(h.category ?? 'For Rent')}</span></div>
+    </div>
+    <div class="house-info">
+      <div class="house-price">${Number(h.price).toLocaleString()} RWF${h.category==='For Rent' ? '/mo' : ''}</div>
+      <div class="house-title">${esc(h.title)}</div>
+      <div class="house-location">📍 ${esc(h.location)}</div>
+      ${metaIcons ? `<div class="house-meta"><span style="font-size:12px;color:var(--text-secondary);font-weight:600;">${metaIcons}</span></div>` : ''}
+    </div>
+  </div>`;
+}
+
+window.openHouse = (id) => {
+  const h = houses.find(x => x.id === id);
+  if (!h) return;
+  document.getElementById('modal-house-title').textContent = h.title;
+  document.getElementById('modal-house-body').innerHTML = `
+  ${h.images?.length ? `<div style="position:relative;"><img src="${esc(h.images[0])}" style="width:100%;height:280px;object-fit:cover;" onerror="this.style.background='var(--surface-2)'">
+  ${h.images.length>1 ? `<div style="display:flex;gap:6px;padding:8px;overflow-x:auto;">${h.images.map(u=>`<img src="${esc(u)}" style="width:60px;height:60px;object-fit:cover;border-radius:8px;cursor:pointer;" onclick="this.closest('.modal').querySelector('img').src='${esc(u)}'">`).join('')}</div>` : ''}</div>` : ''}
+  <div style="padding:20px;display:flex;flex-direction:column;gap:14px;">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+      <span class="badge ${h.category==='For Sale'?'badge-pink':'badge-blue'}">${esc(h.category)}</span>
+      <span style="font-size:28px;font-weight:900;color:var(--linka-pink);">${Number(h.price).toLocaleString()} RWF${h.category==='For Rent'?'/mo':''}</span>
+    </div>
+    <div style="display:flex;gap:20px;flex-wrap:wrap;">
+      ${h.bedrooms  ? `<span style="font-size:14px;font-weight:700;">🛏 ${h.bedrooms} Bedrooms</span>` : ''}
+      ${h.bathrooms ? `<span style="font-size:14px;font-weight:700;">🚿 ${h.bathrooms} Bathrooms</span>` : ''}
+      ${h.area      ? `<span style="font-size:14px;font-weight:700;">📐 ${h.area} m²</span>` : ''}
+    </div>
+    <p style="color:var(--text-secondary);font-size:14px;line-height:1.6;">${esc(h.description ?? 'No description.')}</p>
+    <div>📍 ${esc(h.location)}</div>
+    ${h.seller_phone ? `
+    <button class="btn" style="background:var(--green-wa);color:#fff;width:100%;justify-content:center;border-radius:var(--r-md);" onclick="contactViaWA('${h.id}')">
+      💬 Contact via WhatsApp
+    </button>` : ''}
+  </div>`;
+  document.getElementById('modal-house').classList.add('open');
+};
+
+window.contactViaWA = (id) => {
+  const h = houses.find(x => x.id === id);
+  if (!h?.seller_phone) { toast('No WhatsApp number', 'error'); return; }
+  const msg = `👋 Muraho!\n\nI'm interested in your property on Linka:\n\n🏘️ *${h.title}*\n💰 ${Number(h.price).toLocaleString()} RWF\n📍 ${h.location}\n\nIs it still available?`;
+  window.open(whatsappLink(h.seller_phone, msg), '_blank');
+};
+
+window.openListModal = () => document.getElementById('modal-list').classList.add('open');
+window.closePropModal = (e) => { if (e.target === e.currentTarget) closeModal('modal-house'); };
+window.closeModal = (id) => document.getElementById(id).classList.remove('open');
+
+window.handleList = async (e) => {
+  e.preventDefault();
+  const btn = document.getElementById('list-btn');
+  btn.textContent = 'Uploading…'; btn.disabled = true;
+  const files = document.getElementById('l-images').files;
+  const urls = [];
+  for (const f of files) {
+    const path = `houses/${Date.now()}_${f.name}`;
+    const { error } = await supabase.storage.from('ads').upload(path, f);
+    if (!error) urls.push(supabase.storage.from('ads').getPublicUrl(path).data.publicUrl);
+  }
+  const { error } = await supabase.from('houses').insert({
+    owner_id:    user.id,
+    title:       document.getElementById('l-title').value,
+    price:       Number(document.getElementById('l-price').value),
+    category:    document.getElementById('l-cat').value,
+    location:    document.getElementById('l-loc').value,
+    description: document.getElementById('l-desc').value,
+    seller_phone: document.getElementById('l-phone').value || null,
+    bedrooms:    Number(document.getElementById('l-beds').value) || null,
+    bathrooms:   Number(document.getElementById('l-baths').value) || null,
+    area:        Number(document.getElementById('l-area').value) || null,
+    images:      urls,
+  });
+  btn.textContent = 'List Property'; btn.disabled = false;
+  if (error) { toast(error.message, 'error'); return; }
+  toast('Property listed! 🏘️', 'success');
+  closeModal('modal-list');
+  reset(); load();
+};
+</script>
+</body>
+</html>

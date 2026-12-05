@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile — Linka</title>
+  <link rel="icon" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="src/css/variables.css">
+  <link rel="stylesheet" href="src/css/base.css">
+  <link rel="stylesheet" href="src/css/navbar.css">
+  <link rel="stylesheet" href="src/css/pages.css">
+</head>
+<body>
+<nav class="navbar" id="navbar"></nav>
+
+<main class="page-root">
+  <div style="max-width:900px;margin:0 auto;padding:24px;">
+
+    <!-- Banner + Avatar -->
+    <div class="card" style="overflow:visible;padding:0;margin-bottom:24px;">
+      <div class="profile-banner" id="profile-banner">
+        <div class="profile-avatar-wrap">
+          <img id="profile-img" class="avatar avatar-xl" src="" alt="" style="cursor:pointer;" onclick="document.getElementById('avatar-upload').click()">
+          <input type="file" id="avatar-upload" accept="image/*" style="display:none;" onchange="uploadAvatar(this)">
+          <div style="position:absolute;bottom:-4px;right:-4px;background:var(--linka-pink);border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff;cursor:pointer;" onclick="document.getElementById('avatar-upload').click()">✏️</div>
+        </div>
+      </div>
+      <div class="profile-info-row">
+        <div>
+          <div class="profile-name" id="p-fullname">Loading…</div>
+          <div class="profile-username" id="p-username"></div>
+          <div style="margin-top:8px;font-size:14px;color:var(--text-secondary);" id="p-bio"></div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-secondary" onclick="openEditModal()">Edit Profile</button>
+          <button class="btn btn-primary" onclick="signOut()">Sign Out</button>
+        </div>
+      </div>
+      <!-- Stats -->
+      <div class="profile-stats" style="padding:0 32px 24px;">
+        <div class="stat-item"><div class="stat-num" id="p-posts">0</div><div class="stat-label">Posts</div></div>
+        <div class="stat-item"><div class="stat-num" id="p-followers">0</div><div class="stat-label">Followers</div></div>
+        <div class="stat-item"><div class="stat-num" id="p-following">0</div><div class="stat-label">Following</div></div>
+        <div class="stat-item"><div class="stat-num" id="p-products">0</div><div class="stat-label">Products</div></div>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="card">
+      <div class="profile-tabs" id="profile-tabs">
+        <div class="profile-tab active" onclick="switchTab('posts',this)">Posts</div>
+        <div class="profile-tab" onclick="switchTab('products',this)">My Products</div>
+        <div class="profile-tab" onclick="switchTab('orders',this)">Orders</div>
+        <div class="profile-tab" onclick="switchTab('settings',this)">Settings</div>
+      </div>
+      <div id="tab-content" style="padding:24px;">
+        <div class="loading-center"><div class="spinner"></div></div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<!-- Edit profile modal -->
+<div class="modal-backdrop" id="modal-edit">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 style="font-weight:900;">Edit Profile</h2>
+      <button onclick="closeModal('modal-edit')" style="font-size:20px;color:var(--text-muted);">✕</button>
+    </div>
+    <div class="modal-body">
+      <form id="edit-form" onsubmit="saveProfile(event)" style="display:flex;flex-direction:column;gap:14px;">
+        <input class="input" id="e-fullname"  placeholder="Full name">
+        <input class="input" id="e-username"  placeholder="Username">
+        <textarea class="input" id="e-bio"    placeholder="Bio…" rows="3" style="resize:none;"></textarea>
+        <input class="input" id="e-phone"     placeholder="Phone (WhatsApp)">
+        <input class="input" id="e-location"  placeholder="Location">
+        <button type="submit" class="btn btn-primary" style="width:100%;" id="save-btn">Save Changes</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div id="toast-container"></div>
+
+<script type="module">
+import { supabase, getCurrentUser, getProfile, signOut as _signOut } from './src/js/supabase.js';
+import { toast, timeAgo, avatarUrl, esc, fmtPrice, initTheme, toggleTheme, requireAuth } from './src/js/utils.js';
+
+initTheme();
+const user = await requireAuth(supabase);
+let profile = await getProfile(user.id);
+let activeTab = 'posts';
+
+renderNavbar();
+renderProfile();
+loadTab('posts');
+
+function renderNavbar() {
+  document.getElementById('navbar').innerHTML = `
+  <div class="container">
+    <a href="index.html" class="nav-logo"><img src="assets/logo.png" onerror="this.style.display='none'"><span>Linka</span></a>
+    <nav class="nav-links">
+      <a href="index.html" class="nav-link">🏠 Feed</a>
+      <a href="marketplace.html" class="nav-link">🛍️ Marketplace</a>
+      <a href="realestate.html" class="nav-link">🏘️ Real Estate</a>
+      <a href="chat.html" class="nav-link">💬 Chat</a>
+    </nav>
+    <div class="nav-right">
+      <button class="theme-toggle" onclick="window._t()">🌙</button>
+      <button class="nav-avatar-btn" onclick="location.href='profile.html'">
+        <img src="${avatarUrl(profile?.profile_image, profile?.username)}" alt=""><span>${esc(profile?.username ?? 'Me')}</span>
+      </button>
+    </div>
+    <button class="nav-hamburger" id="hamburger" onclick="toggleDrawer()"><span></span><span></span><span></span></button>
+  </div>
+  <div class="nav-drawer" id="nav-drawer">
+    <a href="index.html" class="nav-link">🏠 Feed</a>
+    <a href="marketplace.html" class="nav-link">🛍️ Marketplace</a>
+    <a href="realestate.html" class="nav-link">🏘️ Real Estate</a>
+    <a href="chat.html" class="nav-link">💬 Chat</a>
+    <a href="profile.html" class="nav-link active">👤 Profile</a>
+  </div>`;
+}
+window._t = () => { const t = toggleTheme(); document.querySelector('.theme-toggle').textContent = t==='dark'?'☀️':'🌙'; };
+window.toggleDrawer = () => { document.getElementById('hamburger').classList.toggle('open'); document.getElementById('nav-drawer').classList.toggle('open'); };
+window.signOut = _signOut;
+
+function renderProfile() {
+  const p = profile;
+  document.getElementById('profile-img').src = avatarUrl(p?.profile_image, p?.username);
+  document.getElementById('p-fullname').textContent = p?.full_name ?? p?.username ?? 'User';
+  document.getElementById('p-username').textContent  = '@' + (p?.username ?? '');
+  document.getElementById('p-bio').textContent       = p?.bio ?? '';
+  document.getElementById('p-followers').textContent = p?.followers_count ?? 0;
+  document.getElementById('p-following').textContent = p?.following_count ?? 0;
+  if (p?.accent_color) document.getElementById('profile-banner').style.background = `linear-gradient(135deg, ${p.accent_color}, #334155)`;
+}
+
+// ── Tabs ─────────────────────────────────────
+window.switchTab = (tab, el) => {
+  activeTab = tab;
+  document.querySelectorAll('.profile-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  loadTab(tab);
+};
+
+async function loadTab(tab) {
+  const content = document.getElementById('tab-content');
+  content.innerHTML = '<div class="loading-center"><div class="spinner"></div></div>';
+  if (tab === 'posts')    await loadPosts(content);
+  if (tab === 'products') await loadProducts(content);
+  if (tab === 'orders')   await loadOrders(content);
+  if (tab === 'settings') renderSettings(content);
+}
+
+async function loadPosts(container) {
+  const { data, count } = await supabase.from('posts').select('*', { count: 'exact' })
+    .eq('user_id', user.id).order('created_at', { ascending: false });
+  document.getElementById('p-posts').textContent = count ?? 0;
+  if (!data?.length) {
+    container.innerHTML = `<div class="empty-state"><span style="font-size:40px;">📭</span><h3>No posts yet</h3><p>Share something from the feed!</p></div>`;
+    return;
+  }
+  container.innerHTML = `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;">${data.map(p => `
+  <div style="aspect-ratio:1/1;border-radius:12px;overflow:hidden;background:var(--surface-2);">
+    ${p.media_urls?.[0] ? `<img src="${esc(p.media_urls[0])}" style="width:100%;height:100%;object-fit:cover;">` : `<div style="padding:12px;font-size:13px;color:var(--text-secondary);">${esc(p.content?.slice(0,60) ?? '')}</div>`}
+  </div>`).join('')}</div>`;
+}
+
+async function loadProducts(container) {
+  const { data, count } = await supabase.from('products').select('*', { count: 'exact' })
+    .eq('seller_id', user.id).order('created_at', { ascending: false });
+  document.getElementById('p-products').textContent = count ?? 0;
+  if (!data?.length) {
+    container.innerHTML = `<div class="empty-state"><span style="font-size:40px;">🛍️</span><h3>No products listed</h3><a href="marketplace.html" class="btn btn-primary btn-sm" style="margin-top:8px;">+ List Product</a></div>`;
+    return;
+  }
+  container.innerHTML = `<div class="grid-auto">${data.map(p => `
+  <div class="card product-card" style="cursor:default;">
+    <div class="product-img-wrap"><img src="${esc(p.images?.[0] ?? '')}" style="width:100%;aspect-ratio:1/1;object-fit:cover;" onerror="this.style.background='var(--surface-2)'"></div>
+    <div class="product-info">
+      <div class="product-name">${esc(p.name)}</div>
+      <div class="product-price">${Number(p.price).toLocaleString()} RWF</div>
+      <div style="display:flex;gap:6px;margin-top:8px;">
+        <button class="btn btn-secondary btn-sm" style="flex:1;" onclick="deleteProduct('${p.id}')">🗑 Delete</button>
+      </div>
+    </div>
+  </div>`).join('')}</div>`;
+}
+
+async function loadOrders(container) {
+  const { data } = await supabase.from('orders')
+    .select('*, products(name, images)')
+    .eq('buyer_id', user.id)
+    .order('created_at', { ascending: false });
+  if (!data?.length) {
+    container.innerHTML = `<div class="empty-state"><span style="font-size:40px;">📦</span><h3>No orders yet</h3></div>`;
+    return;
+  }
+  container.innerHTML = `<div style="display:flex;flex-direction:column;gap:12px;">${data.map(o => {
+    const statusColor = o.payment_status === 'paid' ? '#10B981' : o.payment_status === 'failed' ? '#EF4444' : '#F59E0B';
+    return `
+  <div class="card" style="padding:16px;display:flex;align-items:center;gap:14px;">
+    <img src="${esc(o.products?.images?.[0] ?? '')}" style="width:60px;height:60px;border-radius:12px;object-fit:cover;background:var(--surface-2);" onerror="this.style.background='var(--surface-2)'">
+    <div style="flex:1;">
+      <div style="font-weight:800;">${esc(o.products?.name ?? 'Product')}</div>
+      <div style="font-size:12px;color:var(--text-muted);">${timeAgo(o.created_at)}</div>
+    </div>
+    <div>
+      <span class="badge" style="background:${statusColor}22;color:${statusColor};">${o.payment_status ?? 'unpaid'}</span>
+    </div>
+  </div>`;}).join('')}</div>`;
+}
+
+function renderSettings(container) {
+  container.innerHTML = `
+  <div style="display:flex;flex-direction:column;gap:16px;max-width:480px;">
+    <div class="card" style="padding:20px;">
+      <h3 style="font-weight:900;margin-bottom:16px;">Account</h3>
+      <div style="font-size:14px;color:var(--text-secondary);margin-bottom:8px;">Email: ${esc(user.email ?? '')}</div>
+      <button class="btn btn-secondary" style="width:100%;" onclick="openEditModal()">✏️ Edit Profile</button>
+    </div>
+    <div class="card" style="padding:20px;">
+      <h3 style="font-weight:900;margin-bottom:16px;">Appearance</h3>
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <span style="font-size:14px;font-weight:600;">Dark Mode</span>
+        <button class="btn btn-secondary btn-sm" onclick="window._t()">Toggle Theme 🌙</button>
+      </div>
+    </div>
+    <div class="card" style="padding:20px;">
+      <h3 style="font-weight:900;margin-bottom:16px;">Danger Zone</h3>
+      <button class="btn" style="background:#EF4444;color:#fff;width:100%;" onclick="signOut()">Sign Out</button>
+    </div>
+  </div>`;
+}
+
+// ── Edit profile ─────────────────────────────
+window.openEditModal = () => {
+  const p = profile;
+  document.getElementById('e-fullname').value = p?.full_name ?? '';
+  document.getElementById('e-username').value = p?.username ?? '';
+  document.getElementById('e-bio').value      = p?.bio ?? '';
+  document.getElementById('e-phone').value    = p?.phone ?? '';
+  document.getElementById('e-location').value = p?.location ?? '';
+  document.getElementById('modal-edit').classList.add('open');
+};
+
+window.saveProfile = async (e) => {
+  e.preventDefault();
+  const btn = document.getElementById('save-btn');
+  btn.textContent = 'Saving…'; btn.disabled = true;
+  const { data, error } = await supabase.from('profiles').update({
+    full_name: document.getElementById('e-fullname').value,
+    username:  document.getElementById('e-username').value,
+    bio:       document.getElementById('e-bio').value,
+    phone:     document.getElementById('e-phone').value,
+    location:  document.getElementById('e-location').value,
+  }).eq('id', user.id).select().single();
+  btn.textContent = 'Save Changes'; btn.disabled = false;
+  if (error) { toast(error.message, 'error'); return; }
+  profile = data;
+  renderProfile();
+  toast('Profile updated! ✅', 'success');
+  closeModal('modal-edit');
+};
+
+window.closeModal = (id) => document.getElementById(id).classList.remove('open');
+
+// ── Avatar upload ─────────────────────────────
+window.uploadAvatar = async (input) => {
+  const file = input.files[0];
+  if (!file) return;
+  toast('Uploading…', 'info');
+  const path = `avatars/${user.id}_${Date.now()}.${file.name.split('.').pop()}`;
+  const { error } = await supabase.storage.from('ads').upload(path, file, { upsert: true });
+  if (error) { toast(error.message, 'error'); return; }
+  const url = supabase.storage.from('ads').getPublicUrl(path).data.publicUrl;
+  await supabase.from('profiles').update({ profile_image: url }).eq('id', user.id);
+  profile.profile_image = url;
+  document.getElementById('profile-img').src = url;
+  toast('Avatar updated! 🎉', 'success');
+};
+
+// ── Delete product ───────────────────────────
+window.deleteProduct = async (id) => {
+  if (!confirm('Delete this product?')) return;
+  await supabase.from('products').delete().eq('id', id);
+  toast('Product deleted', 'success');
+  loadTab('products');
+};
+</script>
+</body>
+</html>

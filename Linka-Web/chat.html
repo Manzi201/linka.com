@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Messages — Linka</title>
+  <link rel="icon" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="src/css/variables.css">
+  <link rel="stylesheet" href="src/css/base.css">
+  <link rel="stylesheet" href="src/css/navbar.css">
+  <link rel="stylesheet" href="src/css/pages.css">
+</head>
+<body>
+<nav class="navbar" id="navbar"></nav>
+
+<main class="page-root" style="height:calc(100vh - var(--nav-h));display:flex;flex-direction:column;">
+  <div style="flex:1;overflow:hidden;">
+    <div class="chat-layout" id="chat-layout" style="height:100%;">
+
+      <!-- Conversations list -->
+      <div class="chat-list-col">
+        <div class="chat-search">
+          <input class="input" placeholder="Search conversations…" oninput="filterConvos(this.value)" id="convo-search">
+        </div>
+        <div id="convos-list">
+          <div class="loading-center"><div class="spinner"></div></div>
+        </div>
+      </div>
+
+      <!-- Thread -->
+      <div class="chat-thread-col" id="chat-thread-col">
+        <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;color:var(--text-muted);">
+          <span style="font-size:48px;">💬</span>
+          <p style="margin-top:12px;font-weight:600;">Select a conversation</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<div id="toast-container"></div>
+
+<script type="module">
+import { supabase, getCurrentUser, getProfile, signOut } from './src/js/supabase.js';
+import { toast, timeAgo, avatarUrl, esc, initTheme, toggleTheme, requireAuth } from './src/js/utils.js';
+
+initTheme();
+const user = await requireAuth(supabase);
+const profile = await getProfile(user.id);
+
+let activeConvoId = null;
+let msgSub = null;
+let allConvos = [];
+
+renderNavbar();
+loadConversations();
+
+function renderNavbar() {
+  document.getElementById('navbar').innerHTML = `
+  <div class="container">
+    <a href="index.html" class="nav-logo"><img src="assets/logo.png" onerror="this.style.display='none'"><span>Linka</span></a>
+    <nav class="nav-links">
+      <a href="index.html" class="nav-link">🏠 Feed</a>
+      <a href="marketplace.html" class="nav-link">🛍️ Marketplace</a>
+      <a href="realestate.html" class="nav-link">🏘️ Real Estate</a>
+      <a href="chat.html" class="nav-link active">💬 Chat</a>
+    </nav>
+    <div class="nav-right">
+      <button class="theme-toggle" onclick="window._t()">🌙</button>
+      <button class="nav-avatar-btn" onclick="location.href='profile.html'">
+        <img src="${avatarUrl(profile?.profile_image, profile?.username)}" alt=""><span>${esc(profile?.username ?? 'Me')}</span>
+      </button>
+    </div>
+    <button class="nav-hamburger" id="hamburger" onclick="toggleDrawer()"><span></span><span></span><span></span></button>
+  </div>
+  <div class="nav-drawer" id="nav-drawer">
+    <a href="index.html" class="nav-link">🏠 Feed</a>
+    <a href="marketplace.html" class="nav-link">🛍️ Marketplace</a>
+    <a href="realestate.html" class="nav-link">🏘️ Real Estate</a>
+    <a href="chat.html" class="nav-link active">💬 Chat</a>
+    <a href="profile.html" class="nav-link">👤 Profile</a>
+  </div>`;
+}
+window._t = () => { const t = toggleTheme(); document.querySelector('.theme-toggle').textContent = t==='dark'?'☀️':'🌙'; };
+window.toggleDrawer = () => { document.getElementById('hamburger').classList.toggle('open'); document.getElementById('nav-drawer').classList.toggle('open'); };
+
+// ── Load conversations ───────────────────────
+async function loadConversations() {
+  const { data } = await supabase
+    .from('messages')
+    .select('*, sender:profiles!messages_sender_id_fkey(id,username,profile_image), receiver:profiles!messages_receiver_id_fkey(id,username,profile_image)')
+    .or(`sender_id.eq.${user.id},receiver_id.eq.${user.id}`)
+    .order('created_at', { ascending: false });
+
+  // De-duplicate: one entry per conversation partner
+  const seen = new Map();
+  for (const m of (data ?? [])) {
+    const other = m.sender_id === user.id ? m.receiver : m.sender;
+    if (!other) continue;
+    if (!seen.has(other.id)) seen.set(other.id, { partner: other, lastMsg: m });
+  }
+  allConvos = [...seen.values()];
+  renderConvos(allConvos);
+}
+
+function renderConvos(convos) {
+  const list = document.getElementById('convos-list');
+  if (!convos.length) {
+    list.innerHTML = `<div class="empty-state"><span style="font-size:36px;">📭</span><p>No conversations yet</p></div>`;
+    return;
+  }
+  list.innerHTML = convos.map(({ partner, lastMsg }) => `
+  <div class="chat-item ${activeConvoId === partner.id ? 'active' : ''}" id="ci-${partner.id}" onclick="openConvo('${partner.id}','${esc(partner.username)}','${esc(partner.profile_image ?? '')}')">
+    <img class="avatar avatar-md avatar-circle" src="${avatarUrl(partner.profile_image, partner.username)}" alt="">
+    <div class="chat-item-info">
+      <div class="chat-item-name">${esc(partner.username)}</div>
+      <div class="chat-item-preview">${esc((lastMsg.text ?? lastMsg.media_url ? '📎 Media' : '') ?? '')}</div>
+    </div>
+    <div class="chat-item-time">${timeAgo(lastMsg.created_at)}</div>
+  </div>`).join('');
+}
+
+window.filterConvos = (q) => {
+  const filtered = allConvos.filter(c => c.partner.username.toLowerCase().includes(q.toLowerCase()));
+  renderConvos(filtered);
+};
+
+// ── Open conversation thread ─────────────────
+window.openConvo = async (partnerId, partnerName, partnerAvatar) => {
+  activeConvoId = partnerId;
+  document.querySelectorAll('.chat-item').forEach(el => el.classList.remove('active'));
+  document.getElementById(`ci-${partnerId}`)?.classList.add('active');
+  document.getElementById('chat-layout').classList.add('show-thread');
+
+  const thread = document.getElementById('chat-thread-col');
+  thread.innerHTML = `
+  <div class="chat-thread-header">
+    <button class="btn btn-ghost btn-sm" onclick="backToList()" style="display:none;" id="back-btn">← Back</button>
+    <img class="avatar avatar-md avatar-circle" src="${avatarUrl(partnerAvatar, partnerName)}" alt="">
+    <div>
+      <div style="font-weight:900;font-size:15px;">${esc(partnerName)}</div>
+      <div style="font-size:12px;color:var(--text-muted);" id="online-status">●  Active</div>
+    </div>
+  </div>
+  <div class="chat-messages" id="messages-container"></div>
+  <div class="chat-input-row">
+    <textarea class="input" id="msg-input" placeholder="Write a message…" rows="1"
+      onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMsg()}"
+      oninput="this.style.height='auto';this.style.height=this.scrollHeight+'px'"></textarea>
+    <button class="btn btn-primary" onclick="sendMsg()">Send</button>
+  </div>`;
+
+  if (window.innerWidth <= 768) document.getElementById('back-btn').style.display = 'flex';
+  loadMessages(partnerId);
+
+  // Realtime subscription
+  msgSub?.unsubscribe();
+  msgSub = supabase.channel(`chat_${user.id}_${partnerId}`)
+    .on('postgres_changes', {
+      event: 'INSERT',
+      schema: 'public',
+      table: 'messages',
+      filter: `receiver_id=eq.${user.id}`,
+    }, (payload) => {
+      if (payload.new.sender_id === partnerId) appendMessage(payload.new, false);
+    })
+    .subscribe();
+};
+
+window.backToList = () => document.getElementById('chat-layout').classList.remove('show-thread');
+
+async function loadMessages(partnerId) {
+  const { data } = await supabase
+    .from('messages')
+    .select('*')
+    .or(`and(sender_id.eq.${user.id},receiver_id.eq.${partnerId}),and(sender_id.eq.${partnerId},receiver_id.eq.${user.id})`)
+    .order('created_at', { ascending: true })
+    .limit(80);
+
+  const container = document.getElementById('messages-container');
+  container.innerHTML = '';
+  (data ?? []).forEach(m => appendMessage(m, m.sender_id === user.id));
+  container.scrollTop = container.scrollHeight;
+
+  // Mark as read
+  supabase.from('messages').update({ is_read: true }).eq('receiver_id', user.id).eq('sender_id', partnerId).then(() => {});
+}
+
+function appendMessage(msg, isOwn) {
+  const container = document.getElementById('messages-container');
+  if (!container) return;
+  const div = document.createElement('div');
+  div.className = `chat-bubble ${isOwn ? 'bubble-out' : 'bubble-in'}`;
+  if (msg.media_url) {
+    div.innerHTML = `<img src="${esc(msg.media_url)}" style="max-width:200px;border-radius:12px;display:block;margin-bottom:4px;" onerror="this.style.display='none'"><span>${esc(msg.text ?? '')}</span>`;
+  } else {
+    div.textContent = msg.text ?? '';
+  }
+  div.title = new Date(msg.created_at).toLocaleTimeString();
+  container.appendChild(div);
+  container.scrollTop = container.scrollHeight;
+}
+
+window.sendMsg = async () => {
+  const input = document.getElementById('msg-input');
+  const text = input.value.trim();
+  if (!text || !activeConvoId) return;
+  input.value = '';
+  input.style.height = 'auto';
+  const { error } = await supabase.from('messages').insert({
+    sender_id: user.id,
+    receiver_id: activeConvoId,
+    text,
+    is_read: false,
+  });
+  if (error) { toast(error.message, 'error'); return; }
+  appendMessage({ sender_id: user.id, text, created_at: new Date().toISOString() }, true);
+};
+</script>
+</body>
+</html>

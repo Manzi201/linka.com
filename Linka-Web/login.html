@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — Linka</title>
+  <link rel="icon" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="src/css/variables.css">
+  <link rel="stylesheet" href="src/css/base.css">
+  <style>
+    body { display: flex; min-height: 100vh; }
+  </style>
+</head>
+<body>
+
+<div class="auth-page" style="width:100%;min-height:100vh;">
+
+  <!-- Left visual panel -->
+  <div class="auth-visual">
+    <div class="auth-visual-content">
+      <div class="auth-visual-logo">Linka</div>
+      <p class="auth-visual-tagline">The Super App for Rwanda & Beyond</p>
+      <div class="auth-visual-features">
+        <div class="auth-feature">
+          <div class="auth-feature-icon">🏠</div>
+          <span>Marketplace &amp; Real Estate</span>
+        </div>
+        <div class="auth-feature">
+          <div class="auth-feature-icon">💬</div>
+          <span>Real-time Chat</span>
+        </div>
+        <div class="auth-feature">
+          <div class="auth-feature-icon">🎥</div>
+          <span>Social Feed &amp; Videos</span>
+        </div>
+        <div class="auth-feature">
+          <div class="auth-feature-icon">💳</div>
+          <span>MTN MoMo &amp; Airtel Pay</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right form panel -->
+  <div class="auth-form-panel">
+    <div class="auth-form-box fade-up">
+      <!-- Tabs -->
+      <div style="display:flex;border-bottom:2px solid var(--border);margin-bottom:28px;">
+        <button id="tab-login" onclick="switchTab('login')"
+          style="flex:1;padding:12px;font-weight:800;font-size:15px;border-bottom:2px solid var(--linka-pink);color:var(--linka-pink);margin-bottom:-2px;">
+          Sign In
+        </button>
+        <button id="tab-signup" onclick="switchTab('signup')"
+          style="flex:1;padding:12px;font-weight:800;font-size:15px;border-bottom:2px solid transparent;color:var(--text-muted);">
+          Create Account
+        </button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <div id="form-login">
+        <h1 class="auth-title">Welcome back</h1>
+        <p class="auth-subtitle">Sign in to your Linka account</p>
+        <form class="auth-form" id="login-form" onsubmit="handleLogin(event)">
+          <div class="form-group" id="fg-email-login">
+            <label class="form-label">Email</label>
+            <input class="input" type="email" id="login-email" placeholder="you@example.com" required>
+            <span class="form-error" id="err-email-login"></span>
+          </div>
+          <div class="form-group" id="fg-pass-login">
+            <label class="form-label" style="display:flex;justify-content:space-between;">
+              Password
+              <a href="forgot.html" style="color:var(--linka-pink);font-weight:700;font-size:12px;">Forgot?</a>
+            </label>
+            <input class="input" type="password" id="login-pass" placeholder="••••••••" required>
+            <span class="form-error" id="err-pass-login"></span>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg" style="width:100%;margin-top:8px;" id="login-btn">
+            Sign In
+          </button>
+        </form>
+      </div>
+
+      <!-- SIGNUP FORM -->
+      <div id="form-signup" style="display:none;">
+        <h1 class="auth-title">Join Linka</h1>
+        <p class="auth-subtitle">Create your account — it's free</p>
+        <form class="auth-form" id="signup-form" onsubmit="handleSignup(event)">
+          <div class="form-group">
+            <label class="form-label">Username</label>
+            <input class="input" type="text" id="signup-username" placeholder="yourname" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input class="input" type="text" id="signup-fullname" placeholder="Your full name">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input class="input" type="email" id="signup-email" placeholder="you@example.com" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <input class="input" type="password" id="signup-pass" placeholder="Min 6 characters" required minlength="6">
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg" style="width:100%;margin-top:8px;" id="signup-btn">
+            Create Account
+          </button>
+        </form>
+      </div>
+
+      <!-- Bottom note -->
+      <p style="font-size:12px;color:var(--text-muted);text-align:center;margin-top:20px;line-height:1.6;">
+        By continuing, you agree to Linka's Terms of Service and Privacy Policy.
+      </p>
+    </div>
+  </div>
+</div>
+
+<div id="toast-container"></div>
+
+<script type="module">
+import { supabase } from './src/js/supabase.js';
+import { toast, initTheme } from './src/js/utils.js';
+initTheme();
+
+// ── Check if already logged in ──────────────
+supabase.auth.getSession().then(({ data: { session } }) => {
+  if (session) window.location.href = '/index.html';
+});
+
+// ── Tab switch ───────────────────────────────
+window.switchTab = (tab) => {
+  const isLogin = tab === 'login';
+  document.getElementById('form-login').style.display  = isLogin ? 'block' : 'none';
+  document.getElementById('form-signup').style.display = isLogin ? 'none'  : 'block';
+  document.getElementById('tab-login').style.borderBottomColor  = isLogin ? 'var(--linka-pink)' : 'transparent';
+  document.getElementById('tab-signup').style.borderBottomColor = isLogin ? 'transparent' : 'var(--linka-pink)';
+  document.getElementById('tab-login').style.color  = isLogin ? 'var(--linka-pink)' : 'var(--text-muted)';
+  document.getElementById('tab-signup').style.color = isLogin ? 'var(--text-muted)' : 'var(--linka-pink)';
+};
+
+// ── Login ────────────────────────────────────
+window.handleLogin = async (e) => {
+  e.preventDefault();
+  const btn = document.getElementById('login-btn');
+  btn.textContent = 'Signing in…'; btn.disabled = true;
+  const email = document.getElementById('login-email').value;
+  const pass  = document.getElementById('login-pass').value;
+
+  const { error } = await supabase.auth.signInWithPassword({ email, password: pass });
+  if (error) {
+    toast(error.message, 'error');
+    btn.textContent = 'Sign In'; btn.disabled = false;
+  } else {
+    window.location.href = '/index.html';
+  }
+};
+
+// ── Signup ───────────────────────────────────
+window.handleSignup = async (e) => {
+  e.preventDefault();
+  const btn = document.getElementById('signup-btn');
+  btn.textContent = 'Creating…'; btn.disabled = true;
+  const username = document.getElementById('signup-username').value.trim();
+  const fullname = document.getElementById('signup-fullname').value.trim();
+  const email    = document.getElementById('signup-email').value.trim();
+  const pass     = document.getElementById('signup-pass').value;
+
+  const { error } = await supabase.auth.signUp({
+    email, password: pass,
+    options: { data: { username, full_name: fullname } }
+  });
+  if (error) {
+    toast(error.message, 'error');
+    btn.textContent = 'Create Account'; btn.disabled = false;
+  } else {
+    toast('Account created! Check your email to confirm.', 'success');
+    setTimeout(() => switchTab('login'), 2000);
+    btn.textContent = 'Create Account'; btn.disabled = false;
+  }
+};
+</script>
+</body>
+</html>

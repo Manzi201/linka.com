@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
@@ -352,53 +352,20 @@ window.handleSell = async (e) => {
   resetAndLoad();
 };
 
-// ── Footer ───────────────────────────────────
 function renderFooter() {
   const el = document.getElementById('site-footer');
   if (!el) return;
   el.innerHTML = `
   <div class="container">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <div class="footer-logo"><img src="assets/logo.png" style="width:36px;height:36px;border-radius:10px;vertical-align:middle;margin-right:8px;" onerror="this.style.display='none'"><span>Linka</span></div>
-        <p class="footer-tagline">The Super App for Rwanda &amp; Beyond.<br>Connect. Shop. Chat. Find your home.</p>
-        <div class="footer-social">
-          <a href="#" title="Instagram">${Instagram}</a>
-          <a href="#" title="Twitter">${Twitter}</a>
-          <a href="#" title="Facebook">${Facebook}</a>
-        </div>
+    <div class="footer-inner">
+      <div class="footer-logo-sm">
+        <img src="assets/logo.png" alt="Linka" onerror="this.style.display='none'">
+        <span>Linka</span>
       </div>
-      <div class="footer-col">
-        <h4>Explore</h4>
-        <div class="footer-links">
-          <a href="index.html">Social Feed</a>
-          <a href="marketplace.html">Marketplace</a>
-          <a href="realestate.html">Real Estate</a>
-          <a href="chat.html">Messages</a>
-        </div>
-      </div>
-      <div class="footer-col">
-        <h4>Account</h4>
-        <div class="footer-links">
-          <a href="profile.html">My Profile</a>
-          <a href="profile.html">My Products</a>
-          <a href="profile.html">Orders</a>
-          <a href="login.html">Sign In</a>
-        </div>
-      </div>
-      <div class="footer-col">
-        <h4>Get the App</h4>
-        <div class="footer-app-badges">
-          <a class="footer-app-badge" href="#">${Download} App Store</a>
-          <a class="footer-app-badge" href="#">${Download} Google Play</a>
-        </div>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span class="footer-copy">&copy; ${new Date().getFullYear()} Linka App Ltd. All rights reserved.</span>
-      <div class="footer-bottom-links">
-        <a href="#">Privacy Policy</a>
-        <a href="#">Terms of Service</a>
+      <span class="footer-copy-sm">&copy; ${new Date().getFullYear()} Linka App Ltd. &middot; Rwanda</span>
+      <div class="footer-links-sm">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
         <a href="#">Contact</a>
       </div>
     </div>

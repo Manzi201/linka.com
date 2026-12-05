@@ -86,8 +86,9 @@ export function toggleTheme() {
 export async function requireAuth(supabase) {
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) {
-    window.location.href = '/login.html';
-    return null;
+    // small delay so the redirect doesn't race with module loading
+    setTimeout(() => { window.location.href = '/login.html'; }, 100);
+    throw new Error('redirect');
   }
   return user;
 }

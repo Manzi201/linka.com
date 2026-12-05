@@ -101,7 +101,7 @@ import { Home, ShoppingBag, Building2, MessageCircle, User, Sun, Moon, LogOut, M
 import { initNotifications } from './src/js/notifications.js';
 
 initTheme();
-const user  = await requireAuth(supabase);
+const user = await requireAuth(supabase);
 const profile = await getProfile(user.id);
 
 let houses = [];

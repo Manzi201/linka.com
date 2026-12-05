@@ -137,21 +137,28 @@ let noMorePosts    = false;
 const uploadedImageUrls = [];
 
 // ── Init ──────────────────────────────────────
-currentUser    = await requireAuth(supabase);
-currentProfile = await getProfile(currentUser.id);
+try {
+  currentUser    = await requireAuth(supabase);
+  currentProfile = await getProfile(currentUser.id).catch(() => null);
 
-// expose for inline onclick handlers
-window._openUserProfile = (uid) => openUserProfile(supabase, uid, currentUser.id);
+  window._openUserProfile = (uid) => openUserProfile(supabase, uid, currentUser.id);
 
-renderNavbar();
-await initNotifications(supabase, currentUser.id);
-renderSidebarProfile();
-renderSidebarNav();
-loadStories();
-loadPosts();
-loadSuggested();
-loadTrending();
-renderFooter();
+  renderNavbar();
+  initNotifications(supabase, currentUser.id).catch(e => console.warn('notif:', e));
+  renderSidebarProfile();
+  renderSidebarNav();
+  loadStories();
+  loadPosts();
+  loadSuggested();
+  loadTrending();
+  renderFooter();
+} catch (err) {
+  console.error('Init error:', err);
+  if (!window.location.pathname.includes('login')) {
+    document.getElementById('posts-feed').innerHTML =
+      `<div class="empty-state"><h3>Something went wrong</h3><p>${err?.message ?? 'Please refresh.'}</p></div>`;
+  }
+}
 
 window.addEventListener('scroll', () => {
   if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 300) {

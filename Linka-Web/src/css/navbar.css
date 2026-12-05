@@ -50,6 +50,7 @@
   align-items: center;
   gap: 2px;
   flex: 1;
+  justify-content: center;
 }
 .nav-link {
   display: flex;
@@ -89,6 +90,17 @@
 }
 .theme-toggle:hover { background: var(--surface-2); color: var(--text-primary); }
 
+/* Sign-out icon button */
+.nav-sign-out {
+  width: 36px; height: 36px;
+  border-radius: var(--r-sm);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text-secondary);
+  transition: background var(--fast), color var(--fast);
+  cursor: pointer;
+}
+.nav-sign-out:hover { background: rgba(239,68,68,.1); color: #EF4444; }
+
 /* User avatar button */
 .nav-avatar-btn {
   display: flex;
@@ -107,6 +119,33 @@
 }
 .nav-avatar-btn img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; }
 .nav-avatar-btn span { font-size: 13px; font-weight: 700; color: var(--text-primary); max-width: 100px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Sign-out button */
+.nav-sign-out {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: var(--r-sm);
+  font-size: 13px;
+  font-weight: 700;
+  background: var(--surface-2);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  transition: background var(--fast), color var(--fast);
+}
+.nav-sign-out:hover { background: var(--surface); }
+.nav-sign-out svg { width: 16px; height: 16px; }
+
+/* Modal close button */
+.modal-close {
+  width: 32px; height: 32px;
+  border-radius: var(--r-sm);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text-muted);
+  transition: background var(--fast);
+}
+.modal-close:hover { background: var(--surface-2); }
 
 /* Unread badge */
 .nav-badge {

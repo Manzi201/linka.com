@@ -21,7 +21,7 @@
     <!-- Header + search -->
     <div class="marketplace-header">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
-        <h1 class="marketplace-title">🛍️ Marketplace</h1>
+        <h1 class="marketplace-title">Marketplace</h1>
         <div style="display:flex;gap:8px;">
           <input class="input" id="search-input" placeholder="Search products…" style="width:280px;" oninput="onSearch(this.value)">
           <button class="btn btn-primary" onclick="openProductModal()">+ Sell</button>
@@ -46,7 +46,7 @@
   <div class="modal" style="max-width:720px;" onclick="event.stopPropagation()">
     <div class="modal-header">
       <h2 id="modal-prod-title" style="font-weight:900;"></h2>
-      <button onclick="closeModal('modal-product')" style="color:var(--text-muted);font-size:20px;">✕</button>
+      <button onclick="closeModal('modal-product')" class="modal-close"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
     </div>
     <div class="product-detail-grid" id="modal-prod-body"></div>
   </div>
@@ -57,7 +57,7 @@
   <div class="modal">
     <div class="modal-header">
       <h2 style="font-weight:900;">List a Product</h2>
-      <button onclick="closeModal('modal-sell')" style="color:var(--text-muted);font-size:20px;">✕</button>
+      <button onclick="closeModal('modal-sell')" class="modal-close"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
     </div>
     <div class="modal-body">
       <form id="sell-form" onsubmit="handleSell(event)" style="display:flex;flex-direction:column;gap:14px;">
@@ -84,11 +84,14 @@
   </div>
 </div>
 
+<footer class="site-footer" id="site-footer"></footer>
+
 <div id="toast-container"></div>
 
 <script type="module">
 import { supabase, getCurrentUser, getProfile, signOut } from './src/js/supabase.js';
 import { toast, timeAgo, avatarUrl, esc, fmtPrice, whatsappLink, initTheme, toggleTheme, requireAuth, debounce } from './src/js/utils.js';
+import { Home, ShoppingBag, Building2, MessageCircle, User, Heart, Sun, Moon, LogOut, X, ShoppingCart, Star, MapPin, Instagram, Twitter, Facebook, Download } from './src/js/icons.js';
 
 initTheme();
 const user = await requireAuth(supabase);
@@ -106,6 +109,7 @@ let done = false;
 renderNavbar();
 renderCategoryChips();
 loadProducts();
+renderFooter();
 
 window.addEventListener('scroll', () => {
   if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 300) {
@@ -115,33 +119,36 @@ window.addEventListener('scroll', () => {
 
 // ── Navbar ───────────────────────────────────
 function renderNavbar() {
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
   document.getElementById('navbar').innerHTML = `
   <div class="container">
     <a href="index.html" class="nav-logo"><img src="assets/logo.png" onerror="this.style.display='none'"><span>Linka</span></a>
     <nav class="nav-links">
-      <a href="index.html"       class="nav-link">🏠 Feed</a>
-      <a href="marketplace.html" class="nav-link active">🛍️ Marketplace</a>
-      <a href="realestate.html"  class="nav-link">🏘️ Real Estate</a>
-      <a href="chat.html"        class="nav-link">💬 Chat</a>
+      <a href="index.html"       class="nav-link">${Home} Feed</a>
+      <a href="marketplace.html" class="nav-link active">${ShoppingBag} Marketplace</a>
+      <a href="realestate.html"  class="nav-link">${Building2} Real Estate</a>
+      <a href="chat.html"        class="nav-link">${MessageCircle} Chat</a>
     </nav>
     <div class="nav-right">
-      <button class="theme-toggle" onclick="window._toggleTheme()">🌙</button>
+      <button class="theme-toggle" onclick="window._toggleTheme()">${isDark ? Sun : Moon}</button>
       <button class="nav-avatar-btn" onclick="location.href='profile.html'">
         <img src="${avatarUrl(profile?.profile_image, profile?.username)}" alt="">
         <span>${esc(profile?.username ?? 'Me')}</span>
       </button>
+      <button class="nav-sign-out" onclick="window._signOut()" title="Sign out">${LogOut}</button>
     </div>
     <button class="nav-hamburger" id="hamburger" onclick="toggleDrawer()"><span></span><span></span><span></span></button>
   </div>
   <div class="nav-drawer" id="nav-drawer">
-    <a href="index.html" class="nav-link">🏠 Feed</a>
-    <a href="marketplace.html" class="nav-link active">🛍️ Marketplace</a>
-    <a href="realestate.html" class="nav-link">🏘️ Real Estate</a>
-    <a href="chat.html" class="nav-link">💬 Chat</a>
-    <a href="profile.html" class="nav-link">👤 Profile</a>
+    <a href="index.html" class="nav-link">${Home} Feed</a>
+    <a href="marketplace.html" class="nav-link active">${ShoppingBag} Marketplace</a>
+    <a href="realestate.html" class="nav-link">${Building2} Real Estate</a>
+    <a href="chat.html" class="nav-link">${MessageCircle} Chat</a>
+    <a href="profile.html" class="nav-link">${User} Profile</a>
   </div>`;
 }
-window._toggleTheme = () => { const t = toggleTheme(); document.querySelector('.theme-toggle').textContent = t==='dark'?'☀️':'🌙'; };
+window._toggleTheme = () => { const t = toggleTheme(); const btn = document.querySelector('.theme-toggle'); if (btn) btn.innerHTML = t === 'dark' ? Sun : Moon; };
+window._signOut = signOut;
 window.toggleDrawer = () => { document.getElementById('hamburger').classList.toggle('open'); document.getElementById('nav-drawer').classList.toggle('open'); };
 
 // ── Category chips ───────────────────────────
@@ -183,7 +190,7 @@ async function loadProducts() {
   const grid = document.getElementById('products-grid');
   if (page === 1) grid.innerHTML = '';
   if (!data?.length && page === 1) {
-    grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><span style="font-size:48px;">🛍️</span><h3>No products found</h3><p>Try a different category or search.</p></div>`;
+    grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">${ShoppingBag}<h3>No products found</h3><p>Try a different category or search.</p></div>`;
     return;
   }
   (data ?? []).forEach(p => {
@@ -199,7 +206,7 @@ function renderProductCard(p) {
   <div class="card product-card fade-up" onclick="openProduct('${p.id}')">
     <div class="product-img-wrap">
       <img src="${esc(img)}" alt="${esc(p.name)}" loading="lazy" onerror="this.src=''">
-      <button class="product-like-btn" onclick="event.stopPropagation()">🤍</button>
+      <button class="product-like-btn" onclick="event.stopPropagation()">${Heart}</button>
       ${p.old_price ? `<div style="position:absolute;top:10px;left:10px;"><span class="badge badge-pink">SALE</span></div>` : ''}
     </div>
     <div class="product-info">
@@ -208,10 +215,10 @@ function renderProductCard(p) {
         <span class="product-price">${Number(p.price).toLocaleString()} RWF</span>
         ${p.old_price ? `<span class="product-price-old">${Number(p.old_price).toLocaleString()}</span>` : ''}
       </div>
-      <div class="product-seller">📍 ${esc(p.location ?? 'Rwanda')}</div>
+      <div class="product-seller">${MapPin} ${esc(p.location ?? 'Rwanda')}</div>
       ${p.seller_phone ? `
       <button class="product-whatsapp-btn" onclick="event.stopPropagation();openWhatsApp('${p.id}')">
-        💬 Order via WhatsApp
+        ${MessageCircle} Order via WhatsApp
       </button>` : ''}
     </div>
   </div>`;
@@ -240,7 +247,7 @@ window.openProduct = async (id) => {
       ${p.old_price ? `<span class="product-price-old" style="font-size:16px;">${Number(p.old_price).toLocaleString()}</span>` : ''}
     </div>
     <p class="product-detail-desc">${esc(p.description ?? 'No description.')}</p>
-    <div style="margin-top:12px;">📍 ${esc(p.location ?? 'Rwanda')}</div>
+    <div style="margin-top:12px;">${MapPin} ${esc(p.location ?? 'Rwanda')}</div>
     ${p.available_sizes?.length ? `
     <div style="margin-top:16px;">
       <div style="font-weight:800;font-size:13px;margin-bottom:8px;">Select Size</div>
@@ -258,13 +265,13 @@ window.openProduct = async (id) => {
     <div style="display:flex;flex-direction:column;gap:10px;margin-top:20px;">
       ${p.seller_phone ? `
       <button class="btn" style="background:var(--green-wa);color:#fff;width:100%;justify-content:center;" onclick="openWhatsApp('${p.id}')">
-        💬 Order via WhatsApp
+        ${MessageCircle} Order via WhatsApp
       </button>` : ''}
       <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="goToOrder('${p.id}')">
-        🛒 Place Order
+        ${ShoppingCart} Place Order
       </button>
     </div>
-    ${p.is_negotiable ? '<p style="font-size:12px;color:var(--text-muted);margin-top:8px;text-align:center;">💡 Price is negotiable</p>' : ''}
+    ${p.is_negotiable ? `<p style="font-size:12px;color:var(--text-muted);margin-top:8px;text-align:center;">${Star} Price is negotiable</p>` : ''}
   </div>`;
   document.getElementById('modal-product').classList.add('open');
 };
@@ -288,13 +295,26 @@ window.goToOrder = (id) => {
   toast('Order via app for secure payment 📱', 'info');
 };
 
-// ── WhatsApp ─────────────────────────────────
+// ── WhatsApp — includes product image URL ─────
 window.openWhatsApp = (id) => {
   const p = products.find(x => x.id === id) ?? selectedProduct;
   if (!p?.seller_phone) { toast('Seller has no WhatsApp number', 'error'); return; }
   const qty = selectedQty || 1;
   const total = (p.price * qty).toLocaleString();
-  const msg = `👋 Muraho!\n\n🛍️ *${p.name}*\n💰 ${total} RWF\n📦 Qty: ${qty}${selectedSize ? `\n📐 Size: ${selectedSize}` : ''}\n📍 ${p.location ?? 'Rwanda'}\n\n_via Linka Web_`;
+  const imgUrl = p.images?.[0] ?? '';
+  const msg = [
+    `👋 Muraho! Ndashaka guta order kuri Linka:`,
+    ``,
+    `🛍️ *${p.name}*`,
+    `💰 ${total} RWF`,
+    `📦 Umubare: ${qty}`,
+    selectedSize ? `📐 Ingano: ${selectedSize}` : null,
+    `📍 ${p.location ?? 'Rwanda'}`,
+    imgUrl ? `` : null,
+    imgUrl ? `🖼️ Ifoto: ${imgUrl}` : null,
+    ``,
+    `_Order via Linka Web_`
+  ].filter(l => l !== null).join('\n');
   window.open(whatsappLink(p.seller_phone, msg), '_blank');
 };
 
@@ -303,7 +323,6 @@ window.closeModal = (id) => document.getElementById(id).classList.remove('open')
 
 // ── Sell product ─────────────────────────────
 window.openProductModal = () => document.getElementById('modal-sell').classList.add('open');
-
 window.handleSell = async (e) => {
   e.preventDefault();
   const btn = document.getElementById('sell-btn');
@@ -332,6 +351,59 @@ window.handleSell = async (e) => {
   closeModal('modal-sell');
   resetAndLoad();
 };
+
+// ── Footer ───────────────────────────────────
+function renderFooter() {
+  const el = document.getElementById('site-footer');
+  if (!el) return;
+  el.innerHTML = `
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo"><img src="assets/logo.png" style="width:36px;height:36px;border-radius:10px;vertical-align:middle;margin-right:8px;" onerror="this.style.display='none'"><span>Linka</span></div>
+        <p class="footer-tagline">The Super App for Rwanda &amp; Beyond.<br>Connect. Shop. Chat. Find your home.</p>
+        <div class="footer-social">
+          <a href="#" title="Instagram">${Instagram}</a>
+          <a href="#" title="Twitter">${Twitter}</a>
+          <a href="#" title="Facebook">${Facebook}</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <div class="footer-links">
+          <a href="index.html">Social Feed</a>
+          <a href="marketplace.html">Marketplace</a>
+          <a href="realestate.html">Real Estate</a>
+          <a href="chat.html">Messages</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Account</h4>
+        <div class="footer-links">
+          <a href="profile.html">My Profile</a>
+          <a href="profile.html">My Products</a>
+          <a href="profile.html">Orders</a>
+          <a href="login.html">Sign In</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Get the App</h4>
+        <div class="footer-app-badges">
+          <a class="footer-app-badge" href="#">${Download} App Store</a>
+          <a class="footer-app-badge" href="#">${Download} Google Play</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">&copy; ${new Date().getFullYear()} Linka App Ltd. All rights reserved.</span>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+  </div>`;
+}
 </script>
 </body>
 </html>

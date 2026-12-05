@@ -21,7 +21,7 @@
   <!-- Header -->
   <div style="padding:32px 0 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;">
     <div>
-      <h1 style="font-size:32px;font-weight:900;letter-spacing:-.5px;">🏘️ Real Estate</h1>
+      <h1 style="font-size:32px;font-weight:900;letter-spacing:-.5px;">Real Estate</h1>
       <p style="color:var(--text-secondary);font-size:14px;margin-top:4px;">Houses, Apartments &amp; Land in Rwanda</p>
     </div>
     <div style="display:flex;gap:8px;">
@@ -48,7 +48,7 @@
   <div class="modal" style="max-width:720px;" onclick="event.stopPropagation()">
     <div class="modal-header">
       <h2 id="modal-house-title" style="font-weight:900;"></h2>
-      <button onclick="closeModal('modal-house')" style="font-size:20px;color:var(--text-muted);">✕</button>
+      <button onclick="closeModal('modal-house')" class="modal-close"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
     </div>
     <div id="modal-house-body"></div>
   </div>
@@ -59,7 +59,7 @@
   <div class="modal">
     <div class="modal-header">
       <h2 style="font-weight:900;">List Property</h2>
-      <button onclick="closeModal('modal-list')" style="font-size:20px;color:var(--text-muted);">✕</button>
+      <button onclick="closeModal('modal-list')" class="modal-close"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
     </div>
     <div class="modal-body">
       <form id="list-form" onsubmit="handleList(event)" style="display:flex;flex-direction:column;gap:14px;">
@@ -90,11 +90,14 @@
   </div>
 </div>
 
+<footer class="site-footer" id="site-footer"></footer>
+
 <div id="toast-container"></div>
 
 <script type="module">
 import { supabase, getCurrentUser, getProfile, signOut } from './src/js/supabase.js';
 import { toast, timeAgo, avatarUrl, esc, whatsappLink, initTheme, toggleTheme, requireAuth, debounce } from './src/js/utils.js';
+import { Home, ShoppingBag, Building2, MessageCircle, User, Sun, Moon, LogOut, MapPin, Bed, Bath, Maximize2, Instagram, Twitter, Facebook, Download } from './src/js/icons.js';
 
 initTheme();
 const user  = await requireAuth(supabase);
@@ -110,35 +113,39 @@ let catFilter = '';
 
 renderNavbar();
 load();
+renderFooter();
 window.addEventListener('scroll', () => { if (window.innerHeight + scrollY >= document.body.offsetHeight - 300 && !loading && !done) load(); });
 
 function renderNavbar() {
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
   document.getElementById('navbar').innerHTML = `
   <div class="container">
     <a href="index.html" class="nav-logo"><img src="assets/logo.png" onerror="this.style.display='none'"><span>Linka</span></a>
     <nav class="nav-links">
-      <a href="index.html" class="nav-link">🏠 Feed</a>
-      <a href="marketplace.html" class="nav-link">🛍️ Marketplace</a>
-      <a href="realestate.html" class="nav-link active">🏘️ Real Estate</a>
-      <a href="chat.html" class="nav-link">💬 Chat</a>
+      <a href="index.html" class="nav-link">${Home} Feed</a>
+      <a href="marketplace.html" class="nav-link">${ShoppingBag} Marketplace</a>
+      <a href="realestate.html" class="nav-link active">${Building2} Real Estate</a>
+      <a href="chat.html" class="nav-link">${MessageCircle} Chat</a>
     </nav>
     <div class="nav-right">
-      <button class="theme-toggle" onclick="window._t()">🌙</button>
+      <button class="theme-toggle" onclick="window._t()">${isDark ? Sun : Moon}</button>
       <button class="nav-avatar-btn" onclick="location.href='profile.html'">
         <img src="${avatarUrl(profile?.profile_image, profile?.username)}" alt=""><span>${esc(profile?.username ?? 'Me')}</span>
       </button>
+      <button class="nav-sign-out" onclick="window._signOut()" title="Sign out">${LogOut}</button>
     </div>
     <button class="nav-hamburger" id="hamburger" onclick="toggleDrawer()"><span></span><span></span><span></span></button>
   </div>
   <div class="nav-drawer" id="nav-drawer">
-    <a href="index.html" class="nav-link">🏠 Feed</a>
-    <a href="marketplace.html" class="nav-link">🛍️ Marketplace</a>
-    <a href="realestate.html" class="nav-link active">🏘️ Real Estate</a>
-    <a href="chat.html" class="nav-link">💬 Chat</a>
-    <a href="profile.html" class="nav-link">👤 Profile</a>
+    <a href="index.html" class="nav-link">${Home} Feed</a>
+    <a href="marketplace.html" class="nav-link">${ShoppingBag} Marketplace</a>
+    <a href="realestate.html" class="nav-link active">${Building2} Real Estate</a>
+    <a href="chat.html" class="nav-link">${MessageCircle} Chat</a>
+    <a href="profile.html" class="nav-link">${User} Profile</a>
   </div>`;
 }
-window._t = () => { const t = toggleTheme(); document.querySelector('.theme-toggle').textContent = t==='dark'?'☀️':'🌙'; };
+window._t = () => { const t = toggleTheme(); const btn = document.querySelector('.theme-toggle'); if (btn) btn.innerHTML = t === 'dark' ? Sun : Moon; };
+window._signOut = signOut;
 window.toggleDrawer = () => { document.getElementById('hamburger').classList.toggle('open'); document.getElementById('nav-drawer').classList.toggle('open'); };
 
 function reset() { houses = []; page = 0; done = false; document.getElementById('houses-grid').innerHTML = '<div class="loading-center" style="grid-column:1/-1;"><div class="spinner"></div></div>'; document.getElementById('houses-end').innerHTML = ''; }
@@ -158,7 +165,7 @@ async function load() {
   const grid = document.getElementById('houses-grid');
   if (page === 1) grid.innerHTML = '';
   if (!data?.length && page === 1) {
-    grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><span style="font-size:48px;">🏘️</span><h3>No listings yet</h3></div>`;
+    grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">${Building2}<h3>No listings yet</h3></div>`;
     return;
   }
   (data ?? []).forEach(h => { houses.push(h); grid.insertAdjacentHTML('beforeend', renderCard(h)); });
@@ -167,22 +174,24 @@ async function load() {
 
 function renderCard(h) {
   const img = h.images?.[0] ?? '';
-  const metaIcons = [
-    h.bedrooms  ? `🛏 ${h.bedrooms} beds`   : '',
-    h.bathrooms ? `🚿 ${h.bathrooms} baths` : '',
-    h.area      ? `📐 ${h.area}m²`          : '',
-  ].filter(Boolean).join(' · ');
+  const metaItems = [
+    h.bedrooms  ? `${Bed} ${h.bedrooms} beds`     : '',
+    h.bathrooms ? `${Bath} ${h.bathrooms} baths`  : '',
+    h.area      ? `${Maximize2} ${h.area}m²`      : '',
+  ].filter(Boolean);
   return `
   <div class="card house-card fade-up" onclick="openHouse('${h.id}')">
-    <div class="house-img-wrap">
-      <img src="${esc(img)}" alt="${esc(h.title)}" loading="lazy" style="width:100%;height:220px;object-fit:cover;" onerror="this.style.background='var(--surface-2)'">
-      <div style="position:absolute;top:10px;left:10px;"><span class="badge ${h.category==='For Sale'?'badge-pink':'badge-blue'}">${esc(h.category ?? 'For Rent')}</span></div>
+    <div class="house-img-wrap" style="position:relative;overflow:hidden;">
+      <img src="${esc(img)}" alt="${esc(h.title)}" loading="lazy" style="width:100%;height:220px;object-fit:cover;display:block;" onerror="this.style.background='var(--surface-2)'">
+      <div class="house-price-overlay">
+        <span style="font-size:18px;font-weight:900;">${Number(h.price).toLocaleString()} RWF${h.category==='For Rent'?'/mo':''}</span>
+        <span class="badge ${h.category==='For Sale'?'badge-pink':'badge-blue'}">${esc(h.category ?? 'For Rent')}</span>
+      </div>
     </div>
     <div class="house-info">
-      <div class="house-price">${Number(h.price).toLocaleString()} RWF${h.category==='For Rent' ? '/mo' : ''}</div>
       <div class="house-title">${esc(h.title)}</div>
-      <div class="house-location">📍 ${esc(h.location)}</div>
-      ${metaIcons ? `<div class="house-meta"><span style="font-size:12px;color:var(--text-secondary);font-weight:600;">${metaIcons}</span></div>` : ''}
+      <div class="house-location">${MapPin} ${esc(h.location)}</div>
+      ${metaItems.length ? `<div class="house-meta">${metaItems.map(m=>`<span class="house-meta-item">${m}</span>`).join('')}</div>` : ''}
     </div>
   </div>`;
 }
@@ -200,15 +209,15 @@ window.openHouse = (id) => {
       <span style="font-size:28px;font-weight:900;color:var(--linka-pink);">${Number(h.price).toLocaleString()} RWF${h.category==='For Rent'?'/mo':''}</span>
     </div>
     <div style="display:flex;gap:20px;flex-wrap:wrap;">
-      ${h.bedrooms  ? `<span style="font-size:14px;font-weight:700;">🛏 ${h.bedrooms} Bedrooms</span>` : ''}
-      ${h.bathrooms ? `<span style="font-size:14px;font-weight:700;">🚿 ${h.bathrooms} Bathrooms</span>` : ''}
-      ${h.area      ? `<span style="font-size:14px;font-weight:700;">📐 ${h.area} m²</span>` : ''}
+      ${h.bedrooms  ? `<span style="font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:4px;">${Bed} ${h.bedrooms} Bedrooms</span>` : ''}
+      ${h.bathrooms ? `<span style="font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:4px;">${Bath} ${h.bathrooms} Bathrooms</span>` : ''}
+      ${h.area      ? `<span style="font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:4px;">${Maximize2} ${h.area} m²</span>` : ''}
     </div>
     <p style="color:var(--text-secondary);font-size:14px;line-height:1.6;">${esc(h.description ?? 'No description.')}</p>
-    <div>📍 ${esc(h.location)}</div>
+    <div style="display:inline-flex;align-items:center;gap:4px;">${MapPin} ${esc(h.location)}</div>
     ${h.seller_phone ? `
     <button class="btn" style="background:var(--green-wa);color:#fff;width:100%;justify-content:center;border-radius:var(--r-md);" onclick="contactViaWA('${h.id}')">
-      💬 Contact via WhatsApp
+      ${MessageCircle} Contact via WhatsApp
     </button>` : ''}
   </div>`;
   document.getElementById('modal-house').classList.add('open');
@@ -255,6 +264,59 @@ window.handleList = async (e) => {
   closeModal('modal-list');
   reset(); load();
 };
+
+// ── Footer ───────────────────────────────────
+function renderFooter() {
+  const el = document.getElementById('site-footer');
+  if (!el) return;
+  el.innerHTML = `
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo"><img src="assets/logo.png" style="width:36px;height:36px;border-radius:10px;vertical-align:middle;margin-right:8px;" onerror="this.style.display='none'"><span>Linka</span></div>
+        <p class="footer-tagline">The Super App for Rwanda &amp; Beyond.<br>Connect. Shop. Chat. Find your home.</p>
+        <div class="footer-social">
+          <a href="#" title="Instagram">${Instagram}</a>
+          <a href="#" title="Twitter">${Twitter}</a>
+          <a href="#" title="Facebook">${Facebook}</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <div class="footer-links">
+          <a href="index.html">Social Feed</a>
+          <a href="marketplace.html">Marketplace</a>
+          <a href="realestate.html">Real Estate</a>
+          <a href="chat.html">Messages</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Account</h4>
+        <div class="footer-links">
+          <a href="profile.html">My Profile</a>
+          <a href="profile.html">My Products</a>
+          <a href="profile.html">Orders</a>
+          <a href="login.html">Sign In</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Get the App</h4>
+        <div class="footer-app-badges">
+          <a class="footer-app-badge" href="#">${Download} App Store</a>
+          <a class="footer-app-badge" href="#">${Download} Google Play</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">&copy; ${new Date().getFullYear()} Linka App Ltd. All rights reserved.</span>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+  </div>`;
+}
 </script>
 </body>
 </html>

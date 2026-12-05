@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: linka-app
+    runtime: docker
+    plan: free # Change to starter or higher if needed
+    region: frankfurt # Choose your preferred region
+    envVars:
+      - key: PORT
+        value: 80

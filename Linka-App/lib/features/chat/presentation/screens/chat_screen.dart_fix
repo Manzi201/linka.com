@@ -1,0 +1,5 @@
+      Rect.fromLTRB(0, 0, size.width * progress, size.height);
+  @override
+  bool shouldReclip(_WaveformClipper oldClipper) =>
+      progress != oldClipper.progress;
+}

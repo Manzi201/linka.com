@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background-color: #f4f7f6; margin: 0; padding: 0; }
+    .container { max-width: 600px; margin: 40px auto; background-color: #ffffff; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.05); }
+    .header { background: linear-gradient(135deg, #007AFF, #00D2FF); padding: 40px 20px; text-align: center; color: white; }
+    .logo { width: 64px; height: 64px; margin-bottom: 16px; border-radius: 16px; background-color: white; padding: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+    .header h1 { margin: 0; font-size: 28px; font-weight: 800; letter-spacing: 0.5px; }
+    .content { padding: 40px 30px; text-align: center; color: #333333; }
+    .content p { font-size: 16px; line-height: 1.6; margin-bottom: 24px; color: #555555; }
+    .btn { display: inline-block; background-color: #007AFF; color: #ffffff !important; text-decoration: none; padding: 16px 32px; border-radius: 12px; font-weight: bold; font-size: 16px; box-shadow: 0 4px 12px rgba(0, 122, 255, 0.3); transition: transform 0.2s; }
+    .btn:hover { background-color: #0056b3; }
+    .footer { background-color: #f8fafc; padding: 20px; text-align: center; font-size: 13px; color: #94a3b8; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <img src="" alt="Linka Logo" class="logo">
+      <h1>Welcome to Linka!</h1>
+    </div>
+    <div class="content">
+      <p>Hello,<br><br>Thank you for signing up for Linka. To get started and unlock all features, please confirm that this is your email address by clicking the button below.</p>
+      
+      <a href="{{ .ConfirmationURL }}" class="btn">Confirm My Account</a>
+      
+      <p style="margin-top: 32px; font-size: 14px; color: #888;">If the button doesn't work, you can copy and paste the following link into your browser:<br><br><a href="{{ .ConfirmationURL }}" style="color: #007AFF; word-break: break-all;">{{ .ConfirmationURL }}</a></p>
+    </div>
+    <div class="footer">
+      If you did not sign up for Linka, please ignore this email.<br><br>
+      &copy; 2026 Linka App Ltd. All rights reserved.
+    </div>
+  </div>
+</body>
+</html>

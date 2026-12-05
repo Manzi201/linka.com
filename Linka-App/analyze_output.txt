@@ -1,0 +1,10 @@
+﻿Analyzing app_translations.dart...
+
+  error - app_translations.dart:692:7 - Two keys in a constant map literal can't be equal. Change or remove the duplicate key. - equal_keys_in_const_map
+           - The first key with this value at app_translations.dart:494:7.
+  error - app_translations.dart:693:7 - Two keys in a constant map literal can't be equal. Change or remove the duplicate key. - equal_keys_in_const_map
+           - The first key with this value at app_translations.dart:498:7.
+  error - app_translations.dart:694:7 - Two keys in a constant map literal can't be equal. Change or remove the duplicate key. - equal_keys_in_const_map
+           - The first key with this value at app_translations.dart:499:7.
+
+3 issues found.

@@ -231,3 +231,22 @@ window._upToggleFollow = async () => {
     }).catch(() => {});
   }
 };
+
+/** Standalone follow/unfollow helper (exported for pages that need it directly) */
+export async function toggleFollow(supabase, targetUserId, currentUserId, isCurrentlyFollowing) {
+  if (isCurrentlyFollowing) {
+    await supabase.from('follows').delete()
+      .eq('follower_id', currentUserId).eq('following_id', targetUserId);
+  } else {
+    await supabase.from('follows').insert({ follower_id: currentUserId, following_id: targetUserId });
+    await supabase.from('notifications').insert({
+      user_id:  targetUserId,
+      actor_id: currentUserId,
+      type:     'follow',
+      title:    'New Follower',
+      subtitle: 'started following you',
+      is_seen:  false,
+    }).catch(() => {});
+  }
+  return !isCurrentlyFollowing;
+}

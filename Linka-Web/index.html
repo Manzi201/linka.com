@@ -332,7 +332,6 @@ async function loadPosts() {
     .select('*, profiles(id, username, profile_image, is_verified)')
     .order('created_at', { ascending: false })
     .range(postOffset, postOffset + PAGE - 1);
-
   if (!data || data.length < PAGE) noMorePosts = true;
   postOffset += (data?.length ?? 0);
   loadingPosts = false;
@@ -369,8 +368,7 @@ function renderPost(post) {
     <div class="post-actions">
       <button class="post-action-btn" onclick="likePost('${post.id}',this)">${Heart} <span>${post.likes ?? 0}</span></button>
       <button class="post-action-btn">${MessageCircle} <span>${post.comments ?? 0}</span></button>
-      <button class="post-action-btn" onclick="sharePost('${post.id}')">${Share2} Share</button>
-    </div>
+      <button class="post-action-btn" onclick="sharePost('${post.id}')">${Share2} Share</button>    </div>
   </div>`;
 }
 
@@ -401,7 +399,12 @@ document.getElementById('post-image-input').addEventListener('change', async (e)
 window.submitPost = async () => {
   const content = document.getElementById('post-content').value.trim();
   if (!content && !uploadedImageUrls.length) { toast('Write something first!', 'error'); return; }
-  const { error } = await supabase.from('posts').insert({ user_id: currentUser.id, content, media_urls: uploadedImageUrls, likes: 0, comments: 0 });
+  const { error } = await supabase.from('posts').insert({
+    user_id: currentUser.id,
+    content,
+    media_urls: uploadedImageUrls,
+    likes: 0,
+  });
   if (error) { toast(error.message, 'error'); return; }
   toast('Posted!', 'success');
   closeModal('modal-create-post');

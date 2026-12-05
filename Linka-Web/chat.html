@@ -24,8 +24,9 @@
         <div class="chat-search">
           <input class="input" placeholder="Search conversations…" oninput="filterConvos(this.value)" id="convo-search">
         </div>
+        <!-- Single ad slot (no duplicate) -->
         <div id="chat-ad-slot"></div>
-        <div id="chat-ad-slot"></div><div id="convos-list">
+        <div id="convos-list">
           <div class="loading-center"><div class="spinner"></div></div>
         </div>
       </div>
@@ -33,7 +34,7 @@
       <!-- Thread -->
       <div class="chat-thread-col" id="chat-thread-col">
         <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;color:var(--text-muted);">
-          <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d='M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:.3"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
           <p style="margin-top:12px;font-weight:600;">Select a conversation</p>
         </div>
       </div>
@@ -45,98 +46,150 @@
 <div id="toast-container"></div>
 
 <script type="module">
-import { supabase, getCurrentUser, getProfile, signOut } from './src/js/supabase.js';
-import { toast, timeAgo, avatarUrl, esc, initTheme, toggleTheme, requireAuth } from './src/js/utils.js';
-import { Home, ShoppingBag, Building2, MessageCircle, User, Sun, Moon, LogOut } from './src/js/icons.js';
-import { initNotifications } from './src/js/notifications.js';
+import { supabase, getProfile, signOut }                   from './src/js/supabase.js';
+import { toast, timeAgo, avatarUrl, esc,
+         initTheme, toggleTheme, requireAuth }              from './src/js/utils.js';
+import { Home, ShoppingBag, Building2, MessageCircle,
+         User, Sun, Moon, LogOut }                          from './src/js/icons.js';
+import { initNotifications }                               from './src/js/notifications.js';
 
 initTheme();
-const user = await requireAuth(supabase);
+
+const user    = await requireAuth(supabase);
 const profile = await getProfile(user.id);
 
 let activeConvoId = null;
-let msgSub = null;
-let allConvos = [];
+let msgSub        = null;
+let allConvos     = [];
 
 renderNavbar();
 await initNotifications(supabase, user.id);
 loadConversations();
-loadChatAd();
+loadChatAd(); // single call
 
+// ── Navbar ───────────────────────────────────
 function renderNavbar() {
   const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
   document.getElementById('navbar').innerHTML = `
   <div class="container">
     <a href="index.html" class="nav-logo"><img src="assets/logo.png" onerror="this.style.display='none'"><span>Linka</span></a>
     <nav class="nav-links">
-      <a href="index.html" class="nav-link">${Home} Feed</a>
+      <a href="index.html"       class="nav-link">${Home} Feed</a>
       <a href="marketplace.html" class="nav-link">${ShoppingBag} Marketplace</a>
-      <a href="realestate.html" class="nav-link">${Building2} Real Estate</a>
-      <a href="chat.html" class="nav-link active">${MessageCircle} Chat</a>
+      <a href="realestate.html"  class="nav-link">${Building2} Real Estate</a>
+      <a href="chat.html"        class="nav-link active">${MessageCircle} Chat</a>
     </nav>
     <div class="nav-right">
       <button class="theme-toggle" onclick="window._t()">${isDark ? Sun : Moon}</button>
       <button class="nav-avatar-btn" onclick="location.href='profile.html'">
-        <img src="${avatarUrl(profile?.profile_image, profile?.username)}" alt=""><span>${esc(profile?.username ?? 'Me')}</span>
+        <img src="${avatarUrl(profile?.profile_image, profile?.username)}" alt="">
+        <span>${esc(profile?.username ?? 'Me')}</span>
       </button>
       <button class="nav-sign-out" onclick="window._signOut()" title="Sign out">${LogOut}</button>
     </div>
     <button class="nav-hamburger" id="hamburger" onclick="toggleDrawer()"><span></span><span></span><span></span></button>
   </div>
   <div class="nav-drawer" id="nav-drawer">
-    <a href="index.html" class="nav-link">${Home} Feed</a>
+    <a href="index.html"       class="nav-link">${Home} Feed</a>
     <a href="marketplace.html" class="nav-link">${ShoppingBag} Marketplace</a>
-    <a href="realestate.html" class="nav-link">${Building2} Real Estate</a>
-    <a href="chat.html" class="nav-link active">${MessageCircle} Chat</a>
-    <a href="profile.html" class="nav-link">${User} Profile</a>
+    <a href="realestate.html"  class="nav-link">${Building2} Real Estate</a>
+    <a href="chat.html"        class="nav-link active">${MessageCircle} Chat</a>
+    <a href="profile.html"     class="nav-link">${User} Profile</a>
   </div>`;
 }
-window._t = () => { const t = toggleTheme(); const btn = document.querySelector('.theme-toggle'); if (btn) btn.innerHTML = t === 'dark' ? Sun : Moon; };
+window._t = () => { const t = toggleTheme(); const b = document.querySelector('.theme-toggle'); if (b) b.innerHTML = t === 'dark' ? Sun : Moon; };
 window._signOut = signOut;
 window.toggleDrawer = () => { document.getElementById('hamburger').classList.toggle('open'); document.getElementById('nav-drawer').classList.toggle('open'); };
 
-// ── Load conversations ───────────────────────
-async function loadConversations() {
-  const { data } = await supabase
-    .from('messages')
-    .select('*, sender:profiles!messages_sender_id_fkey(id,username,profile_image), receiver:profiles!messages_receiver_id_fkey(id,username,profile_image)')
-    .or(`sender_id.eq.${user.id},receiver_id.eq.${user.id}`)
-    .order('created_at', { ascending: false });
+// ── Chat Ad (single definition) ───────────────
+async function loadChatAd() {
+  try {
+    const today = new Date().toISOString().slice(0, 10);
+    const { data } = await supabase.from('ads')
+      .select('id,title,image_url,target_url')
+      .eq('is_active', true)
+      .lte('start_date', today)
+      .gte('end_date', today)
+      .limit(1)
+      .maybeSingle();
+    const slot = document.getElementById('chat-ad-slot');
+    if (!slot || !data) return;
+    slot.innerHTML = `
+    <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;
+                border-bottom:1px solid var(--border);cursor:pointer;transition:background .15s;"
+         onmouseover="this.style.background='var(--surface-2)'"
+         onmouseout="this.style.background=''"
+         onclick="window.open('${esc(data.target_url ?? '#')}','_blank')">
+      <img src="${esc(data.image_url ?? '')}" alt=""
+           style="width:52px;height:52px;border-radius:10px;object-fit:cover;flex-shrink:0;background:var(--surface-2);"
+           onerror="this.style.background='var(--surface-2)'">
+      <div style="flex:1;min-width:0;">
+        <div style="font-size:13px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(data.title ?? '')}</div>
+        <span style="font-size:10px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;">Sponsored</span>
+      </div>
+    </div>`;
+  } catch (e) { console.warn('ad load:', e); }
+}
 
-  // De-duplicate: one entry per conversation partner
-  const seen = new Map();
-  for (const m of (data ?? [])) {
-    const other = m.sender_id === user.id ? m.receiver : m.sender;
-    if (!other) continue;
-    if (!seen.has(other.id)) seen.set(other.id, { partner: other, lastMsg: m });
+// ── Conversations ─────────────────────────────
+async function loadConversations() {
+  try {
+    const { data } = await supabase
+      .from('messages')
+      .select('*, sender:profiles!messages_sender_id_fkey(id,username,profile_image), receiver:profiles!messages_receiver_id_fkey(id,username,profile_image)')
+      .or(`sender_id.eq.${user.id},receiver_id.eq.${user.id}`)
+      .order('created_at', { ascending: false });
+
+    const seen = new Map();
+    for (const m of (data ?? [])) {
+      const other = m.sender_id === user.id ? m.receiver : m.sender;
+      if (!other) continue;
+      if (!seen.has(other.id)) seen.set(other.id, { partner: other, lastMsg: m });
+    }
+    allConvos = [...seen.values()];
+    renderConvos(allConvos);
+  } catch (e) {
+    // FK alias may not match — fallback: fetch messages without join
+    console.warn('convos join failed, trying fallback:', e);
+    const { data } = await supabase.from('messages')
+      .select('*')
+      .or(`sender_id.eq.${user.id},receiver_id.eq.${user.id}`)
+      .order('created_at', { ascending: false });
+    const seen = new Map();
+    for (const m of (data ?? [])) {
+      const otherId = m.sender_id === user.id ? m.receiver_id : m.sender_id;
+      if (!seen.has(otherId)) seen.set(otherId, { partner: { id: otherId, username: otherId.slice(0,8), profile_image: null }, lastMsg: m });
+    }
+    allConvos = [...seen.values()];
+    renderConvos(allConvos);
   }
-  allConvos = [...seen.values()];
-  renderConvos(allConvos);
 }
 
 function renderConvos(convos) {
   const list = document.getElementById('convos-list');
   if (!convos.length) {
-    list.innerHTML = `<div class="empty-state"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:.4"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.5 2.2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.29 6.29l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg><p>No conversations yet</p></div>`;
+    list.innerHTML = `<div class="empty-state" style="padding:40px;">
+      <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:.3"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <p>No conversations yet</p></div>`;
     return;
   }
   list.innerHTML = convos.map(({ partner, lastMsg }) => `
-  <div class="chat-item ${activeConvoId === partner.id ? 'active' : ''}" id="ci-${partner.id}" onclick="openConvo('${partner.id}','${esc(partner.username)}','${esc(partner.profile_image ?? '')}')">
+  <div class="chat-item ${activeConvoId === partner.id ? 'active' : ''}" id="ci-${partner.id}"
+       onclick="openConvo('${partner.id}','${esc(partner.username)}','${esc(partner.profile_image ?? '')}')">
     <img class="avatar avatar-md avatar-circle" src="${avatarUrl(partner.profile_image, partner.username)}" alt="">
     <div class="chat-item-info">
       <div class="chat-item-name">${esc(partner.username)}</div>
-      <div class="chat-item-preview">${esc((lastMsg.text ?? lastMsg.media_url ? '📎 Media' : '') ?? '')}</div>
+      <div class="chat-item-preview">${esc(lastMsg.text ?? (lastMsg.media_url ? 'Media' : ''))}</div>
     </div>
     <div class="chat-item-time">${timeAgo(lastMsg.created_at)}</div>
   </div>`).join('');
 }
 
 window.filterConvos = (q) => {
-  const filtered = allConvos.filter(c => c.partner.username.toLowerCase().includes(q.toLowerCase()));
-  renderConvos(filtered);
+  renderConvos(allConvos.filter(c => c.partner.username.toLowerCase().includes(q.toLowerCase())));
 };
 
-// ── Open conversation thread ─────────────────
+// ── Open thread ───────────────────────────────
 window.openConvo = async (partnerId, partnerName, partnerAvatar) => {
   activeConvoId = partnerId;
   document.querySelectorAll('.chat-item').forEach(el => el.classList.remove('active'));
@@ -146,11 +199,11 @@ window.openConvo = async (partnerId, partnerName, partnerAvatar) => {
   const thread = document.getElementById('chat-thread-col');
   thread.innerHTML = `
   <div class="chat-thread-header">
-    <button class="btn btn-ghost btn-sm" onclick="backToList()" style="display:none;" id="back-btn">← Back</button>
+    <button class="btn btn-ghost btn-sm" id="back-btn" onclick="backToList()" style="display:none;">← Back</button>
     <img class="avatar avatar-md avatar-circle" src="${avatarUrl(partnerAvatar, partnerName)}" alt="">
     <div>
       <div style="font-weight:900;font-size:15px;">${esc(partnerName)}</div>
-      <div style="font-size:12px;color:var(--text-muted);" id="online-status">●  Active</div>
+      <div style="font-size:12px;color:var(--text-muted);">Active</div>
     </div>
   </div>
   <div class="chat-messages" id="messages-container"></div>
@@ -164,60 +217,27 @@ window.openConvo = async (partnerId, partnerName, partnerAvatar) => {
   if (window.innerWidth <= 768) document.getElementById('back-btn').style.display = 'flex';
   loadMessages(partnerId);
 
-  // Realtime subscription
   msgSub?.unsubscribe();
   msgSub = supabase.channel(`chat_${user.id}_${partnerId}`)
     .on('postgres_changes', {
-      event: 'INSERT',
-      schema: 'public',
-      table: 'messages',
+      event: 'INSERT', schema: 'public', table: 'messages',
       filter: `receiver_id=eq.${user.id}`,
     }, (payload) => {
       if (payload.new.sender_id === partnerId) appendMessage(payload.new, false);
-    })
-    .subscribe();
+    }).subscribe();
 };
 
 window.backToList = () => document.getElementById('chat-layout').classList.remove('show-thread');
 
-// ── Chat Ad ───────────────────────────────────
-async function loadChatAd() {
-  const today = new Date().toISOString().slice(0, 10);
-  const { data } = await supabase.from('ads').select('id,title,image_url,target_url')
-    .eq('is_active', true).lte('start_date', today).gte('end_date', today).limit(1).maybeSingle();
-  const slot = document.getElementById('chat-ad-slot');
-  if (!slot || !data) return;
-  slot.innerHTML = `
-  <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;
-              border-bottom:1px solid var(--border);cursor:pointer;
-              transition:background .15s;"
-       onmouseover="this.style.background='var(--surface-2)'"
-       onmouseout="this.style.background=''"
-       onclick="window.open('${esc(data.target_url ?? '#')}','_blank')">
-    <img src="${esc(data.image_url ?? '')}" alt=""
-         style="width:52px;height:52px;border-radius:10px;object-fit:cover;flex-shrink:0;background:var(--surface-2);"
-         onerror="this.style.background='var(--surface-2)'">
-    <div style="flex:1;min-width:0;">
-      <div style="font-size:13px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(data.title ?? '')}</div>
-      <span style="font-size:10px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;">Sponsored</span>
-    </div>
-  </div>`;
-}
-
 async function loadMessages(partnerId) {
-  const { data } = await supabase
-    .from('messages')
-    .select('*')
+  const { data } = await supabase.from('messages').select('*')
     .or(`and(sender_id.eq.${user.id},receiver_id.eq.${partnerId}),and(sender_id.eq.${partnerId},receiver_id.eq.${user.id})`)
-    .order('created_at', { ascending: true })
-    .limit(80);
-
+    .order('created_at', { ascending: true }).limit(80);
   const container = document.getElementById('messages-container');
+  if (!container) return;
   container.innerHTML = '';
   (data ?? []).forEach(m => appendMessage(m, m.sender_id === user.id));
   container.scrollTop = container.scrollHeight;
-
-  // Mark as read
   supabase.from('messages').update({ is_read: true }).eq('receiver_id', user.id).eq('sender_id', partnerId).then(() => {});
 }
 
@@ -243,50 +263,11 @@ window.sendMsg = async () => {
   input.value = '';
   input.style.height = 'auto';
   const { error } = await supabase.from('messages').insert({
-    sender_id: user.id,
-    receiver_id: activeConvoId,
-    text,
-    is_read: false,
+    sender_id: user.id, receiver_id: activeConvoId, text, is_read: false,
   });
   if (error) { toast(error.message, 'error'); return; }
   appendMessage({ sender_id: user.id, text, created_at: new Date().toISOString() }, true);
 };
-
-async function loadChatAd() {
-  const today = new Date().toISOString().slice(0, 10);
-  const { data } = await supabase
-    .from('ads')
-    .select('id, title, image_url, target_url')
-    .eq('is_active', true)
-    .lte('start_date', today)
-    .gte('end_date', today)
-    .limit(1)
-    .maybeSingle();
-
-  const slot = document.getElementById('chat-ad-slot');
-  if (!slot) return;
-  if (!data) { slot.innerHTML = ''; return; }
-
-  slot.innerHTML = `
-  <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;
-              border-bottom:1px solid var(--border);cursor:pointer;
-              transition:background .15s;"
-       onmouseover="this.style.background='var(--surface-2)'"
-       onmouseout="this.style.background=''"
-       onclick="window.open('${esc(data.target_url ?? '#')}','_blank')">
-    <img src="${esc(data.image_url ?? '')}"
-         style="width:60px;height:60px;border-radius:12px;object-fit:cover;flex-shrink:0;"
-         onerror="this.style.background='var(--surface-2)'">
-    <div style="flex:1;min-width:0;">
-      <div style="font-size:13px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
-        ${esc(data.title ?? '')}
-      </div>
-      <span style="font-size:10px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;">
-        Sponsored
-      </span>
-    </div>
-  </div>`;
-}
 </script>
 </body>
 </html>

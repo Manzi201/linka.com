@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════
-   Linka Navbar
+   Linka Navbar — clean single source
    ═══════════════════════════════════════════ */
 
 .navbar {
@@ -7,15 +7,16 @@
   top: 0; left: 0; right: 0;
   height: var(--nav-h);
   z-index: 900;
-  background: rgba(255,255,255,.85);
+  background: rgba(255,255,255,.95);
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border-bottom: 1px solid rgba(226,232,240,.8);
+  border-bottom: 1px solid rgba(226,232,240,.9);
   transition: background var(--mid), border-color var(--mid);
 }
+
 [data-theme="dark"] .navbar {
-  background: rgba(10,15,30,.85);
-  border-bottom-color: rgba(30,41,59,.8);
+  background: rgba(10,15,30,.95);
+  border-bottom-color: rgba(30,41,59,.9);
 }
 
 .navbar .container {
@@ -25,26 +26,32 @@
   gap: 8px;
 }
 
-/* Logo */
+/* ── Logo ─────────────────────────────────── */
 .nav-logo {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-family: var(--font-brand);
   font-size: 22px;
   font-weight: 900;
   letter-spacing: -.5px;
   flex-shrink: 0;
-  margin-right: 24px;
+  margin-right: 16px;
+  text-decoration: none;
 }
 .nav-logo img {
   width: 36px;
   height: 36px;
   border-radius: 10px;
+  flex-shrink: 0;
 }
-.nav-logo span { background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.nav-logo span {
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
 
-/* Nav links — desktop */
+/* ── Desktop nav links ────────────────────── */
 .nav-links {
   display: flex;
   align-items: center;
@@ -52,8 +59,9 @@
   flex: 1;
   justify-content: center;
 }
+
 .nav-link {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 6px;
   padding: 8px 14px;
@@ -61,18 +69,37 @@
   font-size: 14px;
   font-weight: 600;
   color: var(--text-secondary);
-  transition: color var(--fast), background var(--fast);
+  text-decoration: none;
+  transition: color .15s, background .15s;
+  white-space: nowrap;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
 }
-.nav-link:hover, .nav-link.active {
+.nav-link:hover {
   color: var(--text-primary);
   background: var(--surface-2);
 }
 .nav-link.active {
   color: var(--linka-pink);
+  background: rgba(255, 0, 138, .06);
 }
-.nav-link svg { width: 18px; height: 18px; flex-shrink: 0; }
 
-/* Right side */
+/* All SVGs inside nav inherit their parent's color */
+.nav-link svg,
+.theme-toggle svg,
+.nav-sign-out svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
+  stroke: currentColor;
+  fill: none;
+}
+
+/* ── Right-side controls ──────────────────── */
 .nav-right {
   display: flex;
   align-items: center;
@@ -80,28 +107,42 @@
   margin-left: auto;
 }
 
-/* Theme toggle */
 .theme-toggle {
-  width: 36px; height: 36px;
+  width: 36px;
+  height: 36px;
   border-radius: var(--r-sm);
-  display: flex; align-items: center; justify-content: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   color: var(--text-secondary);
-  transition: background var(--fast), color var(--fast);
-}
-.theme-toggle:hover { background: var(--surface-2); color: var(--text-primary); }
-
-/* Sign-out icon button */
-.nav-sign-out {
-  width: 36px; height: 36px;
-  border-radius: var(--r-sm);
-  display: flex; align-items: center; justify-content: center;
-  color: var(--text-secondary);
-  transition: background var(--fast), color var(--fast);
+  background: none;
+  border: none;
   cursor: pointer;
+  transition: background .15s, color .15s;
 }
-.nav-sign-out:hover { background: rgba(239,68,68,.1); color: #EF4444; }
+.theme-toggle:hover {
+  background: var(--surface-2);
+  color: var(--text-primary);
+}
 
-/* User avatar button */
+.nav-sign-out {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--r-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: background .15s, color .15s;
+}
+.nav-sign-out:hover {
+  background: rgba(239, 68, 68, .1);
+  color: #EF4444;
+}
+
 .nav-avatar-btn {
   display: flex;
   align-items: center;
@@ -111,58 +152,54 @@
   border: 1.5px solid var(--border);
   background: var(--surface);
   cursor: pointer;
-  transition: border-color var(--fast), box-shadow var(--fast);
+  transition: border-color .15s, box-shadow .15s;
 }
 .nav-avatar-btn:hover {
   border-color: var(--linka-pink);
-  box-shadow: 0 0 0 3px rgba(255,0,138,.1);
+  box-shadow: 0 0 0 3px rgba(255, 0, 138, .1);
 }
-.nav-avatar-btn img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; }
-.nav-avatar-btn span { font-size: 13px; font-weight: 700; color: var(--text-primary); max-width: 100px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-
-/* Sign-out button */
-.nav-sign-out {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 14px;
-  border-radius: var(--r-sm);
+.nav-avatar-btn img {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.nav-avatar-btn span {
   font-size: 13px;
   font-weight: 700;
-  background: var(--surface-2);
   color: var(--text-primary);
-  border: 1px solid var(--border);
-  transition: background var(--fast), color var(--fast);
+  max-width: 100px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
-.nav-sign-out:hover { background: var(--surface); }
-.nav-sign-out svg { width: 16px; height: 16px; }
 
-/* Modal close button */
+/* ── Modal close ──────────────────────────── */
 .modal-close {
-  width: 32px; height: 32px;
+  width: 32px;
+  height: 32px;
   border-radius: var(--r-sm);
-  display: flex; align-items: center; justify-content: center;
-  color: var(--text-muted);
-  transition: background var(--fast);
-}
-.modal-close:hover { background: var(--surface-2); }
-
-/* Unread badge */
-.nav-badge {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   justify-content: center;
-  min-width: 18px;
+  color: var(--text-muted);
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: background .15s, color .15s;
+}
+.modal-close:hover {
+  background: var(--surface-2);
+  color: var(--text-primary);
+}
+.modal-close svg {
+  width: 18px;
   height: 18px;
-  padding: 0 5px;
-  background: var(--linka-pink);
-  color: #fff;
-  border-radius: 999px;
-  font-size: 10px;
-  font-weight: 900;
+  stroke: currentColor;
+  fill: none;
 }
 
-/* Hamburger — mobile */
+/* ── Hamburger — mobile ───────────────────── */
 .nav-hamburger {
   display: none;
   flex-direction: column;
@@ -170,6 +207,9 @@
   padding: 8px;
   border-radius: var(--r-sm);
   margin-left: auto;
+  background: none;
+  border: none;
+  cursor: pointer;
 }
 .nav-hamburger span {
   display: block;
@@ -177,13 +217,13 @@
   height: 2px;
   background: var(--text-primary);
   border-radius: 2px;
-  transition: transform var(--fast), opacity var(--fast);
+  transition: transform .15s, opacity .15s;
 }
 .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
 .nav-hamburger.open span:nth-child(2) { opacity: 0; }
 .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-/* Mobile drawer */
+/* ── Mobile drawer ────────────────────────── */
 .nav-drawer {
   position: fixed;
   top: var(--nav-h);
@@ -195,17 +235,20 @@
   flex-direction: column;
   gap: 4px;
   transform: translateY(-110%);
-  transition: transform var(--mid);
+  transition: transform .25s cubic-bezier(.25,.46,.45,.94);
   z-index: 899;
   box-shadow: var(--shadow-lg);
 }
 .nav-drawer.open { transform: translateY(0); }
-.nav-drawer .nav-link { padding: 12px 16px; border-radius: var(--r-md); }
+.nav-drawer .nav-link {
+  padding: 12px 16px;
+  border-radius: var(--r-md);
+}
 
+/* ── Responsive breakpoint ────────────────── */
 @media (max-width: 768px) {
-  .nav-links, .nav-right .btn { display: none; }
+  .nav-links { display: none; }
+  .nav-right .btn { display: none; }
   .nav-hamburger { display: flex; }
   .nav-right { gap: 4px; }
-  .nav-right .theme-toggle,
-  .nav-right .nav-avatar-btn { display: flex; }
 }

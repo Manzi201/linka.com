@@ -153,6 +153,7 @@ async function loadConversations() {
     const partnerIds = [];
     for (const m of (msgs ?? [])) {
       const otherId = m.sender_id === user.id ? m.receiver_id : m.sender_id;
+      if (!otherId || otherId === user.id) continue;  // skip null or self
       if (!seen.has(otherId)) { seen.set(otherId, { id: otherId, lastMsg: m }); partnerIds.push(otherId); }
     }
 
@@ -178,13 +179,16 @@ async function loadConversations() {
       for (const u of (unread ?? [])) unreadCounts[u.sender_id] = (unreadCounts[u.sender_id] ?? 0) + 1;
     } catch (e) { console.warn('unread fetch failed:', e); }
 
-    allConvos = partnerIds.map(id => ({
-      id,
-      username:    profilesById[id]?.username    ?? id.slice(0, 8),
-      profile_image: profilesById[id]?.profile_image ?? null,
-      lastMsg:      seen.get(id).lastMsg,
-      unread:       unreadCounts[id] ?? 0,
-    }));
+    allConvos = partnerIds
+      .filter(id => id != null)           // skip null partner IDs
+      .map(id => ({
+        id,
+        username:      profilesById[id]?.username ?? (id ? String(id).slice(0, 8) : 'Unknown'),
+        profile_image: profilesById[id]?.profile_image ?? null,
+        lastMsg:       seen.get(id).lastMsg,
+        unread:        unreadCounts[id] ?? 0,
+      }))
+      .filter(c => c.lastMsg != null);    // skip conversations with no message
 
     if (!allConvos.length) {
       list.innerHTML = `<div class="empty-state" style="padding:40px;">
@@ -216,7 +220,7 @@ function renderConvos(convos) {
       <div class="chat-item-name">${esc(c.username)}</div>
       <div class="chat-item-preview">${previewOf(c.lastMsg)}</div>
     </div>
-    <div class="chat-item-time">${timeAgo(c.lastMsg.timestamp)}</div>
+    <div class="chat-item-time">${timeAgo(c.lastMsg?.timestamp ?? c.lastMsg?.created_at)}</div>
     ${c.unread > 0 ? `<div class="chat-item-badge" id="cb-${c.id}">${c.unread > 99 ? '99+' : c.unread}</div>` : ''}
   </div>`).join('');
 }

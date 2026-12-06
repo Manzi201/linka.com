@@ -56,7 +56,7 @@ import { initNotifications }                               from './src/js/notifi
 initTheme();
 
 const user    = await requireAuth(supabase);
-const profile = await getProfile(user.id);
+const profile = await getProfile(user.id).catch(e => { console.warn('profile fetch failed:', e); return null; });
 
 let activeConvoId = null;
 let allConvos     = [];
@@ -140,7 +140,7 @@ async function loadChatAd() {
 async function loadConversations() {
   const list = document.getElementById('convos-list');
   try {
-    // Step 1: my messages, newest first (messages has no created_at — use timestamp)
+    // Step 1: my messages, newest first (ordered by timestamp)
     const { data: msgs, error: msgError } = await supabase
       .from('messages')
       .select('id,sender_id,receiver_id,conversation_id,text,media_url,is_seen,timestamp')
@@ -210,7 +210,7 @@ function renderConvos(convos) {
   }
   list.innerHTML = convos.map(c => `
   <div class="chat-item ${activeConvoId === c.id ? 'active' : ''}" id="ci-${c.id}"
-       onclick="openConvo('${c.id}','${esc(c.username)}','${esc(c.profile_image ?? '')}')">
+       onclick="openConvoById('${esc(c.id)}')">
     <img class="avatar avatar-md avatar-circle" src="${avatarUrl(c.profile_image, c.username)}" alt="">
     <div class="chat-item-info">
       <div class="chat-item-name">${esc(c.username)}</div>
@@ -226,6 +226,12 @@ window.filterConvos = (q) => {
 };
 
 // ── Open thread ───────────────────────────────
+window.openConvoById = (partnerId) => {
+  const c = allConvos.find(x => x.id === partnerId);
+  if (!c) return;
+  window.openConvo(c.id, c.username, c.profile_image ?? '');
+};
+
 window.openConvo = async (partnerId, partnerName, partnerAvatar) => {
   activeConvoId = partnerId;
   document.querySelectorAll('.chat-item').forEach(el => el.classList.remove('active'));
@@ -320,15 +326,22 @@ window.sendMsg = async () => {
   input.value = '';
   input.style.height = 'auto';
   const now = new Date().toISOString();
-  const { error } = await supabase.from('messages').insert({
-    conversation_id: conversationId(user.id, activeConvoId),
-    sender_id: user.id,
-    receiver_id: activeConvoId,
-    text,
-    is_seen: false,
-    timestamp: now,
-  });
-  if (error) { toast(error.message, 'error'); return; }
+  try {
+    const { error } = await supabase.from('messages').insert({
+      conversation_id: conversationId(user.id, activeConvoId),
+      sender_id: user.id,
+      receiver_id: activeConvoId,
+      text,
+      is_seen: false,
+      timestamp: now,
+    });
+    if (error) throw error;
+  } catch (e) {
+    console.warn('sendMsg failed:', e);
+    toast(e?.message ?? 'Could not send message', 'error');
+    input.value = text; // restore so the message isn't lost
+    return;
+  }
   appendMessage({ text, timestamp: now, sender_id: user.id }, true);
   // refresh the conversation entry (last message + order)
   const c = allConvos.find(x => x.id === activeConvoId);
@@ -360,7 +373,7 @@ supabase.channel(`chat_inbox_${user.id}`)
 
 // ── Init ─────────────────────────────────────
 renderNavbar();
-await initNotifications(supabase, user.id);
+initNotifications(supabase, user.id).catch(e => console.warn('notif:', e));
 loadChatAd(); // single call
 
 const to = new URLSearchParams(location.search).get('to');

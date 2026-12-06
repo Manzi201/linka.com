@@ -30,6 +30,12 @@
           </div>
         </div>
         <div style="margin-top:16px;display:flex;flex-direction:column;gap:4px;" id="sidebar-nav"></div>
+        <div class="card" style="padding:20px;margin-top:16px;">
+          <h3 style="font-size:14px;font-weight:900;margin-bottom:12px;">Friends</h3>
+          <div id="friends-list" style="display:flex;flex-direction:column;gap:12px;">
+            <div class="skeleton" style="height:40px;"></div>
+          </div>
+        </div>
       </aside>
 
       <!-- Center feed -->
@@ -63,6 +69,7 @@
           <h3 style="font-size:14px;font-weight:900;margin-bottom:12px;">Trending Products</h3>
           <div id="trending-products" style="display:flex;flex-direction:column;gap:10px;"></div>
         </div>
+        <div id="home-ads"></div>
       </aside>
 
     </div>
@@ -147,11 +154,14 @@ try {
   initNotifications(supabase, currentUser.id).catch(e => console.warn('notif:', e));
   renderSidebarProfile();
   renderSidebarNav();
-  loadStories();
-  loadPosts();
-  loadSuggested();
-  loadTrending();
   renderFooter();
+
+  loadStories().catch(e => console.warn('stories', e));
+  loadPosts().catch(e => console.warn('posts', e));
+  loadSuggested().catch(e => console.warn('suggested', e));
+  loadTrending().catch(e => console.warn('trending', e));
+  loadFriends().catch(e => console.warn('friends', e));
+  loadHomeAds().catch(e => console.warn('ads', e));
 } catch (err) {
   console.error('Init error:', err);
   if (!window.location.pathname.includes('login')) {
@@ -259,7 +269,6 @@ function markStorySeen(id) {
 async function loadStories() {
   const seen = getSeenStories();
   const p    = currentProfile;
-
   const addBtn = `
   <div class="story-item" onclick="openCreatePost()" style="cursor:pointer;">
     <div style="padding:2px;border-radius:50%;background:var(--gradient-primary);">
@@ -273,9 +282,19 @@ async function loadStories() {
     <span class="story-name">Your Story</span>
   </div>`;
 
-  const { data } = await supabase.from('stories')
-    .select('id, image_url, media_url, created_at, profiles(id, username, profile_image)')
-    .order('created_at', { ascending: false }).limit(18);
+  let data = [];
+  try {
+    const res = await supabase.from('stories')
+      .select('id, image_url, media_url, created_at, profiles(id, username, profile_image)')
+      .order('created_at', { ascending: false }).limit(18);
+    if (res.error) throw res.error;
+    data = res.data ?? [];
+  } catch (e) {
+    console.warn('stories fetch', e);
+    document.getElementById('stories-row').innerHTML = addBtn +
+      `<span style="font-size:12px;color:var(--text-muted);align-self:center;">Could not load stories</span>`;
+    return;
+  }
 
   const items = (data ?? []).map(s => {
     const prof   = s.profiles ?? {};
@@ -328,17 +347,30 @@ window.closeStoryViewer = () => {
 async function loadPosts() {
   if (loadingPosts || noMorePosts) return;
   loadingPosts = true;
-  const { data } = await supabase.from('posts')
-    .select('*, profiles(id, username, profile_image, is_verified)')
-    .order('created_at', { ascending: false })
-    .range(postOffset, postOffset + PAGE - 1);
-  if (!data || data.length < PAGE) noMorePosts = true;
-  postOffset += (data?.length ?? 0);
+  let data = [];
+  try {
+    const res = await supabase.from('posts')
+      .select('*, profiles(id, username, profile_image, is_verified)')
+      .order('created_at', { ascending: false })
+      .range(postOffset, postOffset + PAGE - 1);
+    if (res.error) throw res.error;
+    data = res.data ?? [];
+  } catch (e) {
+    console.warn('posts fetch', e);
+    loadingPosts = false;
+    noMorePosts  = true;
+    const container = document.getElementById('posts-feed');
+    if (postOffset === 0) container.innerHTML =
+      `<div class="empty-state"><h3>Could not load posts</h3><p>Check your connection and refresh.</p></div>`;
+    return;
+  }
+  if (data.length < PAGE) noMorePosts = true;
+  postOffset += data.length;
   loadingPosts = false;
 
   const container = document.getElementById('posts-feed');
   if (postOffset <= PAGE && container.querySelector('.spinner')) container.innerHTML = '';
-  if (!data?.length && postOffset === 0) {
+  if (!data.length && postOffset === 0) {
     container.innerHTML = `<div class="empty-state">${Package}<h3>No posts yet</h3><p>Be the first to share something!</p></div>`;
     return;
   }
@@ -418,8 +450,17 @@ window.submitPost = async () => {
 
 // ── Suggested sellers ─────────────────────────
 async function loadSuggested() {
-  const { data } = await supabase.from('profiles').select('id,username,profile_image,is_verified').eq('role','seller').limit(5);
-  document.getElementById('suggested-sellers').innerHTML = (data ?? []).map(p => `
+  let data = [];
+  try {
+    const res = await supabase.from('profiles').select('id,username,profile_image,is_verified').eq('role','seller').limit(5);
+    if (res.error) throw res.error;
+    data = res.data ?? [];
+  } catch (e) {
+    console.warn('suggested fetch', e);
+    document.getElementById('suggested-sellers').innerHTML = '<p style="font-size:13px;color:var(--text-muted);">Could not load suggestions</p>';
+    return;
+  }
+  document.getElementById('suggested-sellers').innerHTML = data.map(p => `
   <div style="display:flex;align-items:center;gap:10px;">
     <img class="avatar avatar-sm avatar-circle" src="${avatarUrl(p.profile_image, p.username)}" alt=""
          style="cursor:pointer;" onclick="window._openUserProfile('${esc(p.id)}')">
@@ -433,8 +474,17 @@ async function loadSuggested() {
 
 // ── Trending ──────────────────────────────────
 async function loadTrending() {
-  const { data } = await supabase.from('products').select('id,name,price,images').limit(4).order('created_at',{ascending:false});
-  document.getElementById('trending-products').innerHTML = (data ?? []).map(p => `
+  let data = [];
+  try {
+    const res = await supabase.from('products').select('id,name,price,images').limit(4).order('created_at',{ascending:false});
+    if (res.error) throw res.error;
+    data = res.data ?? [];
+  } catch (e) {
+    console.warn('trending fetch', e);
+    document.getElementById('trending-products').innerHTML = '<p style="font-size:13px;color:var(--text-muted);">Could not load trending</p>';
+    return;
+  }
+  document.getElementById('trending-products').innerHTML = data.map(p => `
   <a href="marketplace.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;">
     <img class="avatar avatar-sm" src="${p.images?.[0]??''}" style="border-radius:8px;" onerror="this.style.background='var(--surface-2)'">
     <div style="flex:1;min-width:0;">
@@ -442,6 +492,85 @@ async function loadTrending() {
       <div style="font-size:12px;color:var(--linka-pink);font-weight:900;">${Number(p.price).toLocaleString()} RWF</div>
     </div>
   </a>`).join('') || '<p style="font-size:13px;color:var(--text-muted);">No products yet</p>';
+}
+
+// ── Friends (mutual follows) ──────────────────
+async function loadFriends() {
+  const list = document.getElementById('friends-list');
+  let friendIds = [];
+  try {
+    const [following, followers] = await Promise.all([
+      supabase.from('follows').select('following_id').eq('follower_id', currentUser.id).limit(500),
+      supabase.from('follows').select('follower_id').eq('following_id', currentUser.id).limit(500),
+    ]);
+    if (following.error) throw following.error;
+    if (followers.error) throw followers.error;
+    const setB = new Set((followers.data ?? []).map(f => f.follower_id));
+    friendIds = (following.data ?? []).map(f => f.following_id)
+      .filter(id => setB.has(id) && id !== currentUser.id);
+  } catch (e) {
+    console.warn('friends fetch', e);
+    list.innerHTML = '<p style="font-size:13px;color:var(--text-muted);">Could not load friends</p>';
+    return;
+  }
+  if (!friendIds.length) {
+    list.innerHTML = '<p style="font-size:13px;color:var(--text-muted);">Find people on the Feed to follow</p>';
+    return;
+  }
+  let profiles = [];
+  try {
+    const res = await supabase.from('profiles')
+      .select('id,username,profile_image')
+      .in('id', friendIds).limit(5);
+    if (res.error) throw res.error;
+    profiles = res.data ?? [];
+  } catch (e) {
+    console.warn('friends profiles fetch', e);
+    list.innerHTML = '<p style="font-size:13px;color:var(--text-muted);">Could not load friends</p>';
+    return;
+  }
+  if (!profiles.length) {
+    list.innerHTML = '<p style="font-size:13px;color:var(--text-muted);">Find people on the Feed to follow</p>';
+    return;
+  }
+  list.innerHTML = profiles.map(p => `
+  <div style="display:flex;align-items:center;gap:10px;">
+    <img class="avatar avatar-sm avatar-circle" src="${avatarUrl(p.profile_image, p.username)}"
+         onclick="window._openUserProfile('${esc(p.id)}')" style="cursor:pointer;">
+    <div style="flex:1;min-width:0;">
+      <div style="font-size:13px;font-weight:800;">${esc(p.username)}</div>
+    </div>
+    <a class="btn btn-secondary btn-sm" href="chat.html?to=${esc(p.id)}">${MessageCircle} Message</a>
+  </div>`).join('');
+}
+
+// ── Sponsored ads (home) ──────────────────────
+async function loadHomeAds() {
+  const slot = document.getElementById('home-ads');
+  let ads = [];
+  try {
+    const today = new Date().toISOString().slice(0, 10);
+    const res = await supabase.from('ads')
+      .select('id,title,image_url,target_url')
+      .eq('is_active', true)
+      .lte('start_date', today)
+      .gte('end_date', today)
+      .order('start_date', { ascending: false })
+      .limit(2);
+    if (res.error) throw res.error;
+    ads = res.data ?? [];
+  } catch (e) {
+    console.warn('home ads fetch', e);
+    return; // no empty ad card on failure
+  }
+  slot.innerHTML = ads.map(ad => `
+  <div class="ads-card" onclick="window.open('${esc(ad.target_url ?? '#')}', '_blank')">
+    <img src="${esc(ad.image_url ?? '')}" loading="lazy" onerror="this.style.display='none'">
+    <div class="ads-card-info">
+      <div class="ads-card-title">${esc(ad.title ?? '')}</div>
+      <span class="ads-card-badge">Sponsored</span>
+    </div>
+  </div>`).join('');
 }
 
 // ── Footer ────────────────────────────────────

@@ -156,7 +156,7 @@
 /* ── Marketplace ───────────────────────────── */
 .marketplace-header { padding: 32px 0 24px; }
 .marketplace-title { font-size: clamp(1.6rem, 4vw, 2.4rem); font-weight: 900; letter-spacing: -1.5px; }
-.marketplace-filters { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin-top: 16px; scrollbar-width: none; }
+.marketplace-filters { display: flex; flex-wrap: nowrap; gap: 8px; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; margin-top: 16px; scrollbar-width: none; white-space: nowrap; }
 .marketplace-filters::-webkit-scrollbar { display: none; }
 .filter-chip {
   display: flex; align-items: center; gap: 6px;
@@ -523,3 +523,114 @@
   padding: 4px 0;
 }
 .chat-bubble a[download]:hover { text-decoration: underline; }
+
+/* ════════════════════════════════════════════
+   MOBILE RESPONSIVENESS — comprehensive
+   ════════════════════════════════════════════ */
+
+/* ── Feed / index page ──────────────────────── */
+@media (max-width: 1200px) {
+  .feed-layout { grid-template-columns: 220px 1fr; }
+  .feed-right-col { display: none; }
+}
+@media (max-width: 900px) {
+  .feed-layout { grid-template-columns: 1fr; }
+  .feed-left-col { display: none; }
+}
+@media (max-width: 600px) {
+  .stories-row { gap: 10px; }
+  .story-name { font-size: 10px; max-width: 52px; }
+  .post-actions { gap: 2px; }
+  .post-action-btn { padding: 6px 8px; font-size: 12px; }
+  .post-caption { padding: 0 14px 12px; font-size: 13px; }
+}
+
+/* ── Marketplace ────────────────────────────── */
+@media (max-width: 768px) {
+  .marketplace-header > div { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .marketplace-header > div > div { width: 100%; }
+  .marketplace-header > div > div .input { width: 100% !important; }
+  .marketplace-title { font-size: 1.6rem; }
+}
+@media (max-width: 480px) {
+  .grid-auto { grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important; }
+  .product-name { font-size: 13px; }
+  .product-price { font-size: 15px; }
+  .product-info { padding: 10px; }
+  .product-whatsapp-btn { font-size: 12px; padding: 8px 10px; }
+  .product-detail-grid { grid-template-columns: 1fr !important; }
+  .filter-chip { padding: 6px 12px; font-size: 12px; }
+}
+
+/* ── Real estate ────────────────────────────── */
+@media (max-width: 768px) {
+  .house-info { padding: 12px; }
+  .house-title { font-size: 14px; }
+  .house-price { font-size: 17px; }
+}
+@media (max-width: 480px) {
+  .house-img-wrap img { height: 180px; }
+}
+
+/* ── Chat ───────────────────────────────────── */
+@media (max-width: 768px) {
+  .chat-layout { height: calc(100vh - var(--nav-h)); }
+  .chat-thread-header { padding: 12px 14px; }
+  .chat-bubble { max-width: 85%; font-size: 14px; }
+  .chat-input-row { padding: 8px 10px; gap: 6px; }
+}
+@media (max-width: 480px) {
+  .chat-item { padding: 10px 12px; }
+  .chat-item-name { font-size: 13px; }
+  .chat-item-preview { font-size: 12px; }
+  .chat-bubble { max-width: 90%; font-size: 13px; padding: 8px 12px; }
+}
+
+/* ── Profile page ───────────────────────────── */
+@media (max-width: 768px) {
+  .profile-info-row { padding: 52px 16px 16px; flex-direction: column; align-items: flex-start; }
+  .profile-info-row > div:last-child { width: 100%; display: flex; gap: 8px; }
+  .profile-info-row > div:last-child .btn { flex: 1; justify-content: center; }
+  .profile-tabs { padding: 0 16px; }
+  .profile-stats-row { padding: 12px 16px; }
+  .stat-item + .stat-item { padding-left: 16px; }
+}
+@media (max-width: 480px) {
+  .profile-banner { height: 160px; }
+  .profile-name { font-size: 18px; }
+  .stat-num { font-size: 18px; }
+}
+
+/* ── Modals ─────────────────────────────────── */
+@media (max-width: 600px) {
+  .modal-backdrop { padding: 12px; align-items: flex-end; }
+  .modal { border-radius: var(--r-xl) var(--r-xl) 0 0; max-height: 92vh; width: 100%; max-width: 100% !important; }
+  .modal-backdrop.open .modal { transform: translateY(0); }
+  .product-detail-grid { grid-template-columns: 1fr !important; }
+  .size-chips { gap: 6px; }
+  .qty-selector { gap: 10px; }
+}
+
+/* ── Admin ──────────────────────────────────── */
+@media (max-width: 768px) {
+  .admin-layout { grid-template-columns: 1fr; }
+  .admin-sidebar { display: none; }
+  .admin-main { padding: 16px; }
+  .admin-table th, .admin-table td { padding: 8px; font-size: 12px; }
+}
+
+/* ── Navbar drawer (always visible fix) ─────── */
+@media (max-width: 768px) {
+  .nav-links { display: none !important; }
+  .nav-hamburger { display: flex !important; }
+  .nav-right .nav-sign-out { display: flex; }
+}
+
+/* ── General mobile fixes ───────────────────── */
+@media (max-width: 480px) {
+  .container { padding: 0 12px; }
+  .section { padding: 32px 0; }
+  .card { border-radius: var(--r-md); }
+  .badge { font-size: 10px; padding: 3px 8px; }
+  h1 { font-size: clamp(1.4rem, 6vw, 2rem); }
+}

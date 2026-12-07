@@ -68,8 +68,20 @@
         </div>
         <select class="input" id="s-cat">
           <option value="">Category *</option>
-          <option>Electronics</option><option>Fashion</option><option>Home &amp; Garden</option>
-          <option>Sports</option><option>Beauty</option><option>Food</option><option>Vehicles</option><option>Other</option>
+          <option>Fashion</option><option>Men Fashion</option><option>Women Fashion</option><option>Kids Fashion</option>
+          <option>Shoes</option><option>Bags &amp; Accessories</option><option>Jewelry &amp; Watches</option>
+          <option>Electronics</option><option>Phones &amp; Tablets</option><option>Computers &amp; Laptops</option>
+          <option>TV &amp; Audio</option><option>Cameras</option><option>Gaming</option>
+          <option>Home &amp; Garden</option><option>Furniture</option><option>Kitchen &amp; Dining</option>
+          <option>Bedding &amp; Bath</option><option>Home Decor</option><option>Appliances</option>
+          <option>Beauty</option><option>Health &amp; Wellness</option><option>Perfumes</option>
+          <option>Food</option><option>Groceries</option><option>Beverages</option>
+          <option>Sports</option><option>Fitness Equipment</option><option>Outdoor &amp; Camping</option>
+          <option>Vehicles</option><option>Cars</option><option>Motorcycles</option><option>Spare Parts</option>
+          <option>Real Estate</option>
+          <option>Services</option><option>Education</option><option>Events</option>
+          <option>Books &amp; Stationery</option><option>Toys &amp; Games</option><option>Baby Products</option>
+          <option>Agriculture</option><option>Art &amp; Crafts</option><option>Other</option>
         </select>
         <textarea class="input" id="s-desc" rows="3" placeholder="Description *" required style="resize:none;"></textarea>
         <input class="input" id="s-phone" type="tel" placeholder="Your WhatsApp number (078…)">
@@ -104,7 +116,33 @@ initTheme();
 const user = await requireAuth(supabase);
 const profile = await getProfile(user.id);
 
-const CATEGORIES = ['All Items','Electronics','Fashion','Home & Garden','Sports','Beauty','Food','Vehicles','Other'];
+const CATEGORIES = [
+  'All Items',
+  // Fashion & Accessories
+  'Fashion', 'Men Fashion', 'Women Fashion', 'Kids Fashion',
+  'Shoes', 'Bags & Accessories', 'Jewelry & Watches',
+  // Electronics
+  'Electronics', 'Phones & Tablets', 'Computers & Laptops',
+  'TV & Audio', 'Cameras', 'Gaming',
+  // Home & Living
+  'Home & Garden', 'Furniture', 'Kitchen & Dining',
+  'Bedding & Bath', 'Home Decor', 'Appliances',
+  // Health & Beauty
+  'Beauty', 'Health & Wellness', 'Perfumes',
+  // Food & Drinks
+  'Food', 'Groceries', 'Beverages',
+  // Sports & Outdoors
+  'Sports', 'Fitness Equipment', 'Outdoor & Camping',
+  // Vehicles
+  'Vehicles', 'Cars', 'Motorcycles', 'Spare Parts',
+  // Property
+  'Real Estate',
+  // Services
+  'Services', 'Education', 'Events',
+  // Other
+  'Books & Stationery', 'Toys & Games', 'Baby Products',
+  'Agriculture', 'Art & Crafts', 'Other',
+];
 let activeCategory = 'All Items';
 let searchQuery = '';
 let products = [];

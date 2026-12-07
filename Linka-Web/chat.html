@@ -62,71 +62,39 @@ let activeConvoId = null;
 let allConvos     = [];
 let unreadCounts  = {};
 
-// ── AES-256-CBC Decrypt (Flutter app key/format) ──────────────
-// Key: 'my32lengthsupersecretnooneknows1' (UTF-8, 32 bytes)
-// Format stored in DB: base64(IV_16bytes) + ':' + base64(ciphertext)
+// ── Server-side batch decrypt via Edge Function ───────────────
+// Messages encrypted by Flutter (AES-CBC) are sent to the edge
+// function which decrypts them with the correct key/padding.
 
-let _aesKey = null;
-
-async function getAesKey() {
-  if (_aesKey) return _aesKey;
-  // Use globalThis.crypto for compatibility (window.crypto in browsers, webcrypto in workers)
-  const subtle = (globalThis.crypto ?? window.crypto).subtle;
-  const keyBytes = new TextEncoder().encode('my32lengthsupersecretnooneknows1');
-  _aesKey = { subtle, cryptoKey: await subtle.importKey('raw', keyBytes, { name: 'AES-CBC' }, false, ['decrypt']) };
-  return _aesKey;
-}
-
-async function tryDecrypt(ciphertext) {
+/** Batch-decrypt an array of messages via the edge function.
+ *  Returns a Map<messageId, plaintextOrNull>. */
+async function batchDecrypt(msgs) {
+  const toDecrypt = {};
+  for (const m of msgs) {
+    const raw = m.text ?? m.message ?? '';
+    if (raw && looksEncrypted(raw)) toDecrypt[m.id] = raw;
+  }
+  if (!Object.keys(toDecrypt).length) return {};
   try {
-    if (!ciphertext || typeof ciphertext !== 'string') return null;
-
-    const colonIdx = ciphertext.indexOf(':');
-    if (colonIdx < 1) return null;
-
-    const ivB64 = ciphertext.slice(0, colonIdx);
-    const ctB64 = ciphertext.slice(colonIdx + 1);
-    if (!ivB64 || !ctB64) return null;
-
-    // Robust base64 → Uint8Array (adds padding, works in all browsers)
-    const b64ToBytes = (b64) => {
-      const normalized = b64.replace(/-/g, '+').replace(/_/g, '/');
-      const padded = normalized + '='.repeat((4 - normalized.length % 4) % 4);
-      const binary = atob(padded);
-      const bytes = new Uint8Array(binary.length);
-      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
-      return bytes;
-    };
-
-    const iv = b64ToBytes(ivB64);
-    const ct = b64ToBytes(ctB64);
-
-    // AES-CBC IV must be exactly 16 bytes
-    if (iv.length !== 16) return null;
-
-    const { subtle, cryptoKey } = await getAesKey();
-    const ptBuffer = await subtle.decrypt({ name: 'AES-CBC', iv }, cryptoKey, ct);
-    return new TextDecoder('utf-8').decode(ptBuffer);
-  } catch {
-    return null;
+    const { data, error } = await supabase.functions.invoke('decrypt-messages', {
+      body: { messages: toDecrypt },
+    });
+    if (error) throw error;
+    return data?.results ?? {};
+  } catch (e) {
+    console.warn('batch decrypt failed:', e);
+    return {};
   }
 }
 
-/** Returns the display text of a message: decrypts if needed, else plain. */
-async function resolveText(msg) {
-  // Try both columns — Flutter saves encrypted text in both 'text' and 'message'
+/** Returns the display text of a single message given a pre-fetched decrypt map. */
+function resolveTextFromMap(msg, decryptMap) {
   const raw = msg.text ?? msg.message ?? '';
   if (!raw) return '';
   if (!looksEncrypted(raw)) return raw;
-  // Try decrypt
-  const decrypted = await tryDecrypt(raw);
-  if (decrypted !== null) return decrypted;
-  // If msg.message differs from msg.text, try that too
-  if (msg.message && msg.message !== raw) {
-    const d2 = await tryDecrypt(msg.message);
-    if (d2 !== null) return d2;
-  }
-  return null; // give up — show lock icon
+  const id = msg.id;
+  if (id && decryptMap[id] !== undefined) return decryptMap[id]; // null means show lock
+  return null;
 }
 
 // ── Helpers ───────────────────────────────────
@@ -386,13 +354,14 @@ async function loadMessages(partnerId) {
       .order('timestamp', { ascending: true }).limit(200);
     if (error) throw error;
     container.innerHTML = '';
-    // Resolve all texts in parallel then render
-    const resolved = await Promise.all((data ?? []).map(async m => ({
-      msg: m,
-      isOwn: m.sender_id === user.id,
-      text: await resolveText(m),
-    })));
-    resolved.forEach(({ msg, isOwn, text }) => appendMessage(msg, isOwn, text));
+    // Batch decrypt all encrypted messages
+    const decryptMap = await batchDecrypt(data ?? []);
+    // Render each message with pre-decrypted text
+    (data ?? []).forEach(m => {
+      const isOwn = m.sender_id === user.id;
+      const text = resolveTextFromMap(m, decryptMap);
+      appendMessage(m, isOwn, text);
+    });
     container.scrollTop = container.scrollHeight;
   } catch (e) {
     console.warn('loadMessages failed:', e);
@@ -555,7 +524,9 @@ supabase.channel(`chat_inbox_${user.id}`)
     filter: `receiver_id=eq.${user.id}`,
   }, async (payload) => {
     const m = payload.new;
-    const resolved = await resolveText(m);
+    // For realtime single messages, batch decrypt just this one
+    const decryptMap = await batchDecrypt([m]);
+    const resolved = resolveTextFromMap(m, decryptMap);
     if (activeConvoId && m.sender_id === activeConvoId) {
       appendMessage(m, false, resolved);
       markSeen(m.sender_id);

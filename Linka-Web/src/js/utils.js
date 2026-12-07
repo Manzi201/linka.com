@@ -95,6 +95,12 @@ export async function requireAuth(supabase) {
   return user;
 }
 
+/** Soft auth: returns user or null — no redirect */
+export async function getOptionalUser(supabase) {
+  const { data: { user } } = await supabase.auth.getUser();
+  return user; // null if not logged in — no redirect
+}
+
 /** Debounce */
 export function debounce(fn, ms = 300) {
   let t;

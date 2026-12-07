@@ -62,41 +62,6 @@ let activeConvoId = null;
 let allConvos     = [];
 let unreadCounts  = {};
 
-// ── Server-side batch decrypt via Edge Function ───────────────
-// Messages encrypted by Flutter (AES-CBC) are sent to the edge
-// function which decrypts them with the correct key/padding.
-
-/** Batch-decrypt an array of messages via the edge function.
- *  Returns a Map<messageId, plaintextOrNull>. */
-async function batchDecrypt(msgs) {
-  const toDecrypt = {};
-  for (const m of msgs) {
-    const raw = m.text ?? m.message ?? '';
-    if (raw && looksEncrypted(raw)) toDecrypt[m.id] = raw;
-  }
-  if (!Object.keys(toDecrypt).length) return {};
-  try {
-    const { data, error } = await supabase.functions.invoke('decrypt-messages', {
-      body: { messages: toDecrypt },
-    });
-    if (error) throw error;
-    return data?.results ?? {};
-  } catch (e) {
-    console.warn('batch decrypt failed:', e);
-    return {};
-  }
-}
-
-/** Returns the display text of a single message given a pre-fetched decrypt map. */
-function resolveTextFromMap(msg, decryptMap) {
-  const raw = msg.text ?? msg.message ?? '';
-  if (!raw) return '';
-  if (!looksEncrypted(raw)) return raw;
-  const id = msg.id;
-  if (id && decryptMap[id] !== undefined) return decryptMap[id]; // null means show lock
-  return null;
-}
-
 // ── Helpers ───────────────────────────────────
 const conversationId = (a, b) => [a, b].sort().join('_');
 
@@ -117,7 +82,7 @@ const looksEncrypted = (t) => {
 
 function previewOf(msg) {
   if (msg?.media_url) return '📎 Attachment';
-  if (looksEncrypted(msg?.text)) return '🔒 Encrypted';
+  if (looksEncrypted(msg?.text)) return '🔒';
   const t = msg?.text ?? '';
   return esc(t.length > 60 ? t.slice(0, 60) + '…' : t);
 }
@@ -354,13 +319,11 @@ async function loadMessages(partnerId) {
       .order('timestamp', { ascending: true }).limit(200);
     if (error) throw error;
     container.innerHTML = '';
-    // Batch decrypt all encrypted messages
-    const decryptMap = await batchDecrypt(data ?? []);
-    // Render each message with pre-decrypted text
     (data ?? []).forEach(m => {
       const isOwn = m.sender_id === user.id;
-      const text = resolveTextFromMap(m, decryptMap);
-      appendMessage(m, isOwn, text);
+      const raw = m.text ?? '';
+      const displayText = looksEncrypted(raw) ? null : raw;
+      appendMessage(m, isOwn, displayText);
     });
     container.scrollTop = container.scrollHeight;
   } catch (e) {
@@ -400,11 +363,8 @@ function appendMessage(msg, isOwn, resolvedText) {
     }
     if (displayText) div.innerHTML += `<div style="margin-top:4px;font-size:14px;">${linkify(esc(displayText))}</div>`;
   } else if (displayText === null) {
-    // Encrypted — show lock
-    div.innerHTML = `<span style="opacity:.55;font-size:13px;display:flex;align-items:center;gap:5px;">
-      <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-      Encrypted message
-    </span>`;
+    // Encrypted — show lock emoji only
+    div.innerHTML = `<span style="opacity:.55;font-size:16px;">🔒</span>`;
   } else {
     div.innerHTML = `<span style="white-space:pre-wrap;word-break:break-word;">${linkify(esc(displayText))}</span>`;
   }
@@ -522,11 +482,10 @@ supabase.channel(`chat_inbox_${user.id}`)
   .on('postgres_changes', {
     event: 'INSERT', schema: 'public', table: 'messages',
     filter: `receiver_id=eq.${user.id}`,
-  }, async (payload) => {
+  }, (payload) => {
     const m = payload.new;
-    // For realtime single messages, batch decrypt just this one
-    const decryptMap = await batchDecrypt([m]);
-    const resolved = resolveTextFromMap(m, decryptMap);
+    const raw = m.text ?? '';
+    const resolved = looksEncrypted(raw) ? null : raw;
     if (activeConvoId && m.sender_id === activeConvoId) {
       appendMessage(m, false, resolved);
       markSeen(m.sender_id);

@@ -107,14 +107,14 @@
 
 <script type="module">
 import { supabase, getCurrentUser, getProfile, signOut } from './src/js/supabase.js';
-import { toast, timeAgo, avatarUrl, esc, fmtPrice, whatsappLink, initTheme, toggleTheme, requireAuth, debounce } from './src/js/utils.js';
+import { toast, timeAgo, avatarUrl, esc, fmtPrice, whatsappLink, initTheme, toggleTheme, requireAuth, getOptionalUser, debounce } from './src/js/utils.js';
 import { Home, ShoppingBag, Building2, MessageCircle, User, Heart, Sun, Moon, LogOut, X, ShoppingCart, Star, MapPin, Instagram, Twitter, Facebook, Download } from './src/js/icons.js';
 import { initNotifications } from './src/js/notifications.js';
 import { openUserProfile } from './src/js/userProfile.js';
 
 initTheme();
-const user = await requireAuth(supabase);
-const profile = await getProfile(user.id);
+const user = await getOptionalUser(supabase);
+const profile = user ? await getProfile(user.id).catch(() => null) : null;
 
 const CATEGORIES = [
   'All Items',
@@ -152,8 +152,8 @@ let loading = false;
 let done = false;
 
 renderNavbar();
-await initNotifications(supabase, user.id);
-window._openUserProfile = (uid) => openUserProfile(supabase, uid, user.id);
+if (user) await initNotifications(supabase, user.id).catch(e => console.warn('notif:', e));
+window._openUserProfile = (uid) => openUserProfile(supabase, uid, user?.id);
 renderCategoryChips();
 loadProducts();
 renderFooter();
@@ -167,6 +167,14 @@ window.addEventListener('scroll', () => {
 // ── Navbar ───────────────────────────────────
 function renderNavbar() {
   const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  const authSection = user
+    ? `<button class="nav-avatar-btn" onclick="location.href='profile.html'">
+         <img src="${avatarUrl(profile?.profile_image, profile?.username)}" alt="">
+         <span>${esc(profile?.username ?? 'Me')}</span>
+       </button>
+       <button class="nav-sign-out" onclick="window._signOut()" title="Sign out">${LogOut}</button>`
+    : `<a href="login.html" class="btn btn-secondary btn-sm">Sign In</a>
+       <a href="login.html?tab=signup" class="btn btn-primary btn-sm">Get Started</a>`;
   document.getElementById('navbar').innerHTML = `
   <div class="container">
     <a href="index.html" class="nav-logo"><img src="assets/logo.png" onerror="this.style.display='none'"><span>Linka</span></a>
@@ -178,11 +186,7 @@ function renderNavbar() {
     </nav>
     <div class="nav-right">
       <button class="theme-toggle" onclick="window._toggleTheme()">${isDark ? Sun : Moon}</button>
-      <button class="nav-avatar-btn" onclick="location.href='profile.html'">
-        <img src="${avatarUrl(profile?.profile_image, profile?.username)}" alt="">
-        <span>${esc(profile?.username ?? 'Me')}</span>
-      </button>
-      <button class="nav-sign-out" onclick="window._signOut()" title="Sign out">${LogOut}</button>
+      ${authSection}
     </div>
     <button class="nav-hamburger" id="hamburger" onclick="toggleDrawer()"><span></span><span></span><span></span></button>
   </div>
@@ -339,6 +343,7 @@ window.changeQty = (d) => {
   document.getElementById('qty-display').textContent = selectedQty;
 };
 window.goToOrder = (id) => {
+  if (!user) { window.location.href = 'login.html'; return; }
   toast('Order via app for secure payment 📱', 'info');
 };
 
@@ -369,7 +374,10 @@ window.closeProdModal = (e) => { if (e.target === e.currentTarget) closeModal('m
 window.closeModal = (id) => document.getElementById(id).classList.remove('open');
 
 // ── Sell product ─────────────────────────────
-window.openProductModal = () => document.getElementById('modal-sell').classList.add('open');
+window.openProductModal = () => {
+  if (!user) { window.location.href = 'login.html'; return; }
+  document.getElementById('modal-sell').classList.add('open');
+};
 window.handleSell = async (e) => {
   e.preventDefault();
   const btn = document.getElementById('sell-btn');

@@ -48,6 +48,28 @@
           </div>
         </div>
 
+        <div id="feed-hero" style="display:none;">
+          <div style="background:var(--gradient-primary);border-radius:24px;padding:32px;margin-bottom:24px;position:relative;overflow:hidden;">
+            <div style="position:absolute;top:-40px;right:-40px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.1);pointer-events:none;"></div>
+            <div style="position:absolute;bottom:-60px;left:-20px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.08);pointer-events:none;"></div>
+            <div style="position:relative;z-index:1;">
+              <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:rgba(255,255,255,.7);margin-bottom:8px;">Welcome to Linka</div>
+              <h2 style="font-size:clamp(1.4rem,4vw,2rem);font-weight:900;color:#fff;letter-spacing:-1px;line-height:1.15;margin-bottom:12px;">Rwanda's Super App<br>for Buying, Selling &amp; Connecting</h2>
+              <p style="font-size:14px;color:rgba(255,255,255,.8);margin-bottom:24px;max-width:380px;line-height:1.6;">Discover products, find your dream home, chat with sellers, and join a growing community.</p>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <a href="login.html?tab=signup" class="btn" style="background:#fff;color:var(--linka-pink);font-weight:900;border-radius:999px;">Get Started Free</a>
+                <a href="marketplace.html" class="btn" style="background:rgba(255,255,255,.18);color:#fff;border:1.5px solid rgba(255,255,255,.3);border-radius:999px;backdrop-filter:blur(10px);">Browse Products</a>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:20px;scrollbar-width:none;">
+            <div style="display:inline-flex;align-items:center;gap:6px;padding:7px 14px;background:var(--surface);border:1.5px solid var(--border);border-radius:999px;white-space:nowrap;font-size:12px;font-weight:700;">🛍️ Marketplace</div>
+            <div style="display:inline-flex;align-items:center;gap:6px;padding:7px 14px;background:var(--surface);border:1.5px solid var(--border);border-radius:999px;white-space:nowrap;font-size:12px;font-weight:700;">🏘️ Real Estate</div>
+            <div style="display:inline-flex;align-items:center;gap:6px;padding:7px 14px;background:var(--surface);border:1.5px solid var(--border);border-radius:999px;white-space:nowrap;font-size:12px;font-weight:700;">💬 Real-time Chat</div>
+            <div style="display:inline-flex;align-items:center;gap:6px;padding:7px 14px;background:var(--surface);border:1.5px solid var(--border);border-radius:999px;white-space:nowrap;font-size:12px;font-weight:700;">📱 Mobile App</div>
+          </div>
+        </div>
+
         <div class="stories-row" id="stories-row">
           <div class="story-item" style="opacity:.4;">
             <div style="width:60px;height:60px;border-radius:50%;background:var(--surface-2);"></div>
@@ -61,6 +83,10 @@
 
       <!-- Right sidebar -->
       <aside class="feed-right-col">
+        <div class="card" style="padding:20px;" id="promoted-ads-card">
+          <h3 style="font-size:14px;font-weight:900;margin-bottom:14px;">Promoted</h3>
+          <div id="promoted-ads" style="display:flex;flex-direction:column;gap:10px;"></div>
+        </div>
         <div class="card" style="padding:20px;">
           <h3 style="font-size:14px;font-weight:900;margin-bottom:16px;">Suggested Sellers</h3>
           <div id="suggested-sellers" style="display:flex;flex-direction:column;gap:12px;"></div>
@@ -125,7 +151,7 @@
 // ── Single clean import block ─────────────────
 import { supabase, getProfile, signOut }                    from './src/js/supabase.js';
 import { toast, timeAgo, avatarUrl, esc,
-         initTheme, toggleTheme, requireAuth }              from './src/js/utils.js';
+         initTheme, toggleTheme, requireAuth, getOptionalUser } from './src/js/utils.js';
 import { Home, ShoppingBag, Building2, MessageCircle, User,
          Heart, Share2, Sun, Moon, LogOut,
          Package, Instagram, Twitter, Facebook, Download }  from './src/js/icons.js';
@@ -144,31 +170,26 @@ let noMorePosts    = false;
 const uploadedImageUrls = [];
 
 // ── Init ──────────────────────────────────────
-try {
-  currentUser    = await requireAuth(supabase);
+currentUser = await getOptionalUser(supabase);
+if (currentUser) {
   currentProfile = await getProfile(currentUser.id).catch(() => null);
-
   window._openUserProfile = (uid) => openUserProfile(supabase, uid, currentUser.id);
-
-  renderNavbar();
   initNotifications(supabase, currentUser.id).catch(e => console.warn('notif:', e));
-  renderSidebarProfile();
-  renderSidebarNav();
-  renderFooter();
-
-  loadStories().catch(e => console.warn('stories', e));
-  loadPosts().catch(e => console.warn('posts', e));
-  loadSuggested().catch(e => console.warn('suggested', e));
-  loadTrending().catch(e => console.warn('trending', e));
-  loadFriends().catch(e => console.warn('friends', e));
-  loadHomeAds().catch(e => console.warn('ads', e));
-} catch (err) {
-  console.error('Init error:', err);
-  if (!window.location.pathname.includes('login')) {
-    document.getElementById('posts-feed').innerHTML =
-      `<div class="empty-state"><h3>Something went wrong</h3><p>${err?.message ?? 'Please refresh.'}</p></div>`;
-  }
 }
+renderNavbar();
+renderSidebarProfile();
+renderSidebarNav();
+renderFooter();
+renderFeedHero();
+loadStories().catch(e => console.warn('stories', e));
+loadPosts().catch(e => console.warn('posts', e));
+loadFeaturedSellers().catch(e => console.warn('featured sellers', e));
+loadTrending().catch(e => console.warn('trending', e));
+if (currentUser) {
+  loadFriends().catch(e => console.warn('friends', e));
+}
+loadHomeAds().catch(e => console.warn('ads', e));
+loadPromotedAds().catch(e => console.warn('promoted ads', e));
 
 window.addEventListener('scroll', () => {
   if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 300) {
@@ -179,6 +200,14 @@ window.addEventListener('scroll', () => {
 // ── Navbar ────────────────────────────────────
 function renderNavbar() {
   const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  const authSection = currentUser
+    ? `<button class="nav-avatar-btn" onclick="location.href='profile.html'">
+         <img src="${avatarUrl(currentProfile?.profile_image, currentProfile?.username)}" alt="">
+         <span>${esc(currentProfile?.username ?? 'Me')}</span>
+       </button>
+       <button class="nav-sign-out" onclick="window._so()" title="Sign out">${LogOut}</button>`
+    : `<a href="login.html" class="btn btn-secondary btn-sm">Sign In</a>
+       <a href="login.html?tab=signup" class="btn btn-primary btn-sm">Get Started</a>`;
   document.getElementById('navbar').innerHTML = `
   <div class="container">
     <a href="index.html" class="nav-logo">
@@ -193,11 +222,7 @@ function renderNavbar() {
     </nav>
     <div class="nav-right">
       <button class="theme-toggle" onclick="window._tt()" title="Toggle theme">${isDark ? Sun : Moon}</button>
-      <button class="nav-avatar-btn" onclick="location.href='profile.html'">
-        <img src="${avatarUrl(currentProfile?.profile_image, currentProfile?.username)}" alt="">
-        <span>${esc(currentProfile?.username ?? 'Me')}</span>
-      </button>
-      <button class="nav-sign-out" onclick="window._so()" title="Sign out">${LogOut}</button>
+      ${authSection}
     </div>
     <button class="nav-hamburger" id="hamburger" onclick="window._hb()"><span></span><span></span><span></span></button>
   </div>
@@ -216,6 +241,18 @@ window._hb = () => { document.getElementById('hamburger').classList.toggle('open
 // ── Sidebar profile ───────────────────────────
 function renderSidebarProfile() {
   const p = currentProfile;
+  if (!p) {
+    document.getElementById('sidebar-profile-card').innerHTML = `
+    <div style="text-align:center;padding:8px 0;">
+      <div style="font-weight:900;font-size:15px;margin-bottom:8px;">Welcome to Linka</div>
+      <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px;">Sign in to post, follow sellers, and more.</p>
+      <a href="login.html" class="btn btn-primary" style="width:100%;justify-content:center;">Sign In</a>
+      <a href="login.html?tab=signup" class="btn btn-secondary" style="width:100%;justify-content:center;margin-top:8px;">Get Started Free</a>
+    </div>`;
+    document.getElementById('create-post-avatar').src = avatarUrl('', 'User');
+    document.getElementById('post-modal-avatar').src  = avatarUrl('', 'User');
+    return;
+  }
   document.getElementById('sidebar-profile-card').innerHTML = `
   <div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;">
     <a href="profile.html">
@@ -257,6 +294,15 @@ function renderSidebarNav() {
   </a>` : ''}`;
 }
 
+// ── Feed hero ─────────────────────────────────
+function renderFeedHero() {
+  const hero = document.getElementById('feed-hero');
+  if (!hero) return;
+  hero.style.display = currentUser ? 'none' : 'block';
+  const createCard = document.getElementById('create-post-card');
+  if (createCard) createCard.style.display = currentUser ? 'flex' : 'none';
+}
+
 // ── Stories ───────────────────────────────────
 const SEEN_KEY = 'linka_seen_stories';
 function getSeenStories() {
@@ -269,7 +315,7 @@ function markStorySeen(id) {
 async function loadStories() {
   const seen = getSeenStories();
   const p    = currentProfile;
-  const addBtn = `
+  const addBtn = currentUser ? `
   <div class="story-item" onclick="openCreatePost()" style="cursor:pointer;">
     <div style="padding:2px;border-radius:50%;background:var(--gradient-primary);">
       <div style="width:56px;height:56px;border-radius:50%;border:2px solid var(--surface);background:var(--surface-2);position:relative;overflow:hidden;">
@@ -280,7 +326,7 @@ async function loadStories() {
       </div>
     </div>
     <span class="story-name">Your Story</span>
-  </div>`;
+  </div>` : '';
 
   let data = [];
   try {
@@ -382,7 +428,7 @@ async function loadPosts() {
 function renderPost(post) {
   const pr   = post.profiles ?? {};
   const media = Array.isArray(post.media_urls) ? post.media_urls : [];
-  const isMe = post.user_id === currentUser.id;
+  const isMe = currentUser ? post.user_id === currentUser.id : false;
   const profileClick = !isMe && pr.id ? `onclick="window._openUserProfile('${esc(pr.id)}')" style="cursor:pointer;"` : '';
   return `
   <div class="card post-card fade-up" id="post-${post.id}">
@@ -414,7 +460,10 @@ window.likePost = async (postId, btn) => {
 window.sharePost = (id) => { navigator.clipboard?.writeText(`${location.origin}/index.html#post-${id}`); toast('Link copied!', 'success'); };
 
 // ── Create post ───────────────────────────────
-window.openCreatePost = () => document.getElementById('modal-create-post').classList.add('open');
+window.openCreatePost = () => {
+  if (!currentUser) { window.location.href = 'login.html'; return; }
+  document.getElementById('modal-create-post').classList.add('open');
+};
 window.closeModal = (id) => document.getElementById(id).classList.remove('open');
 
 document.getElementById('post-image-input').addEventListener('change', async (e) => {
@@ -448,27 +497,40 @@ window.submitPost = async () => {
   loadPosts();
 };
 
-// ── Suggested sellers ─────────────────────────
-async function loadSuggested() {
+// ── Featured sellers ──────────────────────────
+window._followGuard = (profileId) => {
+  if (!currentUser) { window.location.href = 'login.html'; return; }
+  window._openUserProfile && window._openUserProfile(profileId);
+};
+
+async function loadFeaturedSellers() {
   let data = [];
   try {
-    const res = await supabase.from('profiles').select('id,username,profile_image,is_verified').eq('role','seller').limit(5);
+    const res = await supabase.from('profiles')
+      .select('id, username, full_name, profile_image, is_verified, followers_count')
+      .eq('role', 'seller')
+      .order('followers_count', { ascending: false })
+      .limit(5);
     if (res.error) throw res.error;
     data = res.data ?? [];
   } catch (e) {
-    console.warn('suggested fetch', e);
-    document.getElementById('suggested-sellers').innerHTML = '<p style="font-size:13px;color:var(--text-muted);">Could not load suggestions</p>';
+    console.warn('featured sellers fetch', e);
+    document.getElementById('suggested-sellers').innerHTML =
+      '<p style="font-size:13px;color:var(--text-muted);">Could not load sellers</p>';
     return;
   }
   document.getElementById('suggested-sellers').innerHTML = data.map(p => `
   <div style="display:flex;align-items:center;gap:10px;">
     <img class="avatar avatar-sm avatar-circle" src="${avatarUrl(p.profile_image, p.username)}" alt=""
-         style="cursor:pointer;" onclick="window._openUserProfile('${esc(p.id)}')">
+         style="cursor:pointer;" onclick="window._openUserProfile && window._openUserProfile('${esc(p.id)}')">
     <div style="flex:1;min-width:0;">
-      <div style="font-size:13px;font-weight:800;cursor:pointer;" onclick="window._openUserProfile('${esc(p.id)}')">${esc(p.username)}</div>
-      ${p.is_verified ? '<div style="font-size:11px;color:#007AFF;">Verified</div>' : ''}
+      <div style="font-size:13px;font-weight:800;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"
+           onclick="window._openUserProfile && window._openUserProfile('${esc(p.id)}')">${esc(p.full_name ?? p.username)}
+        ${p.is_verified ? '<span style="color:#007AFF;font-size:11px;" title="Verified">✓</span>' : ''}
+      </div>
+      <div style="font-size:11px;color:var(--text-muted);">@${esc(p.username)} · ${p.followers_count ?? 0} followers</div>
     </div>
-    <button class="btn btn-secondary btn-sm" onclick="window._openUserProfile('${esc(p.id)}')">View</button>
+    <button class="btn btn-secondary btn-sm" onclick="window._followGuard('${esc(p.id)}')">Follow</button>
   </div>`).join('') || '<p style="font-size:13px;color:var(--text-muted);">No sellers yet</p>';
 }
 
@@ -571,6 +633,38 @@ async function loadHomeAds() {
       <span class="ads-card-badge">Sponsored</span>
     </div>
   </div>`).join('');
+}
+
+// ── Promoted ads ─────────────────────────────
+async function loadPromotedAds() {
+  try {
+    const today = new Date().toISOString().slice(0, 10);
+    const { data } = await supabase.from('ads')
+      .select('id, title, image_url, target_url, budget')
+      .eq('is_active', true)
+      .lte('start_date', today)
+      .gte('end_date', today)
+      .order('budget', { ascending: false })
+      .limit(3);
+    const container = document.getElementById('promoted-ads');
+    if (!container) return;
+    if (!data?.length) { container.closest('.card')?.remove(); return; }
+    container.innerHTML = data.map(ad => `
+      <a href="${esc(ad.target_url ?? '#')}" target="_blank"
+         style="display:block;border-radius:16px;overflow:hidden;cursor:pointer;text-decoration:none;border:1.5px solid var(--border);transition:transform .2s,box-shadow .2s;"
+         onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='var(--shadow-md)'"
+         onmouseout="this.style.transform='';this.style.boxShadow=''">
+        <div style="position:relative;">
+          <img src="${esc(ad.image_url ?? '')}" alt="${esc(ad.title)}"
+               style="width:100%;height:90px;object-fit:cover;display:block;"
+               onerror="this.closest('a').remove()">
+          <span style="position:absolute;top:6px;left:6px;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);color:#fff;font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;padding:3px 7px;border-radius:999px;">Promoted</span>
+        </div>
+        <div style="padding:9px 12px;background:var(--surface);">
+          <div style="font-size:13px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(ad.title)}</div>
+        </div>
+      </a>`).join('');
+  } catch (e) { console.warn('promoted ads:', e); }
 }
 
 // ── Footer ────────────────────────────────────

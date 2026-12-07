@@ -579,7 +579,11 @@ const supabase = createClient(
 
 // Redirect if already logged in
 const { data: { session } } = await supabase.auth.getSession();
-if (session) window.location.href = '/index.html';
+if (session) {
+  const next = sessionStorage.getItem('linka_next');
+  sessionStorage.removeItem('linka_next');
+  window.location.href = next || '/index.html';
+}
 
 // ── Tab switch ───────────────────────────────
 window.switchTab = (tab) => {
@@ -633,7 +637,9 @@ window.handleLogin = async (e) => {
     btn.disabled = false;
   } else {
     btn.innerHTML = 'Signed in';
-    setTimeout(() => { window.location.href = '/index.html'; }, 600);
+    const next = sessionStorage.getItem('linka_next');
+    sessionStorage.removeItem('linka_next');
+    setTimeout(() => { window.location.href = next || '/index.html'; }, 600);
   }
 };
 

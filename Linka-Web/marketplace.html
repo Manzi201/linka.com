@@ -343,8 +343,7 @@ window.changeQty = (d) => {
   document.getElementById('qty-display').textContent = selectedQty;
 };
 window.goToOrder = (id) => {
-  if (!user) { window.location.href = 'login.html'; return; }
-  toast('Order via app for secure payment 📱', 'info');
+  toast('Download the Linka app for secure payment 📱', 'info');
 };
 
 // ── WhatsApp — includes product image URL ─────
@@ -375,12 +374,11 @@ window.closeModal = (id) => document.getElementById(id).classList.remove('open')
 
 // ── Sell product ─────────────────────────────
 window.openProductModal = () => {
-  if (!user) { window.location.href = 'login.html'; return; }
+  if (!user) { sessionStorage.setItem('linka_next', location.href); window.location.href = 'login.html'; return; }
   document.getElementById('modal-sell').classList.add('open');
 };
 window.handleSell = async (e) => {
   e.preventDefault();
-  if (!user) { toast('Sign in first', 'error'); return; }
   const btn = document.getElementById('sell-btn');
   btn.textContent = 'Uploading…'; btn.disabled = true;
   const files = document.getElementById('s-images').files;

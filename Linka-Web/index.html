@@ -461,7 +461,7 @@ window.sharePost = (id) => { navigator.clipboard?.writeText(`${location.origin}/
 
 // ── Create post ───────────────────────────────
 window.openCreatePost = () => {
-  if (!currentUser) { window.location.href = 'login.html'; return; }
+  if (!currentUser) { sessionStorage.setItem('linka_next', location.href); window.location.href = 'login.html'; return; }
   document.getElementById('modal-create-post').classList.add('open');
 };
 window.closeModal = (id) => document.getElementById(id).classList.remove('open');
@@ -636,7 +636,9 @@ async function loadHomeAds() {
     ads = res.data ?? [];
   } catch (e) {
     console.warn('home ads fetch', e);
-    return; // no empty ad card on failure
+    const slot = document.getElementById('home-ads');
+    if (slot) slot.style.display = 'none';
+    return;
   }
   if (!ads.length) { slot.style.display = 'none'; return; }
   slot.innerHTML = ads.map(ad => `
@@ -678,7 +680,11 @@ async function loadPromotedAds() {
           <div style="font-size:13px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(ad.title)}</div>
         </div>
       </a>`).join('');
-  } catch (e) { console.warn('promoted ads:', e); }
+  } catch (e) {
+    console.warn('promoted ads:', e);
+    const card = document.getElementById('promoted-ads-card');
+    if (card) card.style.display = 'none';
+  }
 }
 
 // ── Footer ────────────────────────────────────

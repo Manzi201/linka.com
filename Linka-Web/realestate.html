@@ -237,7 +237,7 @@ window.contactViaWA = (id) => {
 };
 
 window.openListModal = () => {
-  if (!user) { window.location.href = 'login.html'; return; }
+  if (!user) { sessionStorage.setItem('linka_next', location.href); window.location.href = 'login.html'; return; }
   document.getElementById('modal-list').classList.add('open');
 };
 window.closePropModal = (e) => { if (e.target === e.currentTarget) closeModal('modal-house'); };
@@ -245,7 +245,6 @@ window.closeModal = (id) => document.getElementById(id).classList.remove('open')
 
 window.handleList = async (e) => {
   e.preventDefault();
-  if (!user) { toast('Sign in first', 'error'); return; }
   const btn = document.getElementById('list-btn');
   btn.textContent = 'Uploading…'; btn.disabled = true;
   const files = document.getElementById('l-images').files;

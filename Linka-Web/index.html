@@ -285,7 +285,7 @@ async function loadStories() {
   let data = [];
   try {
     const res = await supabase.from('stories')
-      .select('id, image_url, media_url, created_at, profiles(id, username, profile_image)')
+      .select('id, image_url, media_url, created_at, profiles!user_id(id, username, profile_image)')
       .order('created_at', { ascending: false }).limit(18);
     if (res.error) throw res.error;
     data = res.data ?? [];

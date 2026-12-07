@@ -79,25 +79,50 @@ async function getAesKey() {
 
 async function tryDecrypt(ciphertext) {
   try {
-    if (!ciphertext || !ciphertext.includes(':')) return null;
-    const [ivB64, ctB64] = ciphertext.split(':');
-    const iv  = Uint8Array.from(atob(ivB64), c => c.charCodeAt(0));
-    const ct  = Uint8Array.from(atob(ctB64),  c => c.charCodeAt(0));
+    if (!ciphertext) return null;
+    // Use indexOf to split on FIRST colon only (IV never contains ':' but be safe)
+    const colonIdx = ciphertext.indexOf(':');
+    if (colonIdx < 1) return null;
+    const ivB64 = ciphertext.slice(0, colonIdx);
+    const ctB64 = ciphertext.slice(colonIdx + 1);
+    if (!ivB64 || !ctB64) return null;
+
+    // Decode base64 → Uint8Array (handle standard + and / chars)
+    const toBytes = (b64) => {
+      // Pad to multiple of 4
+      const padded = b64 + '='.repeat((4 - b64.length % 4) % 4);
+      const binary = atob(padded);
+      return Uint8Array.from(binary, c => c.charCodeAt(0));
+    };
+
+    const iv  = toBytes(ivB64);
+    const ct  = toBytes(ctB64);
+    if (iv.length !== 16) return null; // AES IV must be exactly 16 bytes
+
     const key = await getAesKey();
     const pt  = await crypto.subtle.decrypt({ name: 'AES-CBC', iv }, key, ct);
-    return new TextDecoder().decode(pt);
+    const text = new TextDecoder('utf-8').decode(pt);
+    return text;
   } catch {
-    return null; // Not decryptable — show lock icon
+    return null;
   }
 }
 
 /** Returns the display text of a message: decrypts if needed, else plain. */
 async function resolveText(msg) {
+  // Try both columns — Flutter saves encrypted text in both 'text' and 'message'
   const raw = msg.text ?? msg.message ?? '';
   if (!raw) return '';
   if (!looksEncrypted(raw)) return raw;
+  // Try decrypt
   const decrypted = await tryDecrypt(raw);
-  return decrypted ?? null; // null = still encrypted (show lock)
+  if (decrypted !== null) return decrypted;
+  // If msg.message differs from msg.text, try that too
+  if (msg.message && msg.message !== raw) {
+    const d2 = await tryDecrypt(msg.message);
+    if (d2 !== null) return d2;
+  }
+  return null; // give up — show lock icon
 }
 
 // ── Helpers ───────────────────────────────────

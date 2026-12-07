@@ -62,47 +62,51 @@ let activeConvoId = null;
 let allConvos     = [];
 let unreadCounts  = {};
 
-// ── AES Decrypt (matches Flutter app key/format) ──────────────
-// Key: 'my32lengthsupersecretnooneknows1' (UTF-8, 32 bytes = AES-256)
-// Format: base64(iv) + ':' + base64(ciphertext)  — AES-256-CBC, PKCS7 padding
+// ── AES-256-CBC Decrypt (Flutter app key/format) ──────────────
+// Key: 'my32lengthsupersecretnooneknows1' (UTF-8, 32 bytes)
+// Format stored in DB: base64(IV_16bytes) + ':' + base64(ciphertext)
 
 let _aesKey = null;
 
 async function getAesKey() {
   if (_aesKey) return _aesKey;
+  // Use globalThis.crypto for compatibility (window.crypto in browsers, webcrypto in workers)
+  const subtle = (globalThis.crypto ?? window.crypto).subtle;
   const keyBytes = new TextEncoder().encode('my32lengthsupersecretnooneknows1');
-  _aesKey = await crypto.subtle.importKey(
-    'raw', keyBytes, { name: 'AES-CBC' }, false, ['decrypt']
-  );
+  _aesKey = { subtle, cryptoKey: await subtle.importKey('raw', keyBytes, { name: 'AES-CBC' }, false, ['decrypt']) };
   return _aesKey;
 }
 
 async function tryDecrypt(ciphertext) {
   try {
-    if (!ciphertext) return null;
-    // Use indexOf to split on FIRST colon only (IV never contains ':' but be safe)
+    if (!ciphertext || typeof ciphertext !== 'string') return null;
+
     const colonIdx = ciphertext.indexOf(':');
     if (colonIdx < 1) return null;
+
     const ivB64 = ciphertext.slice(0, colonIdx);
     const ctB64 = ciphertext.slice(colonIdx + 1);
     if (!ivB64 || !ctB64) return null;
 
-    // Decode base64 → Uint8Array (handle standard + and / chars)
-    const toBytes = (b64) => {
-      // Pad to multiple of 4
-      const padded = b64 + '='.repeat((4 - b64.length % 4) % 4);
+    // Robust base64 → Uint8Array (adds padding, works in all browsers)
+    const b64ToBytes = (b64) => {
+      const normalized = b64.replace(/-/g, '+').replace(/_/g, '/');
+      const padded = normalized + '='.repeat((4 - normalized.length % 4) % 4);
       const binary = atob(padded);
-      return Uint8Array.from(binary, c => c.charCodeAt(0));
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+      return bytes;
     };
 
-    const iv  = toBytes(ivB64);
-    const ct  = toBytes(ctB64);
-    if (iv.length !== 16) return null; // AES IV must be exactly 16 bytes
+    const iv = b64ToBytes(ivB64);
+    const ct = b64ToBytes(ctB64);
 
-    const key = await getAesKey();
-    const pt  = await crypto.subtle.decrypt({ name: 'AES-CBC', iv }, key, ct);
-    const text = new TextDecoder('utf-8').decode(pt);
-    return text;
+    // AES-CBC IV must be exactly 16 bytes
+    if (iv.length !== 16) return null;
+
+    const { subtle, cryptoKey } = await getAesKey();
+    const ptBuffer = await subtle.decrypt({ name: 'AES-CBC', iv }, cryptoKey, ct);
+    return new TextDecoder('utf-8').decode(ptBuffer);
   } catch {
     return null;
   }

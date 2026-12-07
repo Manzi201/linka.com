@@ -662,7 +662,7 @@ async function loadPromotedAds() {
       .limit(3);
     const container = document.getElementById('promoted-ads');
     if (!container) return;
-    if (!data?.length) { container.closest('.card')?.remove(); return; }
+    if (!data?.length) { const card = container.closest('.card'); if (card) card.style.display = 'none'; return; }
     container.innerHTML = data.map(ad => `
       <a href="${esc(ad.target_url ?? '#')}" target="_blank"
          style="display:block;border-radius:16px;overflow:hidden;cursor:pointer;text-decoration:none;border:1.5px solid var(--border);transition:transform .2s,box-shadow .2s;"
@@ -671,7 +671,7 @@ async function loadPromotedAds() {
         <div style="position:relative;">
           <img src="${esc(ad.image_url ?? '')}" alt="${esc(ad.title)}"
                style="width:100%;height:90px;object-fit:cover;display:block;"
-               onerror="this.closest('a').remove()">
+               onerror="this.style.display='none'">
           <span style="position:absolute;top:6px;left:6px;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);color:#fff;font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;padding:3px 7px;border-radius:999px;">Promoted</span>
         </div>
         <div style="padding:9px 12px;background:var(--surface);">

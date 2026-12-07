@@ -245,6 +245,7 @@ window.closeModal = (id) => document.getElementById(id).classList.remove('open')
 
 window.handleList = async (e) => {
   e.preventDefault();
+  if (!user) { toast('Sign in first', 'error'); return; }
   const btn = document.getElementById('list-btn');
   btn.textContent = 'Uploading…'; btn.disabled = true;
   const files = document.getElementById('l-images').files;

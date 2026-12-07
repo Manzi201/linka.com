@@ -380,6 +380,7 @@ window.openProductModal = () => {
 };
 window.handleSell = async (e) => {
   e.preventDefault();
+  if (!user) { toast('Sign in first', 'error'); return; }
   const btn = document.getElementById('sell-btn');
   btn.textContent = 'Uploading…'; btn.disabled = true;
   const files = document.getElementById('s-images').files;

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>Decrypt Test</title></head>
+<body>
+<h2>AES Decrypt Test</h2>
+<div id="out" style="font-family:monospace;white-space:pre;"></div>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const log = (msg) => { document.getElementById('out').textContent += msg + '\n'; };
+
+const supabase = createClient(
+  'https://xspvldealkcmxxmsomil.supabase.co',
+  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhzcHZsZGVhbGtjbXh4bXNvbWlsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ5MzY4OTgsImV4cCI6MjA5MDUxMjg5OH0.SJO2QyY8AEsCRG2Lt1IRMB6F-TOcXLyOVI1pHs1N9ZM'
+);
+
+// Test crypto.subtle availability
+log('crypto.subtle: ' + (typeof crypto?.subtle));
+
+// Test AES decrypt
+const KEY_STR = 'my32lengthsupersecretnooneknows1';
+
+async function tryDecrypt(ciphertext) {
+  const colonIdx = ciphertext.indexOf(':');
+  if (colonIdx < 1) return 'NO_COLON';
+  const ivB64 = ciphertext.slice(0, colonIdx);
+  const ctB64 = ciphertext.slice(colonIdx + 1);
+  const toBytes = (b64) => {
+    const padded = b64 + '='.repeat((4 - b64.length % 4) % 4);
+    return Uint8Array.from(atob(padded), c => c.charCodeAt(0));
+  };
+  const iv = toBytes(ivB64);
+  const ct = toBytes(ctB64);
+  log('  iv.length=' + iv.length + ' ct.length=' + ct.length);
+  const keyBytes = new TextEncoder().encode(KEY_STR);
+  const key = await crypto.subtle.importKey('raw', keyBytes, {name:'AES-CBC'}, false, ['decrypt']);
+  const pt = await crypto.subtle.decrypt({name:'AES-CBC', iv}, key, ct);
+  return new TextDecoder().decode(pt);
+}
+
+// Get current user
+const { data: { session } } = await supabase.auth.getSession();
+if (!session) { log('NOT LOGGED IN — open this page while logged in'); }
+else {
+  log('User: ' + session.user.id);
+  const { data, error } = await supabase.from('messages').select('id,text,message,timestamp').limit(5).order('timestamp', {ascending: false});
+  log('Messages error: ' + (error?.message ?? 'none'));
+  log('Messages count: ' + (data?.length ?? 0));
+  for (const m of (data ?? [])) {
+    log('--- msg ' + m.id.slice(0,8) + ' ---');
+    log('text: ' + String(m.text ?? '').substring(0,80));
+    if (m.text?.includes(':')) {
+      try {
+        const dec = await tryDecrypt(m.text);
+        log('decrypted: ' + dec);
+      } catch(e) { log('decrypt ERROR: ' + e.message); }
+    }
+  }
+}
+</script>
+</body>
+</html>

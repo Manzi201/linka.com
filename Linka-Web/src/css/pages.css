@@ -486,3 +486,40 @@
   align-items: center;
   padding: 48px;
 }
+
+/* ── Chat file preview strip ─────────────────── */
+#file-preview-strip {
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: 8px 16px;
+}
+
+/* ── Encrypted message bubble ────────────────── */
+.chat-bubble .bubble-locked {
+  opacity: .55;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* ── Message timestamp inside bubble ─────────── */
+.chat-bubble .bubble-time {
+  font-size: 10px;
+  opacity: .5;
+  margin-top: 4px;
+}
+
+/* ── File attachment link in bubble ─────────────*/
+.chat-bubble a[download] {
+  color: inherit;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+}
+.chat-bubble a[download]:hover { text-decoration: underline; }

@@ -88,8 +88,8 @@
           <div id="promoted-ads" style="display:flex;flex-direction:column;gap:10px;"></div>
         </div>
         <div class="card" style="padding:20px;">
-          <h3 style="font-size:14px;font-weight:900;margin-bottom:16px;">Suggested Sellers</h3>
-          <div id="suggested-sellers" style="display:flex;flex-direction:column;gap:12px;"></div>
+          <h3 style="font-size:14px;font-weight:900;margin-bottom:16px;">Featured Sellers</h3>
+          <div id="featured-sellers" style="display:flex;flex-direction:column;gap:12px;"></div>
         </div>
         <div class="card" style="padding:20px;margin-top:16px;">
           <h3 style="font-size:14px;font-weight:900;margin-bottom:12px;">Trending Products</h3>
@@ -515,11 +515,11 @@ async function loadFeaturedSellers() {
     data = res.data ?? [];
   } catch (e) {
     console.warn('featured sellers fetch', e);
-    document.getElementById('suggested-sellers').innerHTML =
+    document.getElementById('featured-sellers').innerHTML =
       '<p style="font-size:13px;color:var(--text-muted);">Could not load sellers</p>';
     return;
   }
-  document.getElementById('suggested-sellers').innerHTML = data.map(p => `
+  document.getElementById('featured-sellers').innerHTML = data.map(p => `
   <div style="display:flex;align-items:center;gap:10px;">
     <img class="avatar avatar-sm avatar-circle" src="${avatarUrl(p.profile_image, p.username)}" alt=""
          style="cursor:pointer;" onclick="window._openUserProfile && window._openUserProfile('${esc(p.id)}')">
@@ -609,22 +609,36 @@ async function loadFriends() {
 // ── Sponsored ads (home) ──────────────────────
 async function loadHomeAds() {
   const slot = document.getElementById('home-ads');
+  if (!slot) return;
   let ads = [];
   try {
     const today = new Date().toISOString().slice(0, 10);
-    const res = await supabase.from('ads')
+    // Exclude IDs already claimed by the Promoted slot (top 3 by budget)
+    const promotedRes = await supabase.from('ads')
+      .select('id')
+      .eq('is_active', true)
+      .lte('start_date', today)
+      .gte('end_date', today)
+      .order('budget', { ascending: false })
+      .limit(3);
+    const excludeIds = (promotedRes.data ?? []).map(a => a.id);
+
+    let q = supabase.from('ads')
       .select('id,title,image_url,target_url')
       .eq('is_active', true)
       .lte('start_date', today)
       .gte('end_date', today)
       .order('start_date', { ascending: false })
       .limit(2);
+    if (excludeIds.length) q = q.not('id', 'in', `(${excludeIds.join(',')})`);
+    const res = await q;
     if (res.error) throw res.error;
     ads = res.data ?? [];
   } catch (e) {
     console.warn('home ads fetch', e);
     return; // no empty ad card on failure
   }
+  if (!ads.length) { slot.style.display = 'none'; return; }
   slot.innerHTML = ads.map(ad => `
   <div class="ads-card" onclick="window.open('${esc(ad.target_url ?? '#')}', '_blank')">
     <img src="${esc(ad.image_url ?? '')}" loading="lazy" onerror="this.style.display='none'">

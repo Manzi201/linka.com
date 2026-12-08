@@ -634,3 +634,11 @@
   .badge { font-size: 10px; padding: 3px 8px; }
   h1 { font-size: clamp(1.4rem, 6vw, 2rem); }
 }
+
+/* ── Ads ticker ─────────────────────────────── */
+@keyframes tickerScroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+#ads-ticker:hover #ticker-inner { animation-play-state: paused; }
+#ads-ticker { cursor: pointer; }

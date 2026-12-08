@@ -1,214 +1,290 @@
 ﻿<!DOCTYPE html>
 <html lang="en" data-theme="light">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Linka — Social Feed</title>
   <link rel="icon" href="assets/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="src/css/variables.css">
   <link rel="stylesheet" href="src/css/base.css">
   <link rel="stylesheet" href="src/css/navbar.css">
   <link rel="stylesheet" href="src/css/pages.css">
 </head>
+
 <body>
 
-<nav class="navbar" id="navbar"></nav>
+  <nav class="navbar" id="navbar"></nav>
 
-<main class="page-root">
-  <div class="container">
-    <div class="feed-layout">
+  <main class="page-root">
+    <div class="container">
+      <div class="feed-layout">
 
-      <!-- Left sidebar -->
-      <aside class="feed-left-col">
-        <div class="card" style="padding:20px;" id="sidebar-profile-card">
-          <div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;">
-            <div class="skeleton" style="width:72px;height:72px;border-radius:20px;"></div>
-            <div class="skeleton" style="width:120px;height:16px;"></div>
-            <div class="skeleton" style="width:80px;height:12px;"></div>
-          </div>
-        </div>
-        <div style="margin-top:16px;display:flex;flex-direction:column;gap:4px;" id="sidebar-nav"></div>
-        <div class="card" style="padding:20px;margin-top:16px;">
-          <h3 style="font-size:14px;font-weight:900;margin-bottom:12px;">Friends</h3>
-          <div id="friends-list" style="display:flex;flex-direction:column;gap:12px;">
-            <div class="skeleton" style="height:40px;"></div>
-          </div>
-        </div>
-      </aside>
-
-      <!-- Center feed -->
-      <section>
-        <div class="card" id="create-post-card" style="padding:16px;margin-bottom:20px;">
-          <div style="display:flex;align-items:center;gap:12px;">
-            <img id="create-post-avatar" class="avatar avatar-md avatar-circle" src="" alt="">
-            <div class="input" style="cursor:pointer;color:var(--text-muted);" onclick="openCreatePost()">What's on your mind?</div>
-            <button class="btn btn-primary btn-sm" onclick="openCreatePost()">Post</button>
-          </div>
-        </div>
-
-        <div id="feed-hero" style="display:none;">
-          <div style="background:var(--gradient-primary);border-radius:24px;padding:32px;margin-bottom:24px;position:relative;overflow:hidden;">
-            <div style="position:absolute;top:-40px;right:-40px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.1);pointer-events:none;"></div>
-            <div style="position:absolute;bottom:-60px;left:-20px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.08);pointer-events:none;"></div>
-            <div style="position:relative;z-index:1;">
-              <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:rgba(255,255,255,.7);margin-bottom:8px;">Welcome to Linka</div>
-              <h2 style="font-size:clamp(1.4rem,4vw,2rem);font-weight:900;color:#fff;letter-spacing:-1px;line-height:1.15;margin-bottom:12px;">Rwanda's Super App<br>for Buying, Selling &amp; Connecting</h2>
-              <p style="font-size:14px;color:rgba(255,255,255,.8);margin-bottom:24px;max-width:380px;line-height:1.6;">Discover products, find your dream home, chat with sellers, and join a growing community.</p>
-              <div style="display:flex;gap:10px;flex-wrap:wrap;">
-                <a href="login.html?tab=signup" class="btn" style="background:#fff;color:var(--linka-pink);font-weight:900;border-radius:999px;">Get Started Free</a>
-                <a href="marketplace.html" class="btn" style="background:rgba(255,255,255,.18);color:#fff;border:1.5px solid rgba(255,255,255,.3);border-radius:999px;backdrop-filter:blur(10px);">Browse Products</a>
-              </div>
+        <!-- Left sidebar -->
+        <aside class="feed-left-col">
+          <div class="card" style="padding:20px;" id="sidebar-profile-card">
+            <div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;">
+              <div class="skeleton" style="width:72px;height:72px;border-radius:20px;"></div>
+              <div class="skeleton" style="width:120px;height:16px;"></div>
+              <div class="skeleton" style="width:80px;height:12px;"></div>
             </div>
           </div>
-          <div style="display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:20px;scrollbar-width:none;">
-            <div style="display:inline-flex;align-items:center;gap:6px;padding:7px 14px;background:var(--surface);border:1.5px solid var(--border);border-radius:999px;white-space:nowrap;font-size:12px;font-weight:700;">🛍️ Marketplace</div>
-            <div style="display:inline-flex;align-items:center;gap:6px;padding:7px 14px;background:var(--surface);border:1.5px solid var(--border);border-radius:999px;white-space:nowrap;font-size:12px;font-weight:700;">🏘️ Real Estate</div>
-            <div style="display:inline-flex;align-items:center;gap:6px;padding:7px 14px;background:var(--surface);border:1.5px solid var(--border);border-radius:999px;white-space:nowrap;font-size:12px;font-weight:700;">💬 Real-time Chat</div>
-            <div style="display:inline-flex;align-items:center;gap:6px;padding:7px 14px;background:var(--surface);border:1.5px solid var(--border);border-radius:999px;white-space:nowrap;font-size:12px;font-weight:700;">📱 Mobile App</div>
+          <div style="margin-top:16px;display:flex;flex-direction:column;gap:4px;" id="sidebar-nav"></div>
+          <div class="card" style="padding:20px;margin-top:16px;">
+            <h3 style="font-size:14px;font-weight:900;margin-bottom:12px;">Friends</h3>
+            <div id="friends-list" style="display:flex;flex-direction:column;gap:12px;">
+              <div class="skeleton" style="height:40px;"></div>
+            </div>
           </div>
-        </div>
+        </aside>
 
-        <div class="stories-row" id="stories-row">
-          <div class="story-item" style="opacity:.4;">
-            <div style="width:60px;height:60px;border-radius:50%;background:var(--surface-2);"></div>
-            <span class="story-name">Loading…</span>
+        <!-- Center feed -->
+        <section>
+          <div class="card" id="create-post-card" style="padding:16px;margin-bottom:20px;">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <img id="create-post-avatar" class="avatar avatar-md avatar-circle" src="" alt="">
+              <div class="input" style="cursor:pointer;color:var(--text-muted);" onclick="openCreatePost()">What's on
+                your mind?</div>
+              <button class="btn btn-primary btn-sm" onclick="openCreatePost()">Post</button>
+            </div>
           </div>
-        </div>
 
-        <div id="posts-feed"><div class="loading-center"><div class="spinner"></div></div></div>
-        <div id="posts-load-more" style="text-align:center;padding:16px;"></div>
-      </section>
+          <div id="feed-hero" style="display:none;">
+            <div
+              style="background:var(--gradient-primary);border-radius:24px;padding:32px;margin-bottom:24px;position:relative;overflow:hidden;">
+              <div
+                style="position:absolute;top:-40px;right:-40px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.1);pointer-events:none;">
+              </div>
+              <div
+                style="position:absolute;bottom:-60px;left:-20px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.08);pointer-events:none;">
+              </div>
+              <div style="position:relative;z-index:1;">
+                <div
+                  style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:rgba(255,255,255,.7);margin-bottom:8px;">
+                  Welcome to Linka</div>
+                <h2
+                  style="font-size:clamp(1.4rem,4vw,2rem);font-weight:900;color:#fff;letter-spacing:-1px;line-height:1.15;margin-bottom:12px;">
+                  Rwanda's Super App<br>for Buying, Selling &amp; Connecting</h2>
+                <p
+                  style="font-size:14px;color:rgba(255,255,255,.8);margin-bottom:24px;max-width:380px;line-height:1.6;">
+                  Discover products, find your dream home, chat with sellers, and join a growing community.</p>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                  <a href="login.html?tab=signup" class="btn"
+                    style="background:#fff;color:var(--linka-pink);font-weight:900;border-radius:999px;">Get Started
+                    Free</a>
+                  <a href="marketplace.html" class="btn"
+                    style="background:rgba(255,255,255,.18);color:#fff;border:1.5px solid rgba(255,255,255,.3);border-radius:999px;backdrop-filter:blur(10px);">Browse
+                    Products</a>
+                </div>
+              </div>
+            </div>
+            <div
+              style="display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:20px;scrollbar-width:none;">
+              <div
+                style="display:inline-flex;align-items:center;gap:6px;padding:7px 14px;background:var(--surface);border:1.5px solid var(--border);border-radius:999px;white-space:nowrap;font-size:12px;font-weight:700;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+                  <line x1="3" y1="6" x2="21" y2="6" />
+                  <path d="M16 10a4 4 0 0 1-8 0" />
+                </svg> Marketplace
+              </div>
+              <div
+                style="display:inline-flex;align-items:center;gap:6px;padding:7px 14px;background:var(--surface);border:1.5px solid var(--border);border-radius:999px;white-space:nowrap;font-size:12px;font-weight:700;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18z" />
+                  <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" />
+                  <path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2" />
+                </svg> Real Estate
+              </div>
+              <div
+                style="display:inline-flex;align-items:center;gap:6px;padding:7px 14px;background:var(--surface);border:1.5px solid var(--border);border-radius:999px;white-space:nowrap;font-size:12px;font-weight:700;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                </svg> Real-time Chat
+              </div>
+              <a href="assets/linka.apk" download="Linka.apk"
+                style="display:inline-flex;align-items:center;gap:6px;padding:7px 14px;background:var(--surface);border:1.5px solid var(--border);border-radius:999px;white-space:nowrap;font-size:12px;font-weight:700;text-decoration:none;color:inherit;"><svg
+                  xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="5" y="2" width="14" height="20" rx="2" ry="2" />
+                  <line x1="12" y1="18" x2="12.01" y2="18" />
+                </svg> Mobile App</a>
+            </div>
+          </div>
 
-      <!-- Right sidebar -->
-      <aside class="feed-right-col">
-        <div class="card" style="padding:20px;" id="promoted-ads-card">
-          <h3 style="font-size:14px;font-weight:900;margin-bottom:14px;">Promoted</h3>
-          <div id="promoted-ads" style="display:flex;flex-direction:column;gap:10px;"></div>
-        </div>
-        <div class="card" style="padding:20px;">
-          <h3 style="font-size:14px;font-weight:900;margin-bottom:16px;">Featured Sellers</h3>
-          <div id="featured-sellers" style="display:flex;flex-direction:column;gap:12px;"></div>
-        </div>
-        <div class="card" style="padding:20px;margin-top:16px;">
-          <h3 style="font-size:14px;font-weight:900;margin-bottom:12px;">Trending Products</h3>
-          <div id="trending-products" style="display:flex;flex-direction:column;gap:10px;"></div>
-        </div>
-        <div id="home-ads"></div>
-      </aside>
+          <div class="stories-row" id="stories-row">
+            <div class="story-item" style="opacity:.4;">
+              <div style="width:60px;height:60px;border-radius:50%;background:var(--surface-2);"></div>
+              <span class="story-name">Loading…</span>
+            </div>
+          </div>
 
-    </div>
-  </div>
-</main>
+          <div id="ads-ticker"
+            style="display:none;overflow:hidden;border-radius:14px;background:var(--surface);border:1px solid var(--border);margin-bottom:16px;">
+          </div>
 
-<!-- Create Post Modal -->
-<div class="modal-backdrop" id="modal-create-post">
-  <div class="modal">
-    <div class="modal-header">
-      <h2 style="font-weight:900;">Create Post</h2>
-      <button onclick="closeModal('modal-create-post')" class="modal-close">
-        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      </button>
-    </div>
-    <div class="modal-body">
-      <div style="display:flex;align-items:flex-start;gap:12px;">
-        <img id="post-modal-avatar" class="avatar avatar-md avatar-circle" src="" alt="">
-        <textarea class="input" id="post-content" placeholder="Share something with the community…" rows="4" style="resize:none;line-height:1.6;"></textarea>
+          <div id="posts-feed">
+            <div class="loading-center">
+              <div class="spinner"></div>
+            </div>
+          </div>
+          <div id="posts-load-more" style="text-align:center;padding:16px;"></div>
+        </section>
+
+        <!-- Right sidebar -->
+        <aside class="feed-right-col">
+          <div class="card" style="padding:20px;" id="promoted-ads-card">
+            <h3 style="font-size:14px;font-weight:900;margin-bottom:14px;">Promoted</h3>
+            <div id="promoted-ads" style="display:flex;flex-direction:column;gap:10px;"></div>
+          </div>
+          <div class="card" style="padding:20px;">
+            <h3 style="font-size:14px;font-weight:900;margin-bottom:16px;">Featured Sellers</h3>
+            <div id="featured-sellers" style="display:flex;flex-direction:column;gap:12px;"></div>
+          </div>
+          <div class="card" style="padding:20px;margin-top:16px;">
+            <h3 style="font-size:14px;font-weight:900;margin-bottom:12px;">Trending Products</h3>
+            <div id="trending-products" style="display:flex;flex-direction:column;gap:10px;"></div>
+          </div>
+          <div id="home-ads"></div>
+        </aside>
+
       </div>
-      <div style="margin-top:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-        <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-          Photo
-          <input type="file" accept="image/*" id="post-image-input" style="display:none;" multiple>
-        </label>
-        <div id="post-image-preview" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+    </div>
+  </main>
+
+  <!-- Create Post Modal -->
+  <div class="modal-backdrop" id="modal-create-post">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 style="font-weight:900;">Create Post</h2>
+        <button onclick="closeModal('modal-create-post')" class="modal-close">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
       </div>
-      <button class="btn btn-primary" style="width:100%;margin-top:16px;" onclick="submitPost()">Publish Post</button>
+      <div class="modal-body">
+        <div style="display:flex;align-items:flex-start;gap:12px;">
+          <img id="post-modal-avatar" class="avatar avatar-md avatar-circle" src="" alt="">
+          <textarea class="input" id="post-content" placeholder="Share something with the community…" rows="4"
+            style="resize:none;line-height:1.6;"></textarea>
+        </div>
+        <div style="margin-top:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+              <circle cx="12" cy="13" r="4" />
+            </svg>
+            Photo
+            <input type="file" accept="image/*" id="post-image-input" style="display:none;" multiple>
+          </label>
+          <div id="post-image-preview" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+        </div>
+        <button class="btn btn-primary" style="width:100%;margin-top:16px;" onclick="submitPost()">Publish Post</button>
+      </div>
     </div>
   </div>
-</div>
 
-<footer class="site-footer" id="site-footer"></footer>
+  <footer class="site-footer" id="site-footer"></footer>
 
-<!-- Story viewer overlay (single copy) -->
-<div id="story-viewer" style="display:none;position:fixed;inset:0;z-index:2000;background:#000;flex-direction:column;align-items:center;justify-content:center;">
-  <div style="position:absolute;top:0;left:0;right:0;display:flex;gap:4px;padding:12px 16px;z-index:1;" id="story-progress-bars"></div>
-  <button onclick="closeStoryViewer()" style="position:absolute;top:16px;right:16px;z-index:2;background:rgba(255,255,255,.18);border:none;border-radius:50%;width:36px;height:36px;display:flex;align-items:center;justify-content:center;color:#fff;cursor:pointer;font-size:20px;">&#215;</button>
-  <div style="position:absolute;top:52px;left:16px;z-index:1;display:flex;align-items:center;gap:10px;">
-    <img id="story-avatar" style="width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid #fff;cursor:pointer;" src="" alt="">
-    <div>
-      <div id="story-username" style="color:#fff;font-weight:800;font-size:14px;"></div>
-      <div id="story-time"     style="color:rgba(255,255,255,.7);font-size:12px;"></div>
+  <!-- Story viewer overlay (single copy) -->
+  <div id="story-viewer"
+    style="display:none;position:fixed;inset:0;z-index:2000;background:#000;flex-direction:column;align-items:center;justify-content:center;">
+    <div style="position:absolute;top:0;left:0;right:0;display:flex;gap:4px;padding:12px 16px;z-index:1;"
+      id="story-progress-bars"></div>
+    <button onclick="closeStoryViewer()"
+      style="position:absolute;top:16px;right:16px;z-index:2;background:rgba(255,255,255,.18);border:none;border-radius:50%;width:36px;height:36px;display:flex;align-items:center;justify-content:center;color:#fff;cursor:pointer;font-size:20px;">&#215;</button>
+    <div style="position:absolute;top:52px;left:16px;z-index:1;display:flex;align-items:center;gap:10px;">
+      <img id="story-avatar"
+        style="width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid #fff;cursor:pointer;" src=""
+        alt="">
+      <div>
+        <div id="story-username" style="color:#fff;font-weight:800;font-size:14px;"></div>
+        <div id="story-time" style="color:rgba(255,255,255,.7);font-size:12px;"></div>
+      </div>
     </div>
+    <img id="story-image" style="max-width:100%;max-height:100vh;object-fit:contain;" src="" alt="">
   </div>
-  <img id="story-image" style="max-width:100%;max-height:100vh;object-fit:contain;" src="" alt="">
-</div>
 
-<div id="toast-container"></div>
+  <div id="toast-container"></div>
 
-<script type="module">
-// ── Single clean import block ─────────────────
-import { supabase, getProfile, signOut }                    from './src/js/supabase.js';
-import { toast, timeAgo, avatarUrl, esc,
-         initTheme, toggleTheme, requireAuth, getOptionalUser } from './src/js/utils.js';
-import { Home, ShoppingBag, Building2, MessageCircle, User,
-         Heart, Share2, Sun, Moon, LogOut,
-         Package, Instagram, Twitter, Facebook, Download }  from './src/js/icons.js';
-import { initNotifications }                                from './src/js/notifications.js';
-import { openUserProfile }                                  from './src/js/userProfile.js';
+  <script type="module">
+    // ── Single clean import block ─────────────────
+    import { supabase, getProfile, signOut } from './src/js/supabase.js';
+    import {
+      toast, timeAgo, avatarUrl, esc,
+      initTheme, toggleTheme, requireAuth, getOptionalUser
+    } from './src/js/utils.js';
+    import {
+      Home, ShoppingBag, Building2, MessageCircle, User,
+      Heart, Share2, Sun, Moon, LogOut,
+      Package, Instagram, Twitter, Facebook, Download,
+      Plus, Shield
+    } from './src/js/icons.js';
+    import { initNotifications } from './src/js/notifications.js';
+    import { openUserProfile } from './src/js/userProfile.js';
 
-initTheme();
+    initTheme();
 
-// ── State ─────────────────────────────────────
-let currentUser    = null;
-let currentProfile = null;
-let postOffset     = 0;
-const PAGE         = 10;
-let loadingPosts   = false;
-let noMorePosts    = false;
-const uploadedImageUrls = [];
+    // ── State ─────────────────────────────────────
+    let currentUser = null;
+    let currentProfile = null;
+    let postOffset = 0;
+    const PAGE = 10;
+    let loadingPosts = false;
+    let noMorePosts = false;
+    const uploadedImageUrls = [];
 
-// ── Init ──────────────────────────────────────
-currentUser = await getOptionalUser(supabase);
-if (currentUser) {
-  currentProfile = await getProfile(currentUser.id).catch(() => null);
-  window._openUserProfile = (uid) => openUserProfile(supabase, uid, currentUser.id);
-  initNotifications(supabase, currentUser.id).catch(e => console.warn('notif:', e));
-}
-renderNavbar();
-renderSidebarProfile();
-renderSidebarNav();
-renderFooter();
-renderFeedHero();
-loadStories().catch(e => console.warn('stories', e));
-loadPosts().catch(e => console.warn('posts', e));
-loadFeaturedSellers().catch(e => console.warn('featured sellers', e));
-loadTrending().catch(e => console.warn('trending', e));
-if (currentUser) {
-  loadFriends().catch(e => console.warn('friends', e));
-}
-loadHomeAds().catch(e => console.warn('ads', e));
-loadPromotedAds().catch(e => console.warn('promoted ads', e));
+    // ── Init ──────────────────────────────────────
+    currentUser = await getOptionalUser(supabase);
+    if (currentUser) {
+      currentProfile = await getProfile(currentUser.id).catch(() => null);
+      window._openUserProfile = (uid) => openUserProfile(supabase, uid, currentUser.id);
+      initNotifications(supabase, currentUser.id).catch(e => console.warn('notif:', e));
+    }
+    renderNavbar();
+    renderSidebarProfile();
+    renderSidebarNav();
+    renderFooter();
+    renderFeedHero();
+    loadStories().catch(e => console.warn('stories', e));
+    loadPosts().catch(e => console.warn('posts', e));
+    loadFeaturedSellers().catch(e => console.warn('featured sellers', e));
+    loadTrending().catch(e => console.warn('trending', e));
+    if (currentUser) {
+      loadFriends().catch(e => console.warn('friends', e));
+    }
+    loadHomeAds().catch(e => console.warn('ads', e));
+    loadPromotedAds().catch(e => console.warn('promoted ads', e));
+    loadAdsTicker().catch(e => console.warn('ads ticker', e));
 
-window.addEventListener('scroll', () => {
-  if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 300) {
-    if (!loadingPosts && !noMorePosts) loadPosts();
-  }
-});
+    window.addEventListener('scroll', () => {
+      if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 300) {
+        if (!loadingPosts && !noMorePosts) loadPosts();
+      }
+    });
 
-// ── Navbar ────────────────────────────────────
-function renderNavbar() {
-  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-  const authSection = currentUser
-    ? `<button class="nav-avatar-btn" onclick="location.href='profile.html'">
+    // ── Navbar ────────────────────────────────────
+    function renderNavbar() {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      const authSection = currentUser
+        ? `<button class="nav-avatar-btn" onclick="location.href='profile.html'">
          <img src="${avatarUrl(currentProfile?.profile_image, currentProfile?.username)}" alt="">
          <span>${esc(currentProfile?.username ?? 'Me')}</span>
        </button>
        <button class="nav-sign-out" onclick="window._so()" title="Sign out">${LogOut}</button>`
-    : `<a href="login.html" class="btn btn-secondary btn-sm">Sign In</a>
+        : `<a href="login.html" class="btn btn-secondary btn-sm">Sign In</a>
        <a href="login.html?tab=signup" class="btn btn-primary btn-sm">Get Started</a>`;
-  document.getElementById('navbar').innerHTML = `
+      document.getElementById('navbar').innerHTML = `
   <div class="container">
     <a href="index.html" class="nav-logo">
       <img src="assets/logo.png" alt="Linka" onerror="this.style.display='none'">
@@ -219,9 +295,11 @@ function renderNavbar() {
       <a href="marketplace.html" class="nav-link">${ShoppingBag} Marketplace</a>
       <a href="realestate.html"  class="nav-link">${Building2} Real Estate</a>
       <a href="chat.html"        class="nav-link">${MessageCircle} Chat</a>
+      <a href="profile.html"     class="nav-link">${User} Profile</a>
     </nav>
     <div class="nav-right">
       <button class="theme-toggle" onclick="window._tt()" title="Toggle theme">${isDark ? Sun : Moon}</button>
+      <div id="notif-bell"></div>
       ${authSection}
     </div>
     <button class="nav-hamburger" id="hamburger" onclick="window._hb()"><span></span><span></span><span></span></button>
@@ -233,27 +311,27 @@ function renderNavbar() {
     <a href="chat.html"        class="nav-link">${MessageCircle} Chat</a>
     <a href="profile.html"     class="nav-link">${User} Profile</a>
   </div>`;
-}
-window._tt = () => { const t = toggleTheme(); const b = document.querySelector('.theme-toggle'); if (b) b.innerHTML = t === 'dark' ? Sun : Moon; };
-window._so = signOut;
-window._hb = () => { document.getElementById('hamburger').classList.toggle('open'); document.getElementById('nav-drawer').classList.toggle('open'); };
+    }
+    window._tt = () => { const t = toggleTheme(); const b = document.querySelector('.theme-toggle'); if (b) b.innerHTML = t === 'dark' ? Sun : Moon; };
+    window._so = signOut;
+    window._hb = () => { document.getElementById('hamburger').classList.toggle('open'); document.getElementById('nav-drawer').classList.toggle('open'); };
 
-// ── Sidebar profile ───────────────────────────
-function renderSidebarProfile() {
-  const p = currentProfile;
-  if (!p) {
-    document.getElementById('sidebar-profile-card').innerHTML = `
+    // ── Sidebar profile ───────────────────────────
+    function renderSidebarProfile() {
+      const p = currentProfile;
+      if (!p) {
+        document.getElementById('sidebar-profile-card').innerHTML = `
     <div style="text-align:center;padding:8px 0;">
       <div style="font-weight:900;font-size:15px;margin-bottom:8px;">Welcome to Linka</div>
       <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px;">Sign in to post, follow sellers, and more.</p>
       <a href="login.html" class="btn btn-primary" style="width:100%;justify-content:center;">Sign In</a>
       <a href="login.html?tab=signup" class="btn btn-secondary" style="width:100%;justify-content:center;margin-top:8px;">Get Started Free</a>
     </div>`;
-    document.getElementById('create-post-avatar').src = avatarUrl('', 'User');
-    document.getElementById('post-modal-avatar').src  = avatarUrl('', 'User');
-    return;
-  }
-  document.getElementById('sidebar-profile-card').innerHTML = `
+        document.getElementById('create-post-avatar').src = avatarUrl('', 'User');
+        document.getElementById('post-modal-avatar').src = avatarUrl('', 'User');
+        return;
+      }
+      document.getElementById('sidebar-profile-card').innerHTML = `
   <div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;">
     <a href="profile.html">
       <img class="avatar avatar-lg" src="${avatarUrl(p?.profile_image, p?.username)}" alt="">
@@ -267,55 +345,87 @@ function renderSidebarProfile() {
       <div style="text-align:center;"><div style="font-weight:900;font-size:16px;">${p?.following_count ?? 0}</div><div style="font-size:11px;color:var(--text-muted);">Following</div></div>
     </div>
   </div>`;
-  document.getElementById('create-post-avatar').src = avatarUrl(p?.profile_image, p?.username);
-  document.getElementById('post-modal-avatar').src  = avatarUrl(p?.profile_image, p?.username);
-}
+      document.getElementById('create-post-avatar').src = avatarUrl(p?.profile_image, p?.username);
+      document.getElementById('post-modal-avatar').src = avatarUrl(p?.profile_image, p?.username);
+    }
 
-function renderSidebarNav() {
-  const isAdmin  = currentProfile?.role === 'admin';
-  const isSeller = currentProfile?.role === 'seller' || isAdmin;
-  document.getElementById('sidebar-nav').innerHTML = `
-  <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--text-muted);padding:4px 12px 8px;">Navigation</div>
-  <a href="marketplace.html" class="btn btn-secondary" style="justify-content:flex-start;gap:10px;border-radius:14px;">${ShoppingBag} Marketplace</a>
-  <a href="realestate.html"  class="btn btn-secondary" style="justify-content:flex-start;gap:10px;border-radius:14px;">${Building2} Real Estate</a>
-  <a href="chat.html"        class="btn btn-secondary" style="justify-content:flex-start;gap:10px;border-radius:14px;">${MessageCircle} Messages</a>
-  <a href="profile.html"     class="btn btn-secondary" style="justify-content:flex-start;gap:10px;border-radius:14px;">${User} My Profile</a>
+    function renderSidebarNav() {
+      const isAdmin = currentProfile?.role === 'admin';
+      const isSeller = currentProfile?.role === 'seller' || isAdmin;
+
+      const navItems = [
+        { href: 'index.html', icon: Home, label: 'Feed', active: true },
+        { href: 'marketplace.html', icon: ShoppingBag, label: 'Marketplace' },
+        { href: 'realestate.html', icon: Building2, label: 'Real Estate' },
+        { href: 'chat.html', icon: MessageCircle, label: 'Messages' },
+        { href: 'profile.html', icon: User, label: 'Profile' },
+      ];
+
+      const categories = [
+        { icon: ShoppingBag, label: 'All Products', href: 'marketplace.html' },
+        { icon: null, label: 'Fashion', href: 'marketplace.html?cat=Fashion' },
+        { icon: null, label: 'Electronics', href: 'marketplace.html?cat=Electronics' },
+        { icon: null, label: 'Home & Garden', href: 'marketplace.html?cat=Home+%26+Garden' },
+        { icon: null, label: 'Beauty', href: 'marketplace.html?cat=Beauty' },
+        { icon: null, label: 'Food', href: 'marketplace.html?cat=Food' },
+        { icon: Building2, label: 'Real Estate', href: 'realestate.html' },
+        { icon: null, label: 'Vehicles', href: 'marketplace.html?cat=Vehicles' },
+        { icon: null, label: 'Services', href: 'marketplace.html?cat=Services' },
+      ];
+
+      document.getElementById('sidebar-nav').innerHTML = `
+  <div style="margin-bottom:4px;">
+    ${navItems.map(n => `
+    <a href="${n.href}" style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;font-size:14px;font-weight:${n.active ? '800' : '600'};color:${n.active ? 'var(--linka-pink)' : 'var(--text-secondary)'};background:${n.active ? 'rgba(255,0,138,.07)' : 'transparent'};transition:background .15s,color .15s;text-decoration:none;" onmouseover="if(!this.dataset.active)this.style.background='var(--surface-2)'" onmouseout="if(!this.dataset.active)this.style.background='transparent'" ${n.active ? 'data-active="1"' : ''}>\n      ${n.icon}\n      <span>${n.label}</span>\n    </a>`).join('')}
+  </div>
+
+  <div style="height:1px;background:var(--border);margin:8px 0;"></div>
+
+  <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:var(--text-muted);padding:6px 12px 6px;">Categories</div>
+  <div style="display:flex;flex-direction:column;gap:1px;">
+    ${categories.map(c => `
+    <a href="${c.href}" style="display:flex;align-items:center;gap:8px;padding:7px 12px;border-radius:10px;font-size:13px;font-weight:600;color:var(--text-secondary);transition:background .15s,color .15s;text-decoration:none;" onmouseover="this.style.background='var(--surface-2)';this.style.color='var(--text-primary)'" onmouseout="this.style.background='transparent';this.style.color='var(--text-secondary)'">
+      ${c.icon ? `<span style="color:var(--text-muted);display:flex;">${c.icon}</span>` : `<span style="width:18px;height:18px;display:flex;align-items:center;justify-content:center;"><span style="width:5px;height:5px;border-radius:50%;background:var(--border);display:block;"></span></span>`}
+      <span>${c.label}</span>
+    </a>`).join('')}
+  </div>
+
   ${isSeller ? `
-  <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--text-muted);padding:12px 12px 8px;">Seller</div>
-  <a href="marketplace.html" class="btn btn-secondary" style="justify-content:flex-start;gap:10px;border-radius:14px;">
-    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-    List Product
+  <div style="height:1px;background:var(--border);margin:8px 0;"></div>
+  <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:var(--text-muted);padding:6px 12px 6px;">Seller Tools</div>
+  <a href="marketplace.html" style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;font-size:14px;font-weight:600;color:var(--text-secondary);transition:background .15s;text-decoration:none;" onmouseover="this.style.background='var(--surface-2)'" onmouseout="this.style.background='transparent'">
+    ${Plus} List Product
   </a>` : ''}
+
   ${isAdmin ? `
-  <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--linka-pink);padding:12px 12px 8px;">Admin</div>
-  <a href="admin.html" class="btn" style="justify-content:flex-start;gap:10px;border-radius:14px;background:rgba(255,0,138,.08);color:var(--linka-pink);border:1px solid rgba(255,0,138,.2);">
-    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-    Admin Panel
+  <div style="height:1px;background:var(--border);margin:8px 0;"></div>
+  <a href="admin.html" style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;font-size:14px;font-weight:700;color:var(--linka-pink);background:rgba(255,0,138,.06);text-decoration:none;">
+    ${Shield} Admin Panel
   </a>` : ''}`;
-}
+    }
 
-// ── Feed hero ─────────────────────────────────
-function renderFeedHero() {
-  const hero = document.getElementById('feed-hero');
-  if (!hero) return;
-  hero.style.display = currentUser ? 'none' : 'block';
-  const createCard = document.getElementById('create-post-card');
-  if (createCard) createCard.style.display = currentUser ? 'flex' : 'none';
-}
+    // ── Feed hero ─────────────────────────────────
+    function renderFeedHero() {
+      const hero = document.getElementById('feed-hero');
+      if (!hero) return;
+      hero.style.display = currentUser ? 'none' : 'block';
+      const createCard = document.getElementById('create-post-card');
+      if (createCard) createCard.style.display = currentUser ? 'flex' : 'none';
+    }
 
-// ── Stories ───────────────────────────────────
-const SEEN_KEY = 'linka_seen_stories';
-function getSeenStories() {
-  try { return new Set(JSON.parse(localStorage.getItem(SEEN_KEY) ?? '[]')); } catch { return new Set(); }
-}
-function markStorySeen(id) {
-  const s = getSeenStories(); s.add(id); localStorage.setItem(SEEN_KEY, JSON.stringify([...s]));
-}
+    // ── Stories ───────────────────────────────────
+    const SEEN_KEY = 'linka_seen_stories';
+    function getSeenStories() {
+      try { return new Set(JSON.parse(localStorage.getItem(SEEN_KEY) ?? '[]')); } catch { return new Set(); }
+    }
+    function markStorySeen(id) {
+      const s = getSeenStories(); s.add(id); localStorage.setItem(SEEN_KEY, JSON.stringify([...s]));
+    }
 
-async function loadStories() {
-  const seen = getSeenStories();
-  const p    = currentProfile;
-  const addBtn = currentUser ? `
+    async function loadStories() {
+      const seen = getSeenStories();
+      const p = currentProfile;
+      const addBtn = currentUser ? `
   <div class="story-item" onclick="openCreatePost()" style="cursor:pointer;">
     <div style="padding:2px;border-radius:50%;background:var(--gradient-primary);">
       <div style="width:56px;height:56px;border-radius:50%;border:2px solid var(--surface);background:var(--surface-2);position:relative;overflow:hidden;">
@@ -328,26 +438,26 @@ async function loadStories() {
     <span class="story-name">Your Story</span>
   </div>` : '';
 
-  let data = [];
-  try {
-    const res = await supabase.from('stories')
-      .select('id, image_url, media_url, created_at, profiles!user_id(id, username, profile_image)')
-      .order('created_at', { ascending: false }).limit(18);
-    if (res.error) throw res.error;
-    data = res.data ?? [];
-  } catch (e) {
-    console.warn('stories fetch', e);
-    document.getElementById('stories-row').innerHTML = addBtn +
-      `<span style="font-size:12px;color:var(--text-muted);align-self:center;">Could not load stories</span>`;
-    return;
-  }
+      let data = [];
+      try {
+        const res = await supabase.from('stories')
+          .select('id, image_url, media_url, created_at, profiles!user_id(id, username, profile_image)')
+          .order('created_at', { ascending: false }).limit(18);
+        if (res.error) throw res.error;
+        data = res.data ?? [];
+      } catch (e) {
+        console.warn('stories fetch', e);
+        document.getElementById('stories-row').innerHTML = addBtn +
+          `<span style="font-size:12px;color:var(--text-muted);align-self:center;">Could not load stories</span>`;
+        return;
+      }
 
-  const items = (data ?? []).map(s => {
-    const prof   = s.profiles ?? {};
-    const isSeen = seen.has(s.id);
-    const ring   = isSeen ? 'background:#94A3B8;' : 'background:var(--gradient-primary);';
-    const img    = s.image_url ?? s.media_url ?? '';
-    return `
+      const items = (data ?? []).map(s => {
+        const prof = s.profiles ?? {};
+        const isSeen = seen.has(s.id);
+        const ring = isSeen ? 'background:#94A3B8;' : 'background:var(--gradient-primary);';
+        const img = s.image_url ?? s.media_url ?? '';
+        return `
     <div class="story-item" style="cursor:pointer;"
          onclick="window._openStory(${JSON.stringify(s.id)},${JSON.stringify(img)},${JSON.stringify(prof.username ?? '')},${JSON.stringify(prof.profile_image ?? '')},${JSON.stringify(s.created_at ?? '')})">
       <div style="padding:2px;border-radius:50%;${ring}">
@@ -356,81 +466,81 @@ async function loadStories() {
       </div>
       <span class="story-name">${esc(prof.username ?? 'User')}</span>
     </div>`;
-  });
+      });
 
-  document.getElementById('stories-row').innerHTML = addBtn + items.join('');
-}
+      document.getElementById('stories-row').innerHTML = addBtn + items.join('');
+    }
 
-window._openStory = (id, imageUrl, username, profileImage, createdAt) => {
-  markStorySeen(id);
-  document.getElementById('story-image').src            = imageUrl;
-  document.getElementById('story-username').textContent = username;
-  document.getElementById('story-time').textContent     = timeAgo(createdAt);
-  document.getElementById('story-avatar').src           = avatarUrl(profileImage, username);
-  document.getElementById('story-progress-bars').innerHTML =
-    `<div style="flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.3);overflow:hidden;">
+    window._openStory = (id, imageUrl, username, profileImage, createdAt) => {
+      markStorySeen(id);
+      document.getElementById('story-image').src = imageUrl;
+      document.getElementById('story-username').textContent = username;
+      document.getElementById('story-time').textContent = timeAgo(createdAt);
+      document.getElementById('story-avatar').src = avatarUrl(profileImage, username);
+      document.getElementById('story-progress-bars').innerHTML =
+        `<div style="flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.3);overflow:hidden;">
        <div id="story-bar-fill" style="height:100%;background:#fff;width:0%;transition:width 5s linear;"></div>
      </div>`;
-  const viewer = document.getElementById('story-viewer');
-  viewer.style.display = 'flex';
-  requestAnimationFrame(() => requestAnimationFrame(() => {
-    const fill = document.getElementById('story-bar-fill');
-    if (fill) fill.style.width = '100%';
-  }));
-  clearTimeout(viewer._t);
-  viewer._t = setTimeout(closeStoryViewer, 5200);
-};
+      const viewer = document.getElementById('story-viewer');
+      viewer.style.display = 'flex';
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        const fill = document.getElementById('story-bar-fill');
+        if (fill) fill.style.width = '100%';
+      }));
+      clearTimeout(viewer._t);
+      viewer._t = setTimeout(closeStoryViewer, 5200);
+    };
 
-window.closeStoryViewer = () => {
-  const v = document.getElementById('story-viewer');
-  v.style.display = 'none';
-  clearTimeout(v._t);
-  document.getElementById('story-image').src = '';
-  loadStories(); // refresh rings
-};
+    window.closeStoryViewer = () => {
+      const v = document.getElementById('story-viewer');
+      v.style.display = 'none';
+      clearTimeout(v._t);
+      document.getElementById('story-image').src = '';
+      loadStories(); // refresh rings
+    };
 
-// ── Posts ─────────────────────────────────────
-async function loadPosts() {
-  if (loadingPosts || noMorePosts) return;
-  loadingPosts = true;
-  let data = [];
-  try {
-    const res = await supabase.from('posts')
-      .select('*, profiles!posts_user_id_fkey(id, username, profile_image, is_verified)')
-      .order('created_at', { ascending: false })
-      .range(postOffset, postOffset + PAGE - 1);
-    if (res.error) throw res.error;
-    data = res.data ?? [];
-  } catch (e) {
-    console.warn('posts fetch', e);
-    loadingPosts = false;
-    noMorePosts  = true;
-    const container = document.getElementById('posts-feed');
-    if (postOffset === 0) container.innerHTML =
-      `<div class="empty-state"><h3>Could not load posts</h3><p>Check your connection and refresh.</p></div>`;
-    return;
-  }
-  if (data.length < PAGE) noMorePosts = true;
-  postOffset += data.length;
-  loadingPosts = false;
+    // ── Posts ─────────────────────────────────────
+    async function loadPosts() {
+      if (loadingPosts || noMorePosts) return;
+      loadingPosts = true;
+      let data = [];
+      try {
+        const res = await supabase.from('posts')
+          .select('*, profiles!posts_user_id_fkey(id, username, profile_image, is_verified)')
+          .order('created_at', { ascending: false })
+          .range(postOffset, postOffset + PAGE - 1);
+        if (res.error) throw res.error;
+        data = res.data ?? [];
+      } catch (e) {
+        console.warn('posts fetch', e);
+        loadingPosts = false;
+        noMorePosts = true;
+        const container = document.getElementById('posts-feed');
+        if (postOffset === 0) container.innerHTML =
+          `<div class="empty-state"><h3>Could not load posts</h3><p>Check your connection and refresh.</p></div>`;
+        return;
+      }
+      if (data.length < PAGE) noMorePosts = true;
+      postOffset += data.length;
+      loadingPosts = false;
 
-  const container = document.getElementById('posts-feed');
-  if (postOffset <= PAGE && container.querySelector('.spinner')) container.innerHTML = '';
-  if (!data.length && postOffset === 0) {
-    container.innerHTML = `<div class="empty-state">${Package}<h3>No posts yet</h3><p>Be the first to share something!</p></div>`;
-    return;
-  }
-  (data ?? []).forEach(post => container.insertAdjacentHTML('beforeend', renderPost(post)));
-  if (noMorePosts) document.getElementById('posts-load-more').innerHTML =
-    `<p style="color:var(--text-muted);font-size:13px;padding:8px;">You've seen it all 🎉</p>`;
-}
+      const container = document.getElementById('posts-feed');
+      if (postOffset <= PAGE && container.querySelector('.spinner')) container.innerHTML = '';
+      if (!data.length && postOffset === 0) {
+        container.innerHTML = `<div class="empty-state">${Package}<h3>No posts yet</h3><p>Be the first to share something!</p></div>`;
+        return;
+      }
+      (data ?? []).forEach(post => container.insertAdjacentHTML('beforeend', renderPost(post)));
+      if (noMorePosts) document.getElementById('posts-load-more').innerHTML =
+        `<p style="color:var(--text-muted);font-size:13px;padding:8px;">You've seen it all 🎉</p>`;
+    }
 
-function renderPost(post) {
-  const pr   = post.profiles ?? {};
-  const media = Array.isArray(post.media_urls) ? post.media_urls : [];
-  const isMe = currentUser ? post.user_id === currentUser.id : false;
-  const profileClick = !isMe && pr.id ? `onclick="window._openUserProfile('${esc(pr.id)}')" style="cursor:pointer;"` : '';
-  return `
+    function renderPost(post) {
+      const pr = post.profiles ?? {};
+      const media = Array.isArray(post.media_urls) ? post.media_urls : [];
+      const isMe = currentUser ? post.user_id === currentUser.id : false;
+      const profileClick = !isMe && pr.id ? `onclick="window._openUserProfile('${esc(pr.id)}')" style="cursor:pointer;"` : '';
+      return `
   <div class="card post-card fade-up" id="post-${post.id}">
     <div class="post-header">
       <img class="avatar avatar-md avatar-circle" src="${avatarUrl(pr.profile_image, pr.username)}" alt="" ${profileClick}>
@@ -448,83 +558,83 @@ function renderPost(post) {
       <button class="post-action-btn">${MessageCircle} <span>${post.comments ?? 0}</span></button>
       <button class="post-action-btn" onclick="sharePost('${post.id}')">${Share2} Share</button>    </div>
   </div>`;
-}
+    }
 
-window.likePost = async (postId, btn) => {
-  if (!currentUser) {
-    sessionStorage.setItem('linka_next', location.href);
-    window.location.href = 'login.html';
-    return;
-  }
-  btn.classList.toggle('liked');
-  const c = btn.querySelector('span');
-  const inc = btn.classList.contains('liked') ? 1 : -1;
-  c.textContent = Number(c.textContent) + inc;
-  await supabase.from('posts').update({ likes: Number(c.textContent) }).eq('id', postId);
-};
-window.sharePost = (id) => { navigator.clipboard?.writeText(`${location.origin}/index.html#post-${id}`); toast('Link copied!', 'success'); };
+    window.likePost = async (postId, btn) => {
+      if (!currentUser) {
+        sessionStorage.setItem('linka_next', location.href);
+        window.location.href = 'login.html';
+        return;
+      }
+      btn.classList.toggle('liked');
+      const c = btn.querySelector('span');
+      const inc = btn.classList.contains('liked') ? 1 : -1;
+      c.textContent = Number(c.textContent) + inc;
+      await supabase.from('posts').update({ likes: Number(c.textContent) }).eq('id', postId);
+    };
+    window.sharePost = (id) => { navigator.clipboard?.writeText(`${location.origin}/index.html#post-${id}`); toast('Link copied!', 'success'); };
 
-// ── Create post ───────────────────────────────
-window.openCreatePost = () => {
-  if (!currentUser) { sessionStorage.setItem('linka_next', location.href); window.location.href = 'login.html'; return; }
-  document.getElementById('modal-create-post').classList.add('open');
-};
-window.closeModal = (id) => document.getElementById(id).classList.remove('open');
+    // ── Create post ───────────────────────────────
+    window.openCreatePost = () => {
+      if (!currentUser) { sessionStorage.setItem('linka_next', location.href); window.location.href = 'login.html'; return; }
+      document.getElementById('modal-create-post').classList.add('open');
+    };
+    window.closeModal = (id) => document.getElementById(id).classList.remove('open');
 
-document.getElementById('post-image-input').addEventListener('change', async (e) => {
-  for (const file of e.target.files) {
-    const path = `posts/${Date.now()}_${file.name}`;
-    await supabase.storage.from('ads').upload(path, file);
-    const url = supabase.storage.from('ads').getPublicUrl(path).data.publicUrl;
-    uploadedImageUrls.push(url);
-    document.getElementById('post-image-preview').insertAdjacentHTML('beforeend',
-      `<img src="${url}" style="width:60px;height:60px;object-fit:cover;border-radius:8px;">`);
-  }
-});
+    document.getElementById('post-image-input').addEventListener('change', async (e) => {
+      for (const file of e.target.files) {
+        const path = `posts/${Date.now()}_${file.name}`;
+        await supabase.storage.from('ads').upload(path, file);
+        const url = supabase.storage.from('ads').getPublicUrl(path).data.publicUrl;
+        uploadedImageUrls.push(url);
+        document.getElementById('post-image-preview').insertAdjacentHTML('beforeend',
+          `<img src="${url}" style="width:60px;height:60px;object-fit:cover;border-radius:8px;">`);
+      }
+    });
 
-window.submitPost = async () => {
-  const content = document.getElementById('post-content').value.trim();
-  if (!content && !uploadedImageUrls.length) { toast('Write something first!', 'error'); return; }
-  const { error } = await supabase.from('posts').insert({
-    user_id: currentUser.id,
-    content,
-    media_urls: uploadedImageUrls,
-    likes: 0,
-  });
-  if (error) { toast(error.message, 'error'); return; }
-  toast('Posted!', 'success');
-  closeModal('modal-create-post');
-  document.getElementById('post-content').value = '';
-  document.getElementById('post-image-preview').innerHTML = '';
-  uploadedImageUrls.length = 0;
-  postOffset = 0; noMorePosts = false;
-  document.getElementById('posts-feed').innerHTML = '<div class="loading-center"><div class="spinner"></div></div>';
-  loadPosts();
-};
+    window.submitPost = async () => {
+      const content = document.getElementById('post-content').value.trim();
+      if (!content && !uploadedImageUrls.length) { toast('Write something first!', 'error'); return; }
+      const { error } = await supabase.from('posts').insert({
+        user_id: currentUser.id,
+        content,
+        media_urls: uploadedImageUrls,
+        likes: 0,
+      });
+      if (error) { toast(error.message, 'error'); return; }
+      toast('Posted!', 'success');
+      closeModal('modal-create-post');
+      document.getElementById('post-content').value = '';
+      document.getElementById('post-image-preview').innerHTML = '';
+      uploadedImageUrls.length = 0;
+      postOffset = 0; noMorePosts = false;
+      document.getElementById('posts-feed').innerHTML = '<div class="loading-center"><div class="spinner"></div></div>';
+      loadPosts();
+    };
 
-// ── Featured sellers ──────────────────────────
-window._followGuard = (profileId) => {
-  if (!currentUser) { window.location.href = 'login.html'; return; }
-  window._openUserProfile && window._openUserProfile(profileId);
-};
+    // ── Featured sellers ──────────────────────────
+    window._followGuard = (profileId) => {
+      if (!currentUser) { window.location.href = 'login.html'; return; }
+      window._openUserProfile && window._openUserProfile(profileId);
+    };
 
-async function loadFeaturedSellers() {
-  let data = [];
-  try {
-    const res = await supabase.from('profiles')
-      .select('id, username, full_name, profile_image, is_verified, followers_count')
-      .eq('role', 'seller')
-      .order('followers_count', { ascending: false })
-      .limit(5);
-    if (res.error) throw res.error;
-    data = res.data ?? [];
-  } catch (e) {
-    console.warn('featured sellers fetch', e);
-    document.getElementById('featured-sellers').innerHTML =
-      '<p style="font-size:13px;color:var(--text-muted);">Could not load sellers</p>';
-    return;
-  }
-  document.getElementById('featured-sellers').innerHTML = data.map(p => `
+    async function loadFeaturedSellers() {
+      let data = [];
+      try {
+        const res = await supabase.from('profiles')
+          .select('id, username, full_name, profile_image, is_verified, followers_count')
+          .eq('role', 'seller')
+          .order('followers_count', { ascending: false })
+          .limit(5);
+        if (res.error) throw res.error;
+        data = res.data ?? [];
+      } catch (e) {
+        console.warn('featured sellers fetch', e);
+        document.getElementById('featured-sellers').innerHTML =
+          '<p style="font-size:13px;color:var(--text-muted);">Could not load sellers</p>';
+        return;
+      }
+      document.getElementById('featured-sellers').innerHTML = data.map(p => `
   <div style="display:flex;align-items:center;gap:10px;">
     <img class="avatar avatar-sm avatar-circle" src="${avatarUrl(p.profile_image, p.username)}" alt=""
          style="cursor:pointer;" onclick="window._openUserProfile && window._openUserProfile('${esc(p.id)}')">
@@ -537,70 +647,70 @@ async function loadFeaturedSellers() {
     </div>
     <button class="btn btn-secondary btn-sm" onclick="window._followGuard('${esc(p.id)}')">Follow</button>
   </div>`).join('') || '<p style="font-size:13px;color:var(--text-muted);">No sellers yet</p>';
-}
+    }
 
-// ── Trending ──────────────────────────────────
-async function loadTrending() {
-  let data = [];
-  try {
-    const res = await supabase.from('products').select('id,name,price,images').limit(4).order('created_at',{ascending:false});
-    if (res.error) throw res.error;
-    data = res.data ?? [];
-  } catch (e) {
-    console.warn('trending fetch', e);
-    document.getElementById('trending-products').innerHTML = '<p style="font-size:13px;color:var(--text-muted);">Could not load trending</p>';
-    return;
-  }
-  document.getElementById('trending-products').innerHTML = data.map(p => `
+    // ── Trending ──────────────────────────────────
+    async function loadTrending() {
+      let data = [];
+      try {
+        const res = await supabase.from('products').select('id,name,price,images').limit(4).order('created_at', { ascending: false });
+        if (res.error) throw res.error;
+        data = res.data ?? [];
+      } catch (e) {
+        console.warn('trending fetch', e);
+        document.getElementById('trending-products').innerHTML = '<p style="font-size:13px;color:var(--text-muted);">Could not load trending</p>';
+        return;
+      }
+      document.getElementById('trending-products').innerHTML = data.map(p => `
   <a href="marketplace.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;">
-    <img class="avatar avatar-sm" src="${p.images?.[0]??''}" style="border-radius:8px;" onerror="this.style.background='var(--surface-2)'">
+    <img class="avatar avatar-sm" src="${p.images?.[0] ?? ''}" style="border-radius:8px;" onerror="this.style.background='var(--surface-2)'">
     <div style="flex:1;min-width:0;">
       <div style="font-size:12px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(p.name)}</div>
       <div style="font-size:12px;color:var(--linka-pink);font-weight:900;">${Number(p.price).toLocaleString()} RWF</div>
     </div>
   </a>`).join('') || '<p style="font-size:13px;color:var(--text-muted);">No products yet</p>';
-}
+    }
 
-// ── Friends (mutual follows) ──────────────────
-async function loadFriends() {
-  const list = document.getElementById('friends-list');
-  let friendIds = [];
-  try {
-    const [following, followers] = await Promise.all([
-      supabase.from('follows').select('following_id').eq('follower_id', currentUser.id).limit(500),
-      supabase.from('follows').select('follower_id').eq('following_id', currentUser.id).limit(500),
-    ]);
-    if (following.error) throw following.error;
-    if (followers.error) throw followers.error;
-    const setB = new Set((followers.data ?? []).map(f => f.follower_id));
-    friendIds = (following.data ?? []).map(f => f.following_id)
-      .filter(id => setB.has(id) && id !== currentUser.id);
-  } catch (e) {
-    console.warn('friends fetch', e);
-    list.innerHTML = '<p style="font-size:13px;color:var(--text-muted);">Could not load friends</p>';
-    return;
-  }
-  if (!friendIds.length) {
-    list.innerHTML = '<p style="font-size:13px;color:var(--text-muted);">Find people on the Feed to follow</p>';
-    return;
-  }
-  let profiles = [];
-  try {
-    const res = await supabase.from('profiles')
-      .select('id,username,profile_image')
-      .in('id', friendIds).limit(5);
-    if (res.error) throw res.error;
-    profiles = res.data ?? [];
-  } catch (e) {
-    console.warn('friends profiles fetch', e);
-    list.innerHTML = '<p style="font-size:13px;color:var(--text-muted);">Could not load friends</p>';
-    return;
-  }
-  if (!profiles.length) {
-    list.innerHTML = '<p style="font-size:13px;color:var(--text-muted);">Find people on the Feed to follow</p>';
-    return;
-  }
-  list.innerHTML = profiles.map(p => `
+    // ── Friends (mutual follows) ──────────────────
+    async function loadFriends() {
+      const list = document.getElementById('friends-list');
+      let friendIds = [];
+      try {
+        const [following, followers] = await Promise.all([
+          supabase.from('follows').select('following_id').eq('follower_id', currentUser.id).limit(500),
+          supabase.from('follows').select('follower_id').eq('following_id', currentUser.id).limit(500),
+        ]);
+        if (following.error) throw following.error;
+        if (followers.error) throw followers.error;
+        const setB = new Set((followers.data ?? []).map(f => f.follower_id));
+        friendIds = (following.data ?? []).map(f => f.following_id)
+          .filter(id => setB.has(id) && id !== currentUser.id);
+      } catch (e) {
+        console.warn('friends fetch', e);
+        list.innerHTML = '<p style="font-size:13px;color:var(--text-muted);">Could not load friends</p>';
+        return;
+      }
+      if (!friendIds.length) {
+        list.innerHTML = '<p style="font-size:13px;color:var(--text-muted);">Find people on the Feed to follow</p>';
+        return;
+      }
+      let profiles = [];
+      try {
+        const res = await supabase.from('profiles')
+          .select('id,username,profile_image')
+          .in('id', friendIds).limit(5);
+        if (res.error) throw res.error;
+        profiles = res.data ?? [];
+      } catch (e) {
+        console.warn('friends profiles fetch', e);
+        list.innerHTML = '<p style="font-size:13px;color:var(--text-muted);">Could not load friends</p>';
+        return;
+      }
+      if (!profiles.length) {
+        list.innerHTML = '<p style="font-size:13px;color:var(--text-muted);">Find people on the Feed to follow</p>';
+        return;
+      }
+      list.innerHTML = profiles.map(p => `
   <div style="display:flex;align-items:center;gap:10px;">
     <img class="avatar avatar-sm avatar-circle" src="${avatarUrl(p.profile_image, p.username)}"
          onclick="window._openUserProfile('${esc(p.id)}')" style="cursor:pointer;">
@@ -609,44 +719,44 @@ async function loadFriends() {
     </div>
     <a class="btn btn-secondary btn-sm" href="chat.html?to=${esc(p.id)}">${MessageCircle} Message</a>
   </div>`).join('');
-}
+    }
 
-// ── Sponsored ads (home) ──────────────────────
-async function loadHomeAds() {
-  const slot = document.getElementById('home-ads');
-  if (!slot) return;
-  let ads = [];
-  try {
-    const today = new Date().toISOString().slice(0, 10);
-    // Exclude IDs already claimed by the Promoted slot (top 3 by budget)
-    const promotedRes = await supabase.from('ads')
-      .select('id')
-      .eq('is_active', true)
-      .lte('start_date', today)
-      .gte('end_date', today)
-      .order('budget', { ascending: false })
-      .limit(3);
-    const excludeIds = (promotedRes.data ?? []).map(a => a.id);
+    // ── Sponsored ads (home) ──────────────────────
+    async function loadHomeAds() {
+      const slot = document.getElementById('home-ads');
+      if (!slot) return;
+      let ads = [];
+      try {
+        const today = new Date().toISOString().slice(0, 10);
+        // Exclude IDs already claimed by the Promoted slot (top 3 by budget)
+        const promotedRes = await supabase.from('ads')
+          .select('id')
+          .eq('is_active', true)
+          .lte('start_date', today)
+          .gte('end_date', today)
+          .order('budget', { ascending: false })
+          .limit(3);
+        const excludeIds = (promotedRes.data ?? []).map(a => a.id);
 
-    let q = supabase.from('ads')
-      .select('id,title,image_url,target_url')
-      .eq('is_active', true)
-      .lte('start_date', today)
-      .gte('end_date', today)
-      .order('start_date', { ascending: false })
-      .limit(2);
-    if (excludeIds.length) q = q.not('id', 'in', `(${excludeIds.join(',')})`);
-    const res = await q;
-    if (res.error) throw res.error;
-    ads = res.data ?? [];
-  } catch (e) {
-    console.warn('home ads fetch', e);
-    const slot = document.getElementById('home-ads');
-    if (slot) slot.style.display = 'none';
-    return;
-  }
-  if (!ads.length) { slot.style.display = 'none'; return; }
-  slot.innerHTML = ads.map(ad => `
+        let q = supabase.from('ads')
+          .select('id,title,image_url,target_url')
+          .eq('is_active', true)
+          .lte('start_date', today)
+          .gte('end_date', today)
+          .order('start_date', { ascending: false })
+          .limit(2);
+        if (excludeIds.length) q = q.not('id', 'in', `(${excludeIds.join(',')})`);
+        const res = await q;
+        if (res.error) throw res.error;
+        ads = res.data ?? [];
+      } catch (e) {
+        console.warn('home ads fetch', e);
+        const slot = document.getElementById('home-ads');
+        if (slot) slot.style.display = 'none';
+        return;
+      }
+      if (!ads.length) { slot.style.display = 'none'; return; }
+      slot.innerHTML = ads.map(ad => `
   <div class="ads-card" onclick="window.open('${esc(ad.target_url ?? '#')}', '_blank')">
     <img src="${esc(ad.image_url ?? '')}" loading="lazy" onerror="this.style.display='none'">
     <div class="ads-card-info">
@@ -654,23 +764,23 @@ async function loadHomeAds() {
       <span class="ads-card-badge">Sponsored</span>
     </div>
   </div>`).join('');
-}
+    }
 
-// ── Promoted ads ─────────────────────────────
-async function loadPromotedAds() {
-  try {
-    const today = new Date().toISOString().slice(0, 10);
-    const { data } = await supabase.from('ads')
-      .select('id, title, image_url, target_url, budget')
-      .eq('is_active', true)
-      .lte('start_date', today)
-      .gte('end_date', today)
-      .order('budget', { ascending: false })
-      .limit(3);
-    const container = document.getElementById('promoted-ads');
-    if (!container) return;
-    if (!data?.length) { const card = container.closest('.card'); if (card) card.style.display = 'none'; return; }
-    container.innerHTML = data.map(ad => `
+    // ── Promoted ads ─────────────────────────────
+    async function loadPromotedAds() {
+      try {
+        const today = new Date().toISOString().slice(0, 10);
+        const { data } = await supabase.from('ads')
+          .select('id, title, image_url, target_url, budget')
+          .eq('is_active', true)
+          .lte('start_date', today)
+          .gte('end_date', today)
+          .order('budget', { ascending: false })
+          .limit(3);
+        const container = document.getElementById('promoted-ads');
+        if (!container) return;
+        if (!data?.length) { const card = container.closest('.card'); if (card) card.style.display = 'none'; return; }
+        container.innerHTML = data.map(ad => `
       <a href="${esc(ad.target_url ?? '#')}" target="_blank"
          style="display:block;border-radius:16px;overflow:hidden;cursor:pointer;text-decoration:none;border:1.5px solid var(--border);transition:transform .2s,box-shadow .2s;"
          onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='var(--shadow-md)'"
@@ -685,18 +795,42 @@ async function loadPromotedAds() {
           <div style="font-size:13px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(ad.title)}</div>
         </div>
       </a>`).join('');
-  } catch (e) {
-    console.warn('promoted ads:', e);
-    const card = document.getElementById('promoted-ads-card');
-    if (card) card.style.display = 'none';
-  }
-}
+      } catch (e) {
+        console.warn('promoted ads:', e);
+        const card = document.getElementById('promoted-ads-card');
+        if (card) card.style.display = 'none';
+      }
+    }
 
-// ── Footer ────────────────────────────────────
-function renderFooter() {
-  const el = document.getElementById('site-footer');
-  if (!el) return;
-  el.innerHTML = `
+    // ── Ads ticker ────────────────────────────────
+    async function loadAdsTicker() {
+      try {
+        const today = new Date().toISOString().slice(0, 10);
+        const { data } = await supabase.from('ads')
+          .select('id,title,image_url,target_url')
+          .eq('is_active', true).lte('start_date', today).gte('end_date', today).limit(6);
+        const ticker = document.getElementById('ads-ticker');
+        if (!ticker || !data?.length) return;
+        const items = [...data, ...data].map(ad => `
+          <a href="${esc(ad.target_url ?? '#')}" target="_blank" rel="noopener"
+             style="display:inline-flex;align-items:center;gap:8px;padding:0 20px;white-space:nowrap;text-decoration:none;color:var(--text-primary);">
+            <img src="${esc(ad.image_url ?? '')}" style="width:28px;height:28px;border-radius:6px;object-fit:cover;flex-shrink:0;" onerror="this.style.display='none'">
+            <span style="font-size:13px;font-weight:700;">${esc(ad.title ?? '')}</span>
+            <span style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--text-muted);padding:2px 7px;border-radius:999px;background:var(--surface-2);">Ad</span>
+          </a>`).join('<span style="color:var(--border);padding:0 4px;">•</span>');
+        ticker.innerHTML = `
+          <div style="display:flex;align-items:center;height:48px;animation:tickerScroll ${Math.max(15, data.length * 6)}s linear infinite;width:max-content;" id="ticker-inner">
+            ${items}
+          </div>`;
+        ticker.style.display = 'block';
+      } catch (e) { console.warn('ads ticker:', e); }
+    }
+
+    // ── Footer ────────────────────────────────────
+    function renderFooter() {
+      const el = document.getElementById('site-footer');
+      if (!el) return;
+      el.innerHTML = `
   <div class="container">
     <div class="footer-inner">
       <div class="footer-logo-sm"><img src="assets/logo.png" alt="" onerror="this.style.display='none'"><span>Linka</span></div>
@@ -706,7 +840,26 @@ function renderFooter() {
       </div>
     </div>
   </div>`;
-}
-</script>
+    }
+  </script>
+  <a href="assets/linka.apk" download="Linka.apk" id="app-download-fab" style="position:fixed;bottom:80px;right:20px;z-index:800;
+          background:var(--gradient-primary);color:#fff;
+          display:flex;align-items:center;gap:8px;
+          padding:10px 18px;border-radius:999px;
+          font-size:13px;font-weight:800;
+          box-shadow:0 4px 20px rgba(255,0,138,.35);
+          text-decoration:none;
+          transition:transform .2s,box-shadow .2s;"
+    onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 28px rgba(255,0,138,.45)'"
+    onmouseout="this.style.transform='';this.style.boxShadow='0 4px 20px rgba(255,0,138,.35)'">
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="5" y="2" width="14" height="20" rx="2" ry="2" />
+      <line x1="12" y1="18" x2="12.01" y2="18" />
+    </svg>
+    Download App
+  </a>
+
 </body>
+
 </html>

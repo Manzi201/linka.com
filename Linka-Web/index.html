@@ -33,11 +33,9 @@
             </div>
           </div>
           <div style="margin-top:16px;display:flex;flex-direction:column;gap:4px;" id="sidebar-nav"></div>
-          <div class="card" style="padding:20px;margin-top:16px;">
+          <div class="card" style="padding:20px;margin-top:16px;display:none;" id="friends-card">
             <h3 style="font-size:14px;font-weight:900;margin-bottom:12px;">Friends</h3>
-            <div id="friends-list" style="display:flex;flex-direction:column;gap:12px;">
-              <div class="skeleton" style="height:40px;"></div>
-            </div>
+            <div id="friends-list" style="display:flex;flex-direction:column;gap:12px;"></div>
           </div>
         </aside>
 
@@ -232,7 +230,7 @@
     } from './src/js/icons.js';
     import { initNotifications } from './src/js/notifications.js';
     import { openUserProfile } from './src/js/userProfile.js';
-import { renderMobileNav, updateMobileNavBadge } from './src/js/mobile-nav.js';
+    import { renderMobileNav, updateMobileNavBadge } from './src/js/mobile-nav.js';
 
     initTheme();
 
@@ -425,8 +423,16 @@ import { renderMobileNav, updateMobileNavBadge } from './src/js/mobile-nav.js';
         data = res.data ?? [];
       } catch (e) {
         console.warn('stories fetch', e);
-        document.getElementById('stories-row').innerHTML = addBtn +
-          `<span style="font-size:12px;color:var(--text-muted);align-self:center;">Could not load stories</span>`;
+        // hide the row entirely — no distracting error message
+        const row = document.getElementById('stories-row');
+        if (row) row.style.display = 'none';
+        return;
+      }
+
+      // If no stories and no logged-in user to add one, hide the row
+      if (!data.length && !currentUser) {
+        const row = document.getElementById('stories-row');
+        if (row) row.style.display = 'none';
         return;
       }
 
@@ -447,6 +453,11 @@ import { renderMobileNav, updateMobileNavBadge } from './src/js/mobile-nav.js';
       });
 
       document.getElementById('stories-row').innerHTML = addBtn + items.join('');
+      // hide the whole row if there's nothing to show (no data, no add-story btn)
+      if (!items.length && !addBtn) {
+        const row = document.getElementById('stories-row');
+        if (row) row.style.display = 'none';
+      }
     }
 
     window._openStory = (id, imageUrl, username, profileImage, createdAt) => {
@@ -652,6 +663,7 @@ import { renderMobileNav, updateMobileNavBadge } from './src/js/mobile-nav.js';
     // ── Friends (mutual follows) ──────────────────
     async function loadFriends() {
       const list = document.getElementById('friends-list');
+      const card = document.getElementById('friends-card');
       let friendIds = [];
       try {
         const [following, followers] = await Promise.all([
@@ -665,11 +677,11 @@ import { renderMobileNav, updateMobileNavBadge } from './src/js/mobile-nav.js';
           .filter(id => setB.has(id) && id !== currentUser.id);
       } catch (e) {
         console.warn('friends fetch', e);
-        list.innerHTML = '<p style="font-size:13px;color:var(--text-muted);">Could not load friends</p>';
+        // hide card — don't show error
         return;
       }
       if (!friendIds.length) {
-        list.innerHTML = '<p style="font-size:13px;color:var(--text-muted);">Find people on the Feed to follow</p>';
+        // no mutual follows yet — keep card hidden
         return;
       }
       let profiles = [];
@@ -681,13 +693,11 @@ import { renderMobileNav, updateMobileNavBadge } from './src/js/mobile-nav.js';
         profiles = res.data ?? [];
       } catch (e) {
         console.warn('friends profiles fetch', e);
-        list.innerHTML = '<p style="font-size:13px;color:var(--text-muted);">Could not load friends</p>';
         return;
       }
-      if (!profiles.length) {
-        list.innerHTML = '<p style="font-size:13px;color:var(--text-muted);">Find people on the Feed to follow</p>';
-        return;
-      }
+      if (!profiles.length) return;
+      // Only reveal the card once we have real data
+      if (card) card.style.display = 'block';
       list.innerHTML = profiles.map(p => `
   <div style="display:flex;align-items:center;gap:10px;">
     <img class="avatar avatar-sm avatar-circle" src="${avatarUrl(p.profile_image, p.username)}"

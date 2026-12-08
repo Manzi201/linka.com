@@ -558,7 +558,7 @@
       try {
         // Fetch posts without join — avoids FK ambiguity that blocks the whole query
         const res = await supabase.from('posts')
-          .select('id, user_id, content, media_urls, likes, comments, created_at')
+          .select('id, user_id, content, media_urls, created_at')
           .order('created_at', { ascending: false })
           .range(postOffset, postOffset + PAGE - 1);
         if (res.error) throw res.error;
@@ -618,8 +618,8 @@
     ${media.length ? `<img class="post-media" src="${esc(media[0])}" alt="post" loading="lazy" onerror="this.style.display='none'">` : ''}
     ${post.content ? `<div class="post-caption">${esc(post.content)}</div>` : ''}
     <div class="post-actions">
-      <button class="post-action-btn" onclick="likePost('${post.id}',this)">${Heart} <span>${post.likes ?? 0}</span></button>
-      <button class="post-action-btn">${MessageCircle} <span>${post.comments ?? 0}</span></button>
+      <button class="post-action-btn" onclick="likePost('${post.id}',this)">${Heart} <span>0</span></button>
+      <button class="post-action-btn">${MessageCircle} <span>0</span></button>
       <button class="post-action-btn" onclick="sharePost('${post.id}')">${Share2} Share</button>    </div>
   </div>`;
     }
@@ -630,11 +630,17 @@
         window.location.href = 'login.html';
         return;
       }
-      btn.classList.toggle('liked');
+      const liked = btn.classList.toggle('liked');
       const c = btn.querySelector('span');
-      const inc = btn.classList.contains('liked') ? 1 : -1;
-      c.textContent = Number(c.textContent) + inc;
-      await supabase.from('posts').update({ likes: Number(c.textContent) }).eq('id', postId);
+      c.textContent = Math.max(0, Number(c.textContent) + (liked ? 1 : -1));
+      // Try to record in post_likes table; ignore error if table doesn't exist
+      try {
+        if (liked) {
+          await supabase.from('post_likes').upsert({ post_id: postId, user_id: currentUser.id });
+        } else {
+          await supabase.from('post_likes').delete().eq('post_id', postId).eq('user_id', currentUser.id);
+        }
+      } catch { /* table may not exist yet — UI already updated */ }
     };
     window.sharePost = (id) => { navigator.clipboard?.writeText(`${location.origin}/index.html#post-${id}`); toast('Link copied!', 'success'); };
 
@@ -663,7 +669,6 @@
         user_id: currentUser.id,
         content,
         media_urls: uploadedImageUrls,
-        likes: 0,
       });
       if (error) { toast(error.message, 'error'); return; }
       toast('Posted!', 'success');

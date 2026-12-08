@@ -673,6 +673,7 @@
         user_id: currentUser.id,
         content,
         media_urls: uploadedImageUrls,
+        media_type: uploadedImageUrls.length > 0 ? 'image' : 'text',
       });
       if (error) { toast(error.message, 'error'); return; }
       toast('Posted!', 'success');

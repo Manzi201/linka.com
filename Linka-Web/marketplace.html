@@ -267,7 +267,7 @@
         <span class="cat-icon">${icon}</span>${g.label}</a>`;
         }
         const isOpen = openGroups.has(g.label);
-        const hasActive = g.children.includes(activeCategory);
+        const hasActive = g.children.includes(activeCategory) || activeCategory === g.label;
         return `<div class="cat-group">
       <button class="cat-group-header ${hasActive ? 'has-active' : ''}" onclick="window._tg(${JSON.stringify(g.label)})">
         <span class="cat-icon">${icon}</span>
@@ -275,20 +275,36 @@
         <svg class="cat-chevron ${isOpen ? 'open' : ''}" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
       </button>
       <div class="cat-group-children ${isOpen ? 'open' : ''}">
+        <a href="#" class="cat-sidebar-item sub ${activeCategory === g.label ? 'active' : ''}"
+          onclick="event.preventDefault();window.setCategory(${JSON.stringify(g.label)})"
+          style="font-style:italic;opacity:.8;">All ${g.label.split('&')[0].trim()}</a>
         ${g.children.map(c => `<a href="#" class="cat-sidebar-item sub ${activeCategory === c ? 'active' : ''}"
           onclick="event.preventDefault();window.setCategory(${JSON.stringify(c)})">${c}</a>`).join('')}
       </div>
     </div>`;
       }).join('');
     }
-    window._tg = label => { openGroups.has(label) ? openGroups.delete(label) : openGroups.add(label); renderSidebar(); };
-    window.setCategory = cat => {
-      activeCategory = cat;
-      GROUPS.forEach(g => { if (!g.single && g.children?.includes(cat)) openGroups.add(g.label); });
-      history.replaceState(null, '', cat === 'All Items' ? 'marketplace.html' : `marketplace.html?cat=${encodeURIComponent(cat)}`);
+    window._tg = label => {
+      // Toggle open + also select the group to show all its products
+      if (openGroups.has(label)) {
+        openGroups.delete(label);
+      } else {
+        openGroups.add(label);
+        // clicking group header = show all products in that group
+        window.setCategory(label);
+        return; // setCategory calls renderSidebar already
+      }
       renderSidebar();
-      resetAndLoad();
     };
+
+    // Returns the list of DB category values to filter by
+    function activeCategoryValues() {
+      if (activeCategory === 'All Items') return null; // no filter
+      // Check if it's a group label (not a leaf category)
+      const group = GROUPS.find(g => !g.single && g.label === activeCategory);
+      if (group) return group.children; // filter by all children
+      return [activeCategory]; // single leaf category
+    }
 
     // ── Search ────────────────────────────────────
     window.onSearch = debounce(q => { searchQuery = q.trim().toLowerCase(); resetAndLoad(); }, 400);
@@ -310,8 +326,12 @@
         let q = supabase.from('products')
           .select('id,seller_id,name,price,old_price,images,category,location,seller_phone,description,available_sizes,stock_quantity,is_negotiable,created_at')
           .order('created_at', { ascending: false })
-          .range(page * PER, page * PER + PER * 3 - 1); // fetch 3x to handle dedup gaps
-        if (activeCategory !== 'All Items') q = q.eq('category', activeCategory);
+          .range(page * PER, page * PER + PER * 3 - 1);
+        const catVals = activeCategoryValues();
+        if (catVals) {
+          if (catVals.length === 1) q = q.eq('category', catVals[0]);
+          else q = q.in('category', catVals);
+        }
         if (searchQuery) q = q.ilike('name', `%${searchQuery}%`);
 
         const { data, error } = await q;

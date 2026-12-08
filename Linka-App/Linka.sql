@@ -2012,3 +2012,18 @@ DROP TRIGGER IF EXISTS on_order_placed ON public.orders;
 CREATE TRIGGER on_order_placed
   AFTER INSERT ON public.orders
   FOR EACH ROW EXECUTE FUNCTION public.decrement_stock();
+
+-- Fix posts.media_type NOT NULL constraint
+-- Run in Supabase SQL Editor
+DO $$
+BEGIN
+  -- Add media_type column if missing
+  IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='posts' AND column_name='media_type') THEN
+    ALTER TABLE public.posts ADD COLUMN media_type TEXT NOT NULL DEFAULT 'text';
+  ELSE
+    -- If column exists but has NOT NULL without default, add default
+    ALTER TABLE public.posts ALTER COLUMN media_type SET DEFAULT 'text';
+    -- Fill any existing NULLs
+    UPDATE public.posts SET media_type = 'text' WHERE media_type IS NULL;
+  END IF;
+END $$;

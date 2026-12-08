@@ -179,35 +179,68 @@
     const user = await getOptionalUser(supabase);
     const profile = user ? await getProfile(user.id).catch(() => null) : null;
 
-    const CATEGORIES = [
-      'All Items',
-      // Fashion & Accessories
-      'Fashion', 'Men Fashion', 'Women Fashion', 'Kids Fashion',
-      'Shoes', 'Bags & Accessories', 'Jewelry & Watches',
-      // Electronics
-      'Electronics', 'Phones & Tablets', 'Computers & Laptops',
-      'TV & Audio', 'Cameras', 'Gaming',
-      // Home & Living
-      'Home & Garden', 'Furniture', 'Kitchen & Dining',
-      'Bedding & Bath', 'Home Decor', 'Appliances',
-      // Health & Beauty
-      'Beauty', 'Health & Wellness', 'Perfumes',
-      // Food & Drinks
-      'Food', 'Groceries', 'Beverages',
-      // Sports & Outdoors
-      'Sports', 'Fitness Equipment', 'Outdoor & Camping',
-      // Vehicles
-      'Vehicles', 'Cars', 'Motorcycles', 'Spare Parts',
-      // Property
-      'Real Estate',
-      // Services
-      'Services', 'Education', 'Events',
-      // Other
-      'Books & Stationery', 'Toys & Games', 'Baby Products',
-      'Agriculture', 'Art & Crafts', 'Other',
+    const CATEGORY_GROUPS = [
+      {
+        label: 'All Items', icon: '🛍️', single: true, value: 'All Items',
+      },
+      {
+        label: 'Fashion & Clothing', icon: '👗', children: [
+          'Fashion', 'Men Fashion', 'Women Fashion', 'Kids Fashion',
+          'Shoes', 'Bags & Accessories', 'Jewelry & Watches',
+        ],
+      },
+      {
+        label: 'Electronics', icon: '📱', children: [
+          'Electronics', 'Phones & Tablets', 'Computers & Laptops',
+          'TV & Audio', 'Cameras', 'Gaming',
+        ],
+      },
+      {
+        label: 'Home & Living', icon: '🏠', children: [
+          'Home & Garden', 'Furniture', 'Kitchen & Dining',
+          'Bedding & Bath', 'Home Decor', 'Appliances',
+        ],
+      },
+      {
+        label: 'Beauty & Health', icon: '💄', children: [
+          'Beauty', 'Health & Wellness', 'Perfumes',
+        ],
+      },
+      {
+        label: 'Food & Drinks', icon: '🍎', children: [
+          'Food', 'Groceries', 'Beverages',
+        ],
+      },
+      {
+        label: 'Sports & Outdoors', icon: '⚽', children: [
+          'Sports', 'Fitness Equipment', 'Outdoor & Camping',
+        ],
+      },
+      {
+        label: 'Vehicles', icon: '🚗', children: [
+          'Vehicles', 'Cars', 'Motorcycles', 'Spare Parts',
+        ],
+      },
+      {
+        label: 'Real Estate', icon: '🏢', single: true, value: 'Real Estate',
+      },
+      {
+        label: 'Services', icon: '🛠️', children: [
+          'Services', 'Education', 'Events',
+        ],
+      },
+      {
+        label: 'Other', icon: '📦', children: [
+          'Books & Stationery', 'Toys & Games', 'Baby Products',
+          'Agriculture', 'Art & Crafts', 'Other',
+        ],
+      },
     ];
+
+    // Flat list for validation / URL param lookup
+    const CATEGORIES = ['All Items', ...CATEGORY_GROUPS.flatMap(g => g.single ? [g.value] : g.children ?? [])];
+
     let activeCategory = new URLSearchParams(location.search).get('cat') ?? 'All Items';
-    // normalize — URL might send e.g. "Fashion" which exists; check fallback
     if (!CATEGORIES.includes(activeCategory)) activeCategory = 'All Items';
     let searchQuery = '';
     let products = [];
@@ -268,17 +301,60 @@
     window._signOut = signOut;
     window.toggleDrawer = () => { document.getElementById('hamburger').classList.toggle('open'); document.getElementById('nav-drawer').classList.toggle('open'); };
 
-    // ── Category sidebar ─────────────────────────
+    // ── Category sidebar (accordion groups) ──────
+    // Track which groups are open — auto-open the group containing the active category
+    // Track which groups are open — auto-open the group containing the active category
+    const openGroups = new Set(
+      CATEGORY_GROUPS
+        .filter(g => !g.single && g.children?.includes(activeCategory))
+        .map(g => g.label)
+    );
+
     function renderCategoryChips() {
       const sidebar = document.getElementById('category-sidebar');
       if (!sidebar) return;
-      sidebar.innerHTML = CATEGORIES.map(c => `
-  <a href="#" class="cat-sidebar-item ${c === activeCategory ? 'active' : ''}" onclick="event.preventDefault();setCategory(${JSON.stringify(c)})">${c}</a>`).join('');
+
+      sidebar.innerHTML = CATEGORY_GROUPS.map(g => {
+        if (g.single) {
+          const isActive = activeCategory === g.value;
+          return `<a href="#" class="cat-sidebar-item ${isActive ? 'active' : ''}"
+            onclick="event.preventDefault();setCategory(${JSON.stringify(g.value)})">
+            <span class="cat-icon">${g.icon}</span> ${g.label}
+          </a>`;
+        }
+        // group with children
+        const isOpen = openGroups.has(g.label);
+        const hasActive = g.children.includes(activeCategory);
+        return `
+        <div class="cat-group">
+          <button class="cat-group-header ${hasActive ? 'has-active' : ''}" onclick="toggleGroup(${JSON.stringify(g.label)})">
+            <span class="cat-icon">${g.icon}</span>
+            <span class="cat-group-label">${g.label}</span>
+            <svg class="cat-chevron ${isOpen ? 'open' : ''}" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="cat-group-children ${isOpen ? 'open' : ''}">
+            ${g.children.map(c => `
+            <a href="#" class="cat-sidebar-item sub ${activeCategory === c ? 'active' : ''}"
+               onclick="event.preventDefault();setCategory(${JSON.stringify(c)})">
+              ${c}
+            </a>`).join('')}
+          </div>
+        </div>`;
+      }).join('');
     }
+
+    window.toggleGroup = (label) => {
+      if (openGroups.has(label)) openGroups.delete(label);
+      else openGroups.add(label);
+      renderCategoryChips();
+    };
 
     window.setCategory = (cat) => {
       activeCategory = cat;
-      // update URL without reload so back-button works
+      // Auto-open the group containing this category
+      CATEGORY_GROUPS.forEach(g => {
+        if (!g.single && g.children?.includes(cat)) openGroups.add(g.label);
+      });
       history.replaceState(null, '', cat === 'All Items' ? 'marketplace.html' : `marketplace.html?cat=${encodeURIComponent(cat)}`);
       renderCategoryChips();
       resetAndLoad();

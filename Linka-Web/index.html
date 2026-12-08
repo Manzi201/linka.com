@@ -44,12 +44,7 @@
         <!-- Center feed -->
         <section>
           <div class="card" id="create-post-card" style="padding:16px;margin-bottom:20px;">
-            <div style="display:flex;align-items:center;gap:12px;">
-              <img id="create-post-avatar" class="avatar avatar-md avatar-circle" src="" alt="">
-              <div class="input" style="cursor:pointer;color:var(--text-muted);" onclick="openCreatePost()">What's on
-                your mind?</div>
-              <button class="btn btn-primary btn-sm" onclick="openCreatePost()">Post</button>
-            </div>
+            <!-- filled by renderCreatePostCard() -->
           </div>
 
           <div id="feed-hero" style="display:none;">
@@ -337,8 +332,6 @@
       <a href="login.html" class="btn btn-primary" style="width:100%;justify-content:center;">Sign In</a>
       <a href="login.html?tab=signup" class="btn btn-secondary" style="width:100%;justify-content:center;margin-top:8px;">Get Started Free</a>
     </div>`;
-        document.getElementById('create-post-avatar').src = avatarUrl('', 'User');
-        document.getElementById('post-modal-avatar').src = avatarUrl('', 'User');
         return;
       }
       document.getElementById('sidebar-profile-card').innerHTML = `
@@ -355,8 +348,6 @@
       <div style="text-align:center;"><div style="font-weight:900;font-size:16px;">${p?.following_count ?? 0}</div><div style="font-size:11px;color:var(--text-muted);">Following</div></div>
     </div>
   </div>`;
-      document.getElementById('create-post-avatar').src = avatarUrl(p?.profile_image, p?.username);
-      document.getElementById('post-modal-avatar').src = avatarUrl(p?.profile_image, p?.username);
     }
 
     function renderSidebarNav() {
@@ -423,13 +414,48 @@
       } catch (e) { console.warn('sidebar ads:', e); }
     }
 
-    // ── Feed hero ─────────────────────────────────
+    // ── Feed hero + create-post card ──────────────
     function renderFeedHero() {
       const hero = document.getElementById('feed-hero');
-      if (!hero) return;
-      hero.style.display = currentUser ? 'none' : 'block';
-      const createCard = document.getElementById('create-post-card');
-      if (createCard) createCard.style.display = currentUser ? 'flex' : 'none';
+      if (hero) hero.style.display = currentUser ? 'none' : 'block';
+      renderCreatePostCard();
+    }
+
+    function renderCreatePostCard() {
+      const card = document.getElementById('create-post-card');
+      if (!card) return;
+
+      if (currentUser && currentProfile) {
+        // Logged-in: show composer
+        card.style.display = 'block';
+        card.innerHTML = `
+  <div style="display:flex;align-items:center;gap:12px;">
+    <img id="create-post-avatar" class="avatar avatar-md avatar-circle"
+         src="${avatarUrl(currentProfile.profile_image, currentProfile.username)}" alt="">
+    <div class="input" style="cursor:pointer;color:var(--text-muted);flex:1;" onclick="openCreatePost()">What's on your mind?</div>
+    <button class="btn btn-primary btn-sm" onclick="openCreatePost()">Post</button>
+  </div>`;
+        // also set modal avatar
+        const ma = document.getElementById('post-modal-avatar');
+        if (ma) ma.src = avatarUrl(currentProfile.profile_image, currentProfile.username);
+      } else {
+        // Guest: show sign-in prompt
+        card.style.display = 'block';
+        card.innerHTML = `
+  <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+    <div style="width:40px;height:40px;border-radius:50%;background:var(--surface-2);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    </div>
+    <div style="flex:1;min-width:160px;">
+      <div style="font-size:14px;font-weight:800;margin-bottom:2px;">Share something with the community</div>
+      <div style="font-size:12px;color:var(--text-muted);">Sign in to post, comment and connect with sellers.</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-shrink:0;">
+      <a href="login.html" class="btn btn-secondary btn-sm">Sign In</a>
+      <a href="login.html?tab=signup" class="btn btn-primary btn-sm">Get Started</a>
+    </div>
+  </div>`;
+      }
     }
 
     // ── Stories ───────────────────────────────────

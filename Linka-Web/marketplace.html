@@ -376,30 +376,33 @@
     }, 400);
 
     function resetAndLoad() {
-      products = []; shownSellerIds = new Set(); page = 0; done = false;
+      products = [];
+      shownSellerIds = new Set();
+      page = 0;
+      done = false;
+      loading = false;
       document.getElementById('products-grid').innerHTML = '<div class="loading-center" style="grid-column:1/-1;"><div class="spinner"></div></div>';
       document.getElementById('products-end').innerHTML = '';
       loadProducts();
     }
 
     // ── Load products ────────────────────────────
-    // Shows only the LATEST product per seller. If a seller has more,
-    // the card shows a "See X more" badge that opens all their listings.
     async function loadProducts() {
       if (loading || done) return;
       loading = true;
 
-      // Fix FK join — fetch products + seller separately to avoid FK ambiguity
-      let rawData = [];
+      const grid = document.getElementById('products-grid');
+
       try {
         let query = supabase.from('products')
           .select('id, seller_id, name, price, old_price, images, category, location, seller_phone, description, available_sizes, stock_quantity, is_negotiable, created_at')
           .order('created_at', { ascending: false }).range(page * PER, (page + 1) * PER - 1);
         if (activeCategory !== 'All Items') query = query.eq('category', activeCategory);
         if (searchQuery) query = query.ilike('name', `%${searchQuery}%`);
+
         const { data, error } = await query;
         if (error) throw error;
-        rawData = data ?? [];
+        let rawData = data ?? [];
 
         // Enrich with seller profile
         if (rawData.length) {
@@ -409,35 +412,41 @@
           const sellerMap = Object.fromEntries((sellers ?? []).map(s => [s.id, s]));
           rawData = rawData.map(p => ({ ...p, seller: sellerMap[p.seller_id] ?? {} }));
         }
+
+        if (!rawData.length < PER) done = true;
+        if (rawData.length < PER) done = true;
+        page++;
+
+        // Clear spinner on first page
+        if (page === 1) grid.innerHTML = '';
+
+        if (!rawData.length && page === 1) {
+          grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;padding:48px 24px;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:.3"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            <h3 style="margin-top:12px;">No products found</h3>
+            <p>Try a different category or search.</p>
+          </div>`;
+          return;
+        }
+
+        rawData.forEach(p => {
+          products.push(p);
+          grid.insertAdjacentHTML('beforeend', renderProductCard(p));
+        });
+
+        if (done) document.getElementById('products-end').innerHTML =
+          `<p style="color:var(--text-muted);font-size:13px;padding:8px;">All products loaded ✓</p>`;
+
       } catch (e) {
-        console.warn('products fetch', e);
-        loading = false; done = true;
-        const grid = document.getElementById('products-grid');
-        // Always clear spinner on error
-        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">${ShoppingBag}<h3>No products found</h3><p>Try a different category or search.</p></div>`;
-        return;
+        console.error('loadProducts error:', e);
+        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;padding:48px 24px;">
+          <h3>Could not load products</h3>
+          <p style="margin-top:8px;">Check your connection and refresh.</p>
+        </div>`;
+        done = true;
+      } finally {
+        loading = false;
       }
-
-      loading = false;
-      if (!rawData || rawData.length < PER) done = true;
-      page++;
-
-      const grid = document.getElementById('products-grid');
-      // Always clear spinner before rendering
-      if (page === 1) grid.innerHTML = '';
-
-      if (!rawData?.length && page === 1) {
-        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">${ShoppingBag}<h3>No products found</h3><p>Try a different category or search.</p></div>`;
-        return;
-      }
-
-      // Show all products — no deduplication to avoid hiding valid listings
-      rawData.forEach(p => {
-        products.push(p);
-        grid.insertAdjacentHTML('beforeend', renderProductCard(p));
-      });
-
-      if (done) document.getElementById('products-end').innerHTML = `<p style="color:var(--text-muted);font-size:13px;">All products loaded ✓</p>`;
     }
 
     function renderProductCard(p) {

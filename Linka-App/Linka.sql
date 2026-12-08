@@ -1944,3 +1944,71 @@ EXCEPTION WHEN OTHERS THEN END $$;
 
 -- RELOAD
 NOTIFY pgrst, 'reload schema';
+
+
+-- ════════════════════════════════════════════════════════════
+-- WEB UPDATE — Marketplace stock, post likes, orders
+-- Run this in Supabase SQL Editor to sync with the web app
+-- ════════════════════════════════════════════════════════════
+
+-- 1. Ensure products.stock_quantity exists and defaults to 1
+DO $$
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='products' AND column_name='stock_quantity') THEN
+    ALTER TABLE public.products ADD COLUMN stock_quantity INTEGER DEFAULT 1;
+  END IF;
+END $$;
+-- Make sure existing products with NULL stock show as available
+UPDATE public.products SET stock_quantity = 1 WHERE stock_quantity IS NULL;
+
+-- 2. Post likes table (replaces the likes column approach)
+CREATE TABLE IF NOT EXISTS public.post_likes (
+  post_id UUID REFERENCES public.posts(id) ON DELETE CASCADE,
+  user_id UUID REFERENCES public.profiles(id) ON DELETE CASCADE,
+  created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+  PRIMARY KEY (post_id, user_id)
+);
+ALTER TABLE public.post_likes ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "Post likes readable by all" ON public.post_likes;
+CREATE POLICY "Post likes readable by all" ON public.post_likes FOR SELECT USING (true);
+DROP POLICY IF EXISTS "Users can toggle post likes" ON public.post_likes;
+CREATE POLICY "Users can toggle post likes" ON public.post_likes FOR ALL TO authenticated USING (auth.uid() = user_id);
+
+-- 3. Orders table — tracks purchases and reduces stock
+CREATE TABLE IF NOT EXISTS public.orders (
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  product_id UUID REFERENCES public.products(id) ON DELETE SET NULL,
+  buyer_id UUID REFERENCES public.profiles(id) ON DELETE SET NULL,
+  seller_id UUID REFERENCES public.profiles(id) ON DELETE SET NULL,
+  quantity INTEGER NOT NULL DEFAULT 1,
+  total_price DECIMAL NOT NULL,
+  status TEXT DEFAULT 'pending' CHECK (status IN ('pending','confirmed','delivered','cancelled')),
+  size TEXT,
+  notes TEXT,
+  created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+);
+ALTER TABLE public.orders ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "Buyers and sellers can view own orders" ON public.orders;
+CREATE POLICY "Buyers and sellers can view own orders" ON public.orders
+  FOR SELECT TO authenticated
+  USING (auth.uid() = buyer_id OR auth.uid() = seller_id);
+DROP POLICY IF EXISTS "Buyers can create orders" ON public.orders;
+CREATE POLICY "Buyers can create orders" ON public.orders
+  FOR INSERT TO authenticated
+  WITH CHECK (auth.uid() = buyer_id);
+
+-- 4. Function: decrement stock when order is placed
+CREATE OR REPLACE FUNCTION public.decrement_stock()
+RETURNS TRIGGER AS $$
+BEGIN
+  UPDATE public.products
+  SET stock_quantity = GREATEST(0, stock_quantity - NEW.quantity)
+  WHERE id = NEW.product_id;
+  RETURN NEW;
+END;
+$$ LANGUAGE plpgsql SECURITY DEFINER;
+
+DROP TRIGGER IF EXISTS on_order_placed ON public.orders;
+CREATE TRIGGER on_order_placed
+  AFTER INSERT ON public.orders
+  FOR EACH ROW EXECUTE FUNCTION public.decrement_stock();

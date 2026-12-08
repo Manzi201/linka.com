@@ -22,12 +22,12 @@
     <div class="container">
       <div class="marketplace-layout">
 
-        <!-- Left sidebar: categories -->
+        <!-- Left sidebar: categories (fixed height, no scroll movement) -->
         <aside class="marketplace-left-col">
           <div class="card"
-            style="padding:16px;position:sticky;top:calc(var(--nav-h) + 12px);max-height:calc(100vh - var(--nav-h) - 24px);overflow-y:auto;scrollbar-width:thin;">
+            style="padding:14px;position:sticky;top:calc(var(--nav-h) + 12px);overflow-y:auto;max-height:calc(100vh - var(--nav-h) - 32px);scrollbar-width:thin;">
             <div
-              style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:var(--text-muted);padding:0 4px 10px;">
+              style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.7px;color:var(--text-muted);padding:0 6px 10px;">
               Categories</div>
             <div id="category-sidebar"></div>
           </div>
@@ -39,7 +39,7 @@
             <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
               <h1 class="marketplace-title">Marketplace</h1>
               <div style="display:flex;gap:8px;">
-                <input class="input" id="search-input" placeholder="Search products…" style="width:240px;"
+                <input class="input" id="search-input" placeholder="Search products…" style="width:220px;"
                   oninput="onSearch(this.value)">
                 <button class="btn btn-primary" onclick="openProductModal()">+ Sell</button>
               </div>
@@ -57,7 +57,7 @@
     </div>
   </main>
 
-  <!-- Product detail modal -->
+  <!-- Product / seller detail modal -->
   <div class="modal-backdrop" id="modal-product" onclick="if(event.target===this)closeModal('modal-product')">
     <div class="modal" style="max-width:720px;" onclick="event.stopPropagation()">
       <div class="modal-header">
@@ -82,51 +82,54 @@
             <input class="input" id="s-price" type="number" placeholder="Price (RWF) *" required min="0">
             <input class="input" id="s-oldprice" type="number" placeholder="Old price (optional)">
           </div>
-          <select class="input" id="s-cat">
-            <option value="">Category *</option>
-            <option>Fashion</option>
-            <option>Men Fashion</option>
-            <option>Women Fashion</option>
-            <option>Kids Fashion</option>
-            <option>Shoes</option>
-            <option>Bags &amp; Accessories</option>
-            <option>Jewelry &amp; Watches</option>
-            <option>Electronics</option>
-            <option>Phones &amp; Tablets</option>
-            <option>Computers &amp; Laptops</option>
-            <option>TV &amp; Audio</option>
-            <option>Cameras</option>
-            <option>Gaming</option>
-            <option>Home &amp; Garden</option>
-            <option>Furniture</option>
-            <option>Kitchen &amp; Dining</option>
-            <option>Bedding &amp; Bath</option>
-            <option>Home Decor</option>
-            <option>Appliances</option>
-            <option>Beauty</option>
-            <option>Health &amp; Wellness</option>
-            <option>Perfumes</option>
-            <option>Food</option>
-            <option>Groceries</option>
-            <option>Beverages</option>
-            <option>Sports</option>
-            <option>Fitness Equipment</option>
-            <option>Outdoor &amp; Camping</option>
-            <option>Vehicles</option>
-            <option>Cars</option>
-            <option>Motorcycles</option>
-            <option>Spare Parts</option>
-            <option>Real Estate</option>
-            <option>Services</option>
-            <option>Education</option>
-            <option>Events</option>
-            <option>Books &amp; Stationery</option>
-            <option>Toys &amp; Games</option>
-            <option>Baby Products</option>
-            <option>Agriculture</option>
-            <option>Art &amp; Crafts</option>
-            <option>Other</option>
-          </select>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <select class="input" id="s-cat">
+              <option value="">Category *</option>
+              <option>Fashion</option>
+              <option>Men Fashion</option>
+              <option>Women Fashion</option>
+              <option>Kids Fashion</option>
+              <option>Shoes</option>
+              <option>Bags &amp; Accessories</option>
+              <option>Jewelry &amp; Watches</option>
+              <option>Electronics</option>
+              <option>Phones &amp; Tablets</option>
+              <option>Computers &amp; Laptops</option>
+              <option>TV &amp; Audio</option>
+              <option>Cameras</option>
+              <option>Gaming</option>
+              <option>Home &amp; Garden</option>
+              <option>Furniture</option>
+              <option>Kitchen &amp; Dining</option>
+              <option>Bedding &amp; Bath</option>
+              <option>Home Decor</option>
+              <option>Appliances</option>
+              <option>Beauty</option>
+              <option>Health &amp; Wellness</option>
+              <option>Perfumes</option>
+              <option>Food</option>
+              <option>Groceries</option>
+              <option>Beverages</option>
+              <option>Sports</option>
+              <option>Fitness Equipment</option>
+              <option>Outdoor &amp; Camping</option>
+              <option>Vehicles</option>
+              <option>Cars</option>
+              <option>Motorcycles</option>
+              <option>Spare Parts</option>
+              <option>Real Estate</option>
+              <option>Services</option>
+              <option>Education</option>
+              <option>Events</option>
+              <option>Books &amp; Stationery</option>
+              <option>Toys &amp; Games</option>
+              <option>Baby Products</option>
+              <option>Agriculture</option>
+              <option>Art &amp; Crafts</option>
+              <option>Other</option>
+            </select>
+            <input class="input" id="s-stock" type="number" placeholder="Stock quantity *" required min="1" value="1">
+          </div>
           <textarea class="input" id="s-desc" rows="3" placeholder="Description *" required
             style="resize:none;"></textarea>
           <input class="input" id="s-phone" type="tel" placeholder="Your WhatsApp number (078…)">
@@ -154,33 +157,44 @@
     initTheme();
 
     // ── State ────────────────────────────────────
-    let user = null;
-    let profile = null;
+    let user = null, profile = null;
     let activeCategory = 'All Items';
     let searchQuery = '';
     let products = [];
-    let page = 0;
+    let page = 0, loading = false, done = false;
     const PER = 20;
-    let loading = false;
-    let done = false;
+
+    // ── SVG Category Icons ────────────────────────
+    const CAT_ICONS = {
+      'All Items': `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>`,
+      'Fashion & Clothing': `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.57a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.57a2 2 0 0 0-1.34-2.23z"/></svg>`,
+      'Electronics': `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>`,
+      'Home & Living': `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>`,
+      'Beauty & Health': `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`,
+      'Food & Drinks': `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>`,
+      'Sports & Outdoors': `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M4.93 4.93c4.08 4.08 6.14 9.21 6.07 14.14"/><path d="M19.07 4.93c-4.08 4.08-6.14 9.21-6.07 14.14"/></svg>`,
+      'Vehicles': `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17H5v-5l3-6h8l3 6v5z"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/></svg>`,
+      'Real Estate': `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/></svg>`,
+      'Services': `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>`,
+      'Other': `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="16.5" y1="9.4" x2="7.5" y2="4.21"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>`,
+    };
 
     // ── Category groups ───────────────────────────
     const GROUPS = [
-      { label: 'All Items', icon: '🛍️', single: true },
-      { label: 'Fashion & Clothing', icon: '👗', children: ['Fashion', 'Men Fashion', 'Women Fashion', 'Kids Fashion', 'Shoes', 'Bags & Accessories', 'Jewelry & Watches'] },
-      { label: 'Electronics', icon: '📱', children: ['Electronics', 'Phones & Tablets', 'Computers & Laptops', 'TV & Audio', 'Cameras', 'Gaming'] },
-      { label: 'Home & Living', icon: '🏠', children: ['Home & Garden', 'Furniture', 'Kitchen & Dining', 'Bedding & Bath', 'Home Decor', 'Appliances'] },
-      { label: 'Beauty & Health', icon: '💄', children: ['Beauty', 'Health & Wellness', 'Perfumes'] },
-      { label: 'Food & Drinks', icon: '🍎', children: ['Food', 'Groceries', 'Beverages'] },
-      { label: 'Sports & Outdoors', icon: '⚽', children: ['Sports', 'Fitness Equipment', 'Outdoor & Camping'] },
-      { label: 'Vehicles', icon: '🚗', children: ['Vehicles', 'Cars', 'Motorcycles', 'Spare Parts'] },
-      { label: 'Real Estate', icon: '🏢', single: true },
-      { label: 'Services', icon: '🛠️', children: ['Services', 'Education', 'Events'] },
-      { label: 'Other', icon: '📦', children: ['Books & Stationery', 'Toys & Games', 'Baby Products', 'Agriculture', 'Art & Crafts', 'Other'] },
+      { label: 'All Items', single: true },
+      { label: 'Fashion & Clothing', children: ['Fashion', 'Men Fashion', 'Women Fashion', 'Kids Fashion', 'Shoes', 'Bags & Accessories', 'Jewelry & Watches'] },
+      { label: 'Electronics', children: ['Electronics', 'Phones & Tablets', 'Computers & Laptops', 'TV & Audio', 'Cameras', 'Gaming'] },
+      { label: 'Home & Living', children: ['Home & Garden', 'Furniture', 'Kitchen & Dining', 'Bedding & Bath', 'Home Decor', 'Appliances'] },
+      { label: 'Beauty & Health', children: ['Beauty', 'Health & Wellness', 'Perfumes'] },
+      { label: 'Food & Drinks', children: ['Food', 'Groceries', 'Beverages'] },
+      { label: 'Sports & Outdoors', children: ['Sports', 'Fitness Equipment', 'Outdoor & Camping'] },
+      { label: 'Vehicles', children: ['Vehicles', 'Cars', 'Motorcycles', 'Spare Parts'] },
+      { label: 'Real Estate', single: true },
+      { label: 'Services', children: ['Services', 'Education', 'Events'] },
+      { label: 'Other', children: ['Books & Stationery', 'Toys & Games', 'Baby Products', 'Agriculture', 'Art & Crafts', 'Other'] },
     ];
-    const openGroups = new Set();
 
-    // Apply ?cat= param
+    const openGroups = new Set();
     const catParam = new URLSearchParams(location.search).get('cat');
     if (catParam) {
       activeCategory = catParam;
@@ -193,20 +207,14 @@
     loadProducts();
     renderFooter();
 
-    // Auth in background
     getOptionalUser(supabase).then(async u => {
       user = u;
-      if (u) {
-        try { profile = await getProfile(u.id); } catch { }
-        initNotifications(supabase, u.id).catch(() => { });
-      }
+      if (u) { try { profile = await getProfile(u.id); } catch { } initNotifications(supabase, u.id).catch(() => { }); }
       renderNavbar();
     }).catch(() => { });
 
     window.addEventListener('scroll', () => {
-      if (!loading && !done && window.innerHeight + window.scrollY >= document.body.offsetHeight - 300) {
-        loadProducts();
-      }
+      if (!loading && !done && window.innerHeight + window.scrollY >= document.body.offsetHeight - 300) loadProducts();
     });
 
     // ── Navbar ────────────────────────────────────
@@ -214,10 +222,8 @@
       const dark = document.documentElement.getAttribute('data-theme') === 'dark';
       const auth = user
         ? `<button class="nav-avatar-btn" onclick="location.href='profile.html'">
-         <img src="${avatarUrl(profile?.profile_image, profile?.username)}" alt="">
-         <span>${esc(profile?.username ?? 'Me')}</span>
-       </button>
-       <button class="nav-sign-out" onclick="window._so()" title="Sign out">${LogOut}</button>`
+         <img src="${avatarUrl(profile?.profile_image, profile?.username)}" alt=""><span>${esc(profile?.username ?? 'Me')}</span>
+       </button><button class="nav-sign-out" onclick="window._so()" title="Sign out">${LogOut}</button>`
         : `<a href="login.html" class="btn btn-secondary btn-sm">Sign In</a>
        <a href="login.html?tab=signup" class="btn btn-primary btn-sm">Get Started</a>`;
       document.getElementById('navbar').innerHTML = `
@@ -231,8 +237,7 @@
     </nav>
     <div class="nav-right">
       <button class="theme-toggle" onclick="window._tt()">${dark ? Sun : Moon}</button>
-      <div id="notif-bell"></div>
-      ${auth}
+      <div id="notif-bell"></div>${auth}
     </div>
     <button class="nav-hamburger" id="hamburger" onclick="window._hb()"><span></span><span></span><span></span></button>
   </div>
@@ -247,40 +252,37 @@
     window._tt = () => { const t = toggleTheme(); const b = document.querySelector('.theme-toggle'); if (b) b.innerHTML = t === 'dark' ? Sun : Moon; };
     window._so = signOut;
     window._hb = () => { document.getElementById('hamburger').classList.toggle('open'); document.getElementById('nav-drawer').classList.toggle('open'); };
-    window._openUserProfile = (uid) => openUserProfile(supabase, uid, user?.id);
+    window._openUserProfile = uid => openUserProfile(supabase, uid, user?.id);
 
     // ── Sidebar ───────────────────────────────────
     function renderSidebar() {
       const el = document.getElementById('category-sidebar');
       if (!el) return;
       el.innerHTML = GROUPS.map(g => {
+        const icon = CAT_ICONS[g.label] ?? CAT_ICONS['Other'];
         if (g.single) {
-          const val = g.children ? g.children[0] : g.label;
-          const active = activeCategory === g.label || activeCategory === val;
-          return `<a href="#" class="cat-sidebar-item ${active ? 'active' : ''}"
-        onclick="event.preventDefault();setCategory(${JSON.stringify(g.label)})">
-        <span class="cat-icon">${g.icon}</span>${g.label}</a>`;
+          const isActive = activeCategory === g.label;
+          return `<a href="#" class="cat-sidebar-item ${isActive ? 'active' : ''}"
+        onclick="event.preventDefault();window.setCategory(${JSON.stringify(g.label)})">
+        <span class="cat-icon">${icon}</span>${g.label}</a>`;
         }
         const isOpen = openGroups.has(g.label);
         const hasActive = g.children.includes(activeCategory);
         return `<div class="cat-group">
       <button class="cat-group-header ${hasActive ? 'has-active' : ''}" onclick="window._tg(${JSON.stringify(g.label)})">
-        <span class="cat-icon">${g.icon}</span>
+        <span class="cat-icon">${icon}</span>
         <span class="cat-group-label">${g.label}</span>
         <svg class="cat-chevron ${isOpen ? 'open' : ''}" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
       </button>
       <div class="cat-group-children ${isOpen ? 'open' : ''}">
         ${g.children.map(c => `<a href="#" class="cat-sidebar-item sub ${activeCategory === c ? 'active' : ''}"
-          onclick="event.preventDefault();setCategory(${JSON.stringify(c)})">${c}</a>`).join('')}
+          onclick="event.preventDefault();window.setCategory(${JSON.stringify(c)})">${c}</a>`).join('')}
       </div>
     </div>`;
       }).join('');
     }
-    window._tg = (label) => {
-      openGroups.has(label) ? openGroups.delete(label) : openGroups.add(label);
-      renderSidebar();
-    };
-    window.setCategory = (cat) => {
+    window._tg = label => { openGroups.has(label) ? openGroups.delete(label) : openGroups.add(label); renderSidebar(); };
+    window.setCategory = cat => {
       activeCategory = cat;
       GROUPS.forEach(g => { if (!g.single && g.children?.includes(cat)) openGroups.add(g.label); });
       history.replaceState(null, '', cat === 'All Items' ? 'marketplace.html' : `marketplace.html?cat=${encodeURIComponent(cat)}`);
@@ -292,22 +294,23 @@
     window.onSearch = debounce(q => { searchQuery = q.trim().toLowerCase(); resetAndLoad(); }, 400);
 
     function resetAndLoad() {
-      products = []; page = 0; done = false; loading = false;
+      products = []; page = 0; loading = false; done = false;
       document.getElementById('products-grid').innerHTML = '<div class="loading-center" style="grid-column:1/-1;"><div class="spinner"></div></div>';
       document.getElementById('products-end').innerHTML = '';
       loadProducts();
     }
 
-    // ── Load products ──────────────────────────────
+    // ── Load products (one per seller — latest) ───
     async function loadProducts() {
       if (loading || done) return;
       loading = true;
       const grid = document.getElementById('products-grid');
       try {
+        // Fetch a larger batch so dedup still fills the page
         let q = supabase.from('products')
           .select('id,seller_id,name,price,old_price,images,category,location,seller_phone,description,available_sizes,stock_quantity,is_negotiable,created_at')
           .order('created_at', { ascending: false })
-          .range(page * PER, page * PER + PER - 1);
+          .range(page * PER, page * PER + PER * 3 - 1); // fetch 3x to handle dedup gaps
         if (activeCategory !== 'All Items') q = q.eq('category', activeCategory);
         if (searchQuery) q = q.ilike('name', `%${searchQuery}%`);
 
@@ -326,13 +329,20 @@
 
         page++;
         if (rows.length < PER) done = true;
-
         if (page === 1) grid.innerHTML = '';
 
-        if (!rows.length && page === 1) {
+        // Dedup: show only the latest product per seller
+        const shownSellers = new Set(products.map(p => p.seller_id));
+        const newRows = rows.filter(r => {
+          if (shownSellers.has(r.seller_id)) return false;
+          shownSellers.add(r.seller_id);
+          return true;
+        });
+
+        if (!newRows.length && page === 1) {
           grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1;padding:48px 24px;"><h3>No products found</h3><p>Try a different category or search.</p></div>';
         } else {
-          rows.forEach(p => { products.push(p); grid.insertAdjacentHTML('beforeend', cardHTML(p)); });
+          newRows.forEach(p => { products.push(p); grid.insertAdjacentHTML('beforeend', cardHTML(p)); });
           if (done) document.getElementById('products-end').innerHTML = '<p style="color:var(--text-muted);font-size:13px;">All products loaded ✓</p>';
         }
       } catch (err) {
@@ -349,19 +359,24 @@
       const seller = p.seller ?? {};
       const sellerName = seller.full_name ?? seller.username ?? '';
       const phone = p.seller_phone ?? seller.phone ?? '';
+      const stock = p.stock_quantity ?? 1;
+      const soldOut = stock <= 0;
+      const lowStock = stock > 0 && stock <= 3;
       const avatar = seller.profile_image
         ? `<img src="${esc(seller.profile_image)}" style="width:18px;height:18px;border-radius:50%;object-fit:cover;flex-shrink:0;" onerror="this.style.display='none'">`
         : '';
       return `
-<div class="card product-card fade-up" onclick="openProduct('${p.id}')">
+<div class="card product-card fade-up${soldOut ? ' sold-out' : ''}" onclick="${soldOut ? '' : 'openProduct(\'' + p.id + '\')'}">
   <div class="product-img-wrap">
     <img src="${esc(img)}" alt="${esc(p.name)}" loading="lazy" onerror="this.src=''">
+    ${soldOut ? '<div class="sold-out-badge">Sold Out</div>' : ''}
+    ${!soldOut && lowStock ? `<div class="low-stock-badge">Only ${stock} left</div>` : ''}
     ${p.old_price ? '<div style="position:absolute;top:10px;left:10px;"><span class="badge badge-pink">SALE</span></div>' : ''}
   </div>
   <div class="product-info">
     <div class="product-name">${esc(p.name)}</div>
     <div>
-      <span class="product-price">${Number(p.price).toLocaleString()} RWF</span>
+      <span class="product-price${soldOut ? ' text-muted' : ''}">${Number(p.price).toLocaleString()} RWF</span>
       ${p.old_price ? `<span class="product-price-old">${Number(p.old_price).toLocaleString()}</span>` : ''}
     </div>
     ${sellerName ? `
@@ -371,7 +386,7 @@
       <span style="font-size:12px;font-weight:600;color:var(--text-secondary);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(sellerName)}</span>
       <span style="font-size:10px;font-weight:800;color:var(--linka-pink);white-space:nowrap;">See all →</span>
     </div>` : ''}
-    ${phone ? `
+    ${!soldOut && phone ? `
     <a href="tel:${esc(phone)}" onclick="event.stopPropagation();"
        style="display:inline-flex;align-items:center;gap:4px;margin-top:4px;font-size:11px;font-weight:700;color:#10B981;text-decoration:none;">
       <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.5 2.2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.29 6.29l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
@@ -379,19 +394,21 @@
     </a>
     <button class="product-whatsapp-btn" onclick="event.stopPropagation();doWhatsApp('${p.id}')">
       ${MessageCircle} Order via WhatsApp
-    </button>` : `<div class="product-seller">${MapPin} ${esc(p.location ?? 'Rwanda')}</div>`}
+    </button>` : !soldOut ? `<div class="product-seller">${MapPin} ${esc(p.location ?? 'Rwanda')}</div>` : `<div style="font-size:12px;font-weight:700;color:var(--text-muted);margin-top:6px;">This item is sold out</div>`}
   </div>
 </div>`;
     }
 
     // ── Open product detail ────────────────────────
     let selProd = null, selQty = 1, selSize = null;
-    window.openProduct = (id) => {
+    window.openProduct = id => {
       const p = products.find(x => x.id === id);
       if (!p) return;
       selProd = p; selQty = 1; selSize = p.available_sizes?.[0] ?? null;
-      document.getElementById('modal-prod-title').textContent = p.name;
       const phone = p.seller_phone ?? p.seller?.phone ?? '';
+      const stock = p.stock_quantity ?? 1;
+      const soldOut = stock <= 0;
+      document.getElementById('modal-prod-title').textContent = p.name;
       document.getElementById('modal-prod-body').innerHTML = `
 <div class="product-detail-imgs">
   <img src="${esc(p.images?.[0] ?? '')}" style="width:100%;aspect-ratio:1/1;object-fit:cover;" onerror="this.style.background='var(--surface-2)'">
@@ -399,6 +416,7 @@
 </div>
 <div class="product-detail-info">
   <span class="badge badge-orange" style="text-transform:none;">${esc(p.category)}</span>
+  ${soldOut ? '<span class="badge" style="background:#EF4444;color:#fff;margin-left:6px;">SOLD OUT</span>' : stock <= 3 ? `<span class="badge" style="background:#F59E0B;color:#fff;margin-left:6px;">Only ${stock} left</span>` : ''}
   <div class="product-detail-price">${Number(p.price).toLocaleString()} RWF
     ${p.old_price ? `<span class="product-price-old" style="font-size:16px;">${Number(p.old_price).toLocaleString()}</span>` : ''}
   </div>
@@ -409,17 +427,24 @@
     <div style="font-weight:800;font-size:13px;margin-bottom:8px;">Select Size</div>
     <div class="size-chips">${p.available_sizes.map(s => `<div class="size-chip ${s === selSize ? 'selected' : ''}" onclick="pickSize('${s}',this)">${esc(s)}</div>`).join('')}</div>
   </div>` : ''}
+  ${!soldOut ? `
   <div class="qty-selector">
     <span style="font-weight:800;font-size:13px;">Qty:</span>
     <button class="qty-btn" onclick="adjQty(-1)">−</button>
     <span class="qty-num" id="qty-n">1</span>
     <button class="qty-btn" onclick="adjQty(1)">+</button>
+    <span style="font-size:12px;color:var(--text-muted);">${stock} in stock</span>
   </div>
   <div style="display:flex;flex-direction:column;gap:10px;margin-top:16px;">
     ${phone ? `<button class="btn" style="background:var(--green-wa,#25D366);color:#fff;width:100%;justify-content:center;" onclick="doWhatsApp('${p.id}')">${MessageCircle} Order via WhatsApp</button>` : ''}
     <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="toast('Download the Linka app 📱','info')">${ShoppingCart} Place Order</button>
   </div>
-  ${p.is_negotiable ? `<p style="font-size:12px;color:var(--text-muted);margin-top:8px;text-align:center;">${Star} Price is negotiable</p>` : ''}
+  ${p.is_negotiable ? `<p style="font-size:12px;color:var(--text-muted);margin-top:8px;text-align:center;">${Star} Price is negotiable</p>` : ''}` : `
+  <div style="margin-top:20px;padding:16px;background:rgba(239,68,68,.07);border-radius:14px;text-align:center;">
+    <div style="font-weight:900;color:#EF4444;font-size:16px;">This item is Sold Out</div>
+    <div style="font-size:13px;color:var(--text-muted);margin-top:4px;">Contact the seller to check availability</div>
+    ${phone ? `<a href="tel:${esc(phone)}" style="display:inline-block;margin-top:12px;font-weight:700;color:#10B981;">${esc(phone)}</a>` : ''}
+  </div>`}
 </div>`;
       document.getElementById('modal-product').classList.add('open');
     };
@@ -428,13 +453,10 @@
       document.querySelectorAll('.product-detail-imgs img').forEach(i => i.style.border = '2px solid transparent');
       el.style.border = '2px solid var(--linka-pink)';
     };
-    window.pickSize = (s, el) => {
-      selSize = s;
-      document.querySelectorAll('.size-chip').forEach(c => c.classList.remove('selected'));
-      el.classList.add('selected');
-    };
-    window.adjQty = (d) => {
-      selQty = Math.min(selProd?.stock_quantity ?? 99, Math.max(1, selQty + d));
+    window.pickSize = (s, el) => { selSize = s; document.querySelectorAll('.size-chip').forEach(c => c.classList.remove('selected')); el.classList.add('selected'); };
+    window.adjQty = d => {
+      const max = selProd?.stock_quantity ?? 99;
+      selQty = Math.min(max, Math.max(1, selQty + d));
       document.getElementById('qty-n').textContent = selQty;
     };
 
@@ -448,7 +470,7 @@
       document.getElementById('modal-product').classList.add('open');
       try {
         const { data } = await supabase.from('products')
-          .select('id,name,price,old_price,images,category,location,seller_phone,created_at')
+          .select('id,name,price,old_price,images,category,location,seller_phone,stock_quantity,created_at')
           .eq('seller_id', sellerId).order('created_at', { ascending: false }).limit(50);
         const seller = products.find(x => x.seller_id === sellerId)?.seller ?? {};
         (data ?? []).forEach(p => { if (!products.find(x => x.id === p.id)) products.push({ ...p, seller }); });
@@ -461,21 +483,24 @@
   </div>
 </div>
 <div style="grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;padding:16px 24px;">
-  ${(data ?? []).map(p => `
-  <div style="cursor:pointer;border-radius:12px;overflow:hidden;border:1.5px solid var(--border);background:var(--surface);"
-       onclick="closeModal('modal-product');setTimeout(()=>openProduct('${p.id}'),80)">
-    <img src="${esc(p.images?.[0] ?? '')}" style="width:100%;aspect-ratio:1/1;object-fit:cover;" onerror="this.style.background='var(--surface-2)'">
-    <div style="padding:8px;">
-      <div style="font-size:12px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(p.name)}</div>
-      <div style="font-size:13px;font-weight:900;color:var(--linka-pink);">${Number(p.price).toLocaleString()} RWF</div>
-    </div>
-  </div>`).join('')}
+  ${(data ?? []).map(p => {
+          const soldOut = (p.stock_quantity ?? 1) <= 0;
+          return `<div style="cursor:pointer;border-radius:12px;overflow:hidden;border:1.5px solid var(--border);background:var(--surface);position:relative;${soldOut ? 'opacity:.6' : ''}"
+         onclick="closeModal('modal-product');setTimeout(()=>openProduct('${p.id}'),80)">
+      ${soldOut ? '<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:1;"><span style=\'background:rgba(0,0,0,.55);color:#fff;font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;\'>SOLD OUT</span></div>' : ''}
+      <img src="${esc(p.images?.[0] ?? '')}" style="width:100%;aspect-ratio:1/1;object-fit:cover;" onerror="this.style.background='var(--surface-2)'">
+      <div style="padding:8px;">
+        <div style="font-size:12px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(p.name)}</div>
+        <div style="font-size:13px;font-weight:900;color:${soldOut ? 'var(--text-muted)' : 'var(--linka-pink)'};">${soldOut ? 'Sold Out' : Number(p.price).toLocaleString() + ' RWF'}</div>
+      </div>
+    </div>`;
+        }).join('')}
 </div>`;
       } catch { body.innerHTML = '<div class="empty-state" style="padding:48px;grid-column:1/-1;"><h3>Could not load</h3></div>'; }
     };
 
     // ── WhatsApp ──────────────────────────────────
-    window.doWhatsApp = (id) => {
+    window.doWhatsApp = id => {
       const p = products.find(x => x.id === id) ?? selProd;
       const phone = p?.seller_phone ?? p?.seller?.phone ?? '';
       if (!phone) { toast('No WhatsApp number', 'error'); return; }
@@ -488,7 +513,7 @@
       if (!user) { sessionStorage.setItem('linka_next', location.href); location.href = 'login.html'; return; }
       document.getElementById('modal-sell').classList.add('open');
     };
-    window.handleSell = async (e) => {
+    window.handleSell = async e => {
       e.preventDefault();
       const btn = document.getElementById('sell-btn');
       btn.textContent = 'Uploading…'; btn.disabled = true;
@@ -508,6 +533,7 @@
         description: document.getElementById('s-desc').value,
         seller_phone: document.getElementById('s-phone').value || null,
         location: document.getElementById('s-loc').value || 'Rwanda',
+        stock_quantity: Number(document.getElementById('s-stock').value) || 1,
         images: urls,
       });
       btn.textContent = 'Publish Listing'; btn.disabled = false;

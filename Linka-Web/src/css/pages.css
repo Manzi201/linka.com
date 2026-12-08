@@ -1605,3 +1605,40 @@
 #ads-ticker {
   cursor: pointer;
 }
+
+/* ── Sold-out / low-stock badges ─────────────── */
+.sold-out-badge {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, .45);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  border-radius: 16px 16px 0 0;
+}
+
+.low-stock-badge {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  background: #F59E0B;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+.product-card.sold-out {
+  opacity: .7;
+  cursor: default;
+}
+
+.product-card.sold-out .product-img-wrap img {
+  filter: grayscale(.4);
+}

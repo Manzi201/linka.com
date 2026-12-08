@@ -177,18 +177,16 @@
 
     initTheme();
 
-    // Race auth against 3s timeout — same fix as feed page
+    // Auth is optional on marketplace — load products immediately,
+    // then resolve user in background for the sell/profile buttons.
     let user = null;
     let profile = null;
-    try {
-      user = await Promise.race([
-        getOptionalUser(supabase),
-        new Promise(resolve => setTimeout(() => resolve(null), 3000)),
-      ]);
-    } catch { user = null; }
-    if (user) {
-      try { profile = await getProfile(user.id); } catch { profile = null; }
-    }
+    getOptionalUser(supabase).then(u => {
+      user = u;
+      if (u) getProfile(u.id).then(p => { profile = p; renderNavbar(); }).catch(() => { });
+      else renderNavbar();
+      if (u) initNotifications(supabase, u.id).catch(() => { });
+    }).catch(() => { renderNavbar(); });
 
     const CATEGORY_GROUPS = [
       {
@@ -261,8 +259,8 @@
     let loading = false;
     let done = false;
 
+    // Start immediately — no waiting for auth
     renderNavbar();
-    if (user) initNotifications(supabase, user.id).catch(e => console.warn('notif:', e));
     window._openUserProfile = (uid) => openUserProfile(supabase, uid, user?.id);
     renderCategoryChips();
     loadProducts();

@@ -47,7 +47,7 @@
             <!-- filled by renderCreatePostCard() -->
           </div>
 
-          <div id="feed-hero" style="display:none;">
+          <div id="feed-hero" style="display:none;" aria-hidden="true">
             <div
               style="background:var(--gradient-primary);border-radius:24px;padding:32px;margin-bottom:24px;position:relative;overflow:hidden;">
               <div
@@ -234,6 +234,7 @@
     // ── State ─────────────────────────────────────
     let currentUser = null;
     let currentProfile = null;
+    let authResolved = false;
     let postOffset = 0;
     const PAGE = 10;
     let loadingPosts = false;
@@ -249,6 +250,7 @@
         new Promise(resolve => setTimeout(() => resolve(null), 3000)),
       ]);
     } catch { currentUser = null; }
+    authResolved = true;
 
     if (currentUser) {
       try { currentProfile = await getProfile(currentUser.id); } catch { currentProfile = null; }
@@ -417,7 +419,9 @@
     // ── Feed hero + create-post card ──────────────
     function renderFeedHero() {
       const hero = document.getElementById('feed-hero');
-      if (hero) hero.style.display = currentUser ? 'none' : 'block';
+      // Show hero ONLY for confirmed guests (auth resolved and no user)
+      // If currentUser is null after auth timeout, still hide hero to avoid flash
+      if (hero) hero.style.display = (currentUser === null && authResolved) ? 'block' : 'none';
       renderCreatePostCard();
     }
 

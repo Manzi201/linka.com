@@ -435,26 +435,11 @@
     <div class="input" style="cursor:pointer;color:var(--text-muted);flex:1;" onclick="openCreatePost()">What's on your mind?</div>
     <button class="btn btn-primary btn-sm" onclick="openCreatePost()">Post</button>
   </div>`;
-        // also set modal avatar
         const ma = document.getElementById('post-modal-avatar');
         if (ma) ma.src = avatarUrl(currentProfile.profile_image, currentProfile.username);
       } else {
-        // Guest: show sign-in prompt
-        card.style.display = 'block';
-        card.innerHTML = `
-  <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
-    <div style="width:40px;height:40px;border-radius:50%;background:var(--surface-2);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-    </div>
-    <div style="flex:1;min-width:160px;">
-      <div style="font-size:14px;font-weight:800;margin-bottom:2px;">Share something with the community</div>
-      <div style="font-size:12px;color:var(--text-muted);">Sign in to post, comment and connect with sellers.</div>
-    </div>
-    <div style="display:flex;gap:8px;flex-shrink:0;">
-      <a href="login.html" class="btn btn-secondary btn-sm">Sign In</a>
-      <a href="login.html?tab=signup" class="btn btn-primary btn-sm">Get Started</a>
-    </div>
-  </div>`;
+        // Guest: hide the card entirely
+        card.style.display = 'none';
       }
     }
 

@@ -1,6 +1,6 @@
 [build]
   base    = "Linka-Web"
-  publish = "Linka-Web"
+  publish = "."
 
 # Root → feed (public, no login required)
 [[redirects]]

@@ -301,8 +301,8 @@
 
 /* Post card */
 .post-card {
-  margin-bottom: 20px;
-  border-radius: 20px;
+  margin-bottom: 12px;
+  border-radius: 16px;
   overflow: hidden;
   transition: none;
 }
@@ -313,10 +313,10 @@
 }
 
 .post-header {
-  padding: 16px 20px 12px;
+  padding: 12px 16px 8px;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
 }
 
 .post-header-info {
@@ -324,12 +324,12 @@
 }
 
 .post-username {
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 800;
 }
 
 .post-time {
-  font-size: 12px;
+  font-size: 11px;
   color: var(--text-muted);
 }
 
@@ -339,7 +339,8 @@
 
 .post-media {
   width: 100%;
-  aspect-ratio: 1 / 1;
+  max-height: 300px;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
   background: var(--surface-2);
   cursor: pointer;
@@ -347,15 +348,15 @@
 
 .post-media-video {
   width: 100%;
-  max-height: 480px;
+  max-height: 300px;
   object-fit: cover;
   background: #000;
 }
 
 .post-actions {
-  padding: 12px 20px 8px;
+  padding: 6px 16px 6px;
   display: flex;
-  gap: 4px;
+  gap: 2px;
   align-items: center;
 }
 
@@ -363,9 +364,9 @@
   display: flex;
   align-items: center;
   gap: 5px;
-  padding: 6px 10px;
+  padding: 5px 8px;
   border-radius: var(--r-sm);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
   color: var(--text-secondary);
   transition: color var(--fast), background var(--fast);
@@ -386,9 +387,12 @@
 }
 
 .post-caption {
-  padding: 0 20px 16px;
-  font-size: 14px;
+  padding: 4px 16px 10px;
+  font-size: 13px;
   line-height: 1.5;
+}
+
+line-height: 1.5;
 }
 
 .post-caption strong {

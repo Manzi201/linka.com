@@ -244,9 +244,17 @@
     const uploadedImageUrls = [];
 
     // ── Init ──────────────────────────────────────
-    currentUser = await getOptionalUser(supabase);
+    // Race auth against a 3-second timeout so a hanging Supabase call
+    // never blocks the entire page from rendering.
+    try {
+      currentUser = await Promise.race([
+        getOptionalUser(supabase),
+        new Promise(resolve => setTimeout(() => resolve(null), 3000)),
+      ]);
+    } catch { currentUser = null; }
+
     if (currentUser) {
-      currentProfile = await getProfile(currentUser.id).catch(() => null);
+      try { currentProfile = await getProfile(currentUser.id); } catch { currentProfile = null; }
       window._openUserProfile = (uid) => openUserProfile(supabase, uid, currentUser.id);
       initNotifications(supabase, currentUser.id).catch(e => console.warn('notif:', e));
     }

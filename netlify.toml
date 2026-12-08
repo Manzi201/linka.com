@@ -22,3 +22,15 @@
   from   = "/assets/*"
   to     = "/assets/:splat"
   status = 200
+
+# Never cache HTML — always fetch fresh copy
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "no-cache, no-store, must-revalidate"
+
+# Cache JS/CSS assets long-term (versioned via ?v= query param)
+[[headers]]
+  for = "/src/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

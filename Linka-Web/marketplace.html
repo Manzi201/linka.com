@@ -20,7 +20,6 @@
 
   <main class="page-root">
     <div class="container">
-
       <div class="marketplace-layout">
 
         <!-- Left sidebar: categories -->
@@ -30,13 +29,12 @@
             <div
               style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:var(--text-muted);padding:0 4px 10px;">
               Categories</div>
-            <div id="category-sidebar" style="display:flex;flex-direction:column;gap:1px;"></div>
+            <div id="category-sidebar"></div>
           </div>
         </aside>
 
         <!-- Main area -->
         <div style="min-width:0;flex:1;">
-          <!-- Header + search -->
           <div class="marketplace-header">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
               <h1 class="marketplace-title">Marketplace</h1>
@@ -47,8 +45,6 @@
               </div>
             </div>
           </div>
-
-          <!-- Products grid -->
           <div class="grid-auto" id="products-grid">
             <div class="loading-center" style="grid-column:1/-1;">
               <div class="spinner"></div>
@@ -58,37 +54,26 @@
         </div>
 
       </div>
-
     </div>
   </main>
 
   <!-- Product detail modal -->
-  <div class="modal-backdrop" id="modal-product" onclick="closeProdModal(event)">
+  <div class="modal-backdrop" id="modal-product" onclick="if(event.target===this)closeModal('modal-product')">
     <div class="modal" style="max-width:720px;" onclick="event.stopPropagation()">
       <div class="modal-header">
         <h2 id="modal-prod-title" style="font-weight:900;"></h2>
-        <button onclick="closeModal('modal-product')" class="modal-close"><svg xmlns="http://www.w3.org/2000/svg"
-            width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <line x1="18" y1="6" x2="6" y2="18" />
-            <line x1="6" y1="6" x2="18" y2="18" />
-          </svg></button>
+        <button onclick="closeModal('modal-product')" class="modal-close">&#215;</button>
       </div>
       <div class="product-detail-grid" id="modal-prod-body"></div>
     </div>
   </div>
 
-  <!-- Sell product modal -->
-  <div class="modal-backdrop" id="modal-sell">
-    <div class="modal">
+  <!-- Sell modal -->
+  <div class="modal-backdrop" id="modal-sell" onclick="if(event.target===this)closeModal('modal-sell')">
+    <div class="modal" onclick="event.stopPropagation()">
       <div class="modal-header">
         <h2 style="font-weight:900;">List a Product</h2>
-        <button onclick="closeModal('modal-sell')" class="modal-close"><svg xmlns="http://www.w3.org/2000/svg"
-            width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <line x1="18" y1="6" x2="6" y2="18" />
-            <line x1="6" y1="6" x2="18" y2="18" />
-          </svg></button>
+        <button onclick="closeModal('modal-sell')" class="modal-close">&#215;</button>
       </div>
       <div class="modal-body">
         <form id="sell-form" onsubmit="handleSell(event)" style="display:flex;flex-direction:column;gap:14px;">
@@ -157,146 +142,99 @@
   </div>
 
   <footer class="site-footer" id="site-footer"></footer>
-
   <div id="toast-container"></div>
 
-  <!-- User profile modal -->
-  <div class="modal-backdrop" id="modal-user-profile"
-    onclick="if(event.target.id==='modal-user-profile')document.getElementById('modal-user-profile').classList.remove('open')">
-    <div class="modal" style="max-width:600px;max-height:90vh;overflow-y:auto;padding:0;"
-      onclick="event.stopPropagation()"></div>
-  </div>
-
   <script type="module">
-    import { supabase, getCurrentUser, getProfile, signOut } from './src/js/supabase.js';
-    import { toast, timeAgo, avatarUrl, esc, fmtPrice, whatsappLink, initTheme, toggleTheme, requireAuth, getOptionalUser, debounce } from './src/js/utils.js';
-    import { Home, ShoppingBag, Building2, MessageCircle, User, Heart, Sun, Moon, LogOut, X, ShoppingCart, Star, MapPin, Instagram, Twitter, Facebook, Download } from './src/js/icons.js';
+    import { supabase, getProfile, signOut } from './src/js/supabase.js';
+    import { toast, avatarUrl, esc, whatsappLink, initTheme, toggleTheme, getOptionalUser, debounce } from './src/js/utils.js';
+    import { Home, ShoppingBag, Building2, MessageCircle, User, Heart, Sun, Moon, LogOut, ShoppingCart, Star, MapPin } from './src/js/icons.js';
     import { initNotifications } from './src/js/notifications.js';
     import { openUserProfile } from './src/js/userProfile.js';
-    import { renderMobileNav } from './src/js/mobile-nav.js';
 
     initTheme();
 
-    // Auth is optional on marketplace — load products immediately,
-    // then resolve user in background for the sell/profile buttons.
+    // ── State ────────────────────────────────────
     let user = null;
     let profile = null;
-    getOptionalUser(supabase).then(u => {
-      user = u;
-      if (u) getProfile(u.id).then(p => { profile = p; renderNavbar(); }).catch(() => { });
-      else renderNavbar();
-      if (u) initNotifications(supabase, u.id).catch(() => { });
-    }).catch(() => { renderNavbar(); });
-
-    const CATEGORY_GROUPS = [
-      {
-        label: 'All Items', icon: '🛍️', single: true, value: 'All Items',
-      },
-      {
-        label: 'Fashion & Clothing', icon: '👗', children: [
-          'Fashion', 'Men Fashion', 'Women Fashion', 'Kids Fashion',
-          'Shoes', 'Bags & Accessories', 'Jewelry & Watches',
-        ],
-      },
-      {
-        label: 'Electronics', icon: '📱', children: [
-          'Electronics', 'Phones & Tablets', 'Computers & Laptops',
-          'TV & Audio', 'Cameras', 'Gaming',
-        ],
-      },
-      {
-        label: 'Home & Living', icon: '🏠', children: [
-          'Home & Garden', 'Furniture', 'Kitchen & Dining',
-          'Bedding & Bath', 'Home Decor', 'Appliances',
-        ],
-      },
-      {
-        label: 'Beauty & Health', icon: '💄', children: [
-          'Beauty', 'Health & Wellness', 'Perfumes',
-        ],
-      },
-      {
-        label: 'Food & Drinks', icon: '🍎', children: [
-          'Food', 'Groceries', 'Beverages',
-        ],
-      },
-      {
-        label: 'Sports & Outdoors', icon: '⚽', children: [
-          'Sports', 'Fitness Equipment', 'Outdoor & Camping',
-        ],
-      },
-      {
-        label: 'Vehicles', icon: '🚗', children: [
-          'Vehicles', 'Cars', 'Motorcycles', 'Spare Parts',
-        ],
-      },
-      {
-        label: 'Real Estate', icon: '🏢', single: true, value: 'Real Estate',
-      },
-      {
-        label: 'Services', icon: '🛠️', children: [
-          'Services', 'Education', 'Events',
-        ],
-      },
-      {
-        label: 'Other', icon: '📦', children: [
-          'Books & Stationery', 'Toys & Games', 'Baby Products',
-          'Agriculture', 'Art & Crafts', 'Other',
-        ],
-      },
-    ];
-
-    // Flat list for validation / URL param lookup
-    const CATEGORIES = ['All Items', ...CATEGORY_GROUPS.flatMap(g => g.single ? [g.value] : g.children ?? [])];
-
-    let activeCategory = new URLSearchParams(location.search).get('cat') ?? 'All Items';
-    if (!CATEGORIES.includes(activeCategory)) activeCategory = 'All Items';
+    let activeCategory = 'All Items';
     let searchQuery = '';
     let products = [];
-    let shownSellerIds = new Set();
     let page = 0;
     const PER = 20;
     let loading = false;
     let done = false;
 
-    // Start immediately — no waiting for auth
+    // ── Category groups ───────────────────────────
+    const GROUPS = [
+      { label: 'All Items', icon: '🛍️', single: true },
+      { label: 'Fashion & Clothing', icon: '👗', children: ['Fashion', 'Men Fashion', 'Women Fashion', 'Kids Fashion', 'Shoes', 'Bags & Accessories', 'Jewelry & Watches'] },
+      { label: 'Electronics', icon: '📱', children: ['Electronics', 'Phones & Tablets', 'Computers & Laptops', 'TV & Audio', 'Cameras', 'Gaming'] },
+      { label: 'Home & Living', icon: '🏠', children: ['Home & Garden', 'Furniture', 'Kitchen & Dining', 'Bedding & Bath', 'Home Decor', 'Appliances'] },
+      { label: 'Beauty & Health', icon: '💄', children: ['Beauty', 'Health & Wellness', 'Perfumes'] },
+      { label: 'Food & Drinks', icon: '🍎', children: ['Food', 'Groceries', 'Beverages'] },
+      { label: 'Sports & Outdoors', icon: '⚽', children: ['Sports', 'Fitness Equipment', 'Outdoor & Camping'] },
+      { label: 'Vehicles', icon: '🚗', children: ['Vehicles', 'Cars', 'Motorcycles', 'Spare Parts'] },
+      { label: 'Real Estate', icon: '🏢', single: true },
+      { label: 'Services', icon: '🛠️', children: ['Services', 'Education', 'Events'] },
+      { label: 'Other', icon: '📦', children: ['Books & Stationery', 'Toys & Games', 'Baby Products', 'Agriculture', 'Art & Crafts', 'Other'] },
+    ];
+    const openGroups = new Set();
+
+    // Apply ?cat= param
+    const catParam = new URLSearchParams(location.search).get('cat');
+    if (catParam) {
+      activeCategory = catParam;
+      GROUPS.forEach(g => { if (!g.single && g.children?.includes(catParam)) openGroups.add(g.label); });
+    }
+
+    // ── Boot ──────────────────────────────────────
     renderNavbar();
-    window._openUserProfile = (uid) => openUserProfile(supabase, uid, user?.id);
-    renderCategoryChips();
+    renderSidebar();
     loadProducts();
     renderFooter();
 
+    // Auth in background
+    getOptionalUser(supabase).then(async u => {
+      user = u;
+      if (u) {
+        try { profile = await getProfile(u.id); } catch { }
+        initNotifications(supabase, u.id).catch(() => { });
+      }
+      renderNavbar();
+    }).catch(() => { });
+
     window.addEventListener('scroll', () => {
-      if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 300) {
-        if (!loading && !done) loadProducts();
+      if (!loading && !done && window.innerHeight + window.scrollY >= document.body.offsetHeight - 300) {
+        loadProducts();
       }
     });
 
-    // ── Navbar ───────────────────────────────────
+    // ── Navbar ────────────────────────────────────
     function renderNavbar() {
-      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-      const authSection = user
+      const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+      const auth = user
         ? `<button class="nav-avatar-btn" onclick="location.href='profile.html'">
          <img src="${avatarUrl(profile?.profile_image, profile?.username)}" alt="">
          <span>${esc(profile?.username ?? 'Me')}</span>
        </button>
-       <button class="nav-sign-out" onclick="window._signOut()" title="Sign out">${LogOut}</button>`
+       <button class="nav-sign-out" onclick="window._so()" title="Sign out">${LogOut}</button>`
         : `<a href="login.html" class="btn btn-secondary btn-sm">Sign In</a>
        <a href="login.html?tab=signup" class="btn btn-primary btn-sm">Get Started</a>`;
       document.getElementById('navbar').innerHTML = `
   <div class="container">
     <a href="index.html" class="nav-logo"><img src="assets/logo.png" onerror="this.style.display='none'"><span>Linka</span></a>
     <nav class="nav-links">
-      <a href="index.html"       class="nav-link">${Home} Feed</a>
+      <a href="index.html" class="nav-link">${Home} Feed</a>
       <a href="marketplace.html" class="nav-link active">${ShoppingBag} Marketplace</a>
-      <a href="realestate.html"  class="nav-link">${Building2} Real Estate</a>
-      <a href="chat.html"        class="nav-link">${MessageCircle} Chat</a>
+      <a href="realestate.html" class="nav-link">${Building2} Real Estate</a>
+      <a href="chat.html" class="nav-link">${MessageCircle} Chat</a>
     </nav>
     <div class="nav-right">
-      <button class="theme-toggle" onclick="window._toggleTheme()">${isDark ? Sun : Moon}</button>
-      ${authSection}
+      <button class="theme-toggle" onclick="window._tt()">${dark ? Sun : Moon}</button>
+      <div id="notif-bell"></div>
+      ${auth}
     </div>
-    <button class="nav-hamburger" id="hamburger" onclick="toggleDrawer()"><span></span><span></span><span></span></button>
+    <button class="nav-hamburger" id="hamburger" onclick="window._hb()"><span></span><span></span><span></span></button>
   </div>
   <div class="nav-drawer" id="nav-drawer">
     <a href="index.html" class="nav-link">${Home} Feed</a>
@@ -306,345 +244,248 @@
     <a href="profile.html" class="nav-link">${User} Profile</a>
   </div>`;
     }
-    window._toggleTheme = () => { const t = toggleTheme(); const btn = document.querySelector('.theme-toggle'); if (btn) btn.innerHTML = t === 'dark' ? Sun : Moon; };
-    window._signOut = signOut;
-    window.toggleDrawer = () => { document.getElementById('hamburger').classList.toggle('open'); document.getElementById('nav-drawer').classList.toggle('open'); };
+    window._tt = () => { const t = toggleTheme(); const b = document.querySelector('.theme-toggle'); if (b) b.innerHTML = t === 'dark' ? Sun : Moon; };
+    window._so = signOut;
+    window._hb = () => { document.getElementById('hamburger').classList.toggle('open'); document.getElementById('nav-drawer').classList.toggle('open'); };
+    window._openUserProfile = (uid) => openUserProfile(supabase, uid, user?.id);
 
-    // ── Category sidebar (accordion groups) ──────
-    // Track which groups are open — auto-open the group containing the active category
-    // Track which groups are open — auto-open the group containing the active category
-    const openGroups = new Set(
-      CATEGORY_GROUPS
-        .filter(g => !g.single && g.children?.includes(activeCategory))
-        .map(g => g.label)
-    );
-
-    function renderCategoryChips() {
-      const sidebar = document.getElementById('category-sidebar');
-      if (!sidebar) return;
-
-      sidebar.innerHTML = CATEGORY_GROUPS.map(g => {
+    // ── Sidebar ───────────────────────────────────
+    function renderSidebar() {
+      const el = document.getElementById('category-sidebar');
+      if (!el) return;
+      el.innerHTML = GROUPS.map(g => {
         if (g.single) {
-          const isActive = activeCategory === g.value;
-          return `<a href="#" class="cat-sidebar-item ${isActive ? 'active' : ''}"
-            onclick="event.preventDefault();setCategory(${JSON.stringify(g.value)})">
-            <span class="cat-icon">${g.icon}</span> ${g.label}
-          </a>`;
+          const val = g.children ? g.children[0] : g.label;
+          const active = activeCategory === g.label || activeCategory === val;
+          return `<a href="#" class="cat-sidebar-item ${active ? 'active' : ''}"
+        onclick="event.preventDefault();setCategory(${JSON.stringify(g.label)})">
+        <span class="cat-icon">${g.icon}</span>${g.label}</a>`;
         }
-        // group with children
         const isOpen = openGroups.has(g.label);
         const hasActive = g.children.includes(activeCategory);
-        return `
-        <div class="cat-group">
-          <button class="cat-group-header ${hasActive ? 'has-active' : ''}" onclick="toggleGroup(${JSON.stringify(g.label)})">
-            <span class="cat-icon">${g.icon}</span>
-            <span class="cat-group-label">${g.label}</span>
-            <svg class="cat-chevron ${isOpen ? 'open' : ''}" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-          </button>
-          <div class="cat-group-children ${isOpen ? 'open' : ''}">
-            ${g.children.map(c => `
-            <a href="#" class="cat-sidebar-item sub ${activeCategory === c ? 'active' : ''}"
-               onclick="event.preventDefault();setCategory(${JSON.stringify(c)})">
-              ${c}
-            </a>`).join('')}
-          </div>
-        </div>`;
+        return `<div class="cat-group">
+      <button class="cat-group-header ${hasActive ? 'has-active' : ''}" onclick="window._tg(${JSON.stringify(g.label)})">
+        <span class="cat-icon">${g.icon}</span>
+        <span class="cat-group-label">${g.label}</span>
+        <svg class="cat-chevron ${isOpen ? 'open' : ''}" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="cat-group-children ${isOpen ? 'open' : ''}">
+        ${g.children.map(c => `<a href="#" class="cat-sidebar-item sub ${activeCategory === c ? 'active' : ''}"
+          onclick="event.preventDefault();setCategory(${JSON.stringify(c)})">${c}</a>`).join('')}
+      </div>
+    </div>`;
       }).join('');
     }
-
-    window.toggleGroup = (label) => {
-      if (openGroups.has(label)) openGroups.delete(label);
-      else openGroups.add(label);
-      renderCategoryChips();
+    window._tg = (label) => {
+      openGroups.has(label) ? openGroups.delete(label) : openGroups.add(label);
+      renderSidebar();
     };
-
     window.setCategory = (cat) => {
       activeCategory = cat;
-      // Auto-open the group containing this category
-      CATEGORY_GROUPS.forEach(g => {
-        if (!g.single && g.children?.includes(cat)) openGroups.add(g.label);
-      });
+      GROUPS.forEach(g => { if (!g.single && g.children?.includes(cat)) openGroups.add(g.label); });
       history.replaceState(null, '', cat === 'All Items' ? 'marketplace.html' : `marketplace.html?cat=${encodeURIComponent(cat)}`);
-      renderCategoryChips();
+      renderSidebar();
       resetAndLoad();
     };
 
-    // ── Search ───────────────────────────────────
-    window.onSearch = debounce((q) => {
-      searchQuery = q.trim().toLowerCase();
-      resetAndLoad();
-    }, 400);
+    // ── Search ────────────────────────────────────
+    window.onSearch = debounce(q => { searchQuery = q.trim().toLowerCase(); resetAndLoad(); }, 400);
 
     function resetAndLoad() {
-      products = [];
-      shownSellerIds = new Set();
-      page = 0;
-      done = false;
-      loading = false;
+      products = []; page = 0; done = false; loading = false;
       document.getElementById('products-grid').innerHTML = '<div class="loading-center" style="grid-column:1/-1;"><div class="spinner"></div></div>';
       document.getElementById('products-end').innerHTML = '';
       loadProducts();
     }
 
-    // ── Load products ────────────────────────────
+    // ── Load products ──────────────────────────────
     async function loadProducts() {
       if (loading || done) return;
       loading = true;
-
       const grid = document.getElementById('products-grid');
-
       try {
-        let query = supabase.from('products')
-          .select('id, seller_id, name, price, old_price, images, category, location, seller_phone, description, available_sizes, stock_quantity, is_negotiable, created_at')
-          .order('created_at', { ascending: false }).range(page * PER, (page + 1) * PER - 1);
-        if (activeCategory !== 'All Items') query = query.eq('category', activeCategory);
-        if (searchQuery) query = query.ilike('name', `%${searchQuery}%`);
+        let q = supabase.from('products')
+          .select('id,seller_id,name,price,old_price,images,category,location,seller_phone,description,available_sizes,stock_quantity,is_negotiable,created_at')
+          .order('created_at', { ascending: false })
+          .range(page * PER, page * PER + PER - 1);
+        if (activeCategory !== 'All Items') q = q.eq('category', activeCategory);
+        if (searchQuery) q = q.ilike('name', `%${searchQuery}%`);
 
-        const { data, error } = await query;
+        const { data, error } = await q;
         if (error) throw error;
-        let rawData = data ?? [];
+        let rows = data ?? [];
 
-        // Enrich with seller profile
-        if (rawData.length) {
-          const ids = [...new Set(rawData.map(p => p.seller_id).filter(Boolean))];
-          const { data: sellers } = await supabase.from('profiles')
-            .select('id, username, full_name, phone, profile_image').in('id', ids);
-          const sellerMap = Object.fromEntries((sellers ?? []).map(s => [s.id, s]));
-          rawData = rawData.map(p => ({ ...p, seller: sellerMap[p.seller_id] ?? {} }));
+        // Enrich with seller profiles
+        if (rows.length) {
+          const ids = [...new Set(rows.map(r => r.seller_id).filter(Boolean))];
+          const { data: sels } = await supabase.from('profiles')
+            .select('id,username,full_name,phone,profile_image').in('id', ids);
+          const sm = Object.fromEntries((sels ?? []).map(s => [s.id, s]));
+          rows = rows.map(r => ({ ...r, seller: sm[r.seller_id] ?? {} }));
         }
 
-        if (!rawData.length < PER) done = true;
-        if (rawData.length < PER) done = true;
         page++;
+        if (rows.length < PER) done = true;
 
-        // Clear spinner on first page
         if (page === 1) grid.innerHTML = '';
 
-        if (!rawData.length && page === 1) {
-          grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;padding:48px 24px;">
-            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:.3"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-            <h3 style="margin-top:12px;">No products found</h3>
-            <p>Try a different category or search.</p>
-          </div>`;
-          return;
+        if (!rows.length && page === 1) {
+          grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1;padding:48px 24px;"><h3>No products found</h3><p>Try a different category or search.</p></div>';
+        } else {
+          rows.forEach(p => { products.push(p); grid.insertAdjacentHTML('beforeend', cardHTML(p)); });
+          if (done) document.getElementById('products-end').innerHTML = '<p style="color:var(--text-muted);font-size:13px;">All products loaded ✓</p>';
         }
-
-        rawData.forEach(p => {
-          products.push(p);
-          grid.insertAdjacentHTML('beforeend', renderProductCard(p));
-        });
-
-        if (done) document.getElementById('products-end').innerHTML =
-          `<p style="color:var(--text-muted);font-size:13px;padding:8px;">All products loaded ✓</p>`;
-
-      } catch (e) {
-        console.error('loadProducts error:', e);
-        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;padding:48px 24px;">
-          <h3>Could not load products</h3>
-          <p style="margin-top:8px;">Check your connection and refresh.</p>
-        </div>`;
-        done = true;
+      } catch (err) {
+        console.error('loadProducts:', err);
+        if (page === 0) grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1;padding:48px 24px;"><h3>Could not load products</h3><p>Refresh the page.</p></div>';
       } finally {
         loading = false;
       }
     }
 
-    function renderProductCard(p) {
+    // ── Product card HTML ──────────────────────────
+    function cardHTML(p) {
       const img = p.images?.[0] ?? '';
       const seller = p.seller ?? {};
       const sellerName = seller.full_name ?? seller.username ?? '';
-      const sellerPhone = p.seller_phone ?? seller.phone ?? '';
-      const sellerAvatar = seller.profile_image
+      const phone = p.seller_phone ?? seller.phone ?? '';
+      const avatar = seller.profile_image
         ? `<img src="${esc(seller.profile_image)}" style="width:18px;height:18px;border-radius:50%;object-fit:cover;flex-shrink:0;" onerror="this.style.display='none'">`
         : '';
       return `
-  <div class="card product-card fade-up" onclick="openProduct('${p.id}')">
-    <div class="product-img-wrap">
-      <img src="${esc(img)}" alt="${esc(p.name)}" loading="lazy" onerror="this.src=''">
-      <button class="product-like-btn" onclick="event.stopPropagation()">${Heart}</button>
-      ${p.old_price ? `<div style="position:absolute;top:10px;left:10px;"><span class="badge badge-pink">SALE</span></div>` : ''}
+<div class="card product-card fade-up" onclick="openProduct('${p.id}')">
+  <div class="product-img-wrap">
+    <img src="${esc(img)}" alt="${esc(p.name)}" loading="lazy" onerror="this.src=''">
+    ${p.old_price ? '<div style="position:absolute;top:10px;left:10px;"><span class="badge badge-pink">SALE</span></div>' : ''}
+  </div>
+  <div class="product-info">
+    <div class="product-name">${esc(p.name)}</div>
+    <div>
+      <span class="product-price">${Number(p.price).toLocaleString()} RWF</span>
+      ${p.old_price ? `<span class="product-price-old">${Number(p.old_price).toLocaleString()}</span>` : ''}
     </div>
-    <div class="product-info">
-      <div class="product-name">${esc(p.name)}</div>
-      <div>
-        <span class="product-price">${Number(p.price).toLocaleString()} RWF</span>
-        ${p.old_price ? `<span class="product-price-old">${Number(p.old_price).toLocaleString()}</span>` : ''}
-      </div>
-      ${sellerName ? `
-      <div style="display:flex;align-items:center;gap:5px;margin-top:5px;cursor:pointer;"
-           onclick="event.stopPropagation();openSellerProducts('${esc(seller.id ?? '')}','${esc(sellerName)}')">
-        ${sellerAvatar}
-        <span style="font-size:12px;font-weight:600;color:var(--text-secondary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(sellerName)}</span>
-        <span style="font-size:10px;font-weight:800;color:var(--linka-pink);margin-left:auto;white-space:nowrap;">See all →</span>
-      </div>` : ''}
-      ${sellerPhone ? `
-      <a href="tel:${esc(sellerPhone)}" onclick="event.stopPropagation();"
-         style="display:inline-flex;align-items:center;gap:4px;margin-top:4px;font-size:11px;font-weight:700;color:#10B981;text-decoration:none;">
-        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.5 2.2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.29 6.29l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-        ${esc(sellerPhone)}
-      </a>` : `<div class="product-seller">${MapPin} ${esc(p.location ?? 'Rwanda')}</div>`}
-      ${sellerPhone ? `
-      <button class="product-whatsapp-btn" onclick="event.stopPropagation();openWhatsApp('${p.id}')">
-        ${MessageCircle} Order via WhatsApp
-      </button>` : ''}
-    </div>
-  </div>`;
+    ${sellerName ? `
+    <div style="display:flex;align-items:center;gap:5px;margin-top:6px;cursor:pointer;"
+         onclick="event.stopPropagation();openSellerProducts('${esc(seller.id ?? '')}','${esc(sellerName)}')">
+      ${avatar}
+      <span style="font-size:12px;font-weight:600;color:var(--text-secondary);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(sellerName)}</span>
+      <span style="font-size:10px;font-weight:800;color:var(--linka-pink);white-space:nowrap;">See all →</span>
+    </div>` : ''}
+    ${phone ? `
+    <a href="tel:${esc(phone)}" onclick="event.stopPropagation();"
+       style="display:inline-flex;align-items:center;gap:4px;margin-top:4px;font-size:11px;font-weight:700;color:#10B981;text-decoration:none;">
+      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.5 2.2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.29 6.29l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      ${esc(phone)}
+    </a>
+    <button class="product-whatsapp-btn" onclick="event.stopPropagation();doWhatsApp('${p.id}')">
+      ${MessageCircle} Order via WhatsApp
+    </button>` : `<div class="product-seller">${MapPin} ${esc(p.location ?? 'Rwanda')}</div>`}
+  </div>
+</div>`;
     }
 
-    // ── Open all products by a seller ─────────────
+    // ── Open product detail ────────────────────────
+    let selProd = null, selQty = 1, selSize = null;
+    window.openProduct = (id) => {
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      selProd = p; selQty = 1; selSize = p.available_sizes?.[0] ?? null;
+      document.getElementById('modal-prod-title').textContent = p.name;
+      const phone = p.seller_phone ?? p.seller?.phone ?? '';
+      document.getElementById('modal-prod-body').innerHTML = `
+<div class="product-detail-imgs">
+  <img src="${esc(p.images?.[0] ?? '')}" style="width:100%;aspect-ratio:1/1;object-fit:cover;" onerror="this.style.background='var(--surface-2)'">
+  ${p.images?.length > 1 ? `<div style="display:flex;gap:6px;padding:8px;overflow-x:auto;">${p.images.map((u, i) => `<img src="${esc(u)}" style="width:60px;height:60px;object-fit:cover;border-radius:8px;cursor:pointer;border:2px solid ${i === 0 ? 'var(--linka-pink)' : 'transparent'};" onclick="swapImg('${esc(u)}',this)">`).join('')}</div>` : ''}
+</div>
+<div class="product-detail-info">
+  <span class="badge badge-orange" style="text-transform:none;">${esc(p.category)}</span>
+  <div class="product-detail-price">${Number(p.price).toLocaleString()} RWF
+    ${p.old_price ? `<span class="product-price-old" style="font-size:16px;">${Number(p.old_price).toLocaleString()}</span>` : ''}
+  </div>
+  <p class="product-detail-desc">${esc(p.description ?? '')}</p>
+  <div style="margin-top:8px;">${MapPin} ${esc(p.location ?? 'Rwanda')}</div>
+  ${p.available_sizes?.length ? `
+  <div style="margin-top:16px;">
+    <div style="font-weight:800;font-size:13px;margin-bottom:8px;">Select Size</div>
+    <div class="size-chips">${p.available_sizes.map(s => `<div class="size-chip ${s === selSize ? 'selected' : ''}" onclick="pickSize('${s}',this)">${esc(s)}</div>`).join('')}</div>
+  </div>` : ''}
+  <div class="qty-selector">
+    <span style="font-weight:800;font-size:13px;">Qty:</span>
+    <button class="qty-btn" onclick="adjQty(-1)">−</button>
+    <span class="qty-num" id="qty-n">1</span>
+    <button class="qty-btn" onclick="adjQty(1)">+</button>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:10px;margin-top:16px;">
+    ${phone ? `<button class="btn" style="background:var(--green-wa,#25D366);color:#fff;width:100%;justify-content:center;" onclick="doWhatsApp('${p.id}')">${MessageCircle} Order via WhatsApp</button>` : ''}
+    <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="toast('Download the Linka app 📱','info')">${ShoppingCart} Place Order</button>
+  </div>
+  ${p.is_negotiable ? `<p style="font-size:12px;color:var(--text-muted);margin-top:8px;text-align:center;">${Star} Price is negotiable</p>` : ''}
+</div>`;
+      document.getElementById('modal-product').classList.add('open');
+    };
+    window.swapImg = (url, el) => {
+      document.querySelector('.product-detail-imgs img').src = url;
+      document.querySelectorAll('.product-detail-imgs img').forEach(i => i.style.border = '2px solid transparent');
+      el.style.border = '2px solid var(--linka-pink)';
+    };
+    window.pickSize = (s, el) => {
+      selSize = s;
+      document.querySelectorAll('.size-chip').forEach(c => c.classList.remove('selected'));
+      el.classList.add('selected');
+    };
+    window.adjQty = (d) => {
+      selQty = Math.min(selProd?.stock_quantity ?? 99, Math.max(1, selQty + d));
+      document.getElementById('qty-n').textContent = selQty;
+    };
+
+    // ── Seller all listings ────────────────────────
     window.openSellerProducts = async (sellerId, sellerName) => {
       if (!sellerId) return;
-      const modal = document.getElementById('modal-product');
       const title = document.getElementById('modal-prod-title');
       const body = document.getElementById('modal-prod-body');
-      title.textContent = `${sellerName}'s Listings`;
-      body.innerHTML = `<div class="loading-center" style="grid-column:1/-1;padding:40px;"><div class="spinner"></div></div>`;
-      modal.classList.add('open');
-
+      title.textContent = sellerName + "'s Listings";
+      body.innerHTML = '<div class="loading-center" style="padding:48px;grid-column:1/-1;"><div class="spinner"></div></div>';
+      document.getElementById('modal-product').classList.add('open');
       try {
-        const { data, error } = await supabase.from('products')
-          .select('id, name, price, old_price, images, category, location, seller_phone, created_at')
-          .eq('seller_id', sellerId)
-          .order('created_at', { ascending: false })
-          .limit(50);
-        if (error) throw error;
-        if (!data?.length) {
-          body.innerHTML = `<div class="empty-state" style="padding:48px;grid-column:1/-1;"><h3>No products</h3></div>`;
-          return;
-        }
-        // Enrich cached seller data
-        const seller = products.find(p => p.seller_id === sellerId)?.seller ?? {};
-        // Add any new products to cache
-        data.forEach(p => { if (!products.find(x => x.id === p.id)) products.push({ ...p, seller }); });
-
+        const { data } = await supabase.from('products')
+          .select('id,name,price,old_price,images,category,location,seller_phone,created_at')
+          .eq('seller_id', sellerId).order('created_at', { ascending: false }).limit(50);
+        const seller = products.find(x => x.seller_id === sellerId)?.seller ?? {};
+        (data ?? []).forEach(p => { if (!products.find(x => x.id === p.id)) products.push({ ...p, seller }); });
         body.innerHTML = `
-<div style="grid-column:1/-1;padding:20px 24px 12px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;">
-  ${seller.profile_image ? `<img src="${esc(seller.profile_image)}" style="width:40px;height:40px;border-radius:50%;object-fit:cover;">` : ''}
+<div style="grid-column:1/-1;padding:16px 24px 12px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;">
+  ${seller.profile_image ? `<img src="${esc(seller.profile_image)}" style="width:36px;height:36px;border-radius:50%;object-fit:cover;">` : ''}
   <div>
-    <div style="font-weight:900;font-size:15px;">${esc(sellerName)}</div>
-    <div style="font-size:12px;color:var(--text-muted);">${data.length} listing${data.length !== 1 ? 's' : ''}</div>
+    <div style="font-weight:900;">${esc(sellerName)}</div>
+    <div style="font-size:12px;color:var(--text-muted);">${(data ?? []).length} listings</div>
   </div>
 </div>
 <div style="grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;padding:16px 24px;">
-  ${data.map(p => `
-  <div style="cursor:pointer;border-radius:14px;overflow:hidden;border:1.5px solid var(--border);background:var(--surface);transition:box-shadow .2s;"
-       onclick="closeModal('modal-product');setTimeout(()=>openProduct('${p.id}'),100)"
-       onmouseover="this.style.boxShadow='var(--shadow-md)'" onmouseout="this.style.boxShadow=''">
+  ${(data ?? []).map(p => `
+  <div style="cursor:pointer;border-radius:12px;overflow:hidden;border:1.5px solid var(--border);background:var(--surface);"
+       onclick="closeModal('modal-product');setTimeout(()=>openProduct('${p.id}'),80)">
     <img src="${esc(p.images?.[0] ?? '')}" style="width:100%;aspect-ratio:1/1;object-fit:cover;" onerror="this.style.background='var(--surface-2)'">
-    <div style="padding:8px 10px;">
+    <div style="padding:8px;">
       <div style="font-size:12px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(p.name)}</div>
       <div style="font-size:13px;font-weight:900;color:var(--linka-pink);">${Number(p.price).toLocaleString()} RWF</div>
     </div>
   </div>`).join('')}
 </div>`;
-      } catch (e) {
-        body.innerHTML = `<div class="empty-state" style="padding:48px;grid-column:1/-1;"><h3>Could not load listings</h3></div>`;
-      }
+      } catch { body.innerHTML = '<div class="empty-state" style="padding:48px;grid-column:1/-1;"><h3>Could not load</h3></div>'; }
     };
 
-    // ── Product detail ───────────────────────────
-    let selectedProduct = null;
-    let selectedQty = 1;
-    let selectedSize = null;
-
-    window.openProduct = async (id) => {
-      const p = products.find(x => x.id === id);
-      if (!p) return;
-      selectedProduct = p;
-      selectedQty = 1;
-      selectedSize = p.available_sizes?.[0] ?? null;
-      document.getElementById('modal-prod-title').textContent = p.name;
-      document.getElementById('modal-prod-body').innerHTML = `
-  <div class="product-detail-imgs">
-    <img src="${esc(p.images?.[0] ?? '')}" alt="${esc(p.name)}" style="width:100%;aspect-ratio:1/1;object-fit:cover;" onerror="this.style.background='var(--surface-2)'">
-    ${p.images?.length > 1 ? `<div style="display:flex;gap:6px;padding:8px;overflow-x:auto;">${p.images.map((u, i) => `<img src="${esc(u)}" style="width:60px;height:60px;object-fit:cover;border-radius:8px;cursor:pointer;border:2px solid ${i === 0 ? 'var(--linka-pink)' : 'transparent'};" onclick="swapImg('${esc(u)}',this)">`).join('')}</div>` : ''}
-  </div>
-  <div class="product-detail-info">
-    <span class="badge badge-orange" style="text-transform:none;">${esc(p.category)}</span>
-    <div class="product-detail-price">${Number(p.price).toLocaleString()} RWF
-      ${p.old_price ? `<span class="product-price-old" style="font-size:16px;">${Number(p.old_price).toLocaleString()}</span>` : ''}
-    </div>
-    <p class="product-detail-desc">${esc(p.description ?? 'No description.')}</p>
-    <div style="margin-top:12px;">${MapPin} ${esc(p.location ?? 'Rwanda')}</div>
-    ${p.available_sizes?.length ? `
-    <div style="margin-top:16px;">
-      <div style="font-weight:800;font-size:13px;margin-bottom:8px;">Select Size</div>
-      <div class="size-chips" id="size-chips">
-        ${p.available_sizes.map(s => `<div class="size-chip ${s === selectedSize ? 'selected' : ''}" onclick="selectSize('${s}',this)">${esc(s)}</div>`).join('')}
-      </div>
-    </div>` : ''}
-    <div class="qty-selector">
-      <span style="font-weight:800;font-size:13px;">Quantity:</span>
-      <button class="qty-btn" onclick="changeQty(-1)">−</button>
-      <span class="qty-num" id="qty-display">1</span>
-      <button class="qty-btn" onclick="changeQty(1)">+</button>
-      ${p.stock_quantity ? `<span style="font-size:12px;color:var(--text-muted);">${p.stock_quantity} in stock</span>` : ''}
-    </div>
-    <div style="display:flex;flex-direction:column;gap:10px;margin-top:20px;">
-      ${p.seller_phone ? `
-      <button class="btn" style="background:var(--green-wa);color:#fff;width:100%;justify-content:center;" onclick="openWhatsApp('${p.id}')">
-        ${MessageCircle} Order via WhatsApp
-      </button>` : ''}
-      <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="goToOrder('${p.id}')">
-        ${ShoppingCart} Place Order
-      </button>
-    </div>
-    ${p.is_negotiable ? `<p style="font-size:12px;color:var(--text-muted);margin-top:8px;text-align:center;">${Star} Price is negotiable</p>` : ''}
-  </div>`;
-      document.getElementById('modal-product').classList.add('open');
-    };
-
-    window.swapImg = (url, el) => {
-      document.querySelector('.product-detail-imgs img').src = url;
-      document.querySelectorAll('.product-detail-imgs img:not(:first-child)').forEach(i => i.style.border = '2px solid transparent');
-      el.style.border = '2px solid var(--linka-pink)';
-    };
-    window.selectSize = (s, el) => {
-      selectedSize = s;
-      document.querySelectorAll('.size-chip').forEach(c => c.classList.remove('selected'));
-      el.classList.add('selected');
-    };
-    window.changeQty = (d) => {
-      const max = selectedProduct?.stock_quantity ?? 99;
-      selectedQty = Math.min(max, Math.max(1, selectedQty + d));
-      document.getElementById('qty-display').textContent = selectedQty;
-    };
-    window.goToOrder = (id) => {
-      toast('Download the Linka app for secure payment 📱', 'info');
-    };
-
-    // ── WhatsApp — includes product image URL ─────
-    window.openWhatsApp = (id) => {
-      const p = products.find(x => x.id === id) ?? selectedProduct;
-      // Use seller_phone from product, or seller profile phone
+    // ── WhatsApp ──────────────────────────────────
+    window.doWhatsApp = (id) => {
+      const p = products.find(x => x.id === id) ?? selProd;
       const phone = p?.seller_phone ?? p?.seller?.phone ?? '';
-      if (!phone) { toast('Seller has no WhatsApp number', 'error'); return; }
-      const qty = selectedQty || 1;
-      const total = (p.price * qty).toLocaleString();
-      const imgUrl = p.images?.[0] ?? '';
-      const sellerName = p.seller?.full_name ?? p.seller?.username ?? '';
-      const msg = [
-        `👋 Muraho${sellerName ? ` ${sellerName}` : ''}! Ndashaka guta order kuri Linka:`,
-        ``,
-        `🛍️ *${p.name}*`,
-        `💰 ${total} RWF`,
-        `📦 Umubare: ${qty}`,
-        selectedSize ? `📐 Ingano: ${selectedSize}` : null,
-        `📍 ${p.location ?? 'Rwanda'}`,
-        imgUrl ? `` : null,
-        imgUrl ? `🖼️ Ifoto: ${imgUrl}` : null,
-        ``,
-        `_Order via Linka Web_`
-      ].filter(l => l !== null).join('\n');
-      window.open(whatsappLink(phone, msg), '_blank');
+      if (!phone) { toast('No WhatsApp number', 'error'); return; }
+      const msg = `👋 Hello! I want to order from Linka:\n\n🛍️ *${p.name}*\n💰 ${Number(p.price).toLocaleString()} RWF\n📦 Qty: ${selQty}\n📍 ${p.location ?? 'Rwanda'}\n\n_via Linka Web_`;
+      window.open(`https://wa.me/${phone.replace(/\D/g, '').replace(/^0/, '250')}?text=${encodeURIComponent(msg)}`, '_blank');
     };
 
-    window.closeProdModal = (e) => { if (e.target === e.currentTarget) closeModal('modal-product'); };
-    window.closeModal = (id) => document.getElementById(id).classList.remove('open');
-
-    // ── Sell product ─────────────────────────────
+    // ── Sell product ──────────────────────────────
     window.openProductModal = () => {
-      if (!user) { sessionStorage.setItem('linka_next', location.href); window.location.href = 'login.html'; return; }
+      if (!user) { sessionStorage.setItem('linka_next', location.href); location.href = 'login.html'; return; }
       document.getElementById('modal-sell').classList.add('open');
     };
     window.handleSell = async (e) => {
@@ -676,24 +517,17 @@
       resetAndLoad();
     };
 
+    // ── Helpers ───────────────────────────────────
+    window.closeModal = id => document.getElementById(id)?.classList.remove('open');
+
     function renderFooter() {
       const el = document.getElementById('site-footer');
       if (!el) return;
-      el.innerHTML = `
-  <div class="container">
-    <div class="footer-inner">
-      <div class="footer-logo-sm">
-        <img src="assets/logo.png" alt="Linka" onerror="this.style.display='none'">
-        <span>Linka</span>
-      </div>
-      <span class="footer-copy-sm">&copy; ${new Date().getFullYear()} Linka App Ltd. &middot; Rwanda</span>
-      <div class="footer-links-sm">
-        <a href="#">Privacy</a>
-        <a href="#">Terms</a>
-        <a href="#">Contact</a>
-      </div>
-    </div>
-  </div>`;
+      el.innerHTML = `<div class="container"><div class="footer-inner">
+    <div class="footer-logo-sm"><img src="assets/logo.png" onerror="this.style.display='none'"><span>Linka</span></div>
+    <span class="footer-copy-sm">&copy; ${new Date().getFullYear()} Linka App Ltd. &middot; Rwanda</span>
+    <div class="footer-links-sm"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Contact</a></div>
+  </div></div>`;
     }
   </script>
 </body>

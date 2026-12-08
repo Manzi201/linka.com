@@ -1,4 +1,5 @@
 [build]
+  base    = "Linka-Web"
   publish = "."
 
 # Root → feed (public)

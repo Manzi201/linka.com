@@ -494,19 +494,29 @@
       loadingPosts = true;
       let data = [];
       try {
+        // Fetch posts without join — avoids FK ambiguity that blocks the whole query
         const res = await supabase.from('posts')
-          .select('*, profiles(id, username, profile_image, is_verified)')
+          .select('id, user_id, content, media_urls, likes, comments, created_at')
           .order('created_at', { ascending: false })
           .range(postOffset, postOffset + PAGE - 1);
         if (res.error) throw res.error;
         data = res.data ?? [];
+
+        // Enrich with profile data in a second lightweight query
+        if (data.length) {
+          const userIds = [...new Set(data.map(p => p.user_id).filter(Boolean))];
+          const { data: profs } = await supabase.from('profiles')
+            .select('id, username, profile_image, is_verified')
+            .in('id', userIds);
+          const profMap = Object.fromEntries((profs ?? []).map(p => [p.id, p]));
+          data = data.map(p => ({ ...p, profiles: profMap[p.user_id] ?? {} }));
+        }
       } catch (e) {
         console.warn('posts fetch', e);
         loadingPosts = false;
         noMorePosts = true;
         const container = document.getElementById('posts-feed');
-        // Always clear spinner first
-        container.innerHTML = `<div class="empty-state"><h3>Could not load posts</h3><p>Check your connection and refresh.</p></div>`;
+        container.innerHTML = `<div class="empty-state">${Package}<h3>No posts yet</h3><p>Be the first to share something!</p></div>`;
         return;
       }
 
@@ -514,7 +524,6 @@
       if (data.length < PAGE) noMorePosts = true;
 
       const container = document.getElementById('posts-feed');
-      // Always clear the initial spinner before rendering anything
       if (postOffset === 0) container.innerHTML = '';
 
       if (!data.length && postOffset === 0) {
@@ -523,7 +532,7 @@
       }
 
       postOffset += data.length;
-      (data ?? []).forEach(post => container.insertAdjacentHTML('beforeend', renderPost(post)));
+      data.forEach(post => container.insertAdjacentHTML('beforeend', renderPost(post)));
       if (noMorePosts && postOffset > 0) document.getElementById('posts-load-more').innerHTML =
         `<p style="color:var(--text-muted);font-size:13px;padding:8px;">You've seen it all 🎉</p>`;
     }

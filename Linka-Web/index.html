@@ -417,7 +417,7 @@
       let data = [];
       try {
         const res = await supabase.from('stories')
-          .select('id, image_url, media_url, created_at, profiles!user_id(id, username, profile_image)')
+          .select('id, image_url, media_url, created_at, profiles(id, username, profile_image)')
           .order('created_at', { ascending: false }).limit(18);
         if (res.error) throw res.error;
         data = res.data ?? [];
@@ -495,7 +495,7 @@
       let data = [];
       try {
         const res = await supabase.from('posts')
-          .select('*, profiles!posts_user_id_fkey(id, username, profile_image, is_verified)')
+          .select('*, profiles(id, username, profile_image, is_verified)')
           .order('created_at', { ascending: false })
           .range(postOffset, postOffset + PAGE - 1);
         if (res.error) throw res.error;
@@ -505,22 +505,26 @@
         loadingPosts = false;
         noMorePosts = true;
         const container = document.getElementById('posts-feed');
-        if (postOffset === 0) container.innerHTML =
-          `<div class="empty-state"><h3>Could not load posts</h3><p>Check your connection and refresh.</p></div>`;
+        // Always clear spinner first
+        container.innerHTML = `<div class="empty-state"><h3>Could not load posts</h3><p>Check your connection and refresh.</p></div>`;
         return;
       }
-      if (data.length < PAGE) noMorePosts = true;
-      postOffset += data.length;
+
       loadingPosts = false;
+      if (data.length < PAGE) noMorePosts = true;
 
       const container = document.getElementById('posts-feed');
-      if (postOffset <= PAGE && container.querySelector('.spinner')) container.innerHTML = '';
+      // Always clear the initial spinner before rendering anything
+      if (postOffset === 0) container.innerHTML = '';
+
       if (!data.length && postOffset === 0) {
         container.innerHTML = `<div class="empty-state">${Package}<h3>No posts yet</h3><p>Be the first to share something!</p></div>`;
         return;
       }
+
+      postOffset += data.length;
       (data ?? []).forEach(post => container.insertAdjacentHTML('beforeend', renderPost(post)));
-      if (noMorePosts) document.getElementById('posts-load-more').innerHTML =
+      if (noMorePosts && postOffset > 0) document.getElementById('posts-load-more').innerHTML =
         `<p style="color:var(--text-muted);font-size:13px;padding:8px;">You've seen it all 🎉</p>`;
     }
 

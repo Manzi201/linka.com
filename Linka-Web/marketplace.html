@@ -433,14 +433,10 @@
         return;
       }
 
-      // De-duplicate: keep only the latest product per seller
-      // Track sellers already shown in previous pages too
+      // Show all products — no deduplication to avoid hiding valid listings
       rawData.forEach(p => {
-        if (!shownSellerIds.has(p.seller_id)) {
-          shownSellerIds.add(p.seller_id);
-          products.push(p);
-          grid.insertAdjacentHTML('beforeend', renderProductCard(p));
-        }
+        products.push(p);
+        grid.insertAdjacentHTML('beforeend', renderProductCard(p));
       });
 
       if (done) document.getElementById('products-end').innerHTML = `<p style="color:var(--text-muted);font-size:13px;">All products loaded ✓</p>`;

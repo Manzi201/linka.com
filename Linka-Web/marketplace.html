@@ -176,8 +176,19 @@
     import { renderMobileNav } from './src/js/mobile-nav.js';
 
     initTheme();
-    const user = await getOptionalUser(supabase);
-    const profile = user ? await getProfile(user.id).catch(() => null) : null;
+
+    // Race auth against 3s timeout — same fix as feed page
+    let user = null;
+    let profile = null;
+    try {
+      user = await Promise.race([
+        getOptionalUser(supabase),
+        new Promise(resolve => setTimeout(() => resolve(null), 3000)),
+      ]);
+    } catch { user = null; }
+    if (user) {
+      try { profile = await getProfile(user.id); } catch { profile = null; }
+    }
 
     const CATEGORY_GROUPS = [
       {
@@ -251,7 +262,7 @@
     let done = false;
 
     renderNavbar();
-    if (user) await initNotifications(supabase, user.id).catch(e => console.warn('notif:', e));
+    if (user) initNotifications(supabase, user.id).catch(e => console.warn('notif:', e));
     window._openUserProfile = (uid) => openUserProfile(supabase, uid, user?.id);
     renderCategoryChips();
     loadProducts();
@@ -404,7 +415,8 @@
         console.warn('products fetch', e);
         loading = false; done = true;
         const grid = document.getElementById('products-grid');
-        if (page === 0) grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">${ShoppingBag}<h3>No products found</h3><p>Try a different category or search.</p></div>`;
+        // Always clear spinner on error
+        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">${ShoppingBag}<h3>No products found</h3><p>Try a different category or search.</p></div>`;
         return;
       }
 
@@ -413,6 +425,7 @@
       page++;
 
       const grid = document.getElementById('products-grid');
+      // Always clear spinner before rendering
       if (page === 1) grid.innerHTML = '';
 
       if (!rawData?.length && page === 1) {

@@ -1,11 +1,8 @@
 [build]
   publish = "."
 
-# Root → login
+# Root → feed (public)
 [[redirects]]
   from   = "/"
-  to     = "/login.html"
+  to     = "/index.html"
   status = 302
-
-# All other routes — just serve the file as-is (no wildcard rewrite to login)
-# Netlify serves static files automatically; no catch-all needed.

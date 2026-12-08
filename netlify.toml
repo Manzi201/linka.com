@@ -2,14 +2,12 @@
   base    = "Linka-Web"
   publish = "Linka-Web"
 
-# Redirect root → login
+# Root → feed (public, no login required)
 [[redirects]]
   from   = "/"
-  to     = "/login.html"
+  to     = "/index.html"
   status = 302
 
-# Let static files (CSS, JS, images) pass through — no redirect
-# Only redirect unknown HTML routes to login
 [[redirects]]
   from   = "/:page.html"
   to     = "/:page.html"

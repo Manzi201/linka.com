@@ -451,6 +451,11 @@ function renderPost(post) {
 }
 
 window.likePost = async (postId, btn) => {
+  if (!currentUser) {
+    sessionStorage.setItem('linka_next', location.href);
+    window.location.href = 'login.html';
+    return;
+  }
   btn.classList.toggle('liked');
   const c = btn.querySelector('span');
   const inc = btn.classList.contains('liked') ? 1 : -1;

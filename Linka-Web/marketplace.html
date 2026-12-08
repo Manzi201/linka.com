@@ -25,7 +25,8 @@
 
         <!-- Left sidebar: categories -->
         <aside class="marketplace-left-col">
-          <div class="card" style="padding:16px;position:sticky;top:80px;">
+          <div class="card"
+            style="padding:16px;position:sticky;top:calc(var(--nav-h) + 12px);max-height:calc(100vh - var(--nav-h) - 24px);overflow-y:auto;scrollbar-width:thin;">
             <div
               style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:var(--text-muted);padding:0 4px 10px;">
               Categories</div>
@@ -210,6 +211,7 @@
     if (!CATEGORIES.includes(activeCategory)) activeCategory = 'All Items';
     let searchQuery = '';
     let products = [];
+    let shownSellerIds = new Set();
     let page = 0;
     const PER = 20;
     let loading = false;
@@ -289,35 +291,69 @@
     }, 400);
 
     function resetAndLoad() {
-      products = []; page = 0; done = false;
+      products = []; shownSellerIds = new Set(); page = 0; done = false;
       document.getElementById('products-grid').innerHTML = '<div class="loading-center" style="grid-column:1/-1;"><div class="spinner"></div></div>';
       document.getElementById('products-end').innerHTML = '';
       loadProducts();
     }
 
     // ── Load products ────────────────────────────
+    // Shows only the LATEST product per seller. If a seller has more,
+    // the card shows a "See X more" badge that opens all their listings.
     async function loadProducts() {
       if (loading || done) return;
       loading = true;
-      let query = supabase.from('products')
-        .select('*, seller:profiles!products_seller_id_fkey(id, username, full_name, phone, profile_image)')
-        .order('created_at', { ascending: false }).range(page * PER, (page + 1) * PER - 1);
-      if (activeCategory !== 'All Items') query = query.eq('category', activeCategory);
-      if (searchQuery) query = query.ilike('name', `%${searchQuery}%`);
-      const { data } = await query;
+
+      // Fix FK join — fetch products + seller separately to avoid FK ambiguity
+      let rawData = [];
+      try {
+        let query = supabase.from('products')
+          .select('id, seller_id, name, price, old_price, images, category, location, seller_phone, description, available_sizes, stock_quantity, is_negotiable, created_at')
+          .order('created_at', { ascending: false }).range(page * PER, (page + 1) * PER - 1);
+        if (activeCategory !== 'All Items') query = query.eq('category', activeCategory);
+        if (searchQuery) query = query.ilike('name', `%${searchQuery}%`);
+        const { data, error } = await query;
+        if (error) throw error;
+        rawData = data ?? [];
+
+        // Enrich with seller profile
+        if (rawData.length) {
+          const ids = [...new Set(rawData.map(p => p.seller_id).filter(Boolean))];
+          const { data: sellers } = await supabase.from('profiles')
+            .select('id, username, full_name, phone, profile_image').in('id', ids);
+          const sellerMap = Object.fromEntries((sellers ?? []).map(s => [s.id, s]));
+          rawData = rawData.map(p => ({ ...p, seller: sellerMap[p.seller_id] ?? {} }));
+        }
+      } catch (e) {
+        console.warn('products fetch', e);
+        loading = false; done = true;
+        const grid = document.getElementById('products-grid');
+        if (page === 0) grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">${ShoppingBag}<h3>No products found</h3><p>Try a different category or search.</p></div>`;
+        return;
+      }
+
       loading = false;
-      if (!data || data.length < PER) done = true;
+      if (!rawData || rawData.length < PER) done = true;
       page++;
+
       const grid = document.getElementById('products-grid');
       if (page === 1) grid.innerHTML = '';
-      if (!data?.length && page === 1) {
+
+      if (!rawData?.length && page === 1) {
         grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">${ShoppingBag}<h3>No products found</h3><p>Try a different category or search.</p></div>`;
         return;
       }
-      (data ?? []).forEach(p => {
-        products.push(p);
-        grid.insertAdjacentHTML('beforeend', renderProductCard(p));
+
+      // De-duplicate: keep only the latest product per seller
+      // Track sellers already shown in previous pages too
+      rawData.forEach(p => {
+        if (!shownSellerIds.has(p.seller_id)) {
+          shownSellerIds.add(p.seller_id);
+          products.push(p);
+          grid.insertAdjacentHTML('beforeend', renderProductCard(p));
+        }
       });
+
       if (done) document.getElementById('products-end').innerHTML = `<p style="color:var(--text-muted);font-size:13px;">All products loaded ✓</p>`;
     }
 
@@ -344,9 +380,10 @@
       </div>
       ${sellerName ? `
       <div style="display:flex;align-items:center;gap:5px;margin-top:5px;cursor:pointer;"
-           onclick="event.stopPropagation();window._openUserProfile&&window._openUserProfile('${esc(seller.id ?? '')}')">
+           onclick="event.stopPropagation();openSellerProducts('${esc(seller.id ?? '')}','${esc(sellerName)}')">
         ${sellerAvatar}
         <span style="font-size:12px;font-weight:600;color:var(--text-secondary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(sellerName)}</span>
+        <span style="font-size:10px;font-weight:800;color:var(--linka-pink);margin-left:auto;white-space:nowrap;">See all →</span>
       </div>` : ''}
       ${sellerPhone ? `
       <a href="tel:${esc(sellerPhone)}" onclick="event.stopPropagation();"
@@ -361,6 +398,57 @@
     </div>
   </div>`;
     }
+
+    // ── Open all products by a seller ─────────────
+    window.openSellerProducts = async (sellerId, sellerName) => {
+      if (!sellerId) return;
+      const modal = document.getElementById('modal-product');
+      const title = document.getElementById('modal-prod-title');
+      const body = document.getElementById('modal-prod-body');
+      title.textContent = `${sellerName}'s Listings`;
+      body.innerHTML = `<div class="loading-center" style="grid-column:1/-1;padding:40px;"><div class="spinner"></div></div>`;
+      modal.classList.add('open');
+
+      try {
+        const { data, error } = await supabase.from('products')
+          .select('id, name, price, old_price, images, category, location, seller_phone, created_at')
+          .eq('seller_id', sellerId)
+          .order('created_at', { ascending: false })
+          .limit(50);
+        if (error) throw error;
+        if (!data?.length) {
+          body.innerHTML = `<div class="empty-state" style="padding:48px;grid-column:1/-1;"><h3>No products</h3></div>`;
+          return;
+        }
+        // Enrich cached seller data
+        const seller = products.find(p => p.seller_id === sellerId)?.seller ?? {};
+        // Add any new products to cache
+        data.forEach(p => { if (!products.find(x => x.id === p.id)) products.push({ ...p, seller }); });
+
+        body.innerHTML = `
+<div style="grid-column:1/-1;padding:20px 24px 12px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;">
+  ${seller.profile_image ? `<img src="${esc(seller.profile_image)}" style="width:40px;height:40px;border-radius:50%;object-fit:cover;">` : ''}
+  <div>
+    <div style="font-weight:900;font-size:15px;">${esc(sellerName)}</div>
+    <div style="font-size:12px;color:var(--text-muted);">${data.length} listing${data.length !== 1 ? 's' : ''}</div>
+  </div>
+</div>
+<div style="grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;padding:16px 24px;">
+  ${data.map(p => `
+  <div style="cursor:pointer;border-radius:14px;overflow:hidden;border:1.5px solid var(--border);background:var(--surface);transition:box-shadow .2s;"
+       onclick="closeModal('modal-product');setTimeout(()=>openProduct('${p.id}'),100)"
+       onmouseover="this.style.boxShadow='var(--shadow-md)'" onmouseout="this.style.boxShadow=''">
+    <img src="${esc(p.images?.[0] ?? '')}" style="width:100%;aspect-ratio:1/1;object-fit:cover;" onerror="this.style.background='var(--surface-2)'">
+    <div style="padding:8px 10px;">
+      <div style="font-size:12px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(p.name)}</div>
+      <div style="font-size:13px;font-weight:900;color:var(--linka-pink);">${Number(p.price).toLocaleString()} RWF</div>
+    </div>
+  </div>`).join('')}
+</div>`;
+      } catch (e) {
+        body.innerHTML = `<div class="empty-state" style="padding:48px;grid-column:1/-1;"><h3>Could not load listings</h3></div>`;
+      }
+    };
 
     // ── Product detail ───────────────────────────
     let selectedProduct = null;

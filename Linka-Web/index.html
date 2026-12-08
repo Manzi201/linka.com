@@ -232,6 +232,7 @@
     } from './src/js/icons.js';
     import { initNotifications } from './src/js/notifications.js';
     import { openUserProfile } from './src/js/userProfile.js';
+import { renderMobileNav, updateMobileNavBadge } from './src/js/mobile-nav.js';
 
     initTheme();
 
@@ -361,33 +362,10 @@
         { href: 'profile.html', icon: User, label: 'Profile' },
       ];
 
-      const categories = [
-        { icon: ShoppingBag, label: 'All Products', href: 'marketplace.html' },
-        { icon: null, label: 'Fashion', href: 'marketplace.html?cat=Fashion' },
-        { icon: null, label: 'Electronics', href: 'marketplace.html?cat=Electronics' },
-        { icon: null, label: 'Home & Garden', href: 'marketplace.html?cat=Home+%26+Garden' },
-        { icon: null, label: 'Beauty', href: 'marketplace.html?cat=Beauty' },
-        { icon: null, label: 'Food', href: 'marketplace.html?cat=Food' },
-        { icon: Building2, label: 'Real Estate', href: 'realestate.html' },
-        { icon: null, label: 'Vehicles', href: 'marketplace.html?cat=Vehicles' },
-        { icon: null, label: 'Services', href: 'marketplace.html?cat=Services' },
-      ];
-
       document.getElementById('sidebar-nav').innerHTML = `
   <div style="margin-bottom:4px;">
     ${navItems.map(n => `
     <a href="${n.href}" style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;font-size:14px;font-weight:${n.active ? '800' : '600'};color:${n.active ? 'var(--linka-pink)' : 'var(--text-secondary)'};background:${n.active ? 'rgba(255,0,138,.07)' : 'transparent'};transition:background .15s,color .15s;text-decoration:none;" onmouseover="if(!this.dataset.active)this.style.background='var(--surface-2)'" onmouseout="if(!this.dataset.active)this.style.background='transparent'" ${n.active ? 'data-active="1"' : ''}>\n      ${n.icon}\n      <span>${n.label}</span>\n    </a>`).join('')}
-  </div>
-
-  <div style="height:1px;background:var(--border);margin:8px 0;"></div>
-
-  <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:var(--text-muted);padding:6px 12px 6px;">Categories</div>
-  <div style="display:flex;flex-direction:column;gap:1px;">
-    ${categories.map(c => `
-    <a href="${c.href}" style="display:flex;align-items:center;gap:8px;padding:7px 12px;border-radius:10px;font-size:13px;font-weight:600;color:var(--text-secondary);transition:background .15s,color .15s;text-decoration:none;" onmouseover="this.style.background='var(--surface-2)';this.style.color='var(--text-primary)'" onmouseout="this.style.background='transparent';this.style.color='var(--text-secondary)'">
-      ${c.icon ? `<span style="color:var(--text-muted);display:flex;">${c.icon}</span>` : `<span style="width:18px;height:18px;display:flex;align-items:center;justify-content:center;"><span style="width:5px;height:5px;border-radius:50%;background:var(--border);display:block;"></span></span>`}
-      <span>${c.label}</span>
-    </a>`).join('')}
   </div>
 
   ${isSeller ? `

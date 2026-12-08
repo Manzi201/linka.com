@@ -1,181 +1,245 @@
 ﻿<!DOCTYPE html>
 <html lang="en" data-theme="light">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Marketplace — Linka</title>
   <link rel="icon" href="assets/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="src/css/variables.css">
   <link rel="stylesheet" href="src/css/base.css">
   <link rel="stylesheet" href="src/css/navbar.css">
   <link rel="stylesheet" href="src/css/pages.css">
 </head>
+
 <body>
-<nav class="navbar" id="navbar"></nav>
+  <nav class="navbar" id="navbar"></nav>
 
-<main class="page-root">
-  <div class="container">
+  <main class="page-root">
+    <div class="container">
 
-    <!-- Header + search -->
-    <div class="marketplace-header">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
-        <h1 class="marketplace-title">Marketplace</h1>
-        <div style="display:flex;gap:8px;">
-          <input class="input" id="search-input" placeholder="Search products…" style="width:280px;" oninput="onSearch(this.value)">
-          <button class="btn btn-primary" onclick="openProductModal()">+ Sell</button>
+      <div class="marketplace-layout">
+
+        <!-- Left sidebar: categories -->
+        <aside class="marketplace-left-col">
+          <div class="card" style="padding:16px;position:sticky;top:80px;">
+            <div
+              style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:var(--text-muted);padding:0 4px 10px;">
+              Categories</div>
+            <div id="category-sidebar" style="display:flex;flex-direction:column;gap:1px;"></div>
+          </div>
+        </aside>
+
+        <!-- Main area -->
+        <div style="min-width:0;flex:1;">
+          <!-- Header + search -->
+          <div class="marketplace-header">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+              <h1 class="marketplace-title">Marketplace</h1>
+              <div style="display:flex;gap:8px;">
+                <input class="input" id="search-input" placeholder="Search products…" style="width:240px;"
+                  oninput="onSearch(this.value)">
+                <button class="btn btn-primary" onclick="openProductModal()">+ Sell</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Products grid -->
+          <div class="grid-auto" id="products-grid">
+            <div class="loading-center" style="grid-column:1/-1;">
+              <div class="spinner"></div>
+            </div>
+          </div>
+          <div id="products-end" style="text-align:center;padding:24px;"></div>
         </div>
+
       </div>
 
-      <!-- Category chips -->
-      <div class="marketplace-filters" id="category-chips"></div>
     </div>
+  </main>
 
-    <!-- Products grid -->
-    <div class="grid-auto" id="products-grid">
-      <div class="loading-center" style="grid-column:1/-1;"><div class="spinner"></div></div>
-    </div>
-    <div id="products-end" style="text-align:center;padding:24px;"></div>
-
-  </div>
-</main>
-
-<!-- Product detail modal -->
-<div class="modal-backdrop" id="modal-product" onclick="closeProdModal(event)">
-  <div class="modal" style="max-width:720px;" onclick="event.stopPropagation()">
-    <div class="modal-header">
-      <h2 id="modal-prod-title" style="font-weight:900;"></h2>
-      <button onclick="closeModal('modal-product')" class="modal-close"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
-    </div>
-    <div class="product-detail-grid" id="modal-prod-body"></div>
-  </div>
-</div>
-
-<!-- Sell product modal -->
-<div class="modal-backdrop" id="modal-sell">
-  <div class="modal">
-    <div class="modal-header">
-      <h2 style="font-weight:900;">List a Product</h2>
-      <button onclick="closeModal('modal-sell')" class="modal-close"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
-    </div>
-    <div class="modal-body">
-      <form id="sell-form" onsubmit="handleSell(event)" style="display:flex;flex-direction:column;gap:14px;">
-        <input class="input" id="s-name"  placeholder="Product name *" required>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-          <input class="input" id="s-price" type="number" placeholder="Price (RWF) *" required min="0">
-          <input class="input" id="s-oldprice" type="number" placeholder="Old price (optional)">
-        </div>
-        <select class="input" id="s-cat">
-          <option value="">Category *</option>
-          <option>Fashion</option><option>Men Fashion</option><option>Women Fashion</option><option>Kids Fashion</option>
-          <option>Shoes</option><option>Bags &amp; Accessories</option><option>Jewelry &amp; Watches</option>
-          <option>Electronics</option><option>Phones &amp; Tablets</option><option>Computers &amp; Laptops</option>
-          <option>TV &amp; Audio</option><option>Cameras</option><option>Gaming</option>
-          <option>Home &amp; Garden</option><option>Furniture</option><option>Kitchen &amp; Dining</option>
-          <option>Bedding &amp; Bath</option><option>Home Decor</option><option>Appliances</option>
-          <option>Beauty</option><option>Health &amp; Wellness</option><option>Perfumes</option>
-          <option>Food</option><option>Groceries</option><option>Beverages</option>
-          <option>Sports</option><option>Fitness Equipment</option><option>Outdoor &amp; Camping</option>
-          <option>Vehicles</option><option>Cars</option><option>Motorcycles</option><option>Spare Parts</option>
-          <option>Real Estate</option>
-          <option>Services</option><option>Education</option><option>Events</option>
-          <option>Books &amp; Stationery</option><option>Toys &amp; Games</option><option>Baby Products</option>
-          <option>Agriculture</option><option>Art &amp; Crafts</option><option>Other</option>
-        </select>
-        <textarea class="input" id="s-desc" rows="3" placeholder="Description *" required style="resize:none;"></textarea>
-        <input class="input" id="s-phone" type="tel" placeholder="Your WhatsApp number (078…)">
-        <input class="input" id="s-loc"   placeholder="Location (e.g. Kigali, Nyarugenge)">
-        <div>
-          <label class="form-label">Photos *</label>
-          <input type="file" class="input" id="s-images" accept="image/*" multiple required>
-        </div>
-        <button type="submit" class="btn btn-primary" style="width:100%;" id="sell-btn">Publish Listing</button>
-      </form>
+  <!-- Product detail modal -->
+  <div class="modal-backdrop" id="modal-product" onclick="closeProdModal(event)">
+    <div class="modal" style="max-width:720px;" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h2 id="modal-prod-title" style="font-weight:900;"></h2>
+        <button onclick="closeModal('modal-product')" class="modal-close"><svg xmlns="http://www.w3.org/2000/svg"
+            width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg></button>
+      </div>
+      <div class="product-detail-grid" id="modal-prod-body"></div>
     </div>
   </div>
-</div>
 
-<footer class="site-footer" id="site-footer"></footer>
+  <!-- Sell product modal -->
+  <div class="modal-backdrop" id="modal-sell">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 style="font-weight:900;">List a Product</h2>
+        <button onclick="closeModal('modal-sell')" class="modal-close"><svg xmlns="http://www.w3.org/2000/svg"
+            width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg></button>
+      </div>
+      <div class="modal-body">
+        <form id="sell-form" onsubmit="handleSell(event)" style="display:flex;flex-direction:column;gap:14px;">
+          <input class="input" id="s-name" placeholder="Product name *" required>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <input class="input" id="s-price" type="number" placeholder="Price (RWF) *" required min="0">
+            <input class="input" id="s-oldprice" type="number" placeholder="Old price (optional)">
+          </div>
+          <select class="input" id="s-cat">
+            <option value="">Category *</option>
+            <option>Fashion</option>
+            <option>Men Fashion</option>
+            <option>Women Fashion</option>
+            <option>Kids Fashion</option>
+            <option>Shoes</option>
+            <option>Bags &amp; Accessories</option>
+            <option>Jewelry &amp; Watches</option>
+            <option>Electronics</option>
+            <option>Phones &amp; Tablets</option>
+            <option>Computers &amp; Laptops</option>
+            <option>TV &amp; Audio</option>
+            <option>Cameras</option>
+            <option>Gaming</option>
+            <option>Home &amp; Garden</option>
+            <option>Furniture</option>
+            <option>Kitchen &amp; Dining</option>
+            <option>Bedding &amp; Bath</option>
+            <option>Home Decor</option>
+            <option>Appliances</option>
+            <option>Beauty</option>
+            <option>Health &amp; Wellness</option>
+            <option>Perfumes</option>
+            <option>Food</option>
+            <option>Groceries</option>
+            <option>Beverages</option>
+            <option>Sports</option>
+            <option>Fitness Equipment</option>
+            <option>Outdoor &amp; Camping</option>
+            <option>Vehicles</option>
+            <option>Cars</option>
+            <option>Motorcycles</option>
+            <option>Spare Parts</option>
+            <option>Real Estate</option>
+            <option>Services</option>
+            <option>Education</option>
+            <option>Events</option>
+            <option>Books &amp; Stationery</option>
+            <option>Toys &amp; Games</option>
+            <option>Baby Products</option>
+            <option>Agriculture</option>
+            <option>Art &amp; Crafts</option>
+            <option>Other</option>
+          </select>
+          <textarea class="input" id="s-desc" rows="3" placeholder="Description *" required
+            style="resize:none;"></textarea>
+          <input class="input" id="s-phone" type="tel" placeholder="Your WhatsApp number (078…)">
+          <input class="input" id="s-loc" placeholder="Location (e.g. Kigali, Nyarugenge)">
+          <div>
+            <label class="form-label">Photos *</label>
+            <input type="file" class="input" id="s-images" accept="image/*" multiple required>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;" id="sell-btn">Publish Listing</button>
+        </form>
+      </div>
+    </div>
+  </div>
 
-<div id="toast-container"></div>
+  <footer class="site-footer" id="site-footer"></footer>
 
-<!-- User profile modal -->
-<div class="modal-backdrop" id="modal-user-profile" onclick="if(event.target.id==='modal-user-profile')document.getElementById('modal-user-profile').classList.remove('open')">
-  <div class="modal" style="max-width:600px;max-height:90vh;overflow-y:auto;padding:0;" onclick="event.stopPropagation()"></div>
-</div>
+  <div id="toast-container"></div>
 
-<script type="module">
-import { supabase, getCurrentUser, getProfile, signOut } from './src/js/supabase.js';
-import { toast, timeAgo, avatarUrl, esc, fmtPrice, whatsappLink, initTheme, toggleTheme, requireAuth, getOptionalUser, debounce } from './src/js/utils.js';
-import { Home, ShoppingBag, Building2, MessageCircle, User, Heart, Sun, Moon, LogOut, X, ShoppingCart, Star, MapPin, Instagram, Twitter, Facebook, Download } from './src/js/icons.js';
-import { initNotifications } from './src/js/notifications.js';
-import { openUserProfile } from './src/js/userProfile.js';
+  <!-- User profile modal -->
+  <div class="modal-backdrop" id="modal-user-profile"
+    onclick="if(event.target.id==='modal-user-profile')document.getElementById('modal-user-profile').classList.remove('open')">
+    <div class="modal" style="max-width:600px;max-height:90vh;overflow-y:auto;padding:0;"
+      onclick="event.stopPropagation()"></div>
+  </div>
 
-initTheme();
-const user = await getOptionalUser(supabase);
-const profile = user ? await getProfile(user.id).catch(() => null) : null;
+  <script type="module">
+    import { supabase, getCurrentUser, getProfile, signOut } from './src/js/supabase.js';
+    import { toast, timeAgo, avatarUrl, esc, fmtPrice, whatsappLink, initTheme, toggleTheme, requireAuth, getOptionalUser, debounce } from './src/js/utils.js';
+    import { Home, ShoppingBag, Building2, MessageCircle, User, Heart, Sun, Moon, LogOut, X, ShoppingCart, Star, MapPin, Instagram, Twitter, Facebook, Download } from './src/js/icons.js';
+    import { initNotifications } from './src/js/notifications.js';
+    import { openUserProfile } from './src/js/userProfile.js';
+    import { renderMobileNav } from './src/js/mobile-nav.js';
 
-const CATEGORIES = [
-  'All Items',
-  // Fashion & Accessories
-  'Fashion', 'Men Fashion', 'Women Fashion', 'Kids Fashion',
-  'Shoes', 'Bags & Accessories', 'Jewelry & Watches',
-  // Electronics
-  'Electronics', 'Phones & Tablets', 'Computers & Laptops',
-  'TV & Audio', 'Cameras', 'Gaming',
-  // Home & Living
-  'Home & Garden', 'Furniture', 'Kitchen & Dining',
-  'Bedding & Bath', 'Home Decor', 'Appliances',
-  // Health & Beauty
-  'Beauty', 'Health & Wellness', 'Perfumes',
-  // Food & Drinks
-  'Food', 'Groceries', 'Beverages',
-  // Sports & Outdoors
-  'Sports', 'Fitness Equipment', 'Outdoor & Camping',
-  // Vehicles
-  'Vehicles', 'Cars', 'Motorcycles', 'Spare Parts',
-  // Property
-  'Real Estate',
-  // Services
-  'Services', 'Education', 'Events',
-  // Other
-  'Books & Stationery', 'Toys & Games', 'Baby Products',
-  'Agriculture', 'Art & Crafts', 'Other',
-];
-let activeCategory = 'All Items';
-let searchQuery = '';
-let products = [];
-let page = 0;
-const PER = 20;
-let loading = false;
-let done = false;
+    initTheme();
+    const user = await getOptionalUser(supabase);
+    const profile = user ? await getProfile(user.id).catch(() => null) : null;
 
-renderNavbar();
-if (user) await initNotifications(supabase, user.id).catch(e => console.warn('notif:', e));
-window._openUserProfile = (uid) => openUserProfile(supabase, uid, user?.id);
-renderCategoryChips();
-loadProducts();
-renderFooter();
+    const CATEGORIES = [
+      'All Items',
+      // Fashion & Accessories
+      'Fashion', 'Men Fashion', 'Women Fashion', 'Kids Fashion',
+      'Shoes', 'Bags & Accessories', 'Jewelry & Watches',
+      // Electronics
+      'Electronics', 'Phones & Tablets', 'Computers & Laptops',
+      'TV & Audio', 'Cameras', 'Gaming',
+      // Home & Living
+      'Home & Garden', 'Furniture', 'Kitchen & Dining',
+      'Bedding & Bath', 'Home Decor', 'Appliances',
+      // Health & Beauty
+      'Beauty', 'Health & Wellness', 'Perfumes',
+      // Food & Drinks
+      'Food', 'Groceries', 'Beverages',
+      // Sports & Outdoors
+      'Sports', 'Fitness Equipment', 'Outdoor & Camping',
+      // Vehicles
+      'Vehicles', 'Cars', 'Motorcycles', 'Spare Parts',
+      // Property
+      'Real Estate',
+      // Services
+      'Services', 'Education', 'Events',
+      // Other
+      'Books & Stationery', 'Toys & Games', 'Baby Products',
+      'Agriculture', 'Art & Crafts', 'Other',
+    ];
+    let activeCategory = new URLSearchParams(location.search).get('cat') ?? 'All Items';
+    // normalize — URL might send e.g. "Fashion" which exists; check fallback
+    if (!CATEGORIES.includes(activeCategory)) activeCategory = 'All Items';
+    let searchQuery = '';
+    let products = [];
+    let page = 0;
+    const PER = 20;
+    let loading = false;
+    let done = false;
 
-window.addEventListener('scroll', () => {
-  if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 300) {
-    if (!loading && !done) loadProducts();
-  }
-});
+    renderNavbar();
+    if (user) await initNotifications(supabase, user.id).catch(e => console.warn('notif:', e));
+    window._openUserProfile = (uid) => openUserProfile(supabase, uid, user?.id);
+    renderCategoryChips();
+    loadProducts();
+    renderFooter();
 
-// ── Navbar ───────────────────────────────────
-function renderNavbar() {
-  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-  const authSection = user
-    ? `<button class="nav-avatar-btn" onclick="location.href='profile.html'">
+    window.addEventListener('scroll', () => {
+      if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 300) {
+        if (!loading && !done) loadProducts();
+      }
+    });
+
+    // ── Navbar ───────────────────────────────────
+    function renderNavbar() {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      const authSection = user
+        ? `<button class="nav-avatar-btn" onclick="location.href='profile.html'">
          <img src="${avatarUrl(profile?.profile_image, profile?.username)}" alt="">
          <span>${esc(profile?.username ?? 'Me')}</span>
        </button>
        <button class="nav-sign-out" onclick="window._signOut()" title="Sign out">${LogOut}</button>`
-    : `<a href="login.html" class="btn btn-secondary btn-sm">Sign In</a>
+        : `<a href="login.html" class="btn btn-secondary btn-sm">Sign In</a>
        <a href="login.html?tab=signup" class="btn btn-primary btn-sm">Get Started</a>`;
-  document.getElementById('navbar').innerHTML = `
+      document.getElementById('navbar').innerHTML = `
   <div class="container">
     <a href="index.html" class="nav-logo"><img src="assets/logo.png" onerror="this.style.display='none'"><span>Linka</span></a>
     <nav class="nav-links">
@@ -197,71 +261,75 @@ function renderNavbar() {
     <a href="chat.html" class="nav-link">${MessageCircle} Chat</a>
     <a href="profile.html" class="nav-link">${User} Profile</a>
   </div>`;
-}
-window._toggleTheme = () => { const t = toggleTheme(); const btn = document.querySelector('.theme-toggle'); if (btn) btn.innerHTML = t === 'dark' ? Sun : Moon; };
-window._signOut = signOut;
-window.toggleDrawer = () => { document.getElementById('hamburger').classList.toggle('open'); document.getElementById('nav-drawer').classList.toggle('open'); };
+    }
+    window._toggleTheme = () => { const t = toggleTheme(); const btn = document.querySelector('.theme-toggle'); if (btn) btn.innerHTML = t === 'dark' ? Sun : Moon; };
+    window._signOut = signOut;
+    window.toggleDrawer = () => { document.getElementById('hamburger').classList.toggle('open'); document.getElementById('nav-drawer').classList.toggle('open'); };
 
-// ── Category chips ───────────────────────────
-function renderCategoryChips() {
-  document.getElementById('category-chips').innerHTML = CATEGORIES.map(c => `
-  <button class="filter-chip ${c === activeCategory ? 'active' : ''}" onclick="setCategory('${c}')">${c}</button>`).join('');
-}
+    // ── Category sidebar ─────────────────────────
+    function renderCategoryChips() {
+      const sidebar = document.getElementById('category-sidebar');
+      if (!sidebar) return;
+      sidebar.innerHTML = CATEGORIES.map(c => `
+  <a href="#" class="cat-sidebar-item ${c === activeCategory ? 'active' : ''}" onclick="event.preventDefault();setCategory(${JSON.stringify(c)})">${c}</a>`).join('');
+    }
 
-window.setCategory = (cat) => {
-  activeCategory = cat;
-  renderCategoryChips();
-  resetAndLoad();
-};
+    window.setCategory = (cat) => {
+      activeCategory = cat;
+      // update URL without reload so back-button works
+      history.replaceState(null, '', cat === 'All Items' ? 'marketplace.html' : `marketplace.html?cat=${encodeURIComponent(cat)}`);
+      renderCategoryChips();
+      resetAndLoad();
+    };
 
-// ── Search ───────────────────────────────────
-window.onSearch = debounce((q) => {
-  searchQuery = q.trim().toLowerCase();
-  resetAndLoad();
-}, 400);
+    // ── Search ───────────────────────────────────
+    window.onSearch = debounce((q) => {
+      searchQuery = q.trim().toLowerCase();
+      resetAndLoad();
+    }, 400);
 
-function resetAndLoad() {
-  products = []; page = 0; done = false;
-  document.getElementById('products-grid').innerHTML = '<div class="loading-center" style="grid-column:1/-1;"><div class="spinner"></div></div>';
-  document.getElementById('products-end').innerHTML = '';
-  loadProducts();
-}
+    function resetAndLoad() {
+      products = []; page = 0; done = false;
+      document.getElementById('products-grid').innerHTML = '<div class="loading-center" style="grid-column:1/-1;"><div class="spinner"></div></div>';
+      document.getElementById('products-end').innerHTML = '';
+      loadProducts();
+    }
 
-// ── Load products ────────────────────────────
-async function loadProducts() {
-  if (loading || done) return;
-  loading = true;
-  let query = supabase.from('products')
-    .select('*, seller:profiles!products_seller_id_fkey(id, username, full_name, phone, profile_image)')
-    .order('created_at', { ascending: false }).range(page * PER, (page + 1) * PER - 1);
-  if (activeCategory !== 'All Items') query = query.eq('category', activeCategory);
-  if (searchQuery) query = query.ilike('name', `%${searchQuery}%`);
-  const { data } = await query;
-  loading = false;
-  if (!data || data.length < PER) done = true;
-  page++;
-  const grid = document.getElementById('products-grid');
-  if (page === 1) grid.innerHTML = '';
-  if (!data?.length && page === 1) {
-    grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">${ShoppingBag}<h3>No products found</h3><p>Try a different category or search.</p></div>`;
-    return;
-  }
-  (data ?? []).forEach(p => {
-    products.push(p);
-    grid.insertAdjacentHTML('beforeend', renderProductCard(p));
-  });
-  if (done) document.getElementById('products-end').innerHTML = `<p style="color:var(--text-muted);font-size:13px;">All products loaded ✓</p>`;
-}
+    // ── Load products ────────────────────────────
+    async function loadProducts() {
+      if (loading || done) return;
+      loading = true;
+      let query = supabase.from('products')
+        .select('*, seller:profiles!products_seller_id_fkey(id, username, full_name, phone, profile_image)')
+        .order('created_at', { ascending: false }).range(page * PER, (page + 1) * PER - 1);
+      if (activeCategory !== 'All Items') query = query.eq('category', activeCategory);
+      if (searchQuery) query = query.ilike('name', `%${searchQuery}%`);
+      const { data } = await query;
+      loading = false;
+      if (!data || data.length < PER) done = true;
+      page++;
+      const grid = document.getElementById('products-grid');
+      if (page === 1) grid.innerHTML = '';
+      if (!data?.length && page === 1) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">${ShoppingBag}<h3>No products found</h3><p>Try a different category or search.</p></div>`;
+        return;
+      }
+      (data ?? []).forEach(p => {
+        products.push(p);
+        grid.insertAdjacentHTML('beforeend', renderProductCard(p));
+      });
+      if (done) document.getElementById('products-end').innerHTML = `<p style="color:var(--text-muted);font-size:13px;">All products loaded ✓</p>`;
+    }
 
-function renderProductCard(p) {
-  const img = p.images?.[0] ?? '';
-  const seller = p.seller ?? {};
-  const sellerName = seller.full_name ?? seller.username ?? '';
-  const sellerPhone = p.seller_phone ?? seller.phone ?? '';
-  const sellerAvatar = seller.profile_image
-    ? `<img src="${esc(seller.profile_image)}" style="width:18px;height:18px;border-radius:50%;object-fit:cover;flex-shrink:0;" onerror="this.style.display='none'">`
-    : '';
-  return `
+    function renderProductCard(p) {
+      const img = p.images?.[0] ?? '';
+      const seller = p.seller ?? {};
+      const sellerName = seller.full_name ?? seller.username ?? '';
+      const sellerPhone = p.seller_phone ?? seller.phone ?? '';
+      const sellerAvatar = seller.profile_image
+        ? `<img src="${esc(seller.profile_image)}" style="width:18px;height:18px;border-radius:50%;object-fit:cover;flex-shrink:0;" onerror="this.style.display='none'">`
+        : '';
+      return `
   <div class="card product-card fade-up" onclick="openProduct('${p.id}')">
     <div class="product-img-wrap">
       <img src="${esc(img)}" alt="${esc(p.name)}" loading="lazy" onerror="this.src=''">
@@ -276,7 +344,7 @@ function renderProductCard(p) {
       </div>
       ${sellerName ? `
       <div style="display:flex;align-items:center;gap:5px;margin-top:5px;cursor:pointer;"
-           onclick="event.stopPropagation();window._openUserProfile&&window._openUserProfile('${esc(seller.id??'')}')">
+           onclick="event.stopPropagation();window._openUserProfile&&window._openUserProfile('${esc(seller.id ?? '')}')">
         ${sellerAvatar}
         <span style="font-size:12px;font-weight:600;color:var(--text-secondary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(sellerName)}</span>
       </div>` : ''}
@@ -292,24 +360,24 @@ function renderProductCard(p) {
       </button>` : ''}
     </div>
   </div>`;
-}
+    }
 
-// ── Product detail ───────────────────────────
-let selectedProduct = null;
-let selectedQty = 1;
-let selectedSize = null;
+    // ── Product detail ───────────────────────────
+    let selectedProduct = null;
+    let selectedQty = 1;
+    let selectedSize = null;
 
-window.openProduct = async (id) => {
-  const p = products.find(x => x.id === id);
-  if (!p) return;
-  selectedProduct = p;
-  selectedQty = 1;
-  selectedSize = p.available_sizes?.[0] ?? null;
-  document.getElementById('modal-prod-title').textContent = p.name;
-  document.getElementById('modal-prod-body').innerHTML = `
+    window.openProduct = async (id) => {
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      selectedProduct = p;
+      selectedQty = 1;
+      selectedSize = p.available_sizes?.[0] ?? null;
+      document.getElementById('modal-prod-title').textContent = p.name;
+      document.getElementById('modal-prod-body').innerHTML = `
   <div class="product-detail-imgs">
     <img src="${esc(p.images?.[0] ?? '')}" alt="${esc(p.name)}" style="width:100%;aspect-ratio:1/1;object-fit:cover;" onerror="this.style.background='var(--surface-2)'">
-    ${p.images?.length > 1 ? `<div style="display:flex;gap:6px;padding:8px;overflow-x:auto;">${p.images.map((u,i)=>`<img src="${esc(u)}" style="width:60px;height:60px;object-fit:cover;border-radius:8px;cursor:pointer;border:2px solid ${i===0?'var(--linka-pink)':'transparent'};" onclick="swapImg('${esc(u)}',this)">`).join('')}</div>` : ''}
+    ${p.images?.length > 1 ? `<div style="display:flex;gap:6px;padding:8px;overflow-x:auto;">${p.images.map((u, i) => `<img src="${esc(u)}" style="width:60px;height:60px;object-fit:cover;border-radius:8px;cursor:pointer;border:2px solid ${i === 0 ? 'var(--linka-pink)' : 'transparent'};" onclick="swapImg('${esc(u)}',this)">`).join('')}</div>` : ''}
   </div>
   <div class="product-detail-info">
     <span class="badge badge-orange" style="text-transform:none;">${esc(p.category)}</span>
@@ -322,7 +390,7 @@ window.openProduct = async (id) => {
     <div style="margin-top:16px;">
       <div style="font-weight:800;font-size:13px;margin-bottom:8px;">Select Size</div>
       <div class="size-chips" id="size-chips">
-        ${p.available_sizes.map(s=>`<div class="size-chip ${s===selectedSize?'selected':''}" onclick="selectSize('${s}',this)">${esc(s)}</div>`).join('')}
+        ${p.available_sizes.map(s => `<div class="size-chip ${s === selectedSize ? 'selected' : ''}" onclick="selectSize('${s}',this)">${esc(s)}</div>`).join('')}
       </div>
     </div>` : ''}
     <div class="qty-selector">
@@ -343,95 +411,95 @@ window.openProduct = async (id) => {
     </div>
     ${p.is_negotiable ? `<p style="font-size:12px;color:var(--text-muted);margin-top:8px;text-align:center;">${Star} Price is negotiable</p>` : ''}
   </div>`;
-  document.getElementById('modal-product').classList.add('open');
-};
+      document.getElementById('modal-product').classList.add('open');
+    };
 
-window.swapImg = (url, el) => {
-  document.querySelector('.product-detail-imgs img').src = url;
-  document.querySelectorAll('.product-detail-imgs img:not(:first-child)').forEach(i => i.style.border = '2px solid transparent');
-  el.style.border = '2px solid var(--linka-pink)';
-};
-window.selectSize = (s, el) => {
-  selectedSize = s;
-  document.querySelectorAll('.size-chip').forEach(c => c.classList.remove('selected'));
-  el.classList.add('selected');
-};
-window.changeQty = (d) => {
-  const max = selectedProduct?.stock_quantity ?? 99;
-  selectedQty = Math.min(max, Math.max(1, selectedQty + d));
-  document.getElementById('qty-display').textContent = selectedQty;
-};
-window.goToOrder = (id) => {
-  toast('Download the Linka app for secure payment 📱', 'info');
-};
+    window.swapImg = (url, el) => {
+      document.querySelector('.product-detail-imgs img').src = url;
+      document.querySelectorAll('.product-detail-imgs img:not(:first-child)').forEach(i => i.style.border = '2px solid transparent');
+      el.style.border = '2px solid var(--linka-pink)';
+    };
+    window.selectSize = (s, el) => {
+      selectedSize = s;
+      document.querySelectorAll('.size-chip').forEach(c => c.classList.remove('selected'));
+      el.classList.add('selected');
+    };
+    window.changeQty = (d) => {
+      const max = selectedProduct?.stock_quantity ?? 99;
+      selectedQty = Math.min(max, Math.max(1, selectedQty + d));
+      document.getElementById('qty-display').textContent = selectedQty;
+    };
+    window.goToOrder = (id) => {
+      toast('Download the Linka app for secure payment 📱', 'info');
+    };
 
-// ── WhatsApp — includes product image URL ─────
-window.openWhatsApp = (id) => {
-  const p = products.find(x => x.id === id) ?? selectedProduct;
-  // Use seller_phone from product, or seller profile phone
-  const phone = p?.seller_phone ?? p?.seller?.phone ?? '';
-  if (!phone) { toast('Seller has no WhatsApp number', 'error'); return; }
-  const qty = selectedQty || 1;
-  const total = (p.price * qty).toLocaleString();
-  const imgUrl = p.images?.[0] ?? '';
-  const sellerName = p.seller?.full_name ?? p.seller?.username ?? '';
-  const msg = [
-    `👋 Muraho${sellerName ? ` ${sellerName}` : ''}! Ndashaka guta order kuri Linka:`,
-    ``,
-    `🛍️ *${p.name}*`,
-    `💰 ${total} RWF`,
-    `📦 Umubare: ${qty}`,
-    selectedSize ? `📐 Ingano: ${selectedSize}` : null,
-    `📍 ${p.location ?? 'Rwanda'}`,
-    imgUrl ? `` : null,
-    imgUrl ? `🖼️ Ifoto: ${imgUrl}` : null,
-    ``,
-    `_Order via Linka Web_`
-  ].filter(l => l !== null).join('\n');
-  window.open(whatsappLink(phone, msg), '_blank');
-};
+    // ── WhatsApp — includes product image URL ─────
+    window.openWhatsApp = (id) => {
+      const p = products.find(x => x.id === id) ?? selectedProduct;
+      // Use seller_phone from product, or seller profile phone
+      const phone = p?.seller_phone ?? p?.seller?.phone ?? '';
+      if (!phone) { toast('Seller has no WhatsApp number', 'error'); return; }
+      const qty = selectedQty || 1;
+      const total = (p.price * qty).toLocaleString();
+      const imgUrl = p.images?.[0] ?? '';
+      const sellerName = p.seller?.full_name ?? p.seller?.username ?? '';
+      const msg = [
+        `👋 Muraho${sellerName ? ` ${sellerName}` : ''}! Ndashaka guta order kuri Linka:`,
+        ``,
+        `🛍️ *${p.name}*`,
+        `💰 ${total} RWF`,
+        `📦 Umubare: ${qty}`,
+        selectedSize ? `📐 Ingano: ${selectedSize}` : null,
+        `📍 ${p.location ?? 'Rwanda'}`,
+        imgUrl ? `` : null,
+        imgUrl ? `🖼️ Ifoto: ${imgUrl}` : null,
+        ``,
+        `_Order via Linka Web_`
+      ].filter(l => l !== null).join('\n');
+      window.open(whatsappLink(phone, msg), '_blank');
+    };
 
-window.closeProdModal = (e) => { if (e.target === e.currentTarget) closeModal('modal-product'); };
-window.closeModal = (id) => document.getElementById(id).classList.remove('open');
+    window.closeProdModal = (e) => { if (e.target === e.currentTarget) closeModal('modal-product'); };
+    window.closeModal = (id) => document.getElementById(id).classList.remove('open');
 
-// ── Sell product ─────────────────────────────
-window.openProductModal = () => {
-  if (!user) { sessionStorage.setItem('linka_next', location.href); window.location.href = 'login.html'; return; }
-  document.getElementById('modal-sell').classList.add('open');
-};
-window.handleSell = async (e) => {
-  e.preventDefault();
-  const btn = document.getElementById('sell-btn');
-  btn.textContent = 'Uploading…'; btn.disabled = true;
-  const files = document.getElementById('s-images').files;
-  const urls = [];
-  for (const f of files) {
-    const path = `products/${Date.now()}_${f.name}`;
-    const { error } = await supabase.storage.from('ads').upload(path, f);
-    if (!error) urls.push(supabase.storage.from('ads').getPublicUrl(path).data.publicUrl);
-  }
-  const { error } = await supabase.from('products').insert({
-    seller_id: user.id,
-    name:        document.getElementById('s-name').value,
-    price:       Number(document.getElementById('s-price').value),
-    old_price:   Number(document.getElementById('s-oldprice').value) || null,
-    category:    document.getElementById('s-cat').value || 'Other',
-    description: document.getElementById('s-desc').value,
-    seller_phone: document.getElementById('s-phone').value || null,
-    location:    document.getElementById('s-loc').value || 'Rwanda',
-    images:      urls,
-  });
-  btn.textContent = 'Publish Listing'; btn.disabled = false;
-  if (error) { toast(error.message, 'error'); return; }
-  toast('Product listed! 🎉', 'success');
-  closeModal('modal-sell');
-  resetAndLoad();
-};
+    // ── Sell product ─────────────────────────────
+    window.openProductModal = () => {
+      if (!user) { sessionStorage.setItem('linka_next', location.href); window.location.href = 'login.html'; return; }
+      document.getElementById('modal-sell').classList.add('open');
+    };
+    window.handleSell = async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('sell-btn');
+      btn.textContent = 'Uploading…'; btn.disabled = true;
+      const files = document.getElementById('s-images').files;
+      const urls = [];
+      for (const f of files) {
+        const path = `products/${Date.now()}_${f.name}`;
+        const { error } = await supabase.storage.from('ads').upload(path, f);
+        if (!error) urls.push(supabase.storage.from('ads').getPublicUrl(path).data.publicUrl);
+      }
+      const { error } = await supabase.from('products').insert({
+        seller_id: user.id,
+        name: document.getElementById('s-name').value,
+        price: Number(document.getElementById('s-price').value),
+        old_price: Number(document.getElementById('s-oldprice').value) || null,
+        category: document.getElementById('s-cat').value || 'Other',
+        description: document.getElementById('s-desc').value,
+        seller_phone: document.getElementById('s-phone').value || null,
+        location: document.getElementById('s-loc').value || 'Rwanda',
+        images: urls,
+      });
+      btn.textContent = 'Publish Listing'; btn.disabled = false;
+      if (error) { toast(error.message, 'error'); return; }
+      toast('Product listed! 🎉', 'success');
+      closeModal('modal-sell');
+      resetAndLoad();
+    };
 
-function renderFooter() {
-  const el = document.getElementById('site-footer');
-  if (!el) return;
-  el.innerHTML = `
+    function renderFooter() {
+      const el = document.getElementById('site-footer');
+      if (!el) return;
+      el.innerHTML = `
   <div class="container">
     <div class="footer-inner">
       <div class="footer-logo-sm">
@@ -446,7 +514,8 @@ function renderFooter() {
       </div>
     </div>
   </div>`;
-}
-</script>
+    }
+  </script>
 </body>
+
 </html>

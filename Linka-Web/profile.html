@@ -1,167 +1,242 @@
 ﻿<!DOCTYPE html>
 <html lang="en" data-theme="light">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Profile — Linka</title>
   <link rel="icon" href="assets/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="src/css/variables.css">
   <link rel="stylesheet" href="src/css/base.css">
   <link rel="stylesheet" href="src/css/navbar.css">
   <link rel="stylesheet" href="src/css/pages.css">
 </head>
+
 <body>
-<nav class="navbar" id="navbar"></nav>
+  <nav class="navbar" id="navbar"></nav>
 
-<main class="page-root">
-  <div style="max-width:960px;margin:0 auto;padding:24px 16px 48px;">
+  <main class="page-root">
+    <div style="max-width:960px;margin:0 auto;padding:24px 16px 48px;">
 
-    <!-- ── Profile card ── -->
-    <div class="card" style="overflow:visible;padding:0;margin-bottom:24px;">
+      <!-- ── Profile card ── -->
+      <div class="card" style="overflow:visible;padding:0;margin-bottom:24px;">
 
-      <!-- Banner -->
-      <div class="profile-banner" id="profile-banner" style="position:relative;">
-        <label title="Change banner" style="position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff;">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-        </label>
-        <!-- Avatar -->
-        <div class="profile-avatar-wrap">
-          <img id="profile-img" class="avatar avatar-xl" src="" alt="" style="cursor:pointer;" onclick="document.getElementById('avatar-upload').click()" title="Change photo">
-          <input type="file" id="avatar-upload" accept="image/*" style="display:none;" onchange="uploadAvatar(this)">
-          <label for="avatar-upload" style="position:absolute;bottom:-4px;right:-4px;width:26px;height:26px;border-radius:50%;background:var(--linka-pink);display:flex;align-items:center;justify-content:center;cursor:pointer;border:2px solid var(--surface);">
-            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        <!-- Banner -->
+        <div class="profile-banner" id="profile-banner" style="position:relative;">
+          <label title="Change banner"
+            style="position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+              <circle cx="12" cy="13" r="4" />
+            </svg>
           </label>
-        </div>
-      </div>
-
-      <!-- Name + actions -->
-      <div class="profile-info-row">
-        <div>
-          <div class="profile-name" id="p-fullname">Loading…</div>
-          <div class="profile-username" id="p-username" style="margin-top:2px;"></div>
-          <div style="margin-top:8px;font-size:14px;color:var(--text-secondary);max-width:400px;line-height:1.5;" id="p-bio"></div>
-          <div id="p-meta" style="display:flex;gap:16px;margin-top:10px;flex-wrap:wrap;"></div>
-        </div>
-        <div style="display:flex;gap:8px;flex-shrink:0;">
-          <button class="btn btn-secondary" onclick="openEditModal()">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-            Edit Profile
-          </button>
-          <button class="btn" style="background:#EF4444;color:#fff;" onclick="signOut()">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-            Sign Out
-          </button>
-        </div>
-      </div>
-
-      <!-- Stats row -->
-      <div class="profile-stats-row" id="profile-stats-row">
-        <div class="stat-item"><div class="stat-num" id="p-posts">—</div><div class="stat-label">Posts</div></div>
-        <div class="stat-item"><div class="stat-num" id="p-followers">—</div><div class="stat-label">Followers</div></div>
-        <div class="stat-item"><div class="stat-num" id="p-following">—</div><div class="stat-label">Following</div></div>
-        <div class="stat-item"><div class="stat-num" id="p-products">—</div><div class="stat-label">Products</div></div>
-      </div>
-    </div>
-
-    <!-- ── Tabs ── -->
-    <div class="card" style="padding:0;">
-      <div class="profile-tabs" id="profile-tabs">
-        <div class="profile-tab active" data-tab="posts" onclick="switchTab('posts',this)">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-          Posts
-        </div>
-        <div class="profile-tab" data-tab="products" onclick="switchTab('products',this)">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-          My Products
-        </div>
-        <div class="profile-tab" data-tab="orders" onclick="switchTab('orders',this)">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="16.5" y1="9.4" x2="7.5" y2="4.21"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
-          Orders
-        </div>
-        <div class="profile-tab" data-tab="settings" onclick="switchTab('settings',this)">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-          Settings
-        </div>
-      </div>
-      <div id="tab-content" style="padding:24px;">
-        <div class="loading-center"><div class="spinner"></div></div>
-      </div>
-    </div>
-
-  </div>
-</main>
-
-<!-- Edit profile modal -->
-<div class="modal-backdrop" id="modal-edit">
-  <div class="modal">
-    <div class="modal-header">
-      <h2 style="font-weight:900;font-size:18px;">Edit Profile</h2>
-      <button class="modal-close" onclick="closeModal('modal-edit')">
-        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      </button>
-    </div>
-    <div class="modal-body">
-      <form id="edit-form" onsubmit="saveProfile(event)" style="display:flex;flex-direction:column;gap:14px;">
-        <div>
-          <label class="form-label" style="font-size:12px;font-weight:700;color:var(--text-secondary);display:block;margin-bottom:6px;">Full Name</label>
-          <input class="input" id="e-fullname" placeholder="Your full name">
-        </div>
-        <div>
-          <label class="form-label" style="font-size:12px;font-weight:700;color:var(--text-secondary);display:block;margin-bottom:6px;">Username</label>
-          <input class="input" id="e-username" placeholder="@username">
-        </div>
-        <div>
-          <label class="form-label" style="font-size:12px;font-weight:700;color:var(--text-secondary);display:block;margin-bottom:6px;">Bio</label>
-          <textarea class="input" id="e-bio" placeholder="Tell people about yourself…" rows="3" style="resize:none;"></textarea>
-        </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-          <div>
-            <label class="form-label" style="font-size:12px;font-weight:700;color:var(--text-secondary);display:block;margin-bottom:6px;">Phone (WhatsApp)</label>
-            <input class="input" id="e-phone" type="tel" placeholder="078…">
-          </div>
-          <div>
-            <label class="form-label" style="font-size:12px;font-weight:700;color:var(--text-secondary);display:block;margin-bottom:6px;">Location</label>
-            <input class="input" id="e-location" placeholder="Kigali, Rwanda">
+          <!-- Avatar -->
+          <div class="profile-avatar-wrap">
+            <img id="profile-img" class="avatar avatar-xl" src="" alt="" style="cursor:pointer;"
+              onclick="document.getElementById('avatar-upload').click()" title="Change photo">
+            <input type="file" id="avatar-upload" accept="image/*" style="display:none;" onchange="uploadAvatar(this)">
+            <label for="avatar-upload"
+              style="position:absolute;bottom:-4px;right:-4px;width:26px;height:26px;border-radius:50%;background:var(--linka-pink);display:flex;align-items:center;justify-content:center;cursor:pointer;border:2px solid var(--surface);">
+              <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none"
+                stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+              </svg>
+            </label>
           </div>
         </div>
-        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;" id="save-btn">
-          Save Changes
+
+        <!-- Name + actions -->
+        <div class="profile-info-row">
+          <div>
+            <div class="profile-name" id="p-fullname">Loading…</div>
+            <div class="profile-username" id="p-username" style="margin-top:2px;"></div>
+            <div style="margin-top:8px;font-size:14px;color:var(--text-secondary);max-width:400px;line-height:1.5;"
+              id="p-bio"></div>
+            <div id="p-meta" style="display:flex;gap:16px;margin-top:10px;flex-wrap:wrap;"></div>
+          </div>
+          <div style="display:flex;gap:8px;flex-shrink:0;">
+            <button class="btn btn-secondary" onclick="openEditModal()">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+              </svg>
+              Edit Profile
+            </button>
+            <button class="btn" style="background:#EF4444;color:#fff;" onclick="signOut()">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                <polyline points="16 17 21 12 16 7" />
+                <line x1="21" y1="12" x2="9" y2="12" />
+              </svg>
+              Sign Out
+            </button>
+          </div>
+        </div>
+
+        <!-- Stats row -->
+        <div class="profile-stats-row" id="profile-stats-row">
+          <div class="stat-item">
+            <div class="stat-num" id="p-posts">—</div>
+            <div class="stat-label">Posts</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num" id="p-followers">—</div>
+            <div class="stat-label">Followers</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num" id="p-following">—</div>
+            <div class="stat-label">Following</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num" id="p-products">—</div>
+            <div class="stat-label">Products</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Tabs ── -->
+      <div class="card" style="padding:0;">
+        <div class="profile-tabs" id="profile-tabs">
+          <div class="profile-tab active" data-tab="posts" onclick="switchTab('posts',this)">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" />
+              <rect x="14" y="3" width="7" height="7" />
+              <rect x="14" y="14" width="7" height="7" />
+              <rect x="3" y="14" width="7" height="7" />
+            </svg>
+            Posts
+          </div>
+          <div class="profile-tab" data-tab="products" onclick="switchTab('products',this)">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <path d="M16 10a4 4 0 0 1-8 0" />
+            </svg>
+            My Products
+          </div>
+          <div class="profile-tab" data-tab="orders" onclick="switchTab('orders',this)">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="16.5" y1="9.4" x2="7.5" y2="4.21" />
+              <path
+                d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+              <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+              <line x1="12" y1="22.08" x2="12" y2="12" />
+            </svg>
+            Orders
+          </div>
+          <div class="profile-tab" data-tab="settings" onclick="switchTab('settings',this)">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3" />
+              <path
+                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+            Settings
+          </div>
+        </div>
+        <div id="tab-content" style="padding:24px;">
+          <div class="loading-center">
+            <div class="spinner"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Edit profile modal -->
+  <div class="modal-backdrop" id="modal-edit">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 style="font-weight:900;font-size:18px;">Edit Profile</h2>
+        <button class="modal-close" onclick="closeModal('modal-edit')">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
         </button>
-      </form>
+      </div>
+      <div class="modal-body">
+        <form id="edit-form" onsubmit="saveProfile(event)" style="display:flex;flex-direction:column;gap:14px;">
+          <div>
+            <label class="form-label"
+              style="font-size:12px;font-weight:700;color:var(--text-secondary);display:block;margin-bottom:6px;">Full
+              Name</label>
+            <input class="input" id="e-fullname" placeholder="Your full name">
+          </div>
+          <div>
+            <label class="form-label"
+              style="font-size:12px;font-weight:700;color:var(--text-secondary);display:block;margin-bottom:6px;">Username</label>
+            <input class="input" id="e-username" placeholder="@username">
+          </div>
+          <div>
+            <label class="form-label"
+              style="font-size:12px;font-weight:700;color:var(--text-secondary);display:block;margin-bottom:6px;">Bio</label>
+            <textarea class="input" id="e-bio" placeholder="Tell people about yourself…" rows="3"
+              style="resize:none;"></textarea>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div>
+              <label class="form-label"
+                style="font-size:12px;font-weight:700;color:var(--text-secondary);display:block;margin-bottom:6px;">Phone
+                (WhatsApp)</label>
+              <input class="input" id="e-phone" type="tel" placeholder="078…">
+            </div>
+            <div>
+              <label class="form-label"
+                style="font-size:12px;font-weight:700;color:var(--text-secondary);display:block;margin-bottom:6px;">Location</label>
+              <input class="input" id="e-location" placeholder="Kigali, Rwanda">
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;" id="save-btn">
+            Save Changes
+          </button>
+        </form>
+      </div>
     </div>
   </div>
-</div>
 
-<footer class="site-footer" id="site-footer"></footer>
-<div id="toast-container"></div>
+  <footer class="site-footer" id="site-footer"></footer>
+  <div id="toast-container"></div>
 
-<script type="module">
-import { supabase, getCurrentUser, getProfile, signOut as _signOut } from './src/js/supabase.js';
-import { toast, timeAgo, avatarUrl, esc, whatsappLink, initTheme, toggleTheme, requireAuth } from './src/js/utils.js';
-import {
-  Home, ShoppingBag, Building2, MessageCircle, User,
-  Sun, Moon, LogOut, Pencil, Trash2, Settings, Package,
-  Grid, CheckCircle, AlertCircle, Clock, MapPin, Phone,
-  Heart, Share2, Camera, Download, Instagram, Twitter, Facebook
-} from './src/js/icons.js';
-import { initNotifications } from './src/js/notifications.js';
+  <script type="module">
+    import { supabase, getCurrentUser, getProfile, signOut as _signOut } from './src/js/supabase.js';
+    import { toast, timeAgo, avatarUrl, esc, whatsappLink, initTheme, toggleTheme, requireAuth } from './src/js/utils.js';
+    import {
+      Home, ShoppingBag, Building2, MessageCircle, User,
+      Sun, Moon, LogOut, Pencil, Trash2, Settings, Package,
+      Grid, CheckCircle, AlertCircle, Clock, MapPin, Phone,
+      Heart, Share2, Camera, Download, Instagram, Twitter, Facebook
+    } from './src/js/icons.js';
+    import { initNotifications } from './src/js/notifications.js';
+    import { renderMobileNav } from './src/js/mobile-nav.js';
 
-initTheme();
-const user = await requireAuth(supabase);
-let profile = await getProfile(user.id);
+    initTheme();
+    const user = await requireAuth(supabase);
+    let profile = await getProfile(user.id);
 
-renderNavbar();
-await initNotifications(supabase, user.id);
-renderProfile();
-loadTab('posts');
-renderFooter();
+    renderNavbar();
+    renderMobileNav('profile');
+    await initNotifications(supabase, user.id);
+    renderProfile();
+    loadTab('posts');
+    renderFooter();
 
-// ── Navbar ───────────────────────────────────
-function renderNavbar() {
-  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-  document.getElementById('navbar').innerHTML = `
+    // ── Navbar ───────────────────────────────────
+    function renderNavbar() {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      document.getElementById('navbar').innerHTML = `
   <div class="container">
     <a href="index.html" class="nav-logo"><img src="assets/logo.png" onerror="this.style.display='none'"><span>Linka</span></a>
     <nav class="nav-links">
@@ -186,76 +261,76 @@ function renderNavbar() {
     <a href="chat.html" class="nav-link">${MessageCircle} Chat</a>
     <a href="profile.html" class="nav-link active">${User} Profile</a>
   </div>`;
-}
-window._t = () => { const t = toggleTheme(); const btn = document.querySelector('.theme-toggle'); if (btn) btn.innerHTML = t === 'dark' ? Sun : Moon; };
-window._signOut = _signOut;
-window.signOut = _signOut;
-window.toggleDrawer = () => { document.getElementById('hamburger').classList.toggle('open'); document.getElementById('nav-drawer').classList.toggle('open'); };
+    }
+    window._t = () => { const t = toggleTheme(); const btn = document.querySelector('.theme-toggle'); if (btn) btn.innerHTML = t === 'dark' ? Sun : Moon; };
+    window._signOut = _signOut;
+    window.signOut = _signOut;
+    window.toggleDrawer = () => { document.getElementById('hamburger').classList.toggle('open'); document.getElementById('nav-drawer').classList.toggle('open'); };
 
-// ── Profile header ────────────────────────────
-function renderProfile() {
-  const p = profile;
-  document.getElementById('profile-img').src = avatarUrl(p?.profile_image, p?.username);
-  document.getElementById('p-fullname').textContent = p?.full_name ?? p?.username ?? 'User';
-  document.getElementById('p-username').textContent  = '@' + (p?.username ?? '');
-  document.getElementById('p-bio').textContent       = p?.bio ?? '';
-  document.getElementById('p-followers').textContent = p?.followers_count ?? 0;
-  document.getElementById('p-following').textContent = p?.following_count ?? 0;
+    // ── Profile header ────────────────────────────
+    function renderProfile() {
+      const p = profile;
+      document.getElementById('profile-img').src = avatarUrl(p?.profile_image, p?.username);
+      document.getElementById('p-fullname').textContent = p?.full_name ?? p?.username ?? 'User';
+      document.getElementById('p-username').textContent = '@' + (p?.username ?? '');
+      document.getElementById('p-bio').textContent = p?.bio ?? '';
+      document.getElementById('p-followers').textContent = p?.followers_count ?? 0;
+      document.getElementById('p-following').textContent = p?.following_count ?? 0;
 
-  // Meta chips (location, phone)
-  const meta = [];
-  if (p?.location) meta.push(`<span style="display:inline-flex;align-items:center;gap:4px;font-size:13px;color:var(--text-secondary);font-weight:600;">${MapPin}${esc(p.location)}</span>`);
-  if (p?.phone)    meta.push(`<span style="display:inline-flex;align-items:center;gap:4px;font-size:13px;color:var(--text-secondary);font-weight:600;">${Phone}${esc(p.phone)}</span>`);
-  document.getElementById('p-meta').innerHTML = meta.join('');
+      // Meta chips (location, phone)
+      const meta = [];
+      if (p?.location) meta.push(`<span style="display:inline-flex;align-items:center;gap:4px;font-size:13px;color:var(--text-secondary);font-weight:600;">${MapPin}${esc(p.location)}</span>`);
+      if (p?.phone) meta.push(`<span style="display:inline-flex;align-items:center;gap:4px;font-size:13px;color:var(--text-secondary);font-weight:600;">${Phone}${esc(p.phone)}</span>`);
+      document.getElementById('p-meta').innerHTML = meta.join('');
 
-  if (p?.accent_color) {
-    document.getElementById('profile-banner').style.background = `linear-gradient(135deg, ${p.accent_color}, #334155)`;
-  }
-}
+      if (p?.accent_color) {
+        document.getElementById('profile-banner').style.background = `linear-gradient(135deg, ${p.accent_color}, #334155)`;
+      }
+    }
 
-// ── Tabs ─────────────────────────────────────
-window.switchTab = (tab, el) => {
-  document.querySelectorAll('.profile-tab').forEach(t => t.classList.remove('active'));
-  el.classList.add('active');
-  loadTab(tab);
-};
+    // ── Tabs ─────────────────────────────────────
+    window.switchTab = (tab, el) => {
+      document.querySelectorAll('.profile-tab').forEach(t => t.classList.remove('active'));
+      el.classList.add('active');
+      loadTab(tab);
+    };
 
-async function loadTab(tab) {
-  const content = document.getElementById('tab-content');
-  content.innerHTML = '<div class="loading-center"><div class="spinner"></div></div>';
-  if (tab === 'posts')    await loadPosts(content);
-  if (tab === 'products') await loadProducts(content);
-  if (tab === 'orders')   await loadOrders(content);
-  if (tab === 'settings') renderSettings(content);
-}
+    async function loadTab(tab) {
+      const content = document.getElementById('tab-content');
+      content.innerHTML = '<div class="loading-center"><div class="spinner"></div></div>';
+      if (tab === 'posts') await loadPosts(content);
+      if (tab === 'products') await loadProducts(content);
+      if (tab === 'orders') await loadOrders(content);
+      if (tab === 'settings') renderSettings(content);
+    }
 
-// ── Posts tab ─────────────────────────────────
-async function loadPosts(container) {
-  const { data, count } = await supabase.from('posts').select('*', { count: 'exact' })
-    .eq('user_id', user.id).order('created_at', { ascending: false });
-  document.getElementById('p-posts').textContent = count ?? 0;
-  if (!data?.length) {
-    container.innerHTML = `<div class="empty-state">${Grid}<h3>No posts yet</h3><p>Share something from the feed!</p></div>`;
-    return;
-  }
-  container.innerHTML = `<div style="columns:3;gap:8px;column-gap:8px;">${data.map(p => `
+    // ── Posts tab ─────────────────────────────────
+    async function loadPosts(container) {
+      const { data, count } = await supabase.from('posts').select('*', { count: 'exact' })
+        .eq('user_id', user.id).order('created_at', { ascending: false });
+      document.getElementById('p-posts').textContent = count ?? 0;
+      if (!data?.length) {
+        container.innerHTML = `<div class="empty-state">${Grid}<h3>No posts yet</h3><p>Share something from the feed!</p></div>`;
+        return;
+      }
+      container.innerHTML = `<div style="columns:3;gap:8px;column-gap:8px;">${data.map(p => `
   <div style="break-inside:avoid;margin-bottom:8px;border-radius:12px;overflow:hidden;background:var(--surface-2);">
     ${p.media_urls?.[0]
-      ? `<img src="${esc(p.media_urls[0])}" style="width:100%;display:block;border-radius:12px;" loading="lazy" onerror="this.style.background='var(--surface-2)'">`
-      : `<div style="padding:14px;font-size:13px;color:var(--text-secondary);min-height:80px;line-height:1.5;">${esc(p.content?.slice(0,120) ?? '')}</div>`}
+          ? `<img src="${esc(p.media_urls[0])}" style="width:100%;display:block;border-radius:12px;" loading="lazy" onerror="this.style.background='var(--surface-2)'">`
+          : `<div style="padding:14px;font-size:13px;color:var(--text-secondary);min-height:80px;line-height:1.5;">${esc(p.content?.slice(0, 120) ?? '')}</div>`}
   </div>`).join('')}</div>`;
-}
+    }
 
-// ── Products tab ──────────────────────────────
-async function loadProducts(container) {
-  const { data, count } = await supabase.from('products').select('*', { count: 'exact' })
-    .eq('seller_id', user.id).order('created_at', { ascending: false });
-  document.getElementById('p-products').textContent = count ?? 0;
-  if (!data?.length) {
-    container.innerHTML = `<div class="empty-state">${ShoppingBag}<h3>No products listed</h3><a href="marketplace.html" class="btn btn-primary btn-sm" style="margin-top:8px;">List a Product</a></div>`;
-    return;
-  }
-  container.innerHTML = `<div class="grid-auto">${data.map(p => `
+    // ── Products tab ──────────────────────────────
+    async function loadProducts(container) {
+      const { data, count } = await supabase.from('products').select('*', { count: 'exact' })
+        .eq('seller_id', user.id).order('created_at', { ascending: false });
+      document.getElementById('p-products').textContent = count ?? 0;
+      if (!data?.length) {
+        container.innerHTML = `<div class="empty-state">${ShoppingBag}<h3>No products listed</h3><a href="marketplace.html" class="btn btn-primary btn-sm" style="margin-top:8px;">List a Product</a></div>`;
+        return;
+      }
+      container.innerHTML = `<div class="grid-auto">${data.map(p => `
   <div class="card product-card">
     <div class="product-img-wrap">
       <img src="${esc(p.images?.[0] ?? '')}" style="width:100%;aspect-ratio:1/1;object-fit:cover;" loading="lazy" onerror="this.style.background='var(--surface-2)'">
@@ -273,28 +348,28 @@ async function loadProducts(container) {
       </div>
     </div>
   </div>`).join('')}</div>`;
-}
-
-// ── Orders tab ────────────────────────────────
-async function loadOrders(container) {
-  const { data } = await supabase.from('orders')
-    .select('*, products(name, images, price)')
-    .eq('buyer_id', user.id)
-    .order('created_at', { ascending: false });
-  if (!data?.length) {
-    container.innerHTML = `<div class="empty-state">${Package}<h3>No orders yet</h3><p>Browse the marketplace to find something you like.</p></div>`;
-    return;
-  }
-  container.innerHTML = `<div style="display:flex;flex-direction:column;gap:12px;">${data.map(o => {
-    let badge;
-    if (o.payment_status === 'paid') {
-      badge = `<span class="badge badge-green" style="display:inline-flex;align-items:center;gap:4px;">${CheckCircle} Paid</span>`;
-    } else if (o.payment_status === 'failed') {
-      badge = `<span class="badge" style="background:rgba(239,68,68,.1);color:#EF4444;display:inline-flex;align-items:center;gap:4px;">${AlertCircle} Failed</span>`;
-    } else {
-      badge = `<span class="badge badge-orange" style="display:inline-flex;align-items:center;gap:4px;">${Clock} Pending</span>`;
     }
-    return `
+
+    // ── Orders tab ────────────────────────────────
+    async function loadOrders(container) {
+      const { data } = await supabase.from('orders')
+        .select('*, products(name, images, price)')
+        .eq('buyer_id', user.id)
+        .order('created_at', { ascending: false });
+      if (!data?.length) {
+        container.innerHTML = `<div class="empty-state">${Package}<h3>No orders yet</h3><p>Browse the marketplace to find something you like.</p></div>`;
+        return;
+      }
+      container.innerHTML = `<div style="display:flex;flex-direction:column;gap:12px;">${data.map(o => {
+        let badge;
+        if (o.payment_status === 'paid') {
+          badge = `<span class="badge badge-green" style="display:inline-flex;align-items:center;gap:4px;">${CheckCircle} Paid</span>`;
+        } else if (o.payment_status === 'failed') {
+          badge = `<span class="badge" style="background:rgba(239,68,68,.1);color:#EF4444;display:inline-flex;align-items:center;gap:4px;">${AlertCircle} Failed</span>`;
+        } else {
+          badge = `<span class="badge badge-orange" style="display:inline-flex;align-items:center;gap:4px;">${Clock} Pending</span>`;
+        }
+        return `
   <div class="card" style="padding:16px;display:flex;align-items:center;gap:14px;">
     <img src="${esc(o.products?.images?.[0] ?? '')}" style="width:60px;height:60px;border-radius:12px;object-fit:cover;flex-shrink:0;" onerror="this.style.background='var(--surface-2)'">
     <div style="flex:1;min-width:0;">
@@ -303,13 +378,14 @@ async function loadOrders(container) {
       <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">${timeAgo(o.created_at)}</div>
     </div>
     <div>${badge}</div>
-  </div>`;}).join('')}</div>`;
-}
+  </div>`;
+      }).join('')}</div>`;
+    }
 
-// ── Settings tab ──────────────────────────────
-function renderSettings(container) {
-  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-  container.innerHTML = `
+    // ── Settings tab ──────────────────────────────
+    function renderSettings(container) {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      container.innerHTML = `
   <div style="display:flex;flex-direction:column;gap:16px;max-width:520px;">
     <div class="card" style="padding:20px;">
       <h3 style="font-weight:900;font-size:15px;margin-bottom:16px;">Account</h3>
@@ -351,67 +427,67 @@ function renderSettings(container) {
       </a>
     </div>` : ''}
   </div>`;
-}
+    }
 
-// ── Edit profile modal ────────────────────────
-window.openEditModal = () => {
-  const p = profile;
-  document.getElementById('e-fullname').value  = p?.full_name ?? '';
-  document.getElementById('e-username').value  = p?.username ?? '';
-  document.getElementById('e-bio').value       = p?.bio ?? '';
-  document.getElementById('e-phone').value     = p?.phone ?? '';
-  document.getElementById('e-location').value  = p?.location ?? '';
-  document.getElementById('modal-edit').classList.add('open');
-};
+    // ── Edit profile modal ────────────────────────
+    window.openEditModal = () => {
+      const p = profile;
+      document.getElementById('e-fullname').value = p?.full_name ?? '';
+      document.getElementById('e-username').value = p?.username ?? '';
+      document.getElementById('e-bio').value = p?.bio ?? '';
+      document.getElementById('e-phone').value = p?.phone ?? '';
+      document.getElementById('e-location').value = p?.location ?? '';
+      document.getElementById('modal-edit').classList.add('open');
+    };
 
-window.saveProfile = async (e) => {
-  e.preventDefault();
-  const btn = document.getElementById('save-btn');
-  btn.textContent = 'Saving…'; btn.disabled = true;
-  const { data, error } = await supabase.from('profiles').update({
-    full_name: document.getElementById('e-fullname').value,
-    username:  document.getElementById('e-username').value,
-    bio:       document.getElementById('e-bio').value,
-    phone:     document.getElementById('e-phone').value,
-    location:  document.getElementById('e-location').value,
-  }).eq('id', user.id).select().single();
-  btn.innerHTML = 'Save Changes'; btn.disabled = false;
-  if (error) { toast(error.message, 'error'); return; }
-  profile = data;
-  renderProfile();
-  toast('Profile updated!', 'success');
-  closeModal('modal-edit');
-};
+    window.saveProfile = async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('save-btn');
+      btn.textContent = 'Saving…'; btn.disabled = true;
+      const { data, error } = await supabase.from('profiles').update({
+        full_name: document.getElementById('e-fullname').value,
+        username: document.getElementById('e-username').value,
+        bio: document.getElementById('e-bio').value,
+        phone: document.getElementById('e-phone').value,
+        location: document.getElementById('e-location').value,
+      }).eq('id', user.id).select().single();
+      btn.innerHTML = 'Save Changes'; btn.disabled = false;
+      if (error) { toast(error.message, 'error'); return; }
+      profile = data;
+      renderProfile();
+      toast('Profile updated!', 'success');
+      closeModal('modal-edit');
+    };
 
-window.closeModal = (id) => document.getElementById(id).classList.remove('open');
+    window.closeModal = (id) => document.getElementById(id).classList.remove('open');
 
-// ── Avatar upload ─────────────────────────────
-window.uploadAvatar = async (input) => {
-  const file = input.files[0];
-  if (!file) return;
-  toast('Uploading…', 'info');
-  const path = `avatars/${user.id}_${Date.now()}.${file.name.split('.').pop()}`;
-  const { error } = await supabase.storage.from('ads').upload(path, file, { upsert: true });
-  if (error) { toast(error.message, 'error'); return; }
-  const url = supabase.storage.from('ads').getPublicUrl(path).data.publicUrl;
-  await supabase.from('profiles').update({ profile_image: url }).eq('id', user.id);
-  profile.profile_image = url;
-  document.getElementById('profile-img').src = url;
-  toast('Avatar updated!', 'success');
-};
+    // ── Avatar upload ─────────────────────────────
+    window.uploadAvatar = async (input) => {
+      const file = input.files[0];
+      if (!file) return;
+      toast('Uploading…', 'info');
+      const path = `avatars/${user.id}_${Date.now()}.${file.name.split('.').pop()}`;
+      const { error } = await supabase.storage.from('ads').upload(path, file, { upsert: true });
+      if (error) { toast(error.message, 'error'); return; }
+      const url = supabase.storage.from('ads').getPublicUrl(path).data.publicUrl;
+      await supabase.from('profiles').update({ profile_image: url }).eq('id', user.id);
+      profile.profile_image = url;
+      document.getElementById('profile-img').src = url;
+      toast('Avatar updated!', 'success');
+    };
 
-// ── Delete product ───────────────────────────
-window.deleteProduct = async (id) => {
-  if (!confirm('Delete this product?')) return;
-  await supabase.from('products').delete().eq('id', id);
-  toast('Product deleted', 'success');
-  loadTab('products');
-};
+    // ── Delete product ───────────────────────────
+    window.deleteProduct = async (id) => {
+      if (!confirm('Delete this product?')) return;
+      await supabase.from('products').delete().eq('id', id);
+      toast('Product deleted', 'success');
+      loadTab('products');
+    };
 
-function renderFooter() {
-  const el = document.getElementById('site-footer');
-  if (!el) return;
-  el.innerHTML = `
+    function renderFooter() {
+      const el = document.getElementById('site-footer');
+      if (!el) return;
+      el.innerHTML = `
   <div class="container">
     <div class="footer-inner">
       <div class="footer-logo-sm">
@@ -426,7 +502,8 @@ function renderFooter() {
       </div>
     </div>
   </div>`;
-}
-</script>
+    }
+  </script>
 </body>
+
 </html>

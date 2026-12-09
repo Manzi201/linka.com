@@ -1,95 +1,111 @@
 ﻿<!DOCTYPE html>
 <html lang="en" data-theme="light">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Messages — Linka</title>
   <link rel="icon" href="assets/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="src/css/variables.css">
   <link rel="stylesheet" href="src/css/base.css">
   <link rel="stylesheet" href="src/css/navbar.css">
   <link rel="stylesheet" href="src/css/pages.css">
 </head>
+
 <body>
-<nav class="navbar" id="navbar"></nav>
+  <nav class="navbar" id="navbar"></nav>
 
-<main class="page-root" style="height:calc(100vh - var(--nav-h));display:flex;flex-direction:column;">
-  <div style="flex:1;overflow:hidden;">
-    <div class="chat-layout" id="chat-layout" style="height:100%;">
+  <main class="page-root" style="height:calc(100vh - var(--nav-h));display:flex;flex-direction:column;">
+    <div style="flex:1;overflow:hidden;">
+      <div class="chat-layout" id="chat-layout" style="height:100%;">
 
-      <!-- Conversations list -->
-      <div class="chat-list-col">
-        <div class="chat-search">
-          <input class="input" placeholder="Search conversations…" oninput="filterConvos(this.value)" id="convo-search">
+        <!-- Conversations list -->
+        <div class="chat-list-col">
+          <div class="chat-search">
+            <input class="input" placeholder="Search conversations…" oninput="filterConvos(this.value)"
+              id="convo-search">
+          </div>
+          <!-- Single ad slot (no duplicate) -->
+          <div id="chat-ad-slot"></div>
+          <div id="convos-list">
+            <div class="loading-center">
+              <div class="spinner"></div>
+            </div>
+          </div>
         </div>
-        <!-- Single ad slot (no duplicate) -->
-        <div id="chat-ad-slot"></div>
-        <div id="convos-list">
-          <div class="loading-center"><div class="spinner"></div></div>
+
+        <!-- Thread -->
+        <div class="chat-thread-col" id="chat-thread-col">
+          <div
+            style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;color:var(--text-muted);">
+            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+              style="opacity:.3">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+            </svg>
+            <p style="margin-top:12px;font-weight:600;">Select a conversation</p>
+          </div>
         </div>
+
       </div>
-
-      <!-- Thread -->
-      <div class="chat-thread-col" id="chat-thread-col">
-        <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;color:var(--text-muted);">
-          <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:.3"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-          <p style="margin-top:12px;font-weight:600;">Select a conversation</p>
-        </div>
-      </div>
-
     </div>
-  </div>
-</main>
+  </main>
 
-<div id="toast-container"></div>
+  <div id="toast-container"></div>
 
-<script type="module">
-import { supabase, getProfile, signOut }                   from './src/js/supabase.js';
-import { toast, timeAgo, avatarUrl, esc,
-         initTheme, toggleTheme, requireAuth }              from './src/js/utils.js';
-import { Home, ShoppingBag, Building2, MessageCircle,
-         User, Sun, Moon, LogOut }                          from './src/js/icons.js';
-import { initNotifications }                               from './src/js/notifications.js';
+  <script type="module">
+    import { supabase, getProfile, signOut } from './src/js/supabase.js';
+    import {
+      toast, timeAgo, avatarUrl, esc,
+      initTheme, toggleTheme, requireAuth
+    } from './src/js/utils.js';
+    import {
+      Home, ShoppingBag, Building2, MessageCircle,
+      User, Sun, Moon, LogOut
+    } from './src/js/icons.js';
+    import { initNotifications } from './src/js/notifications.js';
+    import { renderMobileNav } from './src/js/mobile-nav.js';
 
-initTheme();
+    initTheme();
 
-const user    = await requireAuth(supabase);
-const profile = await getProfile(user.id).catch(e => { console.warn('profile fetch failed:', e); return null; });
+    const user = await requireAuth(supabase);
+    const profile = await getProfile(user.id).catch(e => { console.warn('profile fetch failed:', e); return null; });
 
-let activeConvoId = null;
-let allConvos     = [];
-let unreadCounts  = {};
+    let activeConvoId = null;
+    let allConvos = [];
+    let unreadCounts = {};
 
-// ── Helpers ───────────────────────────────────
-const conversationId = (a, b) => [a, b].sort().join('_');
+    // ── Helpers ───────────────────────────────────
+    const conversationId = (a, b) => [a, b].sort().join('_');
 
-/** Detect AES-encrypted format: "base64iv:base64cipher" */
-const looksEncrypted = (t) => {
-  if (!t) return false;
-  const s = String(t);
-  // App uses "IV_base64:cipher_base64" — colon-separated two base64 chunks
-  if (s.includes(':')) {
-    const parts = s.split(':');
-    if (parts.length === 2 &&
-        /^[A-Za-z0-9+/=]{16,}$/.test(parts[0]) &&
-        /^[A-Za-z0-9+/=]{20,}$/.test(parts[1])) return true;
-  }
-  return false;
-};
+    /** Detect AES-encrypted format: "base64iv:base64cipher" */
+    const looksEncrypted = (t) => {
+      if (!t) return false;
+      const s = String(t);
+      // App uses "IV_base64:cipher_base64" — colon-separated two base64 chunks
+      if (s.includes(':')) {
+        const parts = s.split(':');
+        if (parts.length === 2 &&
+          /^[A-Za-z0-9+/=]{16,}$/.test(parts[0]) &&
+          /^[A-Za-z0-9+/=]{20,}$/.test(parts[1])) return true;
+      }
+      return false;
+    };
 
-function previewOf(msg) {
-  if (msg?.media_url) return '📎 Attachment';
-  if (looksEncrypted(msg?.text)) return '🔒';
-  const t = msg?.text ?? '';
-  return esc(t.length > 60 ? t.slice(0, 60) + '…' : t);
-}
+    function previewOf(msg) {
+      if (msg?.media_url) return '📎 Attachment';
+      if (looksEncrypted(msg?.text)) return '🔒';
+      const t = msg?.text ?? '';
+      return esc(t.length > 60 ? t.slice(0, 60) + '…' : t);
+    }
 
-// ── Navbar ───────────────────────────────────
-function renderNavbar() {
-  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-  document.getElementById('navbar').innerHTML = `
+    // ── Navbar ───────────────────────────────────
+    function renderNavbar() {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      document.getElementById('navbar').innerHTML = `
   <div class="container">
     <a href="index.html" class="nav-logo"><img src="assets/logo.png" onerror="this.style.display='none'"><span>Linka</span></a>
     <nav class="nav-links">
@@ -115,25 +131,25 @@ function renderNavbar() {
     <a href="chat.html"        class="nav-link active">${MessageCircle} Chat</a>
     <a href="profile.html"     class="nav-link">${User} Profile</a>
   </div>`;
-}
-window._t = () => { const t = toggleTheme(); const b = document.querySelector('.theme-toggle'); if (b) b.innerHTML = t === 'dark' ? Sun : Moon; };
-window._signOut = signOut;
-window.toggleDrawer = () => { document.getElementById('hamburger').classList.toggle('open'); document.getElementById('nav-drawer').classList.toggle('open'); };
+    }
+    window._t = () => { const t = toggleTheme(); const b = document.querySelector('.theme-toggle'); if (b) b.innerHTML = t === 'dark' ? Sun : Moon; };
+    window._signOut = signOut;
+    window.toggleDrawer = () => { document.getElementById('hamburger').classList.toggle('open'); document.getElementById('nav-drawer').classList.toggle('open'); };
 
-// ── Chat Ad (single definition) ───────────────
-async function loadChatAd() {
-  try {
-    const today = new Date().toISOString().slice(0, 10);
-    const { data } = await supabase.from('ads')
-      .select('id,title,image_url,target_url')
-      .eq('is_active', true)
-      .lte('start_date', today)
-      .gte('end_date', today)
-      .limit(1)
-      .maybeSingle();
-    const slot = document.getElementById('chat-ad-slot');
-    if (!slot || !data) return;
-    slot.innerHTML = `
+    // ── Chat Ad (single definition) ───────────────
+    async function loadChatAd() {
+      try {
+        const today = new Date().toISOString().slice(0, 10);
+        const { data } = await supabase.from('ads')
+          .select('id,title,image_url,target_url')
+          .eq('is_active', true)
+          .lte('start_date', today)
+          .gte('end_date', today)
+          .limit(1)
+          .maybeSingle();
+        const slot = document.getElementById('chat-ad-slot');
+        if (!slot || !data) return;
+        slot.innerHTML = `
     <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;
                 border-bottom:1px solid var(--border);cursor:pointer;transition:background .15s;"
          onmouseover="this.style.background='var(--surface-2)'"
@@ -147,86 +163,86 @@ async function loadChatAd() {
         <span style="font-size:10px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;">Sponsored</span>
       </div>
     </div>`;
-  } catch (e) { console.warn('ad load:', e); }
-}
-
-// ── Conversations ─────────────────────────────
-async function loadConversations() {
-  const list = document.getElementById('convos-list');
-  try {
-    // Step 1: my messages, newest first (ordered by timestamp)
-    const { data: msgs, error: msgError } = await supabase
-      .from('messages')
-      .select('id,sender_id,receiver_id,conversation_id,text,media_url,is_seen,timestamp')
-      .or(`sender_id.eq.${user.id},receiver_id.eq.${user.id}`)
-      .order('timestamp', { ascending: false })
-      .limit(300);
-    if (msgError) throw msgError;
-
-    const seen = new Map();
-    const partnerIds = [];
-    for (const m of (msgs ?? [])) {
-      const otherId = m.sender_id === user.id ? m.receiver_id : m.sender_id;
-      if (!otherId || otherId === user.id) continue;  // skip null or self
-      if (!seen.has(otherId)) { seen.set(otherId, { id: otherId, lastMsg: m }); partnerIds.push(otherId); }
+      } catch (e) { console.warn('ad load:', e); }
     }
 
-    // Step 2: profiles for the partners (own try/catch, graceful fallback)
-    const profilesById = {};
-    if (partnerIds.length) {
+    // ── Conversations ─────────────────────────────
+    async function loadConversations() {
+      const list = document.getElementById('convos-list');
       try {
-        const { data: profs } = await supabase.from('profiles')
-          .select('id,username,profile_image')
-          .in('id', partnerIds);
-        for (const p of (profs ?? [])) profilesById[p.id] = p;
-      } catch (e) { console.warn('profiles fetch failed:', e); }
-    }
+        // Step 1: my messages, newest first (ordered by timestamp)
+        const { data: msgs, error: msgError } = await supabase
+          .from('messages')
+          .select('id,sender_id,receiver_id,conversation_id,text,media_url,is_seen,timestamp')
+          .or(`sender_id.eq.${user.id},receiver_id.eq.${user.id}`)
+          .order('timestamp', { ascending: false })
+          .limit(300);
+        if (msgError) throw msgError;
 
-    // Step 3: unread counts per sender
-    unreadCounts = {};
-    try {
-      const { data: unread } = await supabase.from('messages')
-        .select('sender_id')
-        .eq('receiver_id', user.id)
-        .eq('is_seen', false)
-        .limit(500);
-      for (const u of (unread ?? [])) unreadCounts[u.sender_id] = (unreadCounts[u.sender_id] ?? 0) + 1;
-    } catch (e) { console.warn('unread fetch failed:', e); }
+        const seen = new Map();
+        const partnerIds = [];
+        for (const m of (msgs ?? [])) {
+          const otherId = m.sender_id === user.id ? m.receiver_id : m.sender_id;
+          if (!otherId || otherId === user.id) continue;  // skip null or self
+          if (!seen.has(otherId)) { seen.set(otherId, { id: otherId, lastMsg: m }); partnerIds.push(otherId); }
+        }
 
-    allConvos = partnerIds
-      .filter(id => id != null)           // skip null partner IDs
-      .map(id => ({
-        id,
-        username:      profilesById[id]?.username ?? (id ? String(id).slice(0, 8) : 'Unknown'),
-        profile_image: profilesById[id]?.profile_image ?? null,
-        lastMsg:       seen.get(id).lastMsg,
-        unread:        unreadCounts[id] ?? 0,
-      }))
-      .filter(c => c.lastMsg != null);    // skip conversations with no message
+        // Step 2: profiles for the partners (own try/catch, graceful fallback)
+        const profilesById = {};
+        if (partnerIds.length) {
+          try {
+            const { data: profs } = await supabase.from('profiles')
+              .select('id,username,profile_image')
+              .in('id', partnerIds);
+            for (const p of (profs ?? [])) profilesById[p.id] = p;
+          } catch (e) { console.warn('profiles fetch failed:', e); }
+        }
 
-    if (!allConvos.length) {
-      list.innerHTML = `<div class="empty-state" style="padding:40px;">
+        // Step 3: unread counts per sender
+        unreadCounts = {};
+        try {
+          const { data: unread } = await supabase.from('messages')
+            .select('sender_id')
+            .eq('receiver_id', user.id)
+            .eq('is_seen', false)
+            .limit(500);
+          for (const u of (unread ?? [])) unreadCounts[u.sender_id] = (unreadCounts[u.sender_id] ?? 0) + 1;
+        } catch (e) { console.warn('unread fetch failed:', e); }
+
+        allConvos = partnerIds
+          .filter(id => id != null)           // skip null partner IDs
+          .map(id => ({
+            id,
+            username: profilesById[id]?.username ?? (id ? String(id).slice(0, 8) : 'Unknown'),
+            profile_image: profilesById[id]?.profile_image ?? null,
+            lastMsg: seen.get(id).lastMsg,
+            unread: unreadCounts[id] ?? 0,
+          }))
+          .filter(c => c.lastMsg != null);    // skip conversations with no message
+
+        if (!allConvos.length) {
+          list.innerHTML = `<div class="empty-state" style="padding:40px;">
         <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:.3"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
         <p>No conversations yet</p></div>`;
-      return;
-    }
-    renderConvos(allConvos);
-  } catch (e) {
-    console.warn('loadConversations failed:', e);
-    list.innerHTML = `<div class="empty-state" style="padding:40px;">
+          return;
+        }
+        renderConvos(allConvos);
+      } catch (e) {
+        console.warn('loadConversations failed:', e);
+        list.innerHTML = `<div class="empty-state" style="padding:40px;">
       <p>Couldn't load conversations.<br>${esc(e.message ?? '')}</p>
       <button class="btn btn-secondary btn-sm" onclick="loadConversations()">Retry</button></div>`;
-  }
-}
-window.loadConversations = loadConversations;
+      }
+    }
+    window.loadConversations = loadConversations;
 
-function renderConvos(convos) {
-  const list = document.getElementById('convos-list');
-  if (!convos.length) {
-    list.innerHTML = `<div class="empty-state" style="padding:40px;"><p>No matching conversations</p></div>`;
-    return;
-  }
-  list.innerHTML = convos.map(c => `
+    function renderConvos(convos) {
+      const list = document.getElementById('convos-list');
+      if (!convos.length) {
+        list.innerHTML = `<div class="empty-state" style="padding:40px;"><p>No matching conversations</p></div>`;
+        return;
+      }
+      list.innerHTML = convos.map(c => `
   <div class="chat-item ${activeConvoId === c.id ? 'active' : ''}" id="ci-${c.id}"
        onclick="openConvoById('${esc(c.id)}')">
     <img class="avatar avatar-md avatar-circle" src="${avatarUrl(c.profile_image, c.username)}" alt="">
@@ -237,33 +253,33 @@ function renderConvos(convos) {
     <div class="chat-item-time">${timeAgo(c.lastMsg?.timestamp ?? c.lastMsg?.created_at)}</div>
     ${c.unread > 0 ? `<div class="chat-item-badge" id="cb-${c.id}">${c.unread > 99 ? '99+' : c.unread}</div>` : ''}
   </div>`).join('');
-}
+    }
 
-window.filterConvos = (q) => {
-  renderConvos(allConvos.filter(c => c.username.toLowerCase().includes(q.toLowerCase())));
-};
+    window.filterConvos = (q) => {
+      renderConvos(allConvos.filter(c => c.username.toLowerCase().includes(q.toLowerCase())));
+    };
 
-// ── Open thread ───────────────────────────────
-window.openConvoById = (partnerId) => {
-  const c = allConvos.find(x => x.id === partnerId);
-  if (!c) return;
-  window.openConvo(c.id, c.username, c.profile_image ?? '');
-};
+    // ── Open thread ───────────────────────────────
+    window.openConvoById = (partnerId) => {
+      const c = allConvos.find(x => x.id === partnerId);
+      if (!c) return;
+      window.openConvo(c.id, c.username, c.profile_image ?? '');
+    };
 
-window.openConvo = async (partnerId, partnerName, partnerAvatar) => {
-  activeConvoId = partnerId;
-  document.querySelectorAll('.chat-item').forEach(el => el.classList.remove('active'));
-  document.getElementById(`ci-${partnerId}`)?.classList.add('active');
-  document.getElementById('chat-layout').classList.add('show-thread');
+    window.openConvo = async (partnerId, partnerName, partnerAvatar) => {
+      activeConvoId = partnerId;
+      document.querySelectorAll('.chat-item').forEach(el => el.classList.remove('active'));
+      document.getElementById(`ci-${partnerId}`)?.classList.add('active');
+      document.getElementById('chat-layout').classList.add('show-thread');
 
-  const c = allConvos.find(x => x.id === partnerId);
-  if (c) { c.unread = 0; }
-  const badge = document.getElementById(`cb-${partnerId}`);
-  if (badge) badge.remove();
-  unreadCounts[partnerId] = 0;
+      const c = allConvos.find(x => x.id === partnerId);
+      if (c) { c.unread = 0; }
+      const badge = document.getElementById(`cb-${partnerId}`);
+      if (badge) badge.remove();
+      unreadCounts[partnerId] = 0;
 
-  const thread = document.getElementById('chat-thread-col');
-  thread.innerHTML = `
+      const thread = document.getElementById('chat-thread-col');
+      thread.innerHTML = `
   <div class="chat-thread-header">
     <button class="btn btn-ghost btn-sm" id="back-btn" onclick="backToList()" style="display:none;">← Back</button>
     <img class="avatar avatar-md avatar-circle" src="${avatarUrl(partnerAvatar, partnerName)}" alt="">
@@ -292,220 +308,222 @@ window.openConvo = async (partnerId, partnerName, partnerAvatar) => {
     <button class="btn btn-primary" onclick="sendMsg()" style="border-radius:20px;padding:10px 20px;flex-shrink:0;">Send</button>
   </div>`;
 
-  if (window.innerWidth <= 768) document.getElementById('back-btn').style.display = 'flex';
-  loadMessages(partnerId);
-  markSeen(partnerId);
-};
+      if (window.innerWidth <= 768) document.getElementById('back-btn').style.display = 'flex';
+      loadMessages(partnerId);
+      markSeen(partnerId);
+    };
 
-window.backToList = () => document.getElementById('chat-layout').classList.remove('show-thread');
+    window.backToList = () => document.getElementById('chat-layout').classList.remove('show-thread');
 
-async function markSeen(partnerId) {
-  try {
-    await supabase.from('messages')
-      .update({ is_seen: true })
-      .eq('receiver_id', user.id)
-      .eq('sender_id', partnerId)
-      .eq('is_seen', false);
-  } catch (e) { console.warn('mark seen failed:', e); }
-}
+    async function markSeen(partnerId) {
+      try {
+        await supabase.from('messages')
+          .update({ is_seen: true })
+          .eq('receiver_id', user.id)
+          .eq('sender_id', partnerId)
+          .eq('is_seen', false);
+      } catch (e) { console.warn('mark seen failed:', e); }
+    }
 
-async function loadMessages(partnerId) {
-  const container = document.getElementById('messages-container');
-  if (!container) return;
-  try {
-    const { data, error } = await supabase.from('messages').select('*')
-      .eq('conversation_id', conversationId(user.id, partnerId))
-      .order('timestamp', { ascending: true }).limit(200);
-    if (error) throw error;
-    container.innerHTML = '';
-    (data ?? []).forEach(m => {
-      const isOwn = m.sender_id === user.id;
-      const raw = m.text ?? '';
-      const displayText = looksEncrypted(raw) ? null : raw;
-      appendMessage(m, isOwn, displayText);
-    });
-    container.scrollTop = container.scrollHeight;
-  } catch (e) {
-    console.warn('loadMessages failed:', e);
-    container.innerHTML = `<div class="empty-state" style="padding:32px;"><p>Couldn't load messages.</p></div>`;
-  }
-}
+    async function loadMessages(partnerId) {
+      const container = document.getElementById('messages-container');
+      if (!container) return;
+      try {
+        const { data, error } = await supabase.from('messages').select('*')
+          .eq('conversation_id', conversationId(user.id, partnerId))
+          .order('timestamp', { ascending: true }).limit(200);
+        if (error) throw error;
+        container.innerHTML = '';
+        (data ?? []).forEach(m => {
+          const isOwn = m.sender_id === user.id;
+          const raw = m.text ?? '';
+          const displayText = looksEncrypted(raw) ? null : raw;
+          appendMessage(m, isOwn, displayText);
+        });
+        container.scrollTop = container.scrollHeight;
+      } catch (e) {
+        console.warn('loadMessages failed:', e);
+        container.innerHTML = `<div class="empty-state" style="padding:32px;"><p>Couldn't load messages.</p></div>`;
+      }
+    }
 
-function appendMessage(msg, isOwn, resolvedText) {
-  const container = document.getElementById('messages-container');
-  if (!container) return;
-  const div = document.createElement('div');
-  div.className = `chat-bubble ${isOwn ? 'bubble-out' : 'bubble-in'}`;
+    function appendMessage(msg, isOwn, resolvedText) {
+      const container = document.getElementById('messages-container');
+      if (!container) return;
+      const div = document.createElement('div');
+      div.className = `chat-bubble ${isOwn ? 'bubble-out' : 'bubble-in'}`;
 
-  const time = msg.timestamp
-    ? `<div style="font-size:10px;opacity:.5;margin-top:4px;text-align:${isOwn?'right':'left'};">${new Date(msg.timestamp).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}</div>`
-    : '';
+      const time = msg.timestamp
+        ? `<div style="font-size:10px;opacity:.5;margin-top:4px;text-align:${isOwn ? 'right' : 'left'};">${new Date(msg.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</div>`
+        : '';
 
-  // resolvedText is passed from loadMessages (pre-decrypted)
-  // For realtime messages it may be undefined — resolve synchronously
-  const displayText = (resolvedText !== undefined)
-    ? resolvedText
-    : (looksEncrypted(msg.text) ? null : (msg.text ?? ''));
+      // resolvedText is passed from loadMessages (pre-decrypted)
+      // For realtime messages it may be undefined — resolve synchronously
+      const displayText = (resolvedText !== undefined)
+        ? resolvedText
+        : (looksEncrypted(msg.text) ? null : (msg.text ?? ''));
 
-  if (msg.media_url) {
-    const isImage = String(msg.media_type ?? '').startsWith('image/') ||
-                    /\.(jpg|jpeg|png|gif|webp)$/i.test(msg.media_url);
-    if (isImage) {
-      div.innerHTML = `<img src="${esc(msg.media_url)}" style="max-width:220px;border-radius:12px;display:block;cursor:pointer;" onclick="window.open('${esc(msg.media_url)}','_blank')" onerror="this.style.display='none'">`;
-    } else {
-      const fname = esc(msg.file_name ?? decodeURIComponent(msg.media_url.split('/').pop()));
-      div.innerHTML = `
+      if (msg.media_url) {
+        const isImage = String(msg.media_type ?? '').startsWith('image/') ||
+          /\.(jpg|jpeg|png|gif|webp)$/i.test(msg.media_url);
+        if (isImage) {
+          div.innerHTML = `<img src="${esc(msg.media_url)}" style="max-width:220px;border-radius:12px;display:block;cursor:pointer;" onclick="window.open('${esc(msg.media_url)}','_blank')" onerror="this.style.display='none'">`;
+        } else {
+          const fname = esc(msg.file_name ?? decodeURIComponent(msg.media_url.split('/').pop()));
+          div.innerHTML = `
       <a href="${esc(msg.media_url)}" target="_blank" download style="display:flex;align-items:center;gap:8px;color:inherit;text-decoration:none;">
         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
         <span style="font-size:13px;font-weight:700;">${fname}</span>
       </a>`;
+        }
+        if (displayText) div.innerHTML += `<div style="margin-top:4px;font-size:14px;">${linkify(esc(displayText))}</div>`;
+      } else if (displayText === null) {
+        // Encrypted — show lock emoji only
+        div.innerHTML = `<span style="opacity:.55;font-size:16px;">🔒</span>`;
+      } else {
+        div.innerHTML = `<span style="white-space:pre-wrap;word-break:break-word;">${linkify(esc(displayText))}</span>`;
+      }
+
+      div.innerHTML += time;
+      container.appendChild(div);
+      container.scrollTop = container.scrollHeight;
     }
-    if (displayText) div.innerHTML += `<div style="margin-top:4px;font-size:14px;">${linkify(esc(displayText))}</div>`;
-  } else if (displayText === null) {
-    // Encrypted — show lock emoji only
-    div.innerHTML = `<span style="opacity:.55;font-size:16px;">🔒</span>`;
-  } else {
-    div.innerHTML = `<span style="white-space:pre-wrap;word-break:break-word;">${linkify(esc(displayText))}</span>`;
-  }
 
-  div.innerHTML += time;
-  container.appendChild(div);
-  container.scrollTop = container.scrollHeight;
-}
+    /** Convert URLs in escaped text to clickable links */
+    function linkify(html) {
+      return html.replace(/(https?:\/\/[^\s<>"]+)/g,
+        '<a href="$1" target="_blank" rel="noopener" style="text-decoration:underline;opacity:.85;">$1</a>');
+    }
 
-/** Convert URLs in escaped text to clickable links */
-function linkify(html) {
-  return html.replace(/(https?:\/\/[^\s<>"]+)/g,
-    '<a href="$1" target="_blank" rel="noopener" style="text-decoration:underline;opacity:.85;">$1</a>');
-}
+    // ── File attachment ───────────────────────────
+    let pendingFile = null;
 
-// ── File attachment ───────────────────────────
-let pendingFile = null;
-
-window.previewFile = (input) => {
-  const file = input.files[0];
-  if (!file) return;
-  if (file.size > 20 * 1024 * 1024) { toast('File too large (max 20 MB)', 'error'); input.value = ''; return; }
-  pendingFile = file;
-  const strip = document.getElementById('file-preview-strip');
-  if (!strip) return;
-  const isImage = file.type.startsWith('image/');
-  const preview = isImage
-    ? `<img src="${URL.createObjectURL(file)}" style="height:60px;border-radius:8px;object-fit:cover;">`
-    : `<div style="display:flex;align-items:center;gap:6px;padding:6px 12px;background:var(--surface-2);border-radius:10px;font-size:13px;font-weight:700;">
+    window.previewFile = (input) => {
+      const file = input.files[0];
+      if (!file) return;
+      if (file.size > 20 * 1024 * 1024) { toast('File too large (max 20 MB)', 'error'); input.value = ''; return; }
+      pendingFile = file;
+      const strip = document.getElementById('file-preview-strip');
+      if (!strip) return;
+      const isImage = file.type.startsWith('image/');
+      const preview = isImage
+        ? `<img src="${URL.createObjectURL(file)}" style="height:60px;border-radius:8px;object-fit:cover;">`
+        : `<div style="display:flex;align-items:center;gap:6px;padding:6px 12px;background:var(--surface-2);border-radius:10px;font-size:13px;font-weight:700;">
          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
          ${esc(file.name)}
        </div>`;
-  strip.style.display = 'flex';
-  strip.innerHTML = `
+      strip.style.display = 'flex';
+      strip.innerHTML = `
     ${preview}
     <button onclick="clearFile()" style="background:var(--surface-2);border:1.5px solid var(--border);border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;" title="Remove">
       <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
     </button>`;
-};
+    };
 
-window.clearFile = () => {
-  pendingFile = null;
-  const strip = document.getElementById('file-preview-strip');
-  if (strip) { strip.style.display = 'none'; strip.innerHTML = ''; }
-  const fi = document.getElementById('file-input');
-  if (fi) fi.value = '';
-};
+    window.clearFile = () => {
+      pendingFile = null;
+      const strip = document.getElementById('file-preview-strip');
+      if (strip) { strip.style.display = 'none'; strip.innerHTML = ''; }
+      const fi = document.getElementById('file-input');
+      if (fi) fi.value = '';
+    };
 
-window.sendMsg = async () => {
-  const input = document.getElementById('msg-input');
-  if (!input || !activeConvoId) return;
-  const text = input.value.trim();
-  if (!text && !pendingFile) return;
+    window.sendMsg = async () => {
+      const input = document.getElementById('msg-input');
+      if (!input || !activeConvoId) return;
+      const text = input.value.trim();
+      if (!text && !pendingFile) return;
 
-  // Optimistically clear input
-  input.value = '';
-  input.style.height = 'auto';
+      // Optimistically clear input
+      input.value = '';
+      input.style.height = 'auto';
 
-  let mediaUrl = null;
-  let mediaType = null;
-  let fileName = null;
+      let mediaUrl = null;
+      let mediaType = null;
+      let fileName = null;
 
-  // Upload file if attached
-  if (pendingFile) {
-    const f = pendingFile;
-    clearFile();
-    const path = `chat/${user.id}/${Date.now()}_${f.name}`;
-    const { error: upErr } = await supabase.storage.from('ads').upload(path, f, { upsert: true });
-    if (upErr) {
-      toast('Could not upload file: ' + upErr.message, 'error');
-      input.value = text;
-      return;
+      // Upload file if attached
+      if (pendingFile) {
+        const f = pendingFile;
+        clearFile();
+        const path = `chat/${user.id}/${Date.now()}_${f.name}`;
+        const { error: upErr } = await supabase.storage.from('ads').upload(path, f, { upsert: true });
+        if (upErr) {
+          toast('Could not upload file: ' + upErr.message, 'error');
+          input.value = text;
+          return;
+        }
+        mediaUrl = supabase.storage.from('ads').getPublicUrl(path).data.publicUrl;
+        mediaType = f.type;
+        fileName = f.name;
+      }
+
+      const now = new Date().toISOString();
+      const msgData = {
+        conversation_id: conversationId(user.id, activeConvoId),
+        sender_id: user.id,
+        receiver_id: activeConvoId,
+        is_seen: false,
+        timestamp: now,
+        ...(text ? { text } : {}),
+        ...(mediaUrl ? { media_url: mediaUrl, media_type: mediaType, file_name: fileName } : {}),
+      };
+
+      try {
+        const { error } = await supabase.from('messages').insert(msgData);
+        if (error) throw error;
+      } catch (e) {
+        toast(e?.message ?? 'Could not send message', 'error');
+        input.value = text;
+        return;
+      }
+
+      appendMessage({ ...msgData }, true, text || null);
+
+      const c = allConvos.find(x => x.id === activeConvoId);
+      if (c) {
+        c.lastMsg = { text, media_url: mediaUrl, timestamp: now };
+        renderConvos(sortedConvos());
+      }
+    };
+
+    function sortedConvos() {
+      return [...allConvos].sort((a, b) =>
+        new Date(b.lastMsg?.timestamp ?? 0) - new Date(a.lastMsg?.timestamp ?? 0));
     }
-    mediaUrl  = supabase.storage.from('ads').getPublicUrl(path).data.publicUrl;
-    mediaType = f.type;
-    fileName  = f.name;
-  }
 
-  const now = new Date().toISOString();
-  const msgData = {
-    conversation_id: conversationId(user.id, activeConvoId),
-    sender_id:   user.id,
-    receiver_id: activeConvoId,
-    is_seen:     false,
-    timestamp:   now,
-    ...(text     ? { text }                                     : {}),
-    ...(mediaUrl ? { media_url: mediaUrl, media_type: mediaType, file_name: fileName } : {}),
-  };
+    // ── Realtime: one inbox channel for all incoming messages ──
+    supabase.channel(`chat_inbox_${user.id}`)
+      .on('postgres_changes', {
+        event: 'INSERT', schema: 'public', table: 'messages',
+        filter: `receiver_id=eq.${user.id}`,
+      }, (payload) => {
+        const m = payload.new;
+        const raw = m.text ?? '';
+        const resolved = looksEncrypted(raw) ? null : raw;
+        if (activeConvoId && m.sender_id === activeConvoId) {
+          appendMessage(m, false, resolved);
+          markSeen(m.sender_id);
+        } else {
+          loadConversations();
+        }
+      }).subscribe();
 
-  try {
-    const { error } = await supabase.from('messages').insert(msgData);
-    if (error) throw error;
-  } catch (e) {
-    toast(e?.message ?? 'Could not send message', 'error');
-    input.value = text;
-    return;
-  }
+    // ── Init ─────────────────────────────────────
+    renderNavbar();
+    renderMobileNav('chat');
+    initNotifications(supabase, user.id).catch(e => console.warn('notif:', e));
+    loadChatAd(); // single call
 
-  appendMessage({ ...msgData }, true, text || null);
-
-  const c = allConvos.find(x => x.id === activeConvoId);
-  if (c) {
-    c.lastMsg = { text, media_url: mediaUrl, timestamp: now };
-    renderConvos(sortedConvos());
-  }
-};
-
-function sortedConvos() {
-  return [...allConvos].sort((a, b) =>
-    new Date(b.lastMsg?.timestamp ?? 0) - new Date(a.lastMsg?.timestamp ?? 0));
-}
-
-// ── Realtime: one inbox channel for all incoming messages ──
-supabase.channel(`chat_inbox_${user.id}`)
-  .on('postgres_changes', {
-    event: 'INSERT', schema: 'public', table: 'messages',
-    filter: `receiver_id=eq.${user.id}`,
-  }, (payload) => {
-    const m = payload.new;
-    const raw = m.text ?? '';
-    const resolved = looksEncrypted(raw) ? null : raw;
-    if (activeConvoId && m.sender_id === activeConvoId) {
-      appendMessage(m, false, resolved);
-      markSeen(m.sender_id);
-    } else {
-      loadConversations();
+    const to = new URLSearchParams(location.search).get('to');
+    if (to) {
+      try {
+        const p = await getProfile(to);
+        if (p) openConvo(to, p.username, p.profile_image);
+      } catch (e) { console.warn('deep-link profile failed:', e); }
     }
-  }).subscribe();
-
-// ── Init ─────────────────────────────────────
-renderNavbar();
-initNotifications(supabase, user.id).catch(e => console.warn('notif:', e));
-loadChatAd(); // single call
-
-const to = new URLSearchParams(location.search).get('to');
-if (to) {
-  try {
-    const p = await getProfile(to);
-    if (p) openConvo(to, p.username, p.profile_image);
-  } catch (e) { console.warn('deep-link profile failed:', e); }
-}
-loadConversations();
-</script>
+    loadConversations();
+  </script>
 </body>
+
 </html>

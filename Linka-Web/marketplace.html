@@ -153,6 +153,7 @@
     import { Home, ShoppingBag, Building2, MessageCircle, User, Heart, Sun, Moon, LogOut, ShoppingCart, Star, MapPin } from './src/js/icons.js';
     import { initNotifications } from './src/js/notifications.js';
     import { openUserProfile } from './src/js/userProfile.js';
+    import { renderMobileNav } from './src/js/mobile-nav.js';
 
     initTheme();
 
@@ -203,6 +204,7 @@
 
     // ── Boot ──────────────────────────────────────
     renderNavbar();
+    renderMobileNav('marketplace');
     renderSidebar();
     loadProducts();
     renderFooter();

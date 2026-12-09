@@ -631,17 +631,20 @@
   position: relative;
   overflow: hidden;
   border-radius: 16px 16px 0 0;
+  background: var(--surface-2);
 }
 
 .product-img-wrap img {
   width: 100%;
   aspect-ratio: 1 / 1;
-  object-fit: cover;
-  transition: transform .6s ease;
+  object-fit: contain;
+  transition: transform .4s ease;
+  display: block;
+  padding: 6px;
 }
 
 .product-card:hover .product-img-wrap img {
-  transform: scale(1.06);
+  transform: scale(1.04);
 }
 
 .product-img-wrap .product-like-btn {
@@ -1693,3 +1696,81 @@
 .product-card.sold-out .product-img-wrap img {
   filter: grayscale(.4);
 }
+
+/* ── Product image lightbox ─────────────────── */
+#img-lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.92);
+  z-index: 2000;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+}
+#img-lightbox.open { display: flex; }
+
+#img-lightbox-img {
+  max-width: min(90vw, 800px);
+  max-height: 80vh;
+  object-fit: contain;
+  border-radius: 12px;
+  cursor: zoom-in;
+  transition: transform .2s ease;
+  touch-action: pinch-zoom;
+  user-select: none;
+}
+
+#img-lightbox-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.15);
+  border: none;
+  color: #fff;
+  font-size: 22px;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  backdrop-filter: blur(6px);
+  transition: background .15s;
+}
+#img-lightbox-close:hover { background: rgba(255,255,255,.25); }
+
+#img-lightbox-thumbs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  max-width: 90vw;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+#img-lightbox-thumbs img {
+  width: 56px; height: 56px;
+  object-fit: contain;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 2px solid transparent;
+  background: rgba(255,255,255,.1);
+  flex-shrink: 0;
+  transition: border-color .15s;
+}
+#img-lightbox-thumbs img.active { border-color: #FF008A; }
+
+#img-lightbox-zoom {
+  display: flex; gap: 8px;
+}
+#img-lightbox-zoom button {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.12);
+  border: none; color: #fff;
+  font-size: 20px; font-weight: 700;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background .15s;
+}
+#img-lightbox-zoom button:hover { background: rgba(255,255,255,.22); }

@@ -156,7 +156,6 @@
       <a href="index.html" class="nav-link">${Home} Feed</a>
       <a href="marketplace.html" class="nav-link">${ShoppingBag} Marketplace</a>
       <a href="realestate.html" class="nav-link active">${Building2} Real Estate</a>
-      <a href="chat.html" class="nav-link">${MessageCircle} Chat</a>
     </nav>
     <div class="nav-right">
       <button class="theme-toggle" onclick="window._t()">${isDark ? Sun : Moon}</button>
@@ -168,8 +167,6 @@
     <a href="index.html" class="nav-link">${Home} Feed</a>
     <a href="marketplace.html" class="nav-link">${ShoppingBag} Marketplace</a>
     <a href="realestate.html" class="nav-link active">${Building2} Real Estate</a>
-    <a href="chat.html" class="nav-link">${MessageCircle} Chat</a>
-    <a href="profile.html" class="nav-link">${User} Profile</a>
   </div>`;
     }
     window._t = () => { const t = toggleTheme(); const btn = document.querySelector('.theme-toggle'); if (btn) btn.innerHTML = t === 'dark' ? Sun : Moon; };

@@ -22,25 +22,23 @@
     <div class="container">
 
       <!-- Header -->
-      <div style="padding:24px 0 20px;">
-        <div
-          style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:12px;">
-          <div>
-            <h1 style="font-size:clamp(1.5rem,5vw,2rem);font-weight:900;letter-spacing:-.5px;">Real Estate</h1>
-            <p style="color:var(--text-secondary);font-size:14px;margin-top:4px;">Houses, Apartments &amp; Land in
-              Rwanda</p>
-          </div>
-          <button class="btn btn-primary" onclick="openListModal()">+ List Property</button>
+      <div
+        style="padding:32px 0 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;">
+        <div>
+          <h1 style="font-size:clamp(1.5rem,5vw,2rem);font-weight:900;letter-spacing:-.5px;">Real Estate</h1>
+          <p style="color:var(--text-secondary);font-size:14px;margin-top:4px;">Houses, Apartments &amp; Land in Rwanda
+          </p>
         </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
           <input class="input" placeholder="Search location, title…" id="re-search" oninput="onSearch(this.value)"
-            style="flex:1;min-width:160px;">
-          <select class="input" id="re-filter" onchange="onFilter(this.value)" style="min-width:130px;">
+            style="width:220px;">
+          <select class="input" id="re-filter" onchange="onFilter(this.value)" style="width:140px;">
             <option value="">All Types</option>
             <option>For Rent</option>
             <option>For Sale</option>
             <option>Land</option>
           </select>
+          <button class="btn btn-primary" onclick="openListModal()">+ List Property</button>
         </div>
       </div>
 

@@ -1448,6 +1448,10 @@
   .house-price {
     font-size: 17px;
   }
+
+  /* header row wraps: search + filter take full width */
+  #re-search { width: 100% !important; }
+  #re-filter { width: 100% !important; }
 }
 
 @media (max-width: 480px) {

@@ -77,68 +77,133 @@
       </div>
       <div class="modal-body">
         <form id="sell-form" onsubmit="handleSell(event)" style="display:flex;flex-direction:column;gap:14px;">
-          <input class="input" id="s-name" placeholder="Product name *" required>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-            <input class="input" id="s-price" type="number" placeholder="Price (RWF) *" required min="0">
-            <input class="input" id="s-oldprice" type="number" placeholder="Old price (optional)">
+
+          <!-- Product name -->
+          <div>
+            <label class="form-label">Product Name *</label>
+            <input class="input" id="s-name" placeholder="e.g. Samsung Galaxy A54" required>
           </div>
+
+          <!-- Price row -->
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-            <select class="input" id="s-cat">
-              <option value="">Category *</option>
-              <option>Fashion</option>
-              <option>Men Fashion</option>
-              <option>Women Fashion</option>
-              <option>Kids Fashion</option>
-              <option>Shoes</option>
-              <option>Bags &amp; Accessories</option>
-              <option>Jewelry &amp; Watches</option>
-              <option>Electronics</option>
-              <option>Phones &amp; Tablets</option>
-              <option>Computers &amp; Laptops</option>
-              <option>TV &amp; Audio</option>
-              <option>Cameras</option>
-              <option>Gaming</option>
-              <option>Home &amp; Garden</option>
-              <option>Furniture</option>
-              <option>Kitchen &amp; Dining</option>
-              <option>Bedding &amp; Bath</option>
-              <option>Home Decor</option>
-              <option>Appliances</option>
-              <option>Beauty</option>
-              <option>Health &amp; Wellness</option>
-              <option>Perfumes</option>
-              <option>Food</option>
-              <option>Groceries</option>
-              <option>Beverages</option>
-              <option>Sports</option>
-              <option>Fitness Equipment</option>
-              <option>Outdoor &amp; Camping</option>
-              <option>Vehicles</option>
-              <option>Cars</option>
-              <option>Motorcycles</option>
-              <option>Spare Parts</option>
-              <option>Real Estate</option>
-              <option>Services</option>
-              <option>Education</option>
-              <option>Events</option>
-              <option>Books &amp; Stationery</option>
-              <option>Toys &amp; Games</option>
-              <option>Baby Products</option>
-              <option>Agriculture</option>
-              <option>Art &amp; Crafts</option>
-              <option>Other</option>
+            <div>
+              <label class="form-label">Price (RWF) *</label>
+              <input class="input" id="s-price" type="number" placeholder="50000" required min="0">
+            </div>
+            <div>
+              <label class="form-label">Old Price (optional)</label>
+              <input class="input" id="s-oldprice" type="number" placeholder="70000">
+            </div>
+          </div>
+
+          <!-- Category -->
+          <div>
+            <label class="form-label">Category *</label>
+            <select class="input" id="s-cat" required>
+              <option value="">Select a category</option>
+              <optgroup label="Fashion &amp; Clothing">
+                <option>Fashion</option>
+                <option>Men Fashion</option>
+                <option>Women Fashion</option>
+                <option>Kids Fashion</option>
+                <option>Shoes</option>
+                <option>Bags &amp; Accessories</option>
+                <option>Jewelry &amp; Watches</option>
+              </optgroup>
+              <optgroup label="Electronics">
+                <option>Electronics</option>
+                <option>Phones &amp; Tablets</option>
+                <option>Computers &amp; Laptops</option>
+                <option>TV &amp; Audio</option>
+                <option>Cameras</option>
+                <option>Gaming</option>
+              </optgroup>
+              <optgroup label="Home &amp; Living">
+                <option>Home &amp; Garden</option>
+                <option>Furniture</option>
+                <option>Kitchen &amp; Dining</option>
+                <option>Bedding &amp; Bath</option>
+                <option>Home Decor</option>
+                <option>Appliances</option>
+              </optgroup>
+              <optgroup label="Beauty &amp; Health">
+                <option>Beauty</option>
+                <option>Health &amp; Wellness</option>
+                <option>Perfumes</option>
+              </optgroup>
+              <optgroup label="Food &amp; Drinks">
+                <option>Food</option>
+                <option>Groceries</option>
+                <option>Beverages</option>
+              </optgroup>
+              <optgroup label="Sports &amp; Outdoors">
+                <option>Sports</option>
+                <option>Fitness Equipment</option>
+                <option>Outdoor &amp; Camping</option>
+              </optgroup>
+              <optgroup label="Vehicles">
+                <option>Vehicles</option>
+                <option>Cars</option>
+                <option>Motorcycles</option>
+                <option>Spare Parts</option>
+              </optgroup>
+              <optgroup label="Services">
+                <option>Services</option>
+                <option>Education</option>
+                <option>Events</option>
+              </optgroup>
+              <optgroup label="Other">
+                <option>Books &amp; Stationery</option>
+                <option>Toys &amp; Games</option>
+                <option>Baby Products</option>
+                <option>Agriculture</option>
+                <option>Art &amp; Crafts</option>
+                <option>Other</option>
+              </optgroup>
             </select>
-            <input class="input" id="s-stock" type="number" placeholder="Stock quantity *" required min="1" value="1">
           </div>
-          <textarea class="input" id="s-desc" rows="3" placeholder="Description *" required
-            style="resize:none;"></textarea>
-          <input class="input" id="s-phone" type="tel" placeholder="Your WhatsApp number (078…)">
-          <input class="input" id="s-loc" placeholder="Location (e.g. Kigali, Nyarugenge)">
+
+          <!-- Quantity stepper -->
+          <div>
+            <label class="form-label">Stock Quantity *</label>
+            <div style="display:flex;align-items:center;gap:0;border:1.5px solid var(--border);border-radius:var(--r-md);overflow:hidden;width:fit-content;">
+              <button type="button"
+                style="width:44px;height:44px;font-size:22px;font-weight:700;background:var(--surface-2);border:none;cursor:pointer;color:var(--text-primary);transition:background .15s;flex-shrink:0;"
+                onmousedown="adjSellQty(-1)" onmouseover="this.style.background='var(--border)'" onmouseout="this.style.background='var(--surface-2)'">−</button>
+              <input class="input" id="s-stock" type="number" min="1" value="1" required
+                style="width:72px;text-align:center;border:none;border-radius:0;border-left:1.5px solid var(--border);border-right:1.5px solid var(--border);font-size:18px;font-weight:900;">
+              <button type="button"
+                style="width:44px;height:44px;font-size:22px;font-weight:700;background:var(--surface-2);border:none;cursor:pointer;color:var(--text-primary);transition:background .15s;flex-shrink:0;"
+                onmousedown="adjSellQty(1)" onmouseover="this.style.background='var(--border)'" onmouseout="this.style.background='var(--surface-2)'">+</button>
+            </div>
+            <p style="font-size:12px;color:var(--text-muted);margin-top:4px;">How many units do you have available?</p>
+          </div>
+
+          <!-- Description -->
+          <div>
+            <label class="form-label">Description *</label>
+            <textarea class="input" id="s-desc" rows="3" placeholder="Describe the product — condition, features, size…" required style="resize:none;"></textarea>
+          </div>
+
+          <!-- Contact & location -->
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div>
+              <label class="form-label">WhatsApp Number</label>
+              <input class="input" id="s-phone" type="tel" placeholder="078…">
+            </div>
+            <div>
+              <label class="form-label">Location</label>
+              <input class="input" id="s-loc" placeholder="e.g. Kigali, Nyarugenge">
+            </div>
+          </div>
+
+          <!-- Photos -->
           <div>
             <label class="form-label">Photos *</label>
             <input type="file" class="input" id="s-images" accept="image/*" multiple required>
           </div>
-          <button type="submit" class="btn btn-primary" style="width:100%;" id="sell-btn">Publish Listing</button>
+
+          <button type="submit" class="btn btn-primary" style="width:100%;margin-top:4px;" id="sell-btn">Publish Listing</button>
         </form>
       </div>
     </div>
@@ -287,16 +352,18 @@
       }).join('');
     }
     window._tg = label => {
-      // Toggle open + also select the group to show all its products
       if (openGroups.has(label)) {
         openGroups.delete(label);
       } else {
         openGroups.add(label);
-        // clicking group header = show all products in that group
-        window.setCategory(label);
-        return; // setCategory calls renderSidebar already
       }
       renderSidebar();
+    };
+
+    window.setCategory = cat => {
+      activeCategory = cat;
+      renderSidebar();
+      resetAndLoad();
     };
 
     // Returns the list of DB category values to filter by
@@ -534,6 +601,10 @@
     window.openProductModal = () => {
       if (!user) { sessionStorage.setItem('linka_next', location.href); location.href = 'login.html'; return; }
       document.getElementById('modal-sell').classList.add('open');
+    };
+    window.adjSellQty = d => {
+      const inp = document.getElementById('s-stock');
+      inp.value = Math.max(1, (Number(inp.value) || 1) + d);
     };
     window.handleSell = async e => {
       e.preventDefault();

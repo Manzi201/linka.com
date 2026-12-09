@@ -329,42 +329,47 @@
         const icon = CAT_ICONS[g.label] ?? CAT_ICONS['Other'];
         if (g.single) {
           const isActive = activeCategory === g.label;
-          return `<a href="#" class="cat-sidebar-item ${isActive ? 'active' : ''}"
-        onclick="event.preventDefault();window.setCategory(${JSON.stringify(g.label)})">
+          return `<a href="#" class="cat-sidebar-item ${isActive ? 'active' : ''}" data-cat="${esc(g.label)}">
         <span class="cat-icon">${icon}</span>${g.label}</a>`;
         }
         const isOpen = openGroups.has(g.label);
         const hasActive = g.children.includes(activeCategory) || activeCategory === g.label;
         return `<div class="cat-group">
-      <button class="cat-group-header ${hasActive ? 'has-active' : ''}" onclick="window._tg(${JSON.stringify(g.label)})">
+      <button type="button" class="cat-group-header ${hasActive ? 'has-active' : ''}" data-toggle="${esc(g.label)}">
         <span class="cat-icon">${icon}</span>
         <span class="cat-group-label">${g.label}</span>
         <svg class="cat-chevron ${isOpen ? 'open' : ''}" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
       </button>
       <div class="cat-group-children ${isOpen ? 'open' : ''}">
-        <a href="#" class="cat-sidebar-item sub ${activeCategory === g.label ? 'active' : ''}"
-          onclick="event.preventDefault();window.setCategory(${JSON.stringify(g.label)})"
-          style="font-style:italic;opacity:.8;">All ${g.label.split('&')[0].trim()}</a>
-        ${g.children.map(c => `<a href="#" class="cat-sidebar-item sub ${activeCategory === c ? 'active' : ''}"
-          onclick="event.preventDefault();window.setCategory(${JSON.stringify(c)})">${c}</a>`).join('')}
+        <a href="#" class="cat-sidebar-item sub ${activeCategory === g.label ? 'active' : ''}" data-cat="${esc(g.label)}" style="font-style:italic;opacity:.8;">All ${g.label.split('&')[0].trim()}</a>
+        ${g.children.map(c => `<a href="#" class="cat-sidebar-item sub ${activeCategory === c ? 'active' : ''}" data-cat="${esc(c)}">${c}</a>`).join('')}
       </div>
     </div>`;
       }).join('');
     }
-    window._tg = label => {
-      if (openGroups.has(label)) {
-        openGroups.delete(label);
-      } else {
-        openGroups.add(label);
-      }
-      renderSidebar();
-    };
 
-    window.setCategory = cat => {
-      activeCategory = cat;
-      renderSidebar();
-      resetAndLoad();
-    };
+    // Single delegated listener on the sidebar — survives re-renders
+    document.getElementById('category-sidebar').addEventListener('click', e => {
+      e.preventDefault();
+
+      // Toggle accordion header
+      const toggleBtn = e.target.closest('[data-toggle]');
+      if (toggleBtn) {
+        const label = toggleBtn.dataset.toggle;
+        if (openGroups.has(label)) openGroups.delete(label);
+        else openGroups.add(label);
+        renderSidebar();
+        return;
+      }
+
+      // Category link
+      const catLink = e.target.closest('[data-cat]');
+      if (catLink) {
+        activeCategory = catLink.dataset.cat;
+        renderSidebar();
+        resetAndLoad();
+      }
+    });
 
     // Returns the list of DB category values to filter by
     function activeCategoryValues() {

@@ -1607,19 +1607,11 @@
   }
 }
 
-/* ── Navbar drawer (always visible fix) ─────── */
+/* ── Navbar mobile — bottom nav handles navigation ── */
 @media (max-width: 768px) {
-  .nav-links {
-    display: none !important;
-  }
-
-  .nav-hamburger {
-    display: flex !important;
-  }
-
-  .nav-right .nav-sign-out {
-    display: flex;
-  }
+  .nav-links    { display: none !important; }
+  .nav-hamburger { display: none !important; }
+  .nav-drawer   { display: none !important; }
 }
 
 /* ── General mobile fixes ───────────────────── */

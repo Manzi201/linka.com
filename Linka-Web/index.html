@@ -896,11 +896,11 @@
       list.innerHTML = profiles.map(p => `
   <div style="display:flex;align-items:center;gap:10px;">
     <img class="avatar avatar-sm avatar-circle" src="${avatarUrl(p.profile_image, p.username)}"
-         onclick="window._openUserProfile('${esc(p.id)}')" style="cursor:pointer;">
-    <div style="flex:1;min-width:0;">
-      <div style="font-size:13px;font-weight:800;">${esc(p.username)}</div>
+         onclick="window._openUserProfile('${esc(p.id)}')" style="cursor:pointer;flex-shrink:0;">
+    <div style="flex:1;min-width:0;overflow:hidden;">
+      <div style="font-size:13px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(p.username)}</div>
     </div>
-    <a class="btn btn-secondary btn-sm" href="chat.html?to=${esc(p.id)}">${MessageCircle} Message</a>
+    <a class="btn btn-secondary btn-sm" href="chat.html?to=${esc(p.id)}" style="flex-shrink:0;white-space:nowrap;">${MessageCircle} Message</a>
   </div>`).join('');
     }
 

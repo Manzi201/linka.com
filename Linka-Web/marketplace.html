@@ -38,23 +38,16 @@
           <div class="marketplace-header">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
               <h1 class="marketplace-title">Marketplace</h1>
-              <button class="btn btn-primary" onclick="openProductModal()">+ Sell</button>
-            </div>
-            <!-- Filter bar -->
-            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center;">
-              <input class="input" id="search-input" placeholder="Search products…"
-                style="flex:1;min-width:140px;" oninput="onSearch(this.value)">
-              <input class="input" id="price-min" type="number" placeholder="Min RWF"
-                style="width:110px;" oninput="onPriceFilter()" min="0">
-              <input class="input" id="price-max" type="number" placeholder="Max RWF"
-                style="width:110px;" oninput="onPriceFilter()" min="0">
-              <select class="input" id="sort-select" style="width:130px;" onchange="onSortChange(this.value)">
-                <option value="newest">Newest</option>
-                <option value="price_asc">Price: Low → High</option>
-                <option value="price_desc">Price: High → Low</option>
-              </select>
-              <button class="btn btn-secondary btn-sm" onclick="clearFilters()" id="clear-filters-btn"
-                style="display:none;white-space:nowrap;">✕ Clear</button>
+              <div style="display:flex;gap:8px;align-items:center;">
+                <input class="input" id="search-input" placeholder="Search products…"
+                  style="width:200px;" oninput="onSearch(this.value)">
+                <select class="input" id="sort-select" style="width:130px;" onchange="onSortChange(this.value)">
+                  <option value="newest">Newest</option>
+                  <option value="price_asc">Price ↑</option>
+                  <option value="price_desc">Price ↓</option>
+                </select>
+                <button class="btn btn-primary" onclick="openProductModal()">+ Sell</button>
+              </div>
             </div>
           </div>
           <div class="grid-auto" id="products-grid">
@@ -254,7 +247,6 @@
     let user = null, profile = null;
     let activeCategory = 'All Items';
     let searchQuery = '';
-    let priceMin = null, priceMax = null;
     let sortMode = 'newest';
     let products = [];
     let page = 0, loading = false, done = false;
@@ -410,36 +402,9 @@
       return [activeCategory]; // single leaf category
     }
 
-    // ── Search ────────────────────────────────────
+    // ── Search & sort ─────────────────────────────
     window.onSearch = debounce(q => { searchQuery = q.trim().toLowerCase(); resetAndLoad(); }, 400);
-
-    window.onPriceFilter = debounce(() => {
-      const minVal = Number(document.getElementById('price-min').value);
-      const maxVal = Number(document.getElementById('price-max').value);
-      priceMin = minVal > 0 ? minVal : null;
-      priceMax = maxVal > 0 ? maxVal : null;
-      updateClearBtn();
-      resetAndLoad();
-    }, 500);
-
     window.onSortChange = val => { sortMode = val; resetAndLoad(); };
-
-    window.clearFilters = () => {
-      searchQuery = ''; priceMin = null; priceMax = null; sortMode = 'newest';
-      document.getElementById('search-input').value = '';
-      document.getElementById('price-min').value = '';
-      document.getElementById('price-max').value = '';
-      document.getElementById('sort-select').value = 'newest';
-      updateClearBtn();
-      resetAndLoad();
-    };
-
-    function updateClearBtn() {
-      const btn = document.getElementById('clear-filters-btn');
-      if (!btn) return;
-      const active = searchQuery || priceMin || priceMax || sortMode !== 'newest';
-      btn.style.display = active ? 'inline-flex' : 'none';
-    }
 
     function resetAndLoad() {
       products = []; page = 0; loading = false; done = false;
@@ -469,8 +434,6 @@
           else q = q.in('category', catVals);
         }
         if (searchQuery) q = q.ilike('name', `%${searchQuery}%`);
-        if (priceMin !== null) q = q.gte('price', priceMin);
-        if (priceMax !== null) q = q.lte('price', priceMax);
 
         const { data, error } = await q;
         if (error) throw error;
@@ -498,11 +461,9 @@
         });
 
         if (!newRows.length && page === 1) {
-          const hasFilters = priceMin || priceMax || searchQuery;
           grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;padding:48px 24px;">
             <h3>No products found</h3>
-            <p>${hasFilters ? 'Try adjusting your filters or price range.' : 'Try a different category or search.'}</p>
-            ${hasFilters ? '<button class="btn btn-secondary" style="margin-top:12px;" onclick="clearFilters()">Clear Filters</button>' : ''}
+            <p>Try a different category or search term.</p>
           </div>`;
         } else {
           newRows.forEach(p => { products.push(p); grid.insertAdjacentHTML('beforeend', cardHTML(p)); });

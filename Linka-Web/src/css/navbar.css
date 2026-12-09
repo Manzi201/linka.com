@@ -413,14 +413,6 @@
   color: var(--text-muted);
 }
 
-@media (max-width: 480px) {
-  #notif-panel {
-    right: 8px;
-    left: 8px;
-    width: auto;
-  }
-}
-
 /* ── Notification bell ───────────────────────── */
 .nav-bell {
   position: relative;
@@ -565,6 +557,14 @@
     left: 8px;
     width: auto;
   }
+
+  /* Very small phones: shrink logo text */
+  .nav-logo { font-size: 1.25rem; gap: 6px; }
+  .nav-logo img { width: 30px; height: 30px; }
+
+  /* Tighten right controls */
+  .nav-right { gap: 2px; }
+  .theme-toggle, .nav-sign-out { width: 32px; height: 32px; }
 }
 
 /* ════════════════════════════════════════════
@@ -579,6 +579,14 @@
 @media (max-width: 768px) {
   /* Hide top navbar links on mobile — bottom nav replaces them */
   .navbar .nav-links { display: none !important; }
+  /* Hide hamburger — bottom nav handles navigation */
+  .navbar .nav-hamburger { display: none !important; }
+  .nav-drawer { display: none !important; }
+  /* Hide username label in avatar button — keep only avatar */
+  .nav-avatar-btn span { display: none; }
+  .nav-avatar-btn { padding: 4px; border-radius: 50%; }
+  /* Keep Sign In / Get Started but compact */
+  .nav-right .btn-secondary { display: none; }
 
   /* Show bottom nav */
   #mobile-nav {

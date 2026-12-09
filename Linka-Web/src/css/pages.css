@@ -1386,22 +1386,27 @@
 
 /* ── Marketplace ────────────────────────────── */
 @media (max-width: 768px) {
-  .marketplace-header>div {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
+  .marketplace-header > div:first-child {
+    flex-direction: row;
+    align-items: center;
   }
-
-  .marketplace-header>div>div {
-    width: 100%;
+  .marketplace-header > div:first-child > div {
+    flex-wrap: wrap;
+    width: auto;
   }
-
-  .marketplace-header>div>div .input {
+  /* search + sort stack below title on small */
+  .marketplace-header > div:first-child > div .input {
     width: 100% !important;
   }
+  .marketplace-header > div:first-child > div {
+    width: 100%;
+    gap: 6px;
+  }
+  #search-input { flex: 1; min-width: 120px; width: auto !important; }
+  #sort-select  { width: 110px !important; }
 
   .marketplace-title {
-    font-size: 1.6rem;
+    font-size: 1.5rem;
   }
 }
 

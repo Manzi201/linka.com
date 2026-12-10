@@ -1,23 +1,32 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Linka — Sign In</title>
   <link rel="icon" href="assets/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --pink:   #FF008A;
-      --orange: #FF7A00;
-      --grad:   linear-gradient(135deg, #FF7A00, #FF008A);
-      --r:      20px;
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
 
-    html, body {
+    :root {
+      --pink: #FF008A;
+      --orange: #FF7A00;
+      --grad: linear-gradient(135deg, #FF7A00, #FF008A);
+      --r: 20px;
+    }
+
+    html,
+    body {
       height: 100%;
     }
 
@@ -55,12 +64,10 @@
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(
-        180deg,
-        rgba(10,15,30,.08) 0%,
-        rgba(10,15,30,.55) 45%,
-        rgba(10,15,30,.92) 100%
-      );
+      background: linear-gradient(180deg,
+          rgba(10, 15, 30, .08) 0%,
+          rgba(10, 15, 30, .55) 45%,
+          rgba(10, 15, 30, .92) 100%);
       z-index: 1;
     }
 
@@ -75,14 +82,14 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: rgba(255,255,255,.13);
+      background: rgba(255, 255, 255, .13);
       backdrop-filter: blur(12px);
-      border: 1px solid rgba(255,255,255,.22);
+      border: 1px solid rgba(255, 255, 255, .22);
       border-radius: 999px;
       padding: 7px 16px;
       font-size: 13px;
       font-weight: 700;
-      color: rgba(255,255,255,.95);
+      color: rgba(255, 255, 255, .95);
       margin-bottom: 22px;
     }
 
@@ -100,7 +107,7 @@
 
     .tagline {
       font-size: clamp(14px, 1.4vw, 17px);
-      color: rgba(255,255,255,.65);
+      color: rgba(255, 255, 255, .65);
       font-weight: 500;
       margin-bottom: 36px;
       line-height: 1.4;
@@ -116,7 +123,7 @@
       display: flex;
       align-items: center;
       gap: 14px;
-      color: rgba(255,255,255,.92);
+      color: rgba(255, 255, 255, .92);
       font-size: clamp(13px, 1.2vw, 15px);
       font-weight: 600;
       line-height: 1.3;
@@ -126,13 +133,13 @@
       width: 44px;
       height: 44px;
       border-radius: 14px;
-      background: rgba(255,255,255,.12);
+      background: rgba(255, 255, 255, .12);
       backdrop-filter: blur(10px);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      border: 1px solid rgba(255,255,255,.18);
+      border: 1px solid rgba(255, 255, 255, .18);
     }
 
     /* ═══════════════════════════════════════
@@ -144,8 +151,8 @@
       align-items: center;
       justify-content: center;
       padding: 32px 24px;
-      background: rgba(10,15,30,.97);
-      border-left: 1px solid rgba(255,255,255,.06);
+      background: rgba(10, 15, 30, .97);
+      border-left: 1px solid rgba(255, 255, 255, .06);
       position: relative;
       overflow-y: auto;
     }
@@ -159,9 +166,10 @@
       width: 300px;
       height: 300px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(255,0,138,.2), transparent 70%);
+      background: radial-gradient(circle, rgba(255, 0, 138, .2), transparent 70%);
       pointer-events: none;
     }
+
     .form-panel::after {
       content: '';
       position: absolute;
@@ -170,7 +178,7 @@
       width: 240px;
       height: 240px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(255,122,0,.12), transparent 70%);
+      background: radial-gradient(circle, rgba(255, 122, 0, .12), transparent 70%);
       pointer-events: none;
     }
 
@@ -188,11 +196,13 @@
       gap: 10px;
       margin-bottom: 32px;
     }
+
     .logo-row img {
       width: 40px;
       height: 40px;
       border-radius: 12px;
     }
+
     .logo-row span {
       font-size: 22px;
       font-weight: 900;
@@ -205,11 +215,12 @@
     /* Tab switcher */
     .tabs {
       display: flex;
-      background: rgba(255,255,255,.07);
+      background: rgba(255, 255, 255, .07);
       border-radius: var(--r);
       padding: 4px;
       margin-bottom: 28px;
     }
+
     .tab-btn {
       flex: 1;
       padding: 10px;
@@ -219,14 +230,15 @@
       cursor: pointer;
       border: none;
       background: transparent;
-      color: rgba(255,255,255,.4);
+      color: rgba(255, 255, 255, .4);
       transition: all .2s;
       font-family: inherit;
     }
+
     .tab-btn.active {
       background: var(--grad);
       color: #fff;
-      box-shadow: 0 4px 16px rgba(255,0,138,.3);
+      box-shadow: 0 4px 16px rgba(255, 0, 138, .3);
     }
 
     .form-title {
@@ -236,9 +248,10 @@
       letter-spacing: -.5px;
       margin-bottom: 6px;
     }
+
     .form-sub {
       font-size: 14px;
-      color: rgba(255,255,255,.4);
+      color: rgba(255, 255, 255, .4);
       margin-bottom: 24px;
       font-weight: 500;
     }
@@ -253,18 +266,23 @@
       display: block;
       font-size: 11px;
       font-weight: 800;
-      color: rgba(255,255,255,.45);
+      color: rgba(255, 255, 255, .45);
       margin-bottom: 6px;
       letter-spacing: .5px;
       text-transform: uppercase;
     }
+
     .field-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 6px;
     }
-    .field-row .field-label { margin-bottom: 0; }
+
+    .field-row .field-label {
+      margin-bottom: 0;
+    }
+
     .forgot-link {
       font-size: 12px;
       font-weight: 700;
@@ -275,7 +293,10 @@
       text-decoration: none;
     }
 
-    .input-wrap { position: relative; }
+    .input-wrap {
+      position: relative;
+    }
+
     .input-icon {
       position: absolute;
       left: 14px;
@@ -290,8 +311,8 @@
     .field-input {
       width: 100%;
       padding: 14px 14px 14px 42px;
-      background: rgba(255,255,255,.07);
-      border: 1.5px solid rgba(255,255,255,.1);
+      background: rgba(255, 255, 255, .07);
+      border: 1.5px solid rgba(255, 255, 255, .1);
       border-radius: var(--r);
       color: #fff;
       font-size: 15px;
@@ -300,11 +321,16 @@
       transition: border-color .2s, background .2s, box-shadow .2s;
       outline: none;
     }
-    .field-input::placeholder { color: rgba(255,255,255,.22); font-weight: 500; }
+
+    .field-input::placeholder {
+      color: rgba(255, 255, 255, .22);
+      font-weight: 500;
+    }
+
     .field-input:focus {
       border-color: var(--pink);
-      background: rgba(255,0,138,.06);
-      box-shadow: 0 0 0 3px rgba(255,0,138,.13);
+      background: rgba(255, 0, 138, .06);
+      box-shadow: 0 0 0 3px rgba(255, 0, 138, .13);
     }
 
     .submit-btn {
@@ -318,7 +344,7 @@
       font-weight: 900;
       font-family: inherit;
       cursor: pointer;
-      box-shadow: 0 8px 24px rgba(255,0,138,.3);
+      box-shadow: 0 8px 24px rgba(255, 0, 138, .3);
       transition: transform .15s, box-shadow .15s, opacity .15s;
       margin-top: 4px;
       display: flex;
@@ -326,13 +352,25 @@
       justify-content: center;
       gap: 8px;
     }
-    .submit-btn:hover  { transform: translateY(-1px); box-shadow: 0 12px 32px rgba(255,0,138,.4); }
-    .submit-btn:active { transform: translateY(0); }
-    .submit-btn:disabled { opacity: .6; cursor: not-allowed; transform: none; }
+
+    .submit-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 32px rgba(255, 0, 138, .4);
+    }
+
+    .submit-btn:active {
+      transform: translateY(0);
+    }
+
+    .submit-btn:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+      transform: none;
+    }
 
     .error-msg {
-      background: rgba(239,68,68,.12);
-      border: 1px solid rgba(239,68,68,.3);
+      background: rgba(239, 68, 68, .12);
+      border: 1px solid rgba(239, 68, 68, .3);
       border-radius: 12px;
       padding: 10px 14px;
       font-size: 13px;
@@ -341,15 +379,19 @@
       display: none;
       margin-bottom: 4px;
     }
-    .error-msg.show { display: block; }
+
+    .error-msg.show {
+      display: block;
+    }
 
     .switch-row {
       text-align: center;
       font-size: 13px;
-      color: rgba(255,255,255,.4);
+      color: rgba(255, 255, 255, .4);
       margin-top: 20px;
       font-weight: 600;
     }
+
     .switch-row a {
       background: var(--grad);
       -webkit-background-clip: text;
@@ -367,457 +409,648 @@
       gap: 0;
       margin-bottom: 28px;
     }
+
     .step-dot {
-      width: 28px; height: 28px;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
-      background: rgba(255,255,255,.12);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 11px; font-weight: 900;
-      color: rgba(255,255,255,.4);
+      background: rgba(255, 255, 255, .12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 900;
+      color: rgba(255, 255, 255, .4);
       flex-shrink: 0;
       transition: background .3s, color .3s;
     }
-    .step-dot.active { background: var(--grad); color: #fff; }
-    .step-dot.done   { background: #10B981; color: #fff; }
+
+    .step-dot.active {
+      background: var(--grad);
+      color: #fff;
+    }
+
+    .step-dot.done {
+      background: #10B981;
+      color: #fff;
+    }
+
     .step-line {
-      flex: 1; height: 2px;
-      background: rgba(255,255,255,.12);
+      flex: 1;
+      height: 2px;
+      background: rgba(255, 255, 255, .12);
       transition: background .3s;
     }
-    .step-line.done { background: #10B981; }
+
+    .step-line.done {
+      background: #10B981;
+    }
 
     /* Spinner */
     .spinner {
-      width: 36px; height: 36px;
-      border: 3px solid rgba(255,255,255,.15);
+      width: 36px;
+      height: 36px;
+      border: 3px solid rgba(255, 255, 255, .15);
       border-top-color: var(--pink);
       border-radius: 50%;
       animation: spin .7s linear infinite;
     }
-    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
 
     /* Toast */
     #toast-container {
-      position: fixed; bottom: 24px; right: 24px;
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
       z-index: 9999;
-      display: flex; flex-direction: column; gap: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
+
     .toast {
       padding: 14px 18px;
       border-radius: 14px;
-      background: rgba(30,41,59,.95);
-      border: 1px solid rgba(255,255,255,.1);
+      background: rgba(30, 41, 59, .95);
+      border: 1px solid rgba(255, 255, 255, .1);
       backdrop-filter: blur(16px);
-      box-shadow: 0 8px 32px rgba(0,0,0,.4);
-      font-size: 14px; font-weight: 700; color: #fff;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, .4);
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
       min-width: 220px;
-      display: flex; align-items: center; gap: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
       animation: slideUp .25s ease both;
     }
-    @keyframes slideUp { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
 
-    /* ═══════════════════════════════════════
-       RESPONSIVE
-    ═══════════════════════════════════════ */
-
-    /* Tablet — make visual narrower but still show */
-    @media (max-width: 1024px) {
-      .visual { flex: 0 0 44%; padding: 36px 32px; }
-    }
-
-    /* Mobile — stack vertically, visual on top */
-    @media (max-width: 768px) {
-      body { flex-direction: column; overflow-y: auto; }
-
-      .visual {
-        flex: none;
-        min-height: auto;
-        padding: 36px 24px 40px;
-        /* taller than the old 240px so features are visible */
-        min-height: 60vh;
-        justify-content: flex-end;
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
       }
 
-      .visual-bg { filter: brightness(.55); }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
 
-      .brand { font-size: 48px; letter-spacing: -2px; }
-      .tagline { font-size: 14px; margin-bottom: 28px; }
+    /* Hide Netlify badge */
+    [data-netlify-deploy-id],
+    .netlify-identity-menu-btn,
+    #netlify-identity-widget,
+    [class*="netlify-"],
+    [id*="netlify-"] {
+      display: none !important;
+    }
 
-      .features { gap: 14px; }
-      .feat { font-size: 14px; }
-      .feat-icon { width: 40px; height: 40px; border-radius: 12px; }
+    /* Tablet — make visual narrower */
+    @media (max-width: 1024px) {
+      .visual {
+        flex: 0 0 44%;
+        padding: 36px 32px;
+      }
+    }
 
+    /* Mobile — form overlays the background image */
+    @media (max-width: 768px) {
+      body {
+        flex-direction: column;
+        overflow-y: auto;
+        min-height: 100vh;
+        position: relative;
+      }
+
+      /* Background fills the whole screen */
+      .visual {
+        position: fixed;
+        inset: 0;
+        flex: none;
+        min-height: 100vh;
+        padding: 36px 24px 40px;
+        justify-content: flex-end;
+        z-index: 0;
+      }
+
+      .visual-bg {
+        filter: brightness(.45);
+      }
+
+      /* Show brand/features at the top of the screen */
+      .visual-content {
+        position: absolute;
+        top: 48px;
+        left: 24px;
+        right: 24px;
+        bottom: auto;
+      }
+
+      .brand {
+        font-size: 44px;
+        letter-spacing: -2px;
+      }
+
+      .tagline {
+        font-size: 14px;
+        margin-bottom: 24px;
+      }
+
+      .features {
+        gap: 12px;
+      }
+
+      .feat {
+        font-size: 14px;
+      }
+
+      .feat-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+      }
+
+      /* Form panel scrolls over the background */
       .form-panel {
+        position: relative;
+        z-index: 10;
         flex: none;
         width: 100%;
+        margin-top: auto;
         border-left: none;
-        border-top: 1px solid rgba(255,255,255,.07);
-        padding: 32px 20px 56px;
+        border-top: 1px solid rgba(255, 255, 255, .1);
+        padding: 28px 20px 72px;
         min-height: auto;
+        background: rgba(10, 15, 30, .88);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
       }
     }
 
     @media (max-width: 480px) {
-      .visual { min-height: 55vh; padding: 28px 20px 32px; }
-      .brand { font-size: 40px; }
-      .location-chip { font-size: 12px; padding: 6px 12px; margin-bottom: 16px; }
-      .form-box { max-width: 100%; }
-      .form-panel { padding: 28px 16px 64px; }
+      .visual-content {
+        top: 36px;
+        left: 20px;
+        right: 20px;
+      }
+
+      .brand {
+        font-size: 38px;
+      }
+
+      .location-chip {
+        font-size: 12px;
+        padding: 6px 12px;
+        margin-bottom: 14px;
+      }
+
+      .form-box {
+        max-width: 100%;
+      }
+
+      .form-panel {
+        padding: 24px 16px 80px;
+      }
     }
 
-    /* Very small phones */
     @media (max-width: 360px) {
-      .visual { min-height: 50vh; }
-      .brand { font-size: 36px; }
-      .feat-icon { width: 36px; height: 36px; }
-      .feat { font-size: 13px; gap: 10px; }
+      .brand {
+        font-size: 32px;
+      }
+
+      .feat-icon {
+        width: 36px;
+        height: 36px;
+      }
+
+      .feat {
+        font-size: 13px;
+        gap: 10px;
+      }
     }
   </style>
 </head>
+
 <body>
 
-<!-- ═══ LEFT — Kigali visual ════════════════════════════════ -->
-<div class="visual">
-  <div class="visual-bg"></div>
-  <div class="visual-content">
+  <!-- ═══ LEFT — Kigali visual ════════════════════════════════ -->
+  <div class="visual">
+    <div class="visual-bg"></div>
+    <div class="visual-content">
 
-    <div class="location-chip">
-      <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-      Kigali, Rwanda
+      <div class="location-chip">
+        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none"
+          stroke="rgba(255,255,255,.9)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+          <circle cx="12" cy="10" r="3" />
+        </svg>
+        Kigali, Rwanda
+      </div>
+
+      <div class="brand">Linka</div>
+      <p class="tagline">The Super App for Rwanda &amp; Beyond</p>
+
+      <div class="features">
+        <div class="feat">
+          <div class="feat-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+              stroke="rgba(255,255,255,.88)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <path d="M16 10a4 4 0 0 1-8 0" />
+            </svg>
+          </div>
+          <span>Marketplace &amp; Real Estate</span>
+        </div>
+        <div class="feat">
+          <div class="feat-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+              stroke="rgba(255,255,255,.88)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+            </svg>
+          </div>
+          <span>Real-time Chat &amp; Calls</span>
+        </div>
+        <div class="feat">
+          <div class="feat-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+              stroke="rgba(255,255,255,.88)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="23 7 16 12 23 17 23 7" />
+              <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
+            </svg>
+          </div>
+          <span>Social Feed &amp; Short Videos</span>
+        </div>
+      </div>
+
     </div>
-
-    <div class="brand">Linka</div>
-    <p class="tagline">The Super App for Rwanda &amp; Beyond</p>
-
-    <div class="features">
-      <div class="feat">
-        <div class="feat-icon">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.88)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-        </div>
-        <span>Marketplace &amp; Real Estate</span>
-      </div>
-      <div class="feat">
-        <div class="feat-icon">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.88)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-        </div>
-        <span>Real-time Chat &amp; Calls</span>
-      </div>
-      <div class="feat">
-        <div class="feat-icon">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.88)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
-        </div>
-        <span>Social Feed &amp; Short Videos</span>
-      </div>
-    </div>
-
   </div>
-</div>
 
-<!-- ═══ RIGHT — Auth form ═══════════════════════════════════ -->
-<div class="form-panel">
-  <div class="form-box">
+  <!-- ═══ RIGHT — Auth form ═══════════════════════════════════ -->
+  <div class="form-panel">
+    <div class="form-box">
 
-    <div class="logo-row">
-      <img src="assets/logo.png" alt="Linka" onerror="this.style.display='none'">
-      <span>Linka</span>
-    </div>
-
-    <!-- Sign In / Create Account tabs -->
-    <div class="tabs">
-      <button class="tab-btn active" id="tab-login"  onclick="switchTab('login')">Sign In</button>
-      <button class="tab-btn"        id="tab-signup" onclick="switchTab('signup')">Create Account</button>
-    </div>
-
-    <!-- ── LOGIN ── -->
-    <div id="form-login">
-      <h1 class="form-title">Welcome back</h1>
-      <p class="form-sub">Sign in to your Linka account</p>
-
-      <div class="error-msg" id="login-error"></div>
-
-      <form class="form" onsubmit="handleLogin(event)">
-        <div>
-          <label class="field-label">Email</label>
-          <div class="input-wrap">
-            <span class="input-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-            </span>
-            <input class="field-input" type="email" id="l-email" placeholder="you@example.com" required autocomplete="email">
-          </div>
-        </div>
-        <div>
-          <div class="field-row">
-            <label class="field-label">Password</label>
-            <a href="forgot.html" class="forgot-link">Forgot password?</a>
-          </div>
-          <div class="input-wrap">
-            <span class="input-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-            </span>
-            <input class="field-input" type="password" id="l-pass" placeholder="••••••••" required autocomplete="current-password">
-          </div>
-        </div>
-        <button type="submit" class="submit-btn" id="login-btn">
-          <span>Sign In</span>
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-        </button>
-      </form>
-
-      <p class="switch-row">Don't have an account? <a onclick="switchTab('signup')">Create one</a></p>
-    </div>
-
-    <!-- ── SIGNUP — Multi-step ── -->
-    <div id="form-signup" style="display:none;">
-
-      <!-- Step indicator -->
-      <div class="step-dots" id="signup-steps-indicator">
-        <div class="step-dot active" id="dot-1">1</div>
-        <div class="step-line" id="line-1"></div>
-        <div class="step-dot" id="dot-2">2</div>
-        <div class="step-line" id="line-2"></div>
-        <div class="step-dot" id="dot-3">3</div>
+      <div class="logo-row">
+        <img src="assets/logo.png" alt="Linka" onerror="this.style.display='none'">
+        <span>Linka</span>
       </div>
 
-      <div class="error-msg" id="signup-error"></div>
+      <!-- Sign In / Create Account tabs -->
+      <div class="tabs">
+        <button class="tab-btn active" id="tab-login" onclick="switchTab('login')">Sign In</button>
+        <button class="tab-btn" id="tab-signup" onclick="switchTab('signup')">Create Account</button>
+      </div>
 
-      <!-- Step 1: Credentials -->
-      <div id="signup-step-1">
-        <h1 class="form-title">Create Account</h1>
-        <p class="form-sub">Start with your email and a secure password</p>
-        <form class="form" onsubmit="signupStep1(event)">
+      <!-- ── LOGIN ── -->
+      <div id="form-login">
+        <h1 class="form-title">Welcome back</h1>
+        <p class="form-sub">Sign in to your Linka account</p>
+
+        <div class="error-msg" id="login-error"></div>
+
+        <form class="form" onsubmit="handleLogin(event)">
           <div>
-            <label class="field-label">Email Address</label>
+            <label class="field-label">Email</label>
             <div class="input-wrap">
               <span class="input-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                  <polyline points="22,6 12,13 2,6" />
+                </svg>
               </span>
-              <input class="field-input" type="email" id="s-email" placeholder="you@example.com" required autocomplete="email">
+              <input class="field-input" type="email" id="l-email" placeholder="you@example.com" required
+                autocomplete="email">
             </div>
           </div>
           <div>
-            <label class="field-label">Password</label>
+            <div class="field-row">
+              <label class="field-label">Password</label>
+              <a href="forgot.html" class="forgot-link">Forgot password?</a>
+            </div>
             <div class="input-wrap">
               <span class="input-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
               </span>
-              <input class="field-input" type="password" id="s-pass" placeholder="Min 6 characters" required minlength="6" autocomplete="new-password">
+              <input class="field-input" type="password" id="l-pass" placeholder="••••••••" required
+                autocomplete="current-password">
             </div>
           </div>
-          <div>
-            <label class="field-label">Confirm Password</label>
-            <div class="input-wrap">
-              <span class="input-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-              </span>
-              <input class="field-input" type="password" id="s-pass2" placeholder="Repeat password" required minlength="6" autocomplete="new-password">
-            </div>
-          </div>
-          <button type="submit" class="submit-btn" id="step1-btn">Continue →</button>
+          <button type="submit" class="submit-btn" id="login-btn">
+            <span>Sign In</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </button>
         </form>
-        <p class="switch-row">Already have an account? <a onclick="switchTab('login')">Sign in</a></p>
+
+        <p class="switch-row">Don't have an account? <a onclick="switchTab('signup')">Create one</a></p>
       </div>
 
-      <!-- Step 2: Profile info -->
-      <div id="signup-step-2" style="display:none;">
-        <h1 class="form-title">Your Profile</h1>
-        <p class="form-sub">Tell us a little about yourself</p>
-        <form class="form" onsubmit="signupStep2(event)">
-          <div>
-            <label class="field-label">Username</label>
-            <div class="input-wrap">
-              <span class="input-icon" style="font-size:13px;font-weight:900;opacity:.5;padding-left:2px;">@</span>
-              <input class="field-input" type="text" id="s-user" placeholder="yourname" required autocomplete="username"
-                oninput="this.value=this.value.toLowerCase().replace(/[^a-z0-9_.]/g,'')">
+      <!-- ── SIGNUP — Multi-step ── -->
+      <div id="form-signup" style="display:none;">
+
+        <!-- Step indicator -->
+        <div class="step-dots" id="signup-steps-indicator">
+          <div class="step-dot active" id="dot-1">1</div>
+          <div class="step-line" id="line-1"></div>
+          <div class="step-dot" id="dot-2">2</div>
+          <div class="step-line" id="line-2"></div>
+          <div class="step-dot" id="dot-3">3</div>
+        </div>
+
+        <div class="error-msg" id="signup-error"></div>
+
+        <!-- Step 1: Credentials -->
+        <div id="signup-step-1">
+          <h1 class="form-title">Create Account</h1>
+          <p class="form-sub">Start with your email and a secure password</p>
+          <form class="form" onsubmit="signupStep1(event)">
+            <div>
+              <label class="field-label">Email Address</label>
+              <div class="input-wrap">
+                <span class="input-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                    <polyline points="22,6 12,13 2,6" />
+                  </svg>
+                </span>
+                <input class="field-input" type="email" id="s-email" placeholder="you@example.com" required
+                  autocomplete="email">
+              </div>
             </div>
-          </div>
-          <div>
-            <label class="field-label">Full Name</label>
-            <div class="input-wrap">
-              <span class="input-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-              </span>
-              <input class="field-input" type="text" id="s-name" placeholder="Your full name" autocomplete="name">
+            <div>
+              <label class="field-label">Password</label>
+              <div class="input-wrap">
+                <span class="input-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                  </svg>
+                </span>
+                <input class="field-input" type="password" id="s-pass" placeholder="Min 6 characters" required
+                  minlength="6" autocomplete="new-password">
+              </div>
             </div>
-          </div>
-          <div>
-            <label class="field-label">Phone <span style="opacity:.45;font-weight:500;text-transform:none;">(optional)</span></label>
-            <div class="input-wrap">
-              <span class="input-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.5 2.2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.29 6.29l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              </span>
-              <input class="field-input" type="tel" id="s-phone" placeholder="078…" autocomplete="tel">
+            <div>
+              <label class="field-label">Confirm Password</label>
+              <div class="input-wrap">
+                <span class="input-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                  </svg>
+                </span>
+                <input class="field-input" type="password" id="s-pass2" placeholder="Repeat password" required
+                  minlength="6" autocomplete="new-password">
+              </div>
             </div>
+            <button type="submit" class="submit-btn" id="step1-btn">Continue →</button>
+          </form>
+          <p class="switch-row">Already have an account? <a onclick="switchTab('login')">Sign in</a></p>
+        </div>
+
+        <!-- Step 2: Profile info -->
+        <div id="signup-step-2" style="display:none;">
+          <h1 class="form-title">Your Profile</h1>
+          <p class="form-sub">Tell us a little about yourself</p>
+          <form class="form" onsubmit="signupStep2(event)">
+            <div>
+              <label class="field-label">Username</label>
+              <div class="input-wrap">
+                <span class="input-icon" style="font-size:13px;font-weight:900;opacity:.5;padding-left:2px;">@</span>
+                <input class="field-input" type="text" id="s-user" placeholder="yourname" required
+                  autocomplete="username" oninput="this.value=this.value.toLowerCase().replace(/[^a-z0-9_.]/g,'')">
+              </div>
+            </div>
+            <div>
+              <label class="field-label">Full Name</label>
+              <div class="input-wrap">
+                <span class="input-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                    <circle cx="12" cy="7" r="4" />
+                  </svg>
+                </span>
+                <input class="field-input" type="text" id="s-name" placeholder="Your full name" autocomplete="name">
+              </div>
+            </div>
+            <div>
+              <label class="field-label">Phone <span
+                  style="opacity:.45;font-weight:500;text-transform:none;">(optional)</span></label>
+              <div class="input-wrap">
+                <span class="input-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path
+                      d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.5 2.2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.29 6.29l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                  </svg>
+                </span>
+                <input class="field-input" type="tel" id="s-phone" placeholder="078…" autocomplete="tel">
+              </div>
+            </div>
+            <div style="display:flex;gap:10px;">
+              <button type="button" class="submit-btn" onclick="goSignupStep(1)"
+                style="background:rgba(255,255,255,.1);box-shadow:none;flex:0 0 50px;">←</button>
+              <button type="submit" class="submit-btn" id="step2-btn" style="flex:1;">Continue →</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Step 3: Creating / done -->
+        <div id="signup-step-3" style="display:none;text-align:center;padding:16px 0;">
+          <div id="step3-creating">
+            <div
+              style="width:68px;height:68px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
+                stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+            </div>
+            <h1 class="form-title" style="text-align:center;">Creating your account…</h1>
+            <div class="spinner" style="margin:24px auto;"></div>
           </div>
-          <div style="display:flex;gap:10px;">
-            <button type="button" class="submit-btn" onclick="goSignupStep(1)" style="background:rgba(255,255,255,.1);box-shadow:none;flex:0 0 50px;">←</button>
-            <button type="submit" class="submit-btn" id="step2-btn" style="flex:1;">Continue →</button>
+          <div id="step3-done" style="display:none;">
+            <div
+              style="width:68px;height:68px;border-radius:50%;background:linear-gradient(135deg,#10B981,#059669);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
+                stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                <polyline points="22 4 12 14.01 9 11.01" />
+              </svg>
+            </div>
+            <h1 class="form-title" style="text-align:center;">Welcome to Linka! 🎉</h1>
+            <p class="form-sub" style="text-align:center;">Check your email to confirm your account, then sign in.</p>
+            <div
+              style="margin:20px 0;padding:16px;background:rgba(255,255,255,.06);border-radius:16px;border:1px solid rgba(255,255,255,.1);">
+              <div
+                style="font-size:11px;color:rgba(255,255,255,.4);margin-bottom:6px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;">
+                Email sent to</div>
+              <div id="step3-email" style="font-weight:800;font-size:15px;color:#fff;"></div>
+            </div>
+            <button class="submit-btn" onclick="switchTab('login')">Go to Sign In →</button>
           </div>
-        </form>
+        </div>
+
       </div>
 
-      <!-- Step 3: Creating / done -->
-      <div id="signup-step-3" style="display:none;text-align:center;padding:16px 0;">
-        <div id="step3-creating">
-          <div style="width:68px;height:68px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;">
-            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-          </div>
-          <h1 class="form-title" style="text-align:center;">Creating your account…</h1>
-          <div class="spinner" style="margin:24px auto;"></div>
-        </div>
-        <div id="step3-done" style="display:none;">
-          <div style="width:68px;height:68px;border-radius:50%;background:linear-gradient(135deg,#10B981,#059669);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;">
-            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-          </div>
-          <h1 class="form-title" style="text-align:center;">Welcome to Linka! 🎉</h1>
-          <p class="form-sub" style="text-align:center;">Check your email to confirm your account, then sign in.</p>
-          <div style="margin:20px 0;padding:16px;background:rgba(255,255,255,.06);border-radius:16px;border:1px solid rgba(255,255,255,.1);">
-            <div style="font-size:11px;color:rgba(255,255,255,.4);margin-bottom:6px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;">Email sent to</div>
-            <div id="step3-email" style="font-weight:800;font-size:15px;color:#fff;"></div>
-          </div>
-          <button class="submit-btn" onclick="switchTab('login')">Go to Sign In →</button>
-        </div>
-      </div>
+      <p
+        style="font-size:11px;color:rgba(255,255,255,.18);text-align:center;margin-top:28px;line-height:1.6;font-weight:500;">
+        By continuing you agree to Linka's Terms &amp; Privacy Policy.<br>
+        &copy; 2026 Linka App Ltd. · Rwanda
+      </p>
 
     </div>
-
-    <p style="font-size:11px;color:rgba(255,255,255,.18);text-align:center;margin-top:28px;line-height:1.6;font-weight:500;">
-      By continuing you agree to Linka's Terms &amp; Privacy Policy.<br>
-      &copy; 2026 Linka App Ltd. · Rwanda
-    </p>
-
   </div>
-</div>
 
-<div id="toast-container"></div>
+  <div id="toast-container"></div>
 
-<script type="module">
-import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+  <script type="module">
+    import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
-const supabase = createClient(
-  'https://xspvldealkcmxxmsomil.supabase.co',
-  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhzcHZsZGVhbGtjbXh4bXNvbWlsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ5MzY4OTgsImV4cCI6MjA5MDUxMjg5OH0.SJO2QyY8AEsCRG2Lt1IRMB6F-TOcXLyOVI1pHs1N9ZM'
-);
+    const supabase = createClient(
+      'https://xspvldealkcmxxmsomil.supabase.co',
+      'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhzcHZsZGVhbGtjbXh4bXNvbWlsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ5MzY4OTgsImV4cCI6MjA5MDUxMjg5OH0.SJO2QyY8AEsCRG2Lt1IRMB6F-TOcXLyOVI1pHs1N9ZM'
+    );
 
-// If already logged in, redirect to index
-const { data: { session } } = await supabase.auth.getSession();
-if (session) {
-  const next = sessionStorage.getItem('linka_next');
-  sessionStorage.removeItem('linka_next');
-  window.location.replace(next || 'index.html');
-}
-
-// ── Tab switch ───────────────────────────────
-window.switchTab = (tab) => {
-  const isLogin = tab === 'login';
-  document.getElementById('form-login').style.display  = isLogin ? 'block' : 'none';
-  document.getElementById('form-signup').style.display = isLogin ? 'none'  : 'block';
-  document.getElementById('tab-login').classList.toggle('active', isLogin);
-  document.getElementById('tab-signup').classList.toggle('active', !isLogin);
-  if (!isLogin) goSignupStep(1);
-};
-
-if (new URLSearchParams(location.search).get('tab') === 'signup') {
-  window.switchTab('signup');
-}
-
-// ── Helpers ──────────────────────────────────
-function showError(id, msg) {
-  const el = document.getElementById(id);
-  el.textContent = msg;
-  el.classList.add('show');
-}
-function clearError(id) {
-  document.getElementById(id).classList.remove('show');
-}
-
-// ── Login ────────────────────────────────────
-window.handleLogin = async (e) => {
-  e.preventDefault();
-  clearError('login-error');
-  const btn = document.getElementById('login-btn');
-  btn.innerHTML = '<div class="spinner" style="width:20px;height:20px;border-width:2px;margin:0 auto;"></div>';
-  btn.disabled = true;
-
-  const { error } = await supabase.auth.signInWithPassword({
-    email:    document.getElementById('l-email').value.trim(),
-    password: document.getElementById('l-pass').value,
-  });
-
-  if (error) {
-    showError('login-error', error.message);
-    btn.innerHTML = '<span>Sign In</span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
-    btn.disabled = false;
-  } else {
-    btn.innerHTML = '✓ Signed in';
-    const next = sessionStorage.getItem('linka_next');
-    sessionStorage.removeItem('linka_next');
-    setTimeout(() => { window.location.replace(next || 'index.html'); }, 500);
-  }
-};
-
-// ── Signup — multi-step ──────────────────────
-let _signupEmail = '', _signupPass = '';
-
-window.goSignupStep = (n) => {
-  [1,2,3].forEach(i => {
-    document.getElementById('signup-step-' + i).style.display = i === n ? 'block' : 'none';
-    const dot = document.getElementById('dot-' + i);
-    if (dot) {
-      dot.className = 'step-dot' + (i < n ? ' done' : i === n ? ' active' : '');
+    // If already logged in, redirect to index
+    const { data: { session } } = await supabase.auth.getSession();
+    if (session) {
+      const next = sessionStorage.getItem('linka_next');
+      sessionStorage.removeItem('linka_next');
+      window.location.replace(next || 'index.html');
     }
-    const line = document.getElementById('line-' + i);
-    if (line) line.className = 'step-line' + (i <= n ? ' done' : '');
-  });
-};
 
-window.signupStep1 = async (e) => {
-  e.preventDefault();
-  clearError('signup-error');
-  const pass  = document.getElementById('s-pass').value;
-  const pass2 = document.getElementById('s-pass2').value;
-  if (pass !== pass2) { showError('signup-error', 'Passwords do not match'); return; }
-  if (pass.length < 6) { showError('signup-error', 'Password must be at least 6 characters'); return; }
-  _signupEmail = document.getElementById('s-email').value.trim();
-  _signupPass  = pass;
-  goSignupStep(2);
-};
+    // ── Tab switch ───────────────────────────────
+    window.switchTab = (tab) => {
+      const isLogin = tab === 'login';
+      document.getElementById('form-login').style.display = isLogin ? 'block' : 'none';
+      document.getElementById('form-signup').style.display = isLogin ? 'none' : 'block';
+      document.getElementById('tab-login').classList.toggle('active', isLogin);
+      document.getElementById('tab-signup').classList.toggle('active', !isLogin);
+      if (!isLogin) goSignupStep(1);
+    };
 
-window.signupStep2 = async (e) => {
-  e.preventDefault();
-  clearError('signup-error');
-  const username = document.getElementById('s-user').value.trim();
-  const fullName = document.getElementById('s-name').value.trim();
-  const phone    = document.getElementById('s-phone').value.trim();
-  if (!username) { showError('signup-error', 'Username is required'); return; }
-  if (username.length < 3) { showError('signup-error', 'Username must be at least 3 characters'); return; }
+    if (new URLSearchParams(location.search).get('tab') === 'signup') {
+      window.switchTab('signup');
+    }
 
-  goSignupStep(3);
-  document.getElementById('step3-creating').style.display = 'block';
-  document.getElementById('step3-done').style.display = 'none';
+    // ── Helpers ──────────────────────────────────
+    function showError(id, msg) {
+      const el = document.getElementById(id);
+      el.textContent = msg;
+      el.classList.add('show');
+    }
+    function clearError(id) {
+      document.getElementById(id).classList.remove('show');
+    }
 
-  const { error } = await supabase.auth.signUp({
-    email:    _signupEmail,
-    password: _signupPass,
-    options: {
-      data: {
-        username,
-        full_name: fullName || username,
-        phone: phone || null,
+    // ── Login ────────────────────────────────────
+    window.handleLogin = async (e) => {
+      e.preventDefault();
+      clearError('login-error');
+      const btn = document.getElementById('login-btn');
+      btn.innerHTML = '<div class="spinner" style="width:20px;height:20px;border-width:2px;margin:0 auto;"></div>';
+      btn.disabled = true;
+
+      const { error } = await supabase.auth.signInWithPassword({
+        email: document.getElementById('l-email').value.trim(),
+        password: document.getElementById('l-pass').value,
+      });
+
+      if (error) {
+        showError('login-error', error.message);
+        btn.innerHTML = '<span>Sign In</span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
+        btn.disabled = false;
+      } else {
+        btn.innerHTML = '✓ Signed in';
+        const next = sessionStorage.getItem('linka_next');
+        sessionStorage.removeItem('linka_next');
+        setTimeout(() => { window.location.replace(next || 'index.html'); }, 500);
       }
-    }
-  });
+    };
 
-  document.getElementById('step3-creating').style.display = 'none';
+    // ── Signup — multi-step ──────────────────────
+    let _signupEmail = '', _signupPass = '';
 
-  if (error) {
-    goSignupStep(1);
-    showError('signup-error', error.message);
-    return;
-  }
+    window.goSignupStep = (n) => {
+      [1, 2, 3].forEach(i => {
+        document.getElementById('signup-step-' + i).style.display = i === n ? 'block' : 'none';
+        const dot = document.getElementById('dot-' + i);
+        if (dot) {
+          dot.className = 'step-dot' + (i < n ? ' done' : i === n ? ' active' : '');
+        }
+        const line = document.getElementById('line-' + i);
+        if (line) line.className = 'step-line' + (i <= n ? ' done' : '');
+      });
+    };
 
-  document.getElementById('step3-email').textContent = _signupEmail;
-  document.getElementById('step3-done').style.display = 'block';
-};
-</script>
+    window.signupStep1 = async (e) => {
+      e.preventDefault();
+      clearError('signup-error');
+      const pass = document.getElementById('s-pass').value;
+      const pass2 = document.getElementById('s-pass2').value;
+      if (pass !== pass2) { showError('signup-error', 'Passwords do not match'); return; }
+      if (pass.length < 6) { showError('signup-error', 'Password must be at least 6 characters'); return; }
+      _signupEmail = document.getElementById('s-email').value.trim();
+      _signupPass = pass;
+      goSignupStep(2);
+    };
+
+    window.signupStep2 = async (e) => {
+      e.preventDefault();
+      clearError('signup-error');
+      const username = document.getElementById('s-user').value.trim();
+      const fullName = document.getElementById('s-name').value.trim();
+      const phone = document.getElementById('s-phone').value.trim();
+      if (!username) { showError('signup-error', 'Username is required'); return; }
+      if (username.length < 3) { showError('signup-error', 'Username must be at least 3 characters'); return; }
+
+      goSignupStep(3);
+      document.getElementById('step3-creating').style.display = 'block';
+      document.getElementById('step3-done').style.display = 'none';
+
+      const { error } = await supabase.auth.signUp({
+        email: _signupEmail,
+        password: _signupPass,
+        options: {
+          data: {
+            username,
+            full_name: fullName || username,
+            phone: phone || null,
+          }
+        }
+      });
+
+      document.getElementById('step3-creating').style.display = 'none';
+
+      if (error) {
+        goSignupStep(1);
+        showError('signup-error', error.message);
+        return;
+      }
+
+      document.getElementById('step3-email').textContent = _signupEmail;
+      document.getElementById('step3-done').style.display = 'block';
+    };
+  </script>
 </body>
+
 </html>

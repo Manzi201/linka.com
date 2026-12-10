@@ -26,6 +26,15 @@ body {
   overflow-x: hidden;
 }
 
+/* Hide Netlify badge on all pages */
+[data-netlify-deploy-id],
+.netlify-identity-menu-btn,
+#netlify-identity-widget,
+[class*="netlify-"],
+[id*="netlify-"] {
+  display: none !important;
+}
+
 a {
   color: inherit;
   text-decoration: none;

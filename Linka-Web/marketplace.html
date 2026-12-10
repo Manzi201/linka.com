@@ -38,7 +38,7 @@
 
           <!-- Mobile category chips — only visible on mobile where sidebar is hidden -->
           <div id="mobile-cat-bar"
-            style="display:none;overflow-x:auto;white-space:nowrap;padding:12px 0 8px;margin-bottom:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch;">
+            style="display:none;overflow-x:auto;white-space:nowrap;padding:10px 0 6px;margin-bottom:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch;-webkit-scrollbar-display:none;">
           </div>
 
           <div class="marketplace-header">
@@ -416,9 +416,13 @@
       bar.innerHTML = chips.map(g => {
         const isActive = activeCategory === g.label ||
           (!g.single && g.children?.includes(activeCategory));
+        // Strip SVG and render icon at fixed 14px size
+        const rawIcon = (CAT_ICONS[g.label] ?? CAT_ICONS['Other'])
+          .replace(/width="16" height="16"/, 'width="14" height="14"')
+          .replace(/width="22" height="22"/, 'width="14" height="14"');
         return `<button type="button"
-          style="display:inline-flex;align-items:center;gap:5px;padding:7px 14px;margin-right:8px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap;border:1.5px solid ${isActive ? 'var(--linka-pink)' : 'var(--border)'};background:${isActive ? 'rgba(255,0,138,.1)' : 'var(--surface)'};color:${isActive ? 'var(--linka-pink)' : 'var(--text-secondary)'};cursor:pointer;font-family:inherit;flex-shrink:0;"
-          data-mob-cat="${esc(g.label)}">${CAT_ICONS[g.label] ?? CAT_ICONS['Other']} ${g.label}</button>`;
+          style="display:inline-flex;align-items:center;gap:4px;padding:5px 11px;margin-right:6px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap;line-height:1.2;border:1.5px solid ${isActive ? 'var(--linka-pink)' : 'var(--border)'};background:${isActive ? 'rgba(255,0,138,.1)' : 'var(--surface)'};color:${isActive ? 'var(--linka-pink)' : 'var(--text-secondary)'};cursor:pointer;font-family:inherit;flex-shrink:0;transition:all .15s;"
+          data-mob-cat="${esc(g.label)}">${rawIcon}${g.label}</button>`;
       }).join('');
     }
 

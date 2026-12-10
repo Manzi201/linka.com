@@ -2106,3 +2106,13 @@
     font-size: 12px;
   }
 }
+/* -- Mobile category chip bar ---------------- */
+#mobile-cat-bar { line-height: 1; }
+#mobile-cat-bar::-webkit-scrollbar { display: none; }
+#mobile-cat-bar button svg {
+  width: 14px !important;
+  height: 14px !important;
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
+}

@@ -25,19 +25,21 @@
 
         <!-- Left sidebar -->
         <aside class="feed-left-col">
-          <div class="card" style="padding:20px;" id="sidebar-profile-card">
-            <div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;">
-              <div class="skeleton" style="width:72px;height:72px;border-radius:20px;"></div>
-              <div class="skeleton" style="width:120px;height:16px;"></div>
-              <div class="skeleton" style="width:80px;height:12px;"></div>
+          <div class="feed-col-inner">
+            <div class="card" style="padding:20px;" id="sidebar-profile-card">
+              <div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;">
+                <div class="skeleton" style="width:72px;height:72px;border-radius:20px;"></div>
+                <div class="skeleton" style="width:120px;height:16px;"></div>
+                <div class="skeleton" style="width:80px;height:12px;"></div>
+              </div>
             </div>
-          </div>
-          <div style="margin-top:16px;display:flex;flex-direction:column;gap:4px;" id="sidebar-nav"></div>
-          <!-- Sidebar ads slot — filled by loadSidebarAds() -->
-          <div id="sidebar-ads" style="margin-top:16px;display:flex;flex-direction:column;gap:12px;"></div>
-          <div class="card" style="padding:20px;margin-top:16px;display:none;" id="friends-card">
-            <h3 style="font-size:14px;font-weight:900;margin-bottom:12px;">Friends</h3>
-            <div id="friends-list" style="display:flex;flex-direction:column;gap:12px;"></div>
+            <div style="margin-top:16px;display:flex;flex-direction:column;gap:4px;" id="sidebar-nav"></div>
+            <!-- Sidebar ads slot — filled by loadSidebarAds() -->
+            <div id="sidebar-ads" style="margin-top:16px;display:flex;flex-direction:column;gap:12px;"></div>
+            <div class="card" style="padding:20px;margin-top:16px;display:none;" id="friends-card">
+              <h3 style="font-size:14px;font-weight:900;margin-bottom:12px;">Friends</h3>
+              <div id="friends-list" style="display:flex;flex-direction:column;gap:12px;"></div>
+            </div>
           </div>
         </aside>
 
@@ -134,19 +136,21 @@
 
         <!-- Right sidebar -->
         <aside class="feed-right-col">
-          <div class="card" style="padding:20px;" id="promoted-ads-card">
-            <h3 style="font-size:14px;font-weight:900;margin-bottom:14px;">Promoted</h3>
-            <div id="promoted-ads" style="display:flex;flex-direction:column;gap:10px;"></div>
+          <div class="feed-col-inner">
+            <div class="card" style="padding:20px;" id="promoted-ads-card">
+              <h3 style="font-size:14px;font-weight:900;margin-bottom:14px;">Promoted</h3>
+              <div id="promoted-ads" style="display:flex;flex-direction:column;gap:10px;"></div>
+            </div>
+            <div class="card" style="padding:20px;margin-top:16px;">
+              <h3 style="font-size:14px;font-weight:900;margin-bottom:16px;">Featured Sellers</h3>
+              <div id="featured-sellers" style="display:flex;flex-direction:column;gap:12px;"></div>
+            </div>
+            <div class="card" style="padding:20px;margin-top:16px;">
+              <h3 style="font-size:14px;font-weight:900;margin-bottom:12px;">Trending Products</h3>
+              <div id="trending-products" style="display:flex;flex-direction:column;gap:10px;"></div>
+            </div>
+            <div id="home-ads" style="margin-top:16px;"></div>
           </div>
-          <div class="card" style="padding:20px;">
-            <h3 style="font-size:14px;font-weight:900;margin-bottom:16px;">Featured Sellers</h3>
-            <div id="featured-sellers" style="display:flex;flex-direction:column;gap:12px;"></div>
-          </div>
-          <div class="card" style="padding:20px;margin-top:16px;">
-            <h3 style="font-size:14px;font-weight:900;margin-bottom:12px;">Trending Products</h3>
-            <div id="trending-products" style="display:flex;flex-direction:column;gap:10px;"></div>
-          </div>
-          <div id="home-ads"></div>
         </aside>
 
       </div>
@@ -211,6 +215,19 @@
   </div>
 
   <div id="toast-container"></div>
+
+  <!-- Remove Netlify badge (injected by Netlify's free tier) -->
+  <script>
+    (function () {
+      function removeNetlify() {
+        document.querySelectorAll('a[href*="netlify.com"]').forEach(el => {
+          if (el.style.position === 'fixed' || getComputedStyle(el).position === 'fixed') el.remove();
+        });
+      }
+      removeNetlify();
+      new MutationObserver(removeNetlify).observe(document.body, { childList: true, subtree: true });
+    })();
+  </script>
 
   <script type="module">
     // ── Single clean import block ─────────────────

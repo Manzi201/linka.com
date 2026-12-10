@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" data-theme="light">
 
 <head>
@@ -770,6 +770,18 @@
     <div class="footer-links-sm"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Contact</a></div>
   </div></div>`;
     }
+  </script>
+  <!-- Remove Netlify badge -->
+  <script>
+    (function() {
+      function removeNetlify() {
+        document.querySelectorAll('a[href*="netlify.com"]').forEach(el => {
+          if (el.style.position === 'fixed' || getComputedStyle(el).position === 'fixed') el.remove();
+        });
+      }
+      removeNetlify();
+      new MutationObserver(removeNetlify).observe(document.body, { childList: true, subtree: true });
+    })();
   </script>
 </body>
 

@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" data-theme="light">
 
 <head>
@@ -520,6 +520,18 @@
       } catch (e) { console.warn('deep-link profile failed:', e); }
     }
     loadConversations();
+  </script>
+  <!-- Remove Netlify badge -->
+  <script>
+    (function() {
+      function removeNetlify() {
+        document.querySelectorAll('a[href*="netlify.com"]').forEach(el => {
+          if (el.style.position === 'fixed' || getComputedStyle(el).position === 'fixed') el.remove();
+        });
+      }
+      removeNetlify();
+      new MutationObserver(removeNetlify).observe(document.body, { childList: true, subtree: true });
+    })();
   </script>
 </body>
 

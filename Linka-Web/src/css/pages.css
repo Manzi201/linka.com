@@ -211,14 +211,21 @@
   padding: 24px 0;
 }
 
-/* Breakpoints live in the MOBILE RESPONSIVENESS section below */
-
 .feed-left-col,
 .feed-right-col {
   position: sticky;
   top: calc(var(--nav-h) + 16px);
+  align-self: start;
+  /* critical — grid item must not stretch */
   max-height: calc(100vh - var(--nav-h) - 32px);
+  scrollbar-width: thin;
+}
+
+/* Inner scroll wrapper — overflow goes here, NOT on the sticky element */
+.feed-left-col>.feed-col-inner,
+.feed-right-col>.feed-col-inner {
   overflow-y: auto;
+  max-height: inherit;
   scrollbar-width: thin;
 }
 

@@ -31,8 +31,12 @@ body {
 .netlify-identity-menu-btn,
 #netlify-identity-widget,
 [class*="netlify-"],
-[id*="netlify-"] {
+[id*="netlify-"],
+a[href*="netlify.com"][style*="fixed"],
+a[href*="netlify.com"][style*="position"] {
   display: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
 }
 
 a {

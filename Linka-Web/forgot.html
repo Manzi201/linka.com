@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Linka — Reset Password</title>
+  <link rel="icon" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --pink:   #FF008A;
+      --orange: #FF7A00;
+      --grad:   linear-gradient(135deg, #FF7A00, #FF008A);
+      --r:      20px;
+    }
+
+    html, body { height: 100%; overflow-x: hidden; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0a0f1e;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* ── Left — Kigali photo ───────────────── */
+    .visual {
+      flex: 0 0 48%;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 48px 44px;
+      overflow: hidden;
+      min-height: 100vh;
+    }
+    .visual-bg {
+      position: absolute;
+      inset: 0;
+      background: url('assets/auth_bg.jpg') center center / cover no-repeat;
+      filter: brightness(.6);
+      z-index: 0;
+    }
+    .visual::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(10,15,30,.08) 0%, rgba(10,15,30,.55) 45%, rgba(10,15,30,.92) 100%);
+      z-index: 1;
+    }
+    .visual-content {
+      position: relative;
+      z-index: 2;
+      color: #fff;
+    }
+    .location-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,.13);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,.22);
+      border-radius: 999px;
+      padding: 7px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      color: rgba(255,255,255,.95);
+      margin-bottom: 22px;
+    }
+    .brand {
+      font-size: clamp(48px, 6vw, 72px);
+      font-weight: 900;
+      letter-spacing: -3px;
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+    .tagline {
+      font-size: clamp(14px, 1.4vw, 17px);
+      color: rgba(255,255,255,.65);
+      font-weight: 500;
+      margin-bottom: 36px;
+    }
+    .features { display: flex; flex-direction: column; gap: 16px; }
+    .feat {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: rgba(255,255,255,.92);
+      font-size: clamp(13px, 1.2vw, 15px);
+      font-weight: 600;
+    }
+    .feat-icon {
+      width: 44px; height: 44px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.12);
+      backdrop-filter: blur(10px);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid rgba(255,255,255,.18);
+    }
+
+    /* ── Right — form ──────────────────────── */
+    .form-panel {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 24px;
+      background: rgba(10,15,30,.97);
+      border-left: 1px solid rgba(255,255,255,.06);
+      position: relative;
+      overflow-y: auto;
+    }
+    .form-panel::before {
+      content: '';
+      position: absolute;
+      top: -100px; right: -100px;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,0,138,.2), transparent 70%);
+      pointer-events: none;
+    }
+
+    .form-box {
+      width: 100%;
+      max-width: 400px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .logo-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 36px;
+    }
+    .logo-row img { width: 40px; height: 40px; border-radius: 12px; }
+    .logo-row span {
+      font-size: 22px; font-weight: 900;
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .form-title {
+      font-size: 26px; font-weight: 900;
+      color: #fff; letter-spacing: -.5px;
+      margin-bottom: 6px;
+    }
+    .form-sub {
+      font-size: 14px;
+      color: rgba(255,255,255,.4);
+      margin-bottom: 28px;
+      font-weight: 500;
+      line-height: 1.6;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 11px; font-weight: 800;
+      color: rgba(255,255,255,.45);
+      margin-bottom: 6px;
+      letter-spacing: .5px;
+      text-transform: uppercase;
+    }
+    .input-wrap { position: relative; margin-bottom: 16px; }
+    .input-icon {
+      position: absolute;
+      left: 14px; top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      opacity: .45;
+      display: flex; align-items: center;
+    }
+    .field-input {
+      width: 100%;
+      padding: 14px 14px 14px 42px;
+      background: rgba(255,255,255,.07);
+      border: 1.5px solid rgba(255,255,255,.1);
+      border-radius: var(--r);
+      color: #fff;
+      font-size: 15px; font-weight: 600;
+      font-family: inherit;
+      transition: border-color .2s, background .2s, box-shadow .2s;
+      outline: none;
+    }
+    .field-input::placeholder { color: rgba(255,255,255,.22); font-weight: 500; }
+    .field-input:focus {
+      border-color: var(--pink);
+      background: rgba(255,0,138,.06);
+      box-shadow: 0 0 0 3px rgba(255,0,138,.13);
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 16px;
+      border-radius: var(--r);
+      border: none;
+      background: var(--grad);
+      color: #fff;
+      font-size: 16px; font-weight: 900;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(255,0,138,.3);
+      transition: transform .15s, box-shadow .15s, opacity .15s;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .submit-btn:hover  { transform: translateY(-1px); box-shadow: 0 12px 32px rgba(255,0,138,.4); }
+    .submit-btn:active { transform: translateY(0); }
+    .submit-btn:disabled { opacity: .6; cursor: not-allowed; transform: none; }
+
+    .back-link {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 13px; font-weight: 700;
+      color: rgba(255,255,255,.4);
+      cursor: pointer;
+      margin-top: 20px;
+      justify-content: center;
+      text-decoration: none;
+      transition: color .15s;
+    }
+    .back-link:hover { color: rgba(255,255,255,.8); }
+
+    .error-msg {
+      background: rgba(239,68,68,.12);
+      border: 1px solid rgba(239,68,68,.3);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13px; color: #FCA5A5; font-weight: 600;
+      display: none; margin-bottom: 12px;
+    }
+    .error-msg.show { display: block; }
+
+    /* Success screen */
+    #screen-done { display: none; text-align: center; }
+    .success-icon {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      background: linear-gradient(135deg,#10B981,#059669);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 20px;
+    }
+    .email-box {
+      margin: 20px 0;
+      padding: 16px;
+      background: rgba(255,255,255,.06);
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.1);
+    }
+    .email-box-label {
+      font-size: 11px; color: rgba(255,255,255,.4);
+      font-weight: 700; text-transform: uppercase;
+      letter-spacing: .4px; margin-bottom: 6px;
+    }
+    .email-box-value { font-weight: 800; font-size: 15px; color: #fff; }
+
+    .spinner {
+      width: 20px; height: 20px;
+      border: 2.5px solid rgba(255,255,255,.25);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin .7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Hide Netlify badge */
+    [data-netlify-deploy-id], .netlify-identity-menu-btn,
+    #netlify-identity-widget, [class*="netlify-"], [id*="netlify-"],
+    a[href*="netlify.com"][style*="fixed"],
+    a[href*="netlify.com"][style*="position"] {
+      display: none !important; opacity: 0 !important; pointer-events: none !important;
+    }
+
+    /* ── Responsive ────────────────────────── */
+    @media (max-width: 1024px) {
+      .visual { flex: 0 0 44%; padding: 36px 32px; }
+    }
+
+    @media (max-width: 768px) {
+      body { flex-direction: column; overflow-y: auto; min-height: 100vh; }
+
+      .visual {
+        position: fixed;
+        inset: 0;
+        flex: none;
+        min-height: 100vh;
+        padding: 36px 24px 40px;
+        justify-content: flex-end;
+        z-index: 0;
+      }
+      .visual-bg { filter: brightness(.45); }
+      .visual-content {
+        position: absolute;
+        top: 48px; left: 24px; right: 24px; bottom: auto;
+      }
+      .brand { font-size: 44px; letter-spacing: -2px; }
+      .tagline { font-size: 14px; margin-bottom: 24px; }
+      .features { gap: 12px; }
+
+      .form-panel {
+        position: relative; z-index: 10;
+        flex: none; width: 100%;
+        margin-top: auto;
+        border-left: none;
+        border-top: 1px solid rgba(255,255,255,.1);
+        padding: 28px 20px 72px;
+        min-height: auto;
+        background: rgba(10,15,30,.88);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .visual-content { top: 36px; left: 20px; right: 20px; }
+      .brand { font-size: 38px; }
+      .form-box { max-width: 100%; }
+      .form-panel { padding: 24px 16px 80px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Left — Kigali photo -->
+<div class="visual">
+  <div class="visual-bg"></div>
+  <div class="visual-content">
+    <div class="location-chip">
+      <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      Kigali, Rwanda
+    </div>
+    <div class="brand">Linka</div>
+    <p class="tagline">The Super App for Rwanda &amp; Beyond</p>
+    <div class="features">
+      <div class="feat">
+        <div class="feat-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.88)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        </div>
+        <span>Marketplace &amp; Real Estate</span>
+      </div>
+      <div class="feat">
+        <div class="feat-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.88)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <span>Real-time Chat &amp; Calls</span>
+      </div>
+      <div class="feat">
+        <div class="feat-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.88)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+        </div>
+        <span>Social Feed &amp; Short Videos</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Right — form -->
+<div class="form-panel">
+  <div class="form-box">
+
+    <div class="logo-row">
+      <img src="assets/logo.png" alt="Linka" onerror="this.style.display='none'">
+      <span>Linka</span>
+    </div>
+
+    <!-- Step 1: Enter email -->
+    <div id="screen-email">
+      <div style="margin-bottom:28px;">
+        <div style="width:52px;height:52px;border-radius:16px;background:var(--grad);display:flex;align-items:center;justify-content:center;margin-bottom:16px;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </div>
+        <h1 class="form-title">Forgot Password?</h1>
+        <p class="form-sub">Enter the email address linked to your Linka account and we'll send you a reset link.</p>
+      </div>
+
+      <div class="error-msg" id="forgot-error"></div>
+
+      <form onsubmit="handleForgot(event)">
+        <label class="field-label">Email Address</label>
+        <div class="input-wrap">
+          <span class="input-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </span>
+          <input class="field-input" type="email" id="forgot-email" placeholder="you@example.com" required autocomplete="email">
+        </div>
+
+        <button type="submit" class="submit-btn" id="forgot-btn">
+          <span>Send Reset Link</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </form>
+
+      <a href="login.html" class="back-link">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        Back to Sign In
+      </a>
+    </div>
+
+    <!-- Step 2: Sent confirmation -->
+    <div id="screen-done">
+      <div class="success-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      </div>
+      <h1 class="form-title" style="text-align:center;">Check your email</h1>
+      <p class="form-sub" style="text-align:center;">We sent a password reset link to:</p>
+      <div class="email-box">
+        <div class="email-box-label">Email sent to</div>
+        <div class="email-box-value" id="sent-email"></div>
+      </div>
+      <p style="font-size:13px;color:rgba(255,255,255,.35);text-align:center;margin-bottom:20px;line-height:1.6;">
+        Click the link in the email to reset your password. The link expires in 1 hour.<br>
+        Don't see it? Check your spam folder.
+      </p>
+      <button class="submit-btn" onclick="resendEmail()">
+        Resend Email
+      </button>
+      <a href="login.html" class="back-link">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        Back to Sign In
+      </a>
+    </div>
+
+    <p style="font-size:11px;color:rgba(255,255,255,.18);text-align:center;margin-top:28px;line-height:1.6;font-weight:500;">
+      &copy; 2026 Linka App Ltd. · Rwanda
+    </p>
+
+  </div>
+</div>
+
+<div id="toast-container" style="position:fixed;bottom:24px;right:24px;z-index:9999;display:flex;flex-direction:column;gap:10px;"></div>
+
+<!-- Remove Netlify badge -->
+<script>
+  (function() {
+    function removeNetlify() {
+      document.querySelectorAll('a[href*="netlify.com"]').forEach(el => {
+        if (el.style.position === 'fixed' || getComputedStyle(el).position === 'fixed') el.remove();
+      });
+    }
+    removeNetlify();
+    new MutationObserver(removeNetlify).observe(document.body, { childList: true, subtree: true });
+  })();
+</script>
+
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const supabase = createClient(
+  'https://xspvldealkcmxxmsomil.supabase.co',
+  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhzcHZsZGVhbGtjbXh4bXNvbWlsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ5MzY4OTgsImV4cCI6MjA5MDUxMjg5OH0.SJO2QyY8AEsCRG2Lt1IRMB6F-TOcXLyOVI1pHs1N9ZM'
+);
+
+// If already logged in redirect to index
+const { data: { session } } = await supabase.auth.getSession();
+if (session) window.location.replace('index.html');
+
+let lastEmail = '';
+
+window.handleForgot = async (e) => {
+  e.preventDefault();
+  const email = document.getElementById('forgot-email').value.trim();
+  if (!email) return;
+
+  const btn = document.getElementById('forgot-btn');
+  const errEl = document.getElementById('forgot-error');
+  errEl.classList.remove('show');
+
+  btn.disabled = true;
+  btn.innerHTML = '<div class="spinner"></div>';
+
+  const { error } = await supabase.auth.resetPasswordForEmail(email, {
+    redirectTo: `${location.origin}/reset-password.html`,
+  });
+
+  btn.disabled = false;
+  btn.innerHTML = '<span>Send Reset Link</span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
+
+  if (error) {
+    errEl.textContent = error.message;
+    errEl.classList.add('show');
+    return;
+  }
+
+  lastEmail = email;
+  document.getElementById('sent-email').textContent = email;
+  document.getElementById('screen-email').style.display = 'none';
+  document.getElementById('screen-done').style.display = 'block';
+};
+
+window.resendEmail = async () => {
+  if (!lastEmail) return;
+  const btn = document.querySelector('#screen-done .submit-btn');
+  btn.disabled = true;
+  btn.textContent = 'Sending…';
+
+  await supabase.auth.resetPasswordForEmail(lastEmail, {
+    redirectTo: `${location.origin}/reset-password.html`,
+  });
+
+  btn.disabled = false;
+  btn.textContent = '✓ Email sent';
+  setTimeout(() => { btn.textContent = 'Resend Email'; }, 3000);
+};
+</script>
+</body>
+</html>

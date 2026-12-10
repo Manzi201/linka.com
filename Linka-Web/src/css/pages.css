@@ -1412,16 +1412,16 @@
 
 @media (max-width: 480px) {
   .grid-auto {
-    grid-template-columns: repeat(2, 1fr) !important;
-    gap: 10px !important;
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
   }
 
   .product-name {
-    font-size: 13px;
+    font-size: 14px;
   }
 
   .product-price {
-    font-size: 15px;
+    font-size: 16px;
   }
 
   .product-info {

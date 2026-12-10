@@ -35,12 +35,18 @@
 
         <!-- Main area -->
         <div style="min-width:0;flex:1;">
+
+          <!-- Mobile category chips — only visible on mobile where sidebar is hidden -->
+          <div id="mobile-cat-bar"
+            style="display:none;overflow-x:auto;white-space:nowrap;padding:12px 0 8px;margin-bottom:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch;">
+          </div>
+
           <div class="marketplace-header">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
               <h1 class="marketplace-title">Marketplace</h1>
               <div style="display:flex;gap:8px;align-items:center;">
-                <input class="input" id="search-input" placeholder="Search products…"
-                  style="width:200px;" oninput="onSearch(this.value)">
+                <input class="input" id="search-input" placeholder="Search products…" style="width:200px;"
+                  oninput="onSearch(this.value)">
                 <select class="input" id="sort-select" style="width:130px;" onchange="onSortChange(this.value)">
                   <option value="newest">Newest</option>
                   <option value="price_asc">Price ↑</option>
@@ -171,15 +177,18 @@
           <!-- Quantity stepper -->
           <div>
             <label class="form-label">Stock Quantity *</label>
-            <div style="display:flex;align-items:center;gap:0;border:1.5px solid var(--border);border-radius:var(--r-md);overflow:hidden;width:fit-content;">
+            <div
+              style="display:flex;align-items:center;gap:0;border:1.5px solid var(--border);border-radius:var(--r-md);overflow:hidden;width:fit-content;">
               <button type="button"
                 style="width:44px;height:44px;font-size:22px;font-weight:700;background:var(--surface-2);border:none;cursor:pointer;color:var(--text-primary);transition:background .15s;flex-shrink:0;"
-                onmousedown="adjSellQty(-1)" onmouseover="this.style.background='var(--border)'" onmouseout="this.style.background='var(--surface-2)'">−</button>
+                onmousedown="adjSellQty(-1)" onmouseover="this.style.background='var(--border)'"
+                onmouseout="this.style.background='var(--surface-2)'">−</button>
               <input class="input" id="s-stock" type="number" min="1" value="1" required
                 style="width:72px;text-align:center;border:none;border-radius:0;border-left:1.5px solid var(--border);border-right:1.5px solid var(--border);font-size:18px;font-weight:900;">
               <button type="button"
                 style="width:44px;height:44px;font-size:22px;font-weight:700;background:var(--surface-2);border:none;cursor:pointer;color:var(--text-primary);transition:background .15s;flex-shrink:0;"
-                onmousedown="adjSellQty(1)" onmouseover="this.style.background='var(--border)'" onmouseout="this.style.background='var(--surface-2)'">+</button>
+                onmousedown="adjSellQty(1)" onmouseover="this.style.background='var(--border)'"
+                onmouseout="this.style.background='var(--surface-2)'">+</button>
             </div>
             <p style="font-size:12px;color:var(--text-muted);margin-top:4px;">How many units do you have available?</p>
           </div>
@@ -187,7 +196,8 @@
           <!-- Description -->
           <div>
             <label class="form-label">Description *</label>
-            <textarea class="input" id="s-desc" rows="3" placeholder="Describe the product — condition, features, size…" required style="resize:none;"></textarea>
+            <textarea class="input" id="s-desc" rows="3" placeholder="Describe the product — condition, features, size…"
+              required style="resize:none;"></textarea>
           </div>
 
           <!-- Contact & location -->
@@ -207,13 +217,19 @@
             <label class="form-label">Photos (tap + to add more)</label>
             <div id="s-img-preview" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;min-height:0;"></div>
             <label class="btn btn-secondary" style="cursor:pointer;width:100%;justify-content:center;">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <polyline points="21 15 16 10 5 21" />
+              </svg>
               Add Photos
               <input type="file" id="s-images" accept="image/*" multiple style="display:none;">
             </label>
           </div>
 
-          <button type="submit" class="btn btn-primary" style="width:100%;margin-top:4px;" id="sell-btn">Publish Listing</button>
+          <button type="submit" class="btn btn-primary" style="width:100%;margin-top:4px;" id="sell-btn">Publish
+            Listing</button>
         </form>
       </div>
     </div>
@@ -390,6 +406,34 @@
       }
     });
 
+    // ── Mobile category chip bar ──────────────────
+    function renderMobileCats() {
+      const bar = document.getElementById('mobile-cat-bar');
+      if (!bar) return;
+      if (window.innerWidth > 768) { bar.style.display = 'none'; return; }
+      bar.style.display = 'block';
+      const chips = [{ label: 'All Items', single: true }, ...GROUPS.filter(g => !g.single)];
+      bar.innerHTML = chips.map(g => {
+        const isActive = activeCategory === g.label ||
+          (!g.single && g.children?.includes(activeCategory));
+        return `<button type="button"
+          style="display:inline-flex;align-items:center;gap:5px;padding:7px 14px;margin-right:8px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap;border:1.5px solid ${isActive ? 'var(--linka-pink)' : 'var(--border)'};background:${isActive ? 'rgba(255,0,138,.1)' : 'var(--surface)'};color:${isActive ? 'var(--linka-pink)' : 'var(--text-secondary)'};cursor:pointer;font-family:inherit;flex-shrink:0;"
+          data-mob-cat="${esc(g.label)}">${CAT_ICONS[g.label] ?? CAT_ICONS['Other']} ${g.label}</button>`;
+      }).join('');
+    }
+
+    document.getElementById('mobile-cat-bar').addEventListener('click', e => {
+      const btn = e.target.closest('[data-mob-cat]');
+      if (!btn) return;
+      activeCategory = btn.dataset.mobCat;
+      renderMobileCats();
+      renderSidebar();
+      resetAndLoad();
+    });
+
+    renderMobileCats();
+    window.addEventListener('resize', renderMobileCats);
+
     // Returns the list of DB category values to filter by
     function activeCategoryValues() {
       if (activeCategory === 'All Items') return null; // no filter
@@ -538,7 +582,7 @@
       Zoom
     </div>
   </div>
-  ${imgs.length > 1 ? `<div style="display:flex;gap:6px;padding:8px;overflow-x:auto;">${imgs.map((u, i) => `<img src="${esc(u)}" style="width:60px;height:60px;object-fit:contain;background:var(--surface-2);border-radius:8px;cursor:pointer;border:2px solid ${i === 0 ? 'var(--linka-pink)' : 'transparent'};padding:2px;" onclick="swapImg('${esc(u)}',this,${JSON.stringify(imgs)},${i})">`).join('')}</div>` : ''}
+  ${imgs.length > 1 ? `<div style="display:flex;gap:6px;padding:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;">${imgs.map((u, i) => `<img src="${esc(u)}" style="width:68px;height:68px;object-fit:contain;background:var(--surface-2);border-radius:8px;cursor:pointer;border:2px solid ${i === 0 ? 'var(--linka-pink)' : 'transparent'};padding:2px;flex-shrink:0;" onclick="swapImg('${esc(u)}',this,${JSON.stringify(imgs)},${i})">`).join('')}</div>` : ''}
 </div>
 <div class="product-detail-info">
   <span class="badge badge-orange" style="text-transform:none;">${esc(p.category)}</span>
@@ -587,6 +631,8 @@
       document.getElementById('detail-main-img').parentElement.onclick = () => openLightbox(imgs, idx);
       document.querySelectorAll('.product-detail-imgs div:last-child img').forEach(i => i.style.border = '2px solid transparent');
       el.style.border = '2px solid var(--linka-pink)';
+      // On mobile open the lightbox directly when tapping a thumbnail
+      openLightbox(imgs, idx);
     };
     window.pickSize = (s, el) => { selSize = s; document.querySelectorAll('.size-chip').forEach(c => c.classList.remove('selected')); el.classList.add('selected'); };
     window.adjQty = d => {
@@ -773,7 +819,7 @@
   </script>
   <!-- Remove Netlify badge -->
   <script>
-    (function() {
+    (function () {
       function removeNetlify() {
         document.querySelectorAll('a[href*="netlify.com"]').forEach(el => {
           if (el.style.position === 'fixed' || getComputedStyle(el).position === 'fixed') el.remove();

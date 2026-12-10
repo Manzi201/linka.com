@@ -222,6 +222,13 @@
   scrollbar-width: thin;
 }
 
+/* Center column must never overflow its grid cell */
+.feed-layout>section {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
 /* Story row */
 .stories-row {
   display: flex;

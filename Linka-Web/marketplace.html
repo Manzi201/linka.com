@@ -36,26 +36,29 @@
         <!-- Main area -->
         <div style="min-width:0;flex:1;">
 
-          <!-- Mobile category chips — only visible on mobile where sidebar is hidden -->
-          <div id="mobile-cat-bar"
-            style="display:none;overflow-x:auto;white-space:nowrap;padding:10px 0 6px;margin-bottom:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch;-webkit-scrollbar-display:none;">
-          </div>
-
           <div class="marketplace-header">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+            <!-- Title + Sell button -->
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;">
               <h1 class="marketplace-title">Marketplace</h1>
-              <div style="display:flex;gap:8px;align-items:center;">
-                <input class="input" id="search-input" placeholder="Search products…" style="width:200px;"
-                  oninput="onSearch(this.value)">
-                <select class="input" id="sort-select" style="width:130px;" onchange="onSortChange(this.value)">
-                  <option value="newest">Newest</option>
-                  <option value="price_asc">Price ↑</option>
-                  <option value="price_desc">Price ↓</option>
-                </select>
-                <button class="btn btn-primary" onclick="openProductModal()">+ Sell</button>
-              </div>
+              <button class="btn btn-primary" onclick="openProductModal()" style="flex-shrink:0;">+ Sell</button>
+            </div>
+            <!-- Filter row -->
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <input class="input" id="search-input" placeholder="Search products…" style="flex:1;min-width:140px;"
+                oninput="onSearch(this.value)">
+              <!-- Category dropdown — only on mobile (desktop uses sidebar) -->
+              <select class="input" id="mobile-cat-select" style="display:none;min-width:140px;flex:1;"
+                onchange="onMobileCatChange(this.value)">
+                <option value="All Items">All Categories</option>
+              </select>
+              <select class="input" id="sort-select" style="min-width:120px;" onchange="onSortChange(this.value)">
+                <option value="newest">Newest</option>
+                <option value="price_asc">Price ↑</option>
+                <option value="price_desc">Price ↓</option>
+              </select>
             </div>
           </div>
+
           <div class="grid-auto" id="products-grid">
             <div class="loading-center" style="grid-column:1/-1;">
               <div class="spinner"></div>
@@ -406,37 +409,38 @@
       }
     });
 
-    // ── Mobile category chip bar ──────────────────
-    function renderMobileCats() {
-      const bar = document.getElementById('mobile-cat-bar');
-      if (!bar) return;
-      if (window.innerWidth > 768) { bar.style.display = 'none'; return; }
-      bar.style.display = 'block';
-      const chips = [{ label: 'All Items', single: true }, ...GROUPS.filter(g => !g.single)];
-      bar.innerHTML = chips.map(g => {
-        const isActive = activeCategory === g.label ||
-          (!g.single && g.children?.includes(activeCategory));
-        // Strip SVG and render icon at fixed 14px size
-        const rawIcon = (CAT_ICONS[g.label] ?? CAT_ICONS['Other'])
-          .replace(/width="16" height="16"/, 'width="14" height="14"')
-          .replace(/width="22" height="22"/, 'width="14" height="14"');
-        return `<button type="button"
-          style="display:inline-flex;align-items:center;gap:4px;padding:5px 11px;margin-right:6px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap;line-height:1.2;border:1.5px solid ${isActive ? 'var(--linka-pink)' : 'var(--border)'};background:${isActive ? 'rgba(255,0,138,.1)' : 'var(--surface)'};color:${isActive ? 'var(--linka-pink)' : 'var(--text-secondary)'};cursor:pointer;font-family:inherit;flex-shrink:0;transition:all .15s;"
-          data-mob-cat="${esc(g.label)}">${rawIcon}${g.label}</button>`;
-      }).join('');
+    // ── Mobile category dropdown ──────────────────
+    function initMobileCatDropdown() {
+      const sel = document.getElementById('mobile-cat-select');
+      if (!sel) return;
+      // Build options from GROUPS
+      sel.innerHTML = '<option value="All Items">All Categories</option>' +
+        GROUPS.filter(g => !g.single).map(g =>
+          `<optgroup label="${g.label}">` +
+          `<option value="${g.label}">— All ${g.label.split('&')[0].trim()}</option>` +
+          g.children.map(c => `<option value="${c}">${c}</option>`).join('') +
+          `</optgroup>`
+        ).join('');
     }
 
-    document.getElementById('mobile-cat-bar').addEventListener('click', e => {
-      const btn = e.target.closest('[data-mob-cat]');
-      if (!btn) return;
-      activeCategory = btn.dataset.mobCat;
-      renderMobileCats();
+    function syncMobileCatDropdown() {
+      const sel = document.getElementById('mobile-cat-select');
+      if (!sel) return;
+      const isMobile = window.innerWidth <= 768;
+      sel.style.display = isMobile ? '' : 'none';
+      if (isMobile) sel.value = activeCategory;
+    }
+
+    window.onMobileCatChange = val => {
+      activeCategory = val;
+      syncMobileCatDropdown();
       renderSidebar();
       resetAndLoad();
-    });
+    };
 
-    renderMobileCats();
-    window.addEventListener('resize', renderMobileCats);
+    initMobileCatDropdown();
+    syncMobileCatDropdown();
+    window.addEventListener('resize', syncMobileCatDropdown);
 
     // Returns the list of DB category values to filter by
     function activeCategoryValues() {

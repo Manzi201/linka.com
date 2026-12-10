@@ -2106,13 +2106,21 @@
     font-size: 12px;
   }
 }
-/* -- Mobile category chip bar ---------------- */
-#mobile-cat-bar { line-height: 1; }
-#mobile-cat-bar::-webkit-scrollbar { display: none; }
-#mobile-cat-bar button svg {
-  width: 14px !important;
-  height: 14px !important;
-  flex-shrink: 0;
-  display: inline-block;
-  vertical-align: middle;
+
+/* ── Mobile category dropdown select ──────── */
+@media (max-width: 768px) {
+  #mobile-cat-select {
+    display: block !important;
+  }
+
+  #search-input {
+    width: 100% !important;
+    min-width: 0 !important;
+    flex: 1 1 100%;
+  }
+
+  #sort-select {
+    flex: 1;
+    min-width: 0;
+  }
 }

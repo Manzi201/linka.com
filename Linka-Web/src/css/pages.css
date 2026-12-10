@@ -324,9 +324,8 @@
 
 .post-media {
   width: 100%;
-  max-height: 400px;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
+  max-height: 600px;
+  object-fit: contain;
   background: var(--surface-2);
   cursor: pointer;
   display: block;
@@ -1378,32 +1377,44 @@
     font-size: 13px;
   }
 
+  /* post images show fully on mobile */
   .post-media,
   .post-media-video {
-    max-height: 320px;
+    max-height: none;
   }
 }
 
 /* ── Marketplace ────────────────────────────── */
 @media (max-width: 768px) {
-  .marketplace-header > div:first-child {
+  .marketplace-header>div:first-child {
     flex-direction: row;
     align-items: center;
   }
-  .marketplace-header > div:first-child > div {
+
+  .marketplace-header>div:first-child>div {
     flex-wrap: wrap;
     width: auto;
   }
+
   /* search + sort stack below title on small */
-  .marketplace-header > div:first-child > div .input {
+  .marketplace-header>div:first-child>div .input {
     width: 100% !important;
   }
-  .marketplace-header > div:first-child > div {
+
+  .marketplace-header>div:first-child>div {
     width: 100%;
     gap: 6px;
   }
-  #search-input { flex: 1; min-width: 120px; width: auto !important; }
-  #sort-select  { width: 110px !important; }
+
+  #search-input {
+    flex: 1;
+    min-width: 120px;
+    width: auto !important;
+  }
+
+  #sort-select {
+    width: 110px !important;
+  }
 
   .marketplace-title {
     font-size: 1.5rem;
@@ -1458,8 +1469,13 @@
   }
 
   /* header row wraps: search + filter take full width */
-  #re-search { width: 100% !important; }
-  #re-filter { width: 100% !important; }
+  #re-search {
+    width: 100% !important;
+  }
+
+  #re-filter {
+    width: 100% !important;
+  }
 }
 
 @media (max-width: 480px) {
@@ -1609,9 +1625,17 @@
 
 /* ── Navbar mobile — bottom nav handles navigation ── */
 @media (max-width: 768px) {
-  .nav-links    { display: none !important; }
-  .nav-hamburger { display: none !important; }
-  .nav-drawer   { display: none !important; }
+  .nav-links {
+    display: none !important;
+  }
+
+  .nav-hamburger {
+    display: none !important;
+  }
+
+  .nav-drawer {
+    display: none !important;
+  }
 }
 
 /* ── General mobile fixes ───────────────────── */
@@ -1699,7 +1723,7 @@
   display: none;
   position: fixed;
   inset: 0;
-  background: rgba(0,0,0,.92);
+  background: rgba(0, 0, 0, .92);
   z-index: 2000;
   align-items: center;
   justify-content: center;
@@ -1707,7 +1731,10 @@
   gap: 12px;
   padding: 16px;
 }
-#img-lightbox.open { display: flex; }
+
+#img-lightbox.open {
+  display: flex;
+}
 
 #img-lightbox-img {
   max-width: min(90vw, 800px);
@@ -1724,18 +1751,24 @@
   position: absolute;
   top: 16px;
   right: 16px;
-  width: 40px; height: 40px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
-  background: rgba(255,255,255,.15);
+  background: rgba(255, 255, 255, .15);
   border: none;
   color: #fff;
   font-size: 22px;
   cursor: pointer;
-  display: flex; align-items: center; justify-content: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   backdrop-filter: blur(6px);
   transition: background .15s;
 }
-#img-lightbox-close:hover { background: rgba(255,255,255,.25); }
+
+#img-lightbox-close:hover {
+  background: rgba(255, 255, 255, .25);
+}
 
 #img-lightbox-thumbs {
   display: flex;
@@ -1745,29 +1778,317 @@
   scrollbar-width: none;
   padding-bottom: 2px;
 }
+
 #img-lightbox-thumbs img {
-  width: 56px; height: 56px;
+  width: 56px;
+  height: 56px;
   object-fit: contain;
   border-radius: 8px;
   cursor: pointer;
   border: 2px solid transparent;
-  background: rgba(255,255,255,.1);
+  background: rgba(255, 255, 255, .1);
   flex-shrink: 0;
   transition: border-color .15s;
 }
-#img-lightbox-thumbs img.active { border-color: #FF008A; }
+
+#img-lightbox-thumbs img.active {
+  border-color: #FF008A;
+}
 
 #img-lightbox-zoom {
-  display: flex; gap: 8px;
+  display: flex;
+  gap: 8px;
 }
+
 #img-lightbox-zoom button {
-  width: 36px; height: 36px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
-  background: rgba(255,255,255,.12);
-  border: none; color: #fff;
-  font-size: 20px; font-weight: 700;
+  background: rgba(255, 255, 255, .12);
+  border: none;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
   cursor: pointer;
-  display: flex; align-items: center; justify-content: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   transition: background .15s;
 }
-#img-lightbox-zoom button:hover { background: rgba(255,255,255,.22); }
+
+#img-lightbox-zoom button:hover {
+  background: rgba(255, 255, 255, .22);
+}
+
+/* ════════════════════════════════════════════
+   GLOBAL RESPONSIVE — all pages fit on mobile
+   Same quality logged-in and logged-out
+   ════════════════════════════════════════════ */
+
+/* ── Container padding ───────────────────── */
+@media (max-width: 600px) {
+  .container {
+    padding: 0 12px;
+  }
+}
+
+/* ── Feed page — center col full width on mobile ── */
+@media (max-width: 900px) {
+  .feed-layout {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding: 12px 0 24px;
+  }
+
+  .feed-left-col,
+  .feed-right-col {
+    display: none;
+  }
+
+  /* Create-post card */
+  #create-post-card {
+    margin: 0 0 16px;
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+  }
+
+  /* Hero banner */
+  #feed-hero>div:first-child {
+    border-radius: 16px !important;
+    padding: 24px 20px !important;
+  }
+
+  #feed-hero h2 {
+    font-size: 1.4rem !important;
+  }
+
+  #feed-hero p {
+    font-size: 13px !important;
+  }
+
+  /* Post cards — edge-to-edge on mobile */
+  .post-card {
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+    margin-bottom: 8px;
+  }
+}
+
+/* ── Navbar — mobile tightening ─────────── */
+@media (max-width: 480px) {
+  .nav-logo span {
+    font-size: 1.1rem;
+  }
+
+  .nav-logo img {
+    width: 28px;
+    height: 28px;
+  }
+
+  .nav-right {
+    gap: 2px;
+  }
+
+  .theme-toggle {
+    width: 32px;
+    height: 32px;
+  }
+
+  .nav-sign-out {
+    width: 32px;
+    height: 32px;
+  }
+
+  /* Sign In / Get Started buttons — compact */
+  .nav-right .btn {
+    padding: 7px 10px;
+    font-size: 12px;
+  }
+}
+
+/* ── Cards ───────────────────────────────── */
+@media (max-width: 480px) {
+  .card {
+    border-radius: 12px;
+  }
+
+  .modal {
+    border-radius: 20px 20px 0 0;
+  }
+}
+
+/* ── Profile page ────────────────────────── */
+@media (max-width: 480px) {
+  .profile-banner {
+    height: 140px;
+  }
+
+  .profile-avatar-wrap img {
+    width: 76px;
+    height: 76px;
+  }
+
+  .profile-info-row {
+    padding: 44px 14px 14px;
+  }
+
+  .profile-name {
+    font-size: 17px;
+  }
+
+  .profile-stats-row {
+    padding: 10px 14px;
+  }
+
+  .stat-num {
+    font-size: 17px;
+  }
+
+  .stat-item+.stat-item {
+    padding-left: 10px;
+  }
+
+  .profile-tabs {
+    padding: 0 10px;
+  }
+
+  .profile-tab {
+    padding: 10px 10px;
+    font-size: 13px;
+  }
+}
+
+/* ── Chat page ───────────────────────────── */
+@media (max-width: 480px) {
+  .chat-thread-header {
+    padding: 10px 12px;
+  }
+
+  .chat-bubble {
+    max-width: 88%;
+    font-size: 13px;
+    padding: 8px 12px;
+  }
+
+  .chat-input-row {
+    padding: 8px;
+    gap: 6px;
+  }
+
+  .chat-search {
+    padding: 10px 12px;
+  }
+
+  .chat-item {
+    padding: 10px 12px;
+  }
+}
+
+/* ── Real estate header ──────────────────── */
+@media (max-width: 600px) {
+  #re-search {
+    width: 100% !important;
+  }
+
+  #re-filter {
+    width: 100% !important;
+  }
+}
+
+/* ── Modals — slide up from bottom ──────── */
+@media (max-width: 600px) {
+  .modal-backdrop {
+    padding: 0;
+    align-items: flex-end;
+  }
+
+  .modal {
+    border-radius: 24px 24px 0 0 !important;
+    max-height: 92vh;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-y: auto;
+  }
+
+  .modal-body {
+    padding: 16px;
+  }
+
+  .modal-header {
+    padding: 16px 16px 10px;
+  }
+}
+
+/* ── Forms inside modals on mobile ──────── */
+@media (max-width: 480px) {
+  .modal .input {
+    font-size: 16px;
+  }
+
+  /* prevents iOS zoom */
+  /* Sell modal price / grid rows stack */
+  #sell-form [style*="grid-template-columns:1fr 1fr"] {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Quantity stepper full width */
+  #sell-form [style*="width:fit-content"] {
+    width: 100% !important;
+    justify-content: center;
+  }
+}
+
+/* ── Marketplace sidebar hidden on mobile ── */
+@media (max-width: 768px) {
+  .marketplace-left-col {
+    display: none !important;
+  }
+
+  .marketplace-layout {
+    flex-direction: column;
+  }
+
+  .marketplace-header>div:first-child {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  #search-input {
+    width: 100% !important;
+  }
+
+  #sort-select {
+    width: 100% !important;
+  }
+}
+
+/* ── Marketplace header on very small ────── */
+@media (max-width: 480px) {
+  .marketplace-title {
+    font-size: 1.3rem;
+  }
+
+  .marketplace-header {
+    padding: 10px 0 14px;
+  }
+}
+
+/* ── Bottom nav safe area ────────────────── */
+@media (max-width: 768px) {
+  .page-root {
+    padding-bottom: calc(60px + env(safe-area-inset-bottom, 0px));
+  }
+
+  #app-download-fab {
+    bottom: calc(70px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
+
+/* ── Ads ticker ─────────────────────────── */
+@media (max-width: 480px) {
+  #ads-ticker {
+    font-size: 12px;
+  }
+}

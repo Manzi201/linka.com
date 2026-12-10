@@ -427,15 +427,15 @@
         const ma = document.getElementById('post-modal-avatar');
         if (ma) ma.src = avatarUrl(currentProfile.profile_image, currentProfile.username);
       } else {
-        // Guest: show placeholder bar with "Share with all" text
+        // Guest: show sign-in prompt styled same as logged-in composer
         card.style.display = 'block';
         card.innerHTML = `
   <div style="display:flex;align-items:center;gap:12px;">
-    <div style="width:40px;height:40px;border-radius:50%;background:var(--surface-2);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    <div style="width:40px;height:40px;border-radius:50%;background:var(--gradient-primary);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
     </div>
-    <div class="input" style="cursor:pointer;color:var(--text-muted);flex:1;" onclick="location.href='login.html'">Share with all…</div>
-    <a href="login.html" class="btn btn-primary btn-sm">Share</a>
+    <div class="input" style="cursor:pointer;color:var(--text-muted);flex:1;min-width:0;" onclick="location.href='login.html'">What's on your mind?</div>
+    <a href="login.html" class="btn btn-primary btn-sm" style="flex-shrink:0;">Sign In</a>
   </div>`;
       }
     }

@@ -42,22 +42,21 @@
               <h1 class="marketplace-title">Marketplace</h1>
               <button class="btn btn-primary" onclick="openProductModal()" style="flex-shrink:0;">+ Sell</button>
             </div>
-            <!-- Filter row: search always on top, category+sort below -->
-            <div style="display:flex;flex-direction:column;gap:8px;">
-              <input class="input" id="search-input" placeholder="Search products…" style="width:100%;"
-                oninput="onSearch(this.value)">
-              <div style="display:flex;gap:8px;">
-                <!-- Category dropdown — only on mobile (desktop uses sidebar) -->
-                <select class="input" id="mobile-cat-select" style="display:none;flex:1;min-width:0;"
-                  onchange="onMobileCatChange(this.value)">
-                  <option value="All Items">All Categories</option>
-                </select>
-                <select class="input" id="sort-select" style="flex:1;min-width:0;" onchange="onSortChange(this.value)">
-                  <option value="newest">Newest</option>
-                  <option value="price_asc">Price ↑</option>
-                  <option value="price_desc">Price ↓</option>
-                </select>
-              </div>
+            <!-- Filter row: single row on desktop, stacked on mobile -->
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <input class="input" id="search-input" placeholder="Search products…"
+                style="flex:1;min-width:160px;max-width:320px;" oninput="onSearch(this.value)">
+              <!-- Category dropdown — only on mobile (desktop uses sidebar) -->
+              <select class="input" id="mobile-cat-select" style="display:none;flex:1;min-width:0;max-width:200px;"
+                onchange="onMobileCatChange(this.value)">
+                <option value="All Items">All Categories</option>
+              </select>
+              <select class="input" id="sort-select" style="width:140px;flex-shrink:0;"
+                onchange="onSortChange(this.value)">
+                <option value="newest">Newest</option>
+                <option value="price_asc">Price ↑</option>
+                <option value="price_desc">Price ↓</option>
+              </select>
             </div>
           </div>
 
@@ -650,7 +649,9 @@
   </div>
 
 </div>`;
-      document.getElementById('modal-product').classList.add('open');
+      requestAnimationFrame(() => {
+        document.getElementById('modal-product').classList.add('open');
+      });
     };
 
     // ── Thumbnail click — delegated, survives re-render ──
@@ -722,7 +723,9 @@
       const body = document.getElementById('modal-prod-body');
       title.textContent = sellerName + "'s Listings";
       body.innerHTML = '<div class="loading-center" style="padding:48px;grid-column:1/-1;"><div class="spinner"></div></div>';
-      document.getElementById('modal-product').classList.add('open');
+      requestAnimationFrame(() => {
+        document.getElementById('modal-product').classList.add('open');
+      });
       try {
         const { data } = await supabase.from('products')
           .select('id,name,price,old_price,images,category,location,seller_phone,stock_quantity,created_at')

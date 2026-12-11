@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en" data-theme="light">
 
 <head>
@@ -561,7 +561,7 @@
          onclick="event.stopPropagation();openSellerProducts('${esc(seller.id ?? '')}','${esc(sellerName)}')">
       ${avatar}
       <span style="font-size:12px;font-weight:600;color:var(--text-secondary);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(sellerName)}</span>
-      <span style="font-size:10px;font-weight:800;color:var(--linka-pink);white-space:nowrap;">See all Ã¢â€ â€™</span>
+      <span style="font-size:10px;font-weight:800;color:var(--linka-pink);white-space:nowrap;">See all &#8594;</span>
     </div>` : ''}
     ${!soldOut && phone ? `
     <button class="product-whatsapp-btn" onclick="event.stopPropagation();doWhatsApp('${p.id}')">

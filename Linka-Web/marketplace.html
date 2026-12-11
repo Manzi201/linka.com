@@ -80,7 +80,7 @@
         <h2 id="modal-prod-title" style="font-weight:900;"></h2>
         <button onclick="closeModal('modal-product')" class="modal-close">&#215;</button>
       </div>
-      <div class="product-detail-grid" id="modal-prod-body"></div>
+      <div class="modal-body" id="modal-prod-body" style="padding:0;overflow-y:auto;max-height:80vh;"></div>
     </div>
   </div>
 
@@ -584,54 +584,70 @@
       const imgs = Array.isArray(p.images) && p.images.length ? p.images : [''];
       document.getElementById('modal-prod-title').textContent = p.name;
       document.getElementById('modal-prod-body').innerHTML = `
-<div class="product-detail-imgs">
-  <div style="position:relative;cursor:zoom-in;" onclick="openLightbox(${JSON.stringify(imgs)},0)">
-    <img id="detail-main-img" src="${esc(imgs[0])}" style="width:100%;aspect-ratio:1/1;object-fit:contain;background:var(--surface-2);display:block;padding:8px;" onerror="this.style.background='var(--surface-2)'">
-    <div style="position:absolute;bottom:8px;right:8px;background:rgba(0,0,0,.45);border-radius:8px;padding:4px 8px;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;gap:4px;pointer-events:none;">
-      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
-      Zoom
+<div style="display:flex;flex-direction:column;">
+
+  <!-- Full-width image gallery -->
+  <div style="position:relative;background:var(--surface-2);">
+    <div style="position:relative;cursor:zoom-in;" onclick="openLightbox(${JSON.stringify(imgs)},0)">
+      <img id="detail-main-img"
+           src="${esc(imgs[0])}"
+           style="width:100%;max-height:380px;object-fit:contain;display:block;padding:12px;background:var(--surface-2);"
+           onerror="this.style.background='var(--surface-2)'">
+      <div style="position:absolute;bottom:10px;right:10px;background:rgba(0,0,0,.5);border-radius:8px;padding:4px 10px;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;gap:4px;backdrop-filter:blur(4px);pointer-events:none;">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+        ${imgs.length > 1 ? `1 / ${imgs.length}` : 'Zoom'}
+      </div>
     </div>
+    ${imgs.length > 1 ? `
+    <div style="display:flex;gap:8px;padding:10px 12px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;background:var(--surface);">
+      ${imgs.map((u, i) => `
+      <div style="flex-shrink:0;width:72px;height:72px;border-radius:10px;overflow:hidden;cursor:pointer;border:2px solid ${i === 0 ? 'var(--linka-pink)' : 'var(--border)'};background:var(--surface-2);transition:border-color .15s;" onclick="swapImg('${esc(u)}',this,${JSON.stringify(imgs)},${i})">
+        <img src="${esc(u)}" style="width:100%;height:100%;object-fit:contain;padding:3px;" onerror="this.style.background='var(--surface-2)'">
+      </div>`).join('')}
+    </div>` : ''}
   </div>
-  ${imgs.length > 1 ? `<div style="display:flex;gap:6px;padding:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;">${imgs.map((u, i) => `<img src="${esc(u)}" style="width:68px;height:68px;object-fit:contain;background:var(--surface-2);border-radius:8px;cursor:pointer;border:2px solid ${i === 0 ? 'var(--linka-pink)' : 'transparent'};padding:2px;flex-shrink:0;" onclick="swapImg('${esc(u)}',this,${JSON.stringify(imgs)},${i})">`).join('')}</div>` : ''}
-</div>
-<div class="product-detail-info">
-  <span class="badge badge-orange" style="text-transform:none;">${esc(p.category)}</span>
-  ${soldOut ? '<span class="badge" style="background:#EF4444;color:#fff;margin-left:6px;">SOLD OUT</span>' : stock <= 3 ? `<span class="badge" style="background:#F59E0B;color:#fff;margin-left:6px;">Only ${stock} left</span>` : ''}
-  <div class="product-detail-price">${Number(p.price).toLocaleString()} RWF
-    ${p.old_price ? `<span class="product-price-old" style="font-size:16px;">${Number(p.old_price).toLocaleString()}</span>` : ''}
+
+  <!-- Product info -->
+  <div class="product-detail-info">
+    <span class="badge badge-orange" style="text-transform:none;">${esc(p.category)}</span>
+    ${soldOut ? '<span class="badge" style="background:#EF4444;color:#fff;margin-left:6px;">SOLD OUT</span>' : stock <= 3 ? `<span class="badge" style="background:#F59E0B;color:#fff;margin-left:6px;">Only ${stock} left</span>` : ''}
+    <div class="product-detail-price">${Number(p.price).toLocaleString()} RWF
+      ${p.old_price ? `<span class="product-price-old" style="font-size:16px;">${Number(p.old_price).toLocaleString()}</span>` : ''}
+    </div>
+    <p class="product-detail-desc">${esc(p.description ?? '')}</p>
+    <div style="margin-top:8px;">${MapPin} ${esc(p.location ?? 'Rwanda')}</div>
+    ${p.available_sizes?.length ? `
+    <div style="margin-top:16px;">
+      <div style="font-weight:800;font-size:13px;margin-bottom:8px;">Select Size</div>
+      <div class="size-chips">${p.available_sizes.map(s => `<div class="size-chip ${s === selSize ? 'selected' : ''}" onclick="pickSize('${s}',this)">${esc(s)}</div>`).join('')}</div>
+    </div>` : ''}
+    ${!soldOut ? `
+    <div class="qty-selector">
+      <span style="font-weight:800;font-size:13px;">Qty:</span>
+      <button class="qty-btn" onclick="adjQty(-1)">−</button>
+      <span class="qty-num" id="qty-n">1</span>
+      <button class="qty-btn" onclick="adjQty(1)">+</button>
+      <span style="font-size:12px;color:var(--text-muted);">${stock} in stock</span>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px;margin-top:16px;">
+      ${phone ? `<button class="btn" style="background:#25D366;color:#fff;width:100%;justify-content:center;" onclick="doWhatsApp('${p.id}')">${MessageCircle} Order via WhatsApp</button>` : ''}
+      <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="toast('Download the Linka app 📱','info')">${ShoppingCart} Place Order</button>
+    </div>
+    ${p.is_negotiable ? `<p style="font-size:12px;color:var(--text-muted);margin-top:8px;text-align:center;">${Star} Price is negotiable</p>` : ''}` : `
+    <div style="margin-top:20px;padding:16px;background:rgba(239,68,68,.07);border-radius:14px;text-align:center;">
+      <div style="font-weight:900;color:#EF4444;font-size:16px;">This item is Sold Out</div>
+      <div style="font-size:13px;color:var(--text-muted);margin-top:4px;">Contact the seller to check availability</div>
+      ${phone ? `<a href="tel:${esc(phone)}" style="display:inline-block;margin-top:12px;font-weight:700;color:#10B981;">${esc(phone)}</a>` : ''}
+    </div>`}
+    ${isOwn ? `
+    <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border);">
+      <button class="btn" style="width:100%;justify-content:center;background:rgba(239,68,68,.1);color:#EF4444;border:1.5px solid rgba(239,68,68,.3);" onclick="deleteProduct('${p.id}')">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+        Delete This Listing
+      </button>
+    </div>` : ''}
   </div>
-  <p class="product-detail-desc">${esc(p.description ?? '')}</p>
-  <div style="margin-top:8px;">${MapPin} ${esc(p.location ?? 'Rwanda')}</div>
-  ${p.available_sizes?.length ? `
-  <div style="margin-top:16px;">
-    <div style="font-weight:800;font-size:13px;margin-bottom:8px;">Select Size</div>
-    <div class="size-chips">${p.available_sizes.map(s => `<div class="size-chip ${s === selSize ? 'selected' : ''}" onclick="pickSize('${s}',this)">${esc(s)}</div>`).join('')}</div>
-  </div>` : ''}
-  ${!soldOut ? `
-  <div class="qty-selector">
-    <span style="font-weight:800;font-size:13px;">Qty:</span>
-    <button class="qty-btn" onclick="adjQty(-1)">−</button>
-    <span class="qty-num" id="qty-n">1</span>
-    <button class="qty-btn" onclick="adjQty(1)">+</button>
-    <span style="font-size:12px;color:var(--text-muted);">${stock} in stock</span>
-  </div>
-  <div style="display:flex;flex-direction:column;gap:10px;margin-top:16px;">
-    ${phone ? `<button class="btn" style="background:#25D366;color:#fff;width:100%;justify-content:center;" onclick="doWhatsApp('${p.id}')">${MessageCircle} Order via WhatsApp</button>` : ''}
-    <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="toast('Download the Linka app 📱','info')">${ShoppingCart} Place Order</button>
-  </div>
-  ${p.is_negotiable ? `<p style="font-size:12px;color:var(--text-muted);margin-top:8px;text-align:center;">${Star} Price is negotiable</p>` : ''}` : `
-  <div style="margin-top:20px;padding:16px;background:rgba(239,68,68,.07);border-radius:14px;text-align:center;">
-    <div style="font-weight:900;color:#EF4444;font-size:16px;">This item is Sold Out</div>
-    <div style="font-size:13px;color:var(--text-muted);margin-top:4px;">Contact the seller to check availability</div>
-    ${phone ? `<a href="tel:${esc(phone)}" style="display:inline-block;margin-top:12px;font-weight:700;color:#10B981;">${esc(phone)}</a>` : ''}
-  </div>`}
-  ${isOwn ? `
-  <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border);">
-    <button class="btn" style="width:100%;justify-content:center;background:rgba(239,68,68,.1);color:#EF4444;border:1.5px solid rgba(239,68,68,.3);" onclick="deleteProduct('${p.id}')">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
-      Delete This Listing
-    </button>
-  </div>` : ''}
+
 </div>`;
       document.getElementById('modal-product').classList.add('open');
     };
@@ -639,9 +655,14 @@
     window.swapImg = (url, el, imgs, idx) => {
       document.getElementById('detail-main-img').src = url;
       document.getElementById('detail-main-img').parentElement.onclick = () => openLightbox(imgs, idx);
-      document.querySelectorAll('.product-detail-imgs div:last-child img').forEach(i => i.style.border = '2px solid transparent');
-      el.style.border = '2px solid var(--linka-pink)';
-      // On mobile open the lightbox directly when tapping a thumbnail
+      // Highlight selected thumbnail
+      document.querySelectorAll('#modal-prod-body [onclick*="swapImg"]').forEach(el2 => {
+        el2.style.borderColor = 'var(--border)';
+      });
+      el.style.borderColor = 'var(--linka-pink)';
+      // Update counter badge
+      const badge = document.getElementById('detail-main-img')?.parentElement?.querySelector('[style*="backdrop-filter"]');
+      if (badge && imgs.length > 1) badge.textContent = `${idx + 1} / ${imgs.length}`;
       openLightbox(imgs, idx);
     };
     window.pickSize = (s, el) => { selSize = s; document.querySelectorAll('.size-chip').forEach(c => c.classList.remove('selected')); el.classList.add('selected'); };

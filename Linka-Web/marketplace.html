@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Marketplace — Linka</title>
+  <title>Marketplace â€” Linka</title>
   <link rel="icon" href="assets/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
@@ -44,9 +44,9 @@
             </div>
             <!-- Filter row: single row on desktop, stacked on mobile -->
             <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-              <input class="input" id="search-input" placeholder="Search products…"
+              <input class="input" id="search-input" placeholder="Search productsâ€¦"
                 style="flex:1;min-width:160px;max-width:320px;" oninput="onSearch(this.value)">
-              <!-- Category dropdown — only on mobile (desktop uses sidebar) -->
+              <!-- Category dropdown â€” only on mobile (desktop uses sidebar) -->
               <select class="input" id="mobile-cat-select" style="display:none;flex:1;min-width:0;max-width:200px;"
                 onchange="onMobileCatChange(this.value)">
                 <option value="All Items">All Categories</option>
@@ -54,8 +54,8 @@
               <select class="input" id="sort-select" style="width:140px;flex-shrink:0;"
                 onchange="onSortChange(this.value)">
                 <option value="newest">Newest</option>
-                <option value="price_asc">Price ↑</option>
-                <option value="price_desc">Price ↓</option>
+                <option value="price_asc">Price â†‘</option>
+                <option value="price_desc">Price â†“</option>
               </select>
             </div>
           </div>
@@ -73,7 +73,7 @@
   </main>
 
   <!-- Product / seller detail modal -->
-  <div class="modal-backdrop" id="modal-product" onclick="if(event.target===this)closeModal('modal-product')">
+  <div class="modal-backdrop" id="modal-product">
     <div class="modal" style="max-width:720px;" onclick="event.stopPropagation()">
       <div class="modal-header">
         <h2 id="modal-prod-title" style="font-weight:900;"></h2>
@@ -186,7 +186,7 @@
               <button type="button"
                 style="width:44px;height:44px;font-size:22px;font-weight:700;background:var(--surface-2);border:none;cursor:pointer;color:var(--text-primary);transition:background .15s;flex-shrink:0;"
                 onmousedown="adjSellQty(-1)" onmouseover="this.style.background='var(--border)'"
-                onmouseout="this.style.background='var(--surface-2)'">−</button>
+                onmouseout="this.style.background='var(--surface-2)'">âˆ’</button>
               <input class="input" id="s-stock" type="number" min="1" value="1" required
                 style="width:72px;text-align:center;border:none;border-radius:0;border-left:1.5px solid var(--border);border-right:1.5px solid var(--border);font-size:18px;font-weight:900;">
               <button type="button"
@@ -200,7 +200,7 @@
           <!-- Description -->
           <div>
             <label class="form-label">Description *</label>
-            <textarea class="input" id="s-desc" rows="3" placeholder="Describe the product — condition, features, size…"
+            <textarea class="input" id="s-desc" rows="3" placeholder="Describe the product â€” condition, features, sizeâ€¦"
               required style="resize:none;"></textarea>
           </div>
 
@@ -208,7 +208,7 @@
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
             <div>
               <label class="form-label">WhatsApp Number</label>
-              <input class="input" id="s-phone" type="tel" placeholder="078…">
+              <input class="input" id="s-phone" type="tel" placeholder="078â€¦">
             </div>
             <div>
               <label class="form-label">Location</label>
@@ -246,7 +246,7 @@
   <div id="img-lightbox" onclick="if(event.target===this)closeLightbox()">
     <button id="img-lightbox-close" onclick="closeLightbox()">&#215;</button>
     <div id="img-lightbox-zoom">
-      <button onclick="lbZoom(-0.25)">−</button>
+      <button onclick="lbZoom(-0.25)">âˆ’</button>
       <button onclick="lbZoom(+0.25)">+</button>
     </div>
     <img id="img-lightbox-img" src="" alt="" onclick="lbZoom(+0.25)">
@@ -263,7 +263,7 @@
 
     initTheme();
 
-    // ── State ────────────────────────────────────
+    // â”€â”€ State â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     let user = null, profile = null;
     let activeCategory = 'All Items';
     let searchQuery = '';
@@ -272,7 +272,7 @@
     let page = 0, loading = false, done = false;
     const PER = 20;
 
-    // ── SVG Category Icons ────────────────────────
+    // â”€â”€ SVG Category Icons â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     const CAT_ICONS = {
       'All Items': `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>`,
       'Fashion & Clothing': `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.57a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.57a2 2 0 0 0-1.34-2.23z"/></svg>`,
@@ -287,7 +287,7 @@
       'Other': `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="16.5" y1="9.4" x2="7.5" y2="4.21"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>`,
     };
 
-    // ── Category groups ───────────────────────────
+    // â”€â”€ Category groups â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     const GROUPS = [
       { label: 'All Items', single: true },
       { label: 'Fashion & Clothing', children: ['Fashion', 'Men Fashion', 'Women Fashion', 'Kids Fashion', 'Shoes', 'Bags & Accessories', 'Jewelry & Watches'] },
@@ -309,7 +309,7 @@
       GROUPS.forEach(g => { if (!g.single && g.children?.includes(catParam)) openGroups.add(g.label); });
     }
 
-    // ── Boot ──────────────────────────────────────
+    // â”€â”€ Boot â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     renderNavbar();
     renderMobileNav('marketplace');
     renderSidebar();
@@ -326,7 +326,7 @@
       if (!loading && !done && window.innerHeight + window.scrollY >= document.body.offsetHeight - 300) loadProducts();
     });
 
-    // ── Navbar ────────────────────────────────────
+    // â”€â”€ Navbar â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     function renderNavbar() {
       const dark = document.documentElement.getAttribute('data-theme') === 'dark';
       const auth = user
@@ -360,7 +360,7 @@
     window._hb = () => { document.getElementById('hamburger').classList.toggle('open'); document.getElementById('nav-drawer').classList.toggle('open'); };
     window._openUserProfile = uid => openUserProfile(supabase, uid, user?.id);
 
-    // ── Sidebar ───────────────────────────────────
+    // â”€â”€ Sidebar â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     function renderSidebar() {
       const el = document.getElementById('category-sidebar');
       if (!el) return;
@@ -387,7 +387,7 @@
       }).join('');
     }
 
-    // Single delegated listener on the sidebar — survives re-renders
+    // Single delegated listener on the sidebar â€” survives re-renders
     document.getElementById('category-sidebar').addEventListener('click', e => {
       e.preventDefault();
 
@@ -410,7 +410,7 @@
       }
     });
 
-    // ── Mobile category dropdown ──────────────────
+    // â”€â”€ Mobile category dropdown â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     function initMobileCatDropdown() {
       const sel = document.getElementById('mobile-cat-select');
       if (!sel) return;
@@ -418,7 +418,7 @@
       sel.innerHTML = '<option value="All Items">All Categories</option>' +
         GROUPS.filter(g => !g.single).map(g =>
           `<optgroup label="${g.label}">` +
-          `<option value="${g.label}">— All ${g.label.split('&')[0].trim()}</option>` +
+          `<option value="${g.label}">â€” All ${g.label.split('&')[0].trim()}</option>` +
           g.children.map(c => `<option value="${c}">${c}</option>`).join('') +
           `</optgroup>`
         ).join('');
@@ -452,7 +452,7 @@
       return [activeCategory]; // single leaf category
     }
 
-    // ── Search & sort ─────────────────────────────
+    // â”€â”€ Search & sort â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     window.onSearch = debounce(q => { searchQuery = q.trim().toLowerCase(); resetAndLoad(); }, 400);
     window.onSortChange = val => { sortMode = val; resetAndLoad(); };
 
@@ -463,7 +463,7 @@
       loadProducts();
     }
 
-    // ── Load products ─────────────────────────────
+    // â”€â”€ Load products â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     async function loadProducts() {
       if (loading || done) return;
       loading = true;
@@ -517,7 +517,7 @@
           </div>`;
         } else {
           newRows.forEach(p => { products.push(p); grid.insertAdjacentHTML('beforeend', cardHTML(p)); });
-          if (done) document.getElementById('products-end').innerHTML = '<p style="color:var(--text-muted);font-size:13px;">All products loaded ✓</p>';
+          if (done) document.getElementById('products-end').innerHTML = '<p style="color:var(--text-muted);font-size:13px;">All products loaded âœ“</p>';
         }
       } catch (err) {
         console.error('loadProducts:', err);
@@ -527,7 +527,7 @@
       }
     }
 
-    // ── Product card HTML ──────────────────────────
+    // â”€â”€ Product card HTML â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     function cardHTML(p) {
       const img = p.images?.[0] ?? '';
       const seller = p.seller ?? {};
@@ -560,7 +560,7 @@
          onclick="event.stopPropagation();openSellerProducts('${esc(seller.id ?? '')}','${esc(sellerName)}')">
       ${avatar}
       <span style="font-size:12px;font-weight:600;color:var(--text-secondary);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(sellerName)}</span>
-      <span style="font-size:10px;font-weight:800;color:var(--linka-pink);white-space:nowrap;">See all →</span>
+      <span style="font-size:10px;font-weight:800;color:var(--linka-pink);white-space:nowrap;">See all â†’</span>
     </div>` : ''}
     ${!soldOut && phone ? `
     <button class="product-whatsapp-btn" onclick="event.stopPropagation();doWhatsApp('${p.id}')">
@@ -570,7 +570,7 @@
 </div>`;
     }
 
-    // ── Open product detail ────────────────────────
+    // â”€â”€ Open product detail â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     let selProd = null, selQty = 1, selSize = null;
     window.openProduct = id => {
       const p = products.find(x => x.id === id);
@@ -624,14 +624,14 @@
     ${!soldOut ? `
     <div class="qty-selector">
       <span style="font-weight:800;font-size:13px;">Qty:</span>
-      <button class="qty-btn" onclick="adjQty(-1)">−</button>
+      <button class="qty-btn" onclick="adjQty(-1)">âˆ’</button>
       <span class="qty-num" id="qty-n">1</span>
       <button class="qty-btn" onclick="adjQty(1)">+</button>
       <span style="font-size:12px;color:var(--text-muted);">${stock} in stock</span>
     </div>
     <div style="display:flex;flex-direction:column;gap:10px;margin-top:16px;">
       ${phone ? `<button class="btn" style="background:#25D366;color:#fff;width:100%;justify-content:center;" onclick="doWhatsApp('${p.id}')">${MessageCircle} Order via WhatsApp</button>` : ''}
-      <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="toast('Download the Linka app 📱','info')">${ShoppingCart} Place Order</button>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="toast('Download the Linka app ðŸ“±','info')">${ShoppingCart} Place Order</button>
     </div>
     ${p.is_negotiable ? `<p style="font-size:12px;color:var(--text-muted);margin-top:8px;text-align:center;">${Star} Price is negotiable</p>` : ''}` : `
     <div style="margin-top:20px;padding:16px;background:rgba(239,68,68,.07);border-radius:14px;text-align:center;">
@@ -649,12 +649,10 @@
   </div>
 
 </div>`;
-      requestAnimationFrame(() => {
-        document.getElementById('modal-product').classList.add('open');
-      });
+      openProductModal_guard();
     };
 
-    // ── Thumbnail click — delegated, survives re-render ──
+    // â”€â”€ Thumbnail click â€” delegated, survives re-render â”€â”€
     document.getElementById('modal-prod-body').addEventListener('click', e => {
       const thumb = e.target.closest('.prod-thumb');
       if (!thumb) return;
@@ -684,7 +682,7 @@
       document.getElementById('qty-n').textContent = selQty;
     };
 
-    // ── Lightbox ──────────────────────────────────
+    // â”€â”€ Lightbox â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     let lbImgs = [], lbIdx = 0, lbScale = 1;
     window.openLightbox = (imgs, idx = 0) => {
       lbImgs = imgs; lbIdx = idx; lbScale = 1;
@@ -716,16 +714,14 @@
     // close lightbox on Escape
     document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
 
-    // ── Seller all listings ────────────────────────
+    // â”€â”€ Seller all listings â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     window.openSellerProducts = async (sellerId, sellerName) => {
       if (!sellerId) return;
       const title = document.getElementById('modal-prod-title');
       const body = document.getElementById('modal-prod-body');
       title.textContent = sellerName + "'s Listings";
       body.innerHTML = '<div class="loading-center" style="padding:48px;grid-column:1/-1;"><div class="spinner"></div></div>';
-      requestAnimationFrame(() => {
-        document.getElementById('modal-product').classList.add('open');
-      });
+      openProductModal_guard();
       try {
         const { data } = await supabase.from('products')
           .select('id,name,price,old_price,images,category,location,seller_phone,stock_quantity,created_at')
@@ -757,16 +753,16 @@
       } catch { body.innerHTML = '<div class="empty-state" style="padding:48px;grid-column:1/-1;"><h3>Could not load</h3></div>'; }
     };
 
-    // ── WhatsApp ──────────────────────────────────
+    // â”€â”€ WhatsApp â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     window.doWhatsApp = id => {
       const p = products.find(x => x.id === id) ?? selProd;
       const phone = p?.seller_phone ?? p?.seller?.phone ?? '';
       if (!phone) { toast('No WhatsApp number', 'error'); return; }
-      const msg = `👋 Hello! I want to order from Linka:\n\n🛍️ *${p.name}*\n💰 ${Number(p.price).toLocaleString()} RWF\n📦 Qty: ${selQty}\n📍 ${p.location ?? 'Rwanda'}\n\n_via Linka Web_`;
+      const msg = `ðŸ‘‹ Hello! I want to order from Linka:\n\nðŸ›ï¸ *${p.name}*\nðŸ’° ${Number(p.price).toLocaleString()} RWF\nðŸ“¦ Qty: ${selQty}\nðŸ“ ${p.location ?? 'Rwanda'}\n\n_via Linka Web_`;
       window.open(`https://wa.me/${phone.replace(/\D/g, '').replace(/^0/, '250')}?text=${encodeURIComponent(msg)}`, '_blank');
     };
 
-    // ── Delete product ────────────────────────────
+    // â”€â”€ Delete product â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     window.deleteProduct = async id => {
       if (!user) return;
       if (!confirm('Delete this listing? This cannot be undone.')) return;
@@ -786,7 +782,7 @@
       } catch (err) { toast('Could not delete: ' + err.message, 'error'); }
     };
 
-    // ── Sell product ──────────────────────────────
+    // â”€â”€ Sell product â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     window.openProductModal = () => {
       if (!user) { sessionStorage.setItem('linka_next', location.href); location.href = 'login.html'; return; }
       // reset preview
@@ -805,7 +801,7 @@
     document.getElementById('s-images').addEventListener('change', async e => {
       const btn = document.getElementById('sell-btn');
       const preview = document.getElementById('s-img-preview');
-      btn.disabled = true; btn.textContent = 'Uploading…';
+      btn.disabled = true; btn.textContent = 'Uploadingâ€¦';
       for (const f of e.target.files) {
         const path = `products/${Date.now()}_${Math.random().toString(36).slice(2)}_${f.name}`;
         const { error } = await supabase.storage.from('ads').upload(path, f);
@@ -816,7 +812,7 @@
         const thumb = document.createElement('div');
         thumb.style.cssText = 'position:relative;width:72px;height:72px;flex-shrink:0;';
         thumb.innerHTML = `<img src="${esc(url)}" style="width:72px;height:72px;object-fit:contain;border-radius:8px;border:1.5px solid var(--border);background:var(--surface-2);">
-          <button type="button" onclick="this.parentElement.remove();_sellUrls.splice(${idx},1)" style="position:absolute;top:-6px;right:-6px;width:20px;height:20px;border-radius:50%;background:#EF4444;color:#fff;border:none;font-size:14px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1;">×</button>`;
+          <button type="button" onclick="this.parentElement.remove();_sellUrls.splice(${idx},1)" style="position:absolute;top:-6px;right:-6px;width:20px;height:20px;border-radius:50%;background:#EF4444;color:#fff;border:none;font-size:14px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1;">Ã—</button>`;
         preview.appendChild(thumb);
       }
       e.target.value = '';
@@ -827,7 +823,7 @@
       e.preventDefault();
       if (!_sellUrls.length) { toast('Add at least one photo', 'error'); return; }
       const btn = document.getElementById('sell-btn');
-      btn.textContent = 'Publishing…'; btn.disabled = true;
+      btn.textContent = 'Publishingâ€¦'; btn.disabled = true;
       const { error } = await supabase.from('products').insert({
         seller_id: user.id,
         name: document.getElementById('s-name').value,
@@ -842,15 +838,29 @@
       });
       btn.textContent = 'Publish Listing'; btn.disabled = false;
       if (error) { toast(error.message, 'error'); return; }
-      toast('Product listed! 🎉', 'success');
+      toast('Product listed! ðŸŽ‰', 'success');
       closeModal('modal-sell');
       _sellUrls = [];
       document.getElementById('s-img-preview').innerHTML = '';
       resetAndLoad();
     };
 
-    // ── Helpers ───────────────────────────────────
+    // â”€â”€ Helpers â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     window.closeModal = id => document.getElementById(id)?.classList.remove('open');
+
+    // Close product modal only when clicking the dark backdrop area,
+    // but NOT within 300ms of opening (prevents the opening click from closing it)
+    let _prodModalOpenedAt = 0;
+    document.getElementById('modal-product').addEventListener('click', e => {
+      if (e.target !== document.getElementById('modal-product')) return;
+      if (Date.now() - _prodModalOpenedAt < 300) return;
+      closeModal('modal-product');
+    });
+
+    function openProductModal_guard() {
+      _prodModalOpenedAt = Date.now();
+      document.getElementById('modal-product').classList.add('open');
+    }
 
     function renderFooter() {
       const el = document.getElementById('site-footer');

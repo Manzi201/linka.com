@@ -663,7 +663,6 @@
       // Update counter badge
       const badge = document.getElementById('detail-main-img')?.parentElement?.querySelector('[style*="backdrop-filter"]');
       if (badge && imgs.length > 1) badge.textContent = `${idx + 1} / ${imgs.length}`;
-      openLightbox(imgs, idx);
     };
     window.pickSize = (s, el) => { selSize = s; document.querySelectorAll('.size-chip').forEach(c => c.classList.remove('selected')); el.classList.add('selected'); };
     window.adjQty = d => {

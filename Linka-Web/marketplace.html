@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Marketplace Ã¢â‚¬â€ Linka</title>
+  <title>Marketplace -- Linka</title>
   <link rel="icon" href="assets/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
@@ -44,9 +44,9 @@
             </div>
             <!-- Filter row: single row on desktop, stacked on mobile -->
             <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-              <input class="input" id="search-input" placeholder="Search productsÃ¢â‚¬Â¦"
+              <input class="input" id="search-input" placeholder="Search products..."
                 style="flex:1;min-width:160px;max-width:320px;" oninput="onSearch(this.value)">
-              <!-- Category dropdown Ã¢â‚¬â€ only on mobile (desktop uses sidebar) -->
+              <!-- Category dropdown -- only on mobile (desktop uses sidebar) -->
               <select class="input" id="mobile-cat-select" style="display:none;flex:1;min-width:0;max-width:200px;"
                 onchange="onMobileCatChange(this.value)">
                 <option value="All Items">All Categories</option>
@@ -186,7 +186,7 @@
               <button type="button"
                 style="width:44px;height:44px;font-size:22px;font-weight:700;background:var(--surface-2);border:none;cursor:pointer;color:var(--text-primary);transition:background .15s;flex-shrink:0;"
                 onmousedown="adjSellQty(-1)" onmouseover="this.style.background='var(--border)'"
-                onmouseout="this.style.background='var(--surface-2)'">Ã¢Ë†â€™</button>
+                onmouseout="this.style.background='var(--surface-2)'">&#8722;</button>
               <input class="input" id="s-stock" type="number" min="1" value="1" required
                 style="width:72px;text-align:center;border:none;border-radius:0;border-left:1.5px solid var(--border);border-right:1.5px solid var(--border);font-size:18px;font-weight:900;">
               <button type="button"
@@ -201,7 +201,7 @@
           <div>
             <label class="form-label">Description *</label>
             <textarea class="input" id="s-desc" rows="3"
-              placeholder="Describe the product Ã¢â‚¬â€ condition, features, sizeÃ¢â‚¬Â¦" required
+              placeholder="Describe the product -- condition, features, size..." required
               style="resize:none;"></textarea>
           </div>
 
@@ -209,7 +209,7 @@
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
             <div>
               <label class="form-label">WhatsApp Number</label>
-              <input class="input" id="s-phone" type="tel" placeholder="078Ã¢â‚¬Â¦">
+              <input class="input" id="s-phone" type="tel" placeholder="078...">
             </div>
             <div>
               <label class="form-label">Location</label>
@@ -247,7 +247,7 @@
   <div id="img-lightbox" onclick="if(event.target===this)closeLightbox()">
     <button id="img-lightbox-close" onclick="closeLightbox()">&#215;</button>
     <div id="img-lightbox-zoom">
-      <button onclick="lbZoom(-0.25)">Ã¢Ë†â€™</button>
+      <button onclick="lbZoom(-0.25)">&#8722;</button>
       <button onclick="lbZoom(+0.25)">+</button>
     </div>
     <img id="img-lightbox-img" src="" alt="" onclick="lbZoom(+0.25)">
@@ -388,7 +388,7 @@
       }).join('');
     }
 
-    // Single delegated listener on the sidebar Ã¢â‚¬â€ survives re-renders
+    // Single delegated listener on the sidebar -- survives re-renders
     document.getElementById('category-sidebar').addEventListener('click', e => {
       e.preventDefault();
 
@@ -419,7 +419,7 @@
       sel.innerHTML = '<option value="All Items">All Categories</option>' +
         GROUPS.filter(g => !g.single).map(g =>
           `<optgroup label="${g.label}">` +
-          `<option value="${g.label}">Ã¢â‚¬â€ All ${g.label.split('&')[0].trim()}</option>` +
+          `<option value="${g.label}">-- All ${g.label.split('&')[0].trim()}</option>` +
           g.children.map(c => `<option value="${c}">${c}</option>`).join('') +
           `</optgroup>`
         ).join('');
@@ -625,14 +625,14 @@
     ${!soldOut ? `
     <div class="qty-selector">
       <span style="font-weight:800;font-size:13px;">Qty:</span>
-      <button class="qty-btn" onclick="adjQty(-1)">Ã¢Ë†â€™</button>
+      <button class="qty-btn" onclick="adjQty(-1)">&#8722;</button>
       <span class="qty-num" id="qty-n">1</span>
       <button class="qty-btn" onclick="adjQty(1)">+</button>
       <span style="font-size:12px;color:var(--text-muted);">${stock} in stock</span>
     </div>
     <div style="display:flex;flex-direction:column;gap:10px;margin-top:16px;">
       ${phone ? `<button class="btn" style="background:#25D366;color:#fff;width:100%;justify-content:center;" onclick="doWhatsApp('${p.id}')">${MessageCircle} Order via WhatsApp</button>` : ''}
-      <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="toast('Download the Linka app Ã°Å¸â€œÂ±','info')">${ShoppingCart} Place Order</button>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="toast('Download the Linka app ±','info')">${ShoppingCart} Place Order</button>
     </div>
     ${p.is_negotiable ? `<p style="font-size:12px;color:var(--text-muted);margin-top:8px;text-align:center;">${Star} Price is negotiable</p>` : ''}` : `
     <div style="margin-top:20px;padding:16px;background:rgba(239,68,68,.07);border-radius:14px;text-align:center;">
@@ -653,7 +653,7 @@
       openProductModal_guard();
     };
 
-    // Ã¢â€â‚¬Ã¢â€â‚¬ Thumbnail click Ã¢â‚¬â€ delegated, survives re-render Ã¢â€â‚¬Ã¢â€â‚¬
+    // Ã¢â€â‚¬Ã¢â€â‚¬ Thumbnail click -- delegated, survives re-render Ã¢â€â‚¬Ã¢â€â‚¬
     document.getElementById('modal-prod-body').addEventListener('click', e => {
       const thumb = e.target.closest('.prod-thumb');
       if (!thumb) return;
@@ -759,7 +759,7 @@
       const p = products.find(x => x.id === id) ?? selProd;
       const phone = p?.seller_phone ?? p?.seller?.phone ?? '';
       if (!phone) { toast('No WhatsApp number', 'error'); return; }
-      const msg = `Ã°Å¸â€˜â€¹ Hello! I want to order from Linka:\n\nÃ°Å¸â€ºÂÃ¯Â¸Â *${p.name}*\nÃ°Å¸â€™Â° ${Number(p.price).toLocaleString()} RWF\nÃ°Å¸â€œÂ¦ Qty: ${selQty}\nÃ°Å¸â€œÂ ${p.location ?? 'Rwanda'}\n\n_via Linka Web_`;
+      const msg = `Hello! I want to order from Linka:\n\nÃ°Å¸â€ºÂÃ¯Â¸Â *${p.name}*\n${Number(p.price).toLocaleString()} RWF\nQty: ${selQty}\n ${p.location ?? 'Rwanda'}\n\n_via Linka Web_`;
       window.open(`https://wa.me/${phone.replace(/\D/g, '').replace(/^0/, '250')}?text=${encodeURIComponent(msg)}`, '_blank');
     };
 
@@ -802,7 +802,7 @@
     document.getElementById('s-images').addEventListener('change', async e => {
       const btn = document.getElementById('sell-btn');
       const preview = document.getElementById('s-img-preview');
-      btn.disabled = true; btn.textContent = 'UploadingÃ¢â‚¬Â¦';
+      btn.disabled = true; btn.textContent = 'Uploading...';
       for (const f of e.target.files) {
         const path = `products/${Date.now()}_${Math.random().toString(36).slice(2)}_${f.name}`;
         const { error } = await supabase.storage.from('ads').upload(path, f);
@@ -824,7 +824,7 @@
       e.preventDefault();
       if (!_sellUrls.length) { toast('Add at least one photo', 'error'); return; }
       const btn = document.getElementById('sell-btn');
-      btn.textContent = 'PublishingÃ¢â‚¬Â¦'; btn.disabled = true;
+      btn.textContent = 'Publishing...'; btn.disabled = true;
       const { error } = await supabase.from('products').insert({
         seller_id: user.id,
         name: document.getElementById('s-name').value,

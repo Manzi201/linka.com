@@ -518,7 +518,7 @@
           </div>`;
         } else {
           newRows.forEach(p => { products.push(p); grid.insertAdjacentHTML('beforeend', cardHTML(p)); });
-          if (done) document.getElementById('products-end').innerHTML = '<p style="color:var(--text-muted);font-size:13px;">All products loaded Ã¢Å“â€œ</p>';
+          if (done) document.getElementById('products-end').innerHTML = '<p style="color:var(--text-muted);font-size:13px;">All products loaded &#10003;</p>';
         }
       } catch (err) {
         console.error('loadProducts:', err);

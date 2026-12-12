@@ -336,10 +336,12 @@ ol {
 }
 
 .skeleton {
-  background: linear-gradient(90deg,
-      var(--surface-2) 25%,
-      var(--border) 50%,
-      var(--surface-2) 75%);
+  background: linear-gradient(
+    90deg,
+    var(--surface-2) 25%,
+    var(--border) 50%,
+    var(--surface-2) 75%
+  );
   background-size: 800px 100%;
   animation: shimmer 2s infinite linear;
   border-radius: var(--r-sm);
@@ -817,4 +819,20 @@ ol {
     grid-template-columns: 1fr;
     gap: 16px;
   }
+}
+
+/* ── Hide Netlify badge (all pages) ─────────── */
+[data-netlify-deploy-id],
+#netlify-identity-widget,
+.netlify-identity-menu-btn,
+[class*="netlify-"],
+[id*="netlify-"],
+a[href*="netlify.com"] {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  overflow: hidden !important;
 }

@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Real Estate — Linka</title>
+  <title>Real Estate â€” Linka</title>
   <link rel="icon" href="assets/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
@@ -30,7 +30,7 @@
           </p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-          <input class="input" placeholder="Search location, title…" id="re-search" oninput="onSearch(this.value)"
+          <input class="input" placeholder="Search location, titleâ€¦" id="re-search" oninput="onSearch(this.value)"
             style="width:220px;">
           <select class="input" id="re-filter" onchange="onFilter(this.value)" style="width:140px;">
             <option value="">All Types</option>
@@ -95,7 +95,7 @@
           <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;">
             <input class="input" id="l-beds" type="number" placeholder="Bedrooms" min="0">
             <input class="input" id="l-baths" type="number" placeholder="Bathrooms" min="0">
-            <input class="input" id="l-area" type="number" placeholder="Area (m²)">
+            <input class="input" id="l-area" type="number" placeholder="Area (mÂ²)">
           </div>
           <input class="input" id="l-loc" placeholder="Location *" required>
           <textarea class="input" id="l-desc" rows="3" placeholder="Description" style="resize:none;"></textarea>
@@ -194,7 +194,7 @@
         return;
       }
       (data ?? []).forEach(h => { houses.push(h); grid.insertAdjacentHTML('beforeend', renderCard(h)); });
-      if (done) document.getElementById('houses-end').innerHTML = '<p style="color:var(--text-muted);font-size:13px;">All properties loaded ✓</p>';
+      if (done) document.getElementById('houses-end').innerHTML = '<p style="color:var(--text-muted);font-size:13px;">All properties loaded âœ“</p>';
     }
 
     function renderCard(h) {
@@ -202,7 +202,7 @@
       const metaItems = [
         h.bedrooms ? `${Bed} ${h.bedrooms} beds` : '',
         h.bathrooms ? `${Bath} ${h.bathrooms} baths` : '',
-        h.area ? `${Maximize2} ${h.area}m²` : '',
+        h.area ? `${Maximize2} ${h.area}mÂ²` : '',
       ].filter(Boolean);
       return `
   <div class="card house-card fade-up" onclick="openHouse('${h.id}')">
@@ -236,7 +236,7 @@
     <div style="display:flex;gap:20px;flex-wrap:wrap;">
       ${h.bedrooms ? `<span style="font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:4px;">${Bed} ${h.bedrooms} Bedrooms</span>` : ''}
       ${h.bathrooms ? `<span style="font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:4px;">${Bath} ${h.bathrooms} Bathrooms</span>` : ''}
-      ${h.area ? `<span style="font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:4px;">${Maximize2} ${h.area} m²</span>` : ''}
+      ${h.area ? `<span style="font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:4px;">${Maximize2} ${h.area} mÂ²</span>` : ''}
     </div>
     <p style="color:var(--text-secondary);font-size:14px;line-height:1.6;">${esc(h.description ?? 'No description.')}</p>
     <div style="display:inline-flex;align-items:center;gap:4px;">${MapPin} ${esc(h.location)}</div>
@@ -251,7 +251,7 @@
     window.contactViaWA = (id) => {
       const h = houses.find(x => x.id === id);
       if (!h?.seller_phone) { toast('No WhatsApp number', 'error'); return; }
-      const msg = `👋 Muraho!\n\nI'm interested in your property on Linka:\n\n🏘️ *${h.title}*\n💰 ${Number(h.price).toLocaleString()} RWF\n📍 ${h.location}\n\nIs it still available?`;
+      const msg = `ðŸ‘‹ Muraho!\n\nI'm interested in your property on Linka:\n\nðŸ˜ï¸ *${h.title}*\nðŸ’° ${Number(h.price).toLocaleString()} RWF\nðŸ“ ${h.location}\n\nIs it still available?`;
       window.open(whatsappLink(h.seller_phone, msg), '_blank');
     };
 
@@ -265,7 +265,7 @@
     window.handleList = async (e) => {
       e.preventDefault();
       const btn = document.getElementById('list-btn');
-      btn.textContent = 'Uploading…'; btn.disabled = true;
+      btn.textContent = 'Uploadingâ€¦'; btn.disabled = true;
       const files = document.getElementById('l-images').files;
       const urls = [];
       for (const f of files) {
@@ -288,7 +288,7 @@
       });
       btn.textContent = 'List Property'; btn.disabled = false;
       if (error) { toast(error.message, 'error'); return; }
-      toast('Property listed! 🏘️', 'success');
+      toast('Property listed! ðŸ˜ï¸', 'success');
       closeModal('modal-list');
       reset(); load();
     };
@@ -317,12 +317,11 @@
   <script>
     (function() {
       function removeNetlify() {
-        document.querySelectorAll('a[href*="netlify.com"]').forEach(el => {
-          if (el.style.position === 'fixed' || getComputedStyle(el).position === 'fixed') el.remove();
-        });
+        document.querySelectorAll('a[href*="netlify.com"],div[id*="netlify"],div[class*="netlify"],[data-netlify]').forEach(function(el){el.remove();});
       }
       removeNetlify();
-      new MutationObserver(removeNetlify).observe(document.body, { childList: true, subtree: true });
+      var ob = new MutationObserver(removeNetlify);
+      ob.observe(document.documentElement, { childList: true, subtree: true });
     })();
   </script>
 </body>

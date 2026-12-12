@@ -943,6 +943,7 @@
           : [""];
         selProd = p;
         selProd._imgs = imgs;
+        selProd._activeImgUrl = imgs[0] || "";
         selQty = 1;
         selSize = p.available_sizes?.[0] ?? null;
         const phone = p.seller_phone ?? p.seller?.phone ?? "";
@@ -1046,7 +1047,7 @@
                 ? `<button class="btn" style="background:#25D366;color:#fff;width:100%;justify-content:center;" onclick="doWhatsApp('${p.id}')">${MessageCircle} Order via WhatsApp</button>`
                 : ""
             }
-      <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="toast('Download the Linka app ±','info')">${ShoppingCart} Place Order</button>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="doWhatsApp('p.id')">${ShoppingCart} Place Order</button>
     </div>
     ${
               p.is_negotiable
@@ -1267,28 +1268,26 @@
         const name = p.name ?? "";
         const loc = p.location ?? "Rwanda";
         const qty = selQty ?? 1;
-        const imgUrl = p.images?.[0] ?? "";
+        // Use the currently-viewed image (set by thumbnail click), fallback to first image
+        const imgUrl = (selProd && selProd._activeImgUrl) || p.images?.[0] || "";
         const msgText = "Hello! I want to order:\n\n*" + name + "*\nPrice: " + price + " RWF\nQty: " + qty + "\nLocation: " + loc + "\n\n_via Linka Web_";
         const waUrl = "https://wa.me/" + phone.replace(/\D/g,"").replace(/^0/,"250") + "?text=" + encodeURIComponent(msgText);
 
-        // Try Web Share API with image (works on mobile)
-        if (imgUrl && navigator.share && navigator.canShare) {
+        // On mobile: try Web Share API to send the actual image
+        const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+        if (isMobile && imgUrl && navigator.share && navigator.canShare) {
           try {
             const resp = await fetch(imgUrl);
             const blob = await resp.blob();
             const ext = blob.type.includes("png") ? "png" : "jpg";
             const file = new File([blob], "product." + ext, { type: blob.type });
             if (navigator.canShare({ files: [file] })) {
-              await navigator.share({
-                title: name,
-                text: msgText,
-                files: [file],
-              });
+              await navigator.share({ title: name, text: msgText, files: [file] });
               return;
             }
-          } catch(e) { /* fall through to wa.me */ }
+          } catch(e) { /* fall through */ }
         }
-        // Fallback: open wa.me link
+        // Desktop and fallback: open WhatsApp directly
         window.open(waUrl, "_blank");
       };
 

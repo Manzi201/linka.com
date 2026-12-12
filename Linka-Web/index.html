@@ -244,7 +244,7 @@
       Package, Instagram, Twitter, Facebook, Download,
       Plus, Shield
     } from './src/js/icons.js';
-    import { initNotifications } from './src/js/notifications.js';
+    import { initNotifications, initNotificationsBell } from './src/js/notifications.js';
     import { openUserProfile } from './src/js/userProfile.js';
     import { renderMobileNav, updateMobileNavBadge } from './src/js/mobile-nav.js';
 
@@ -275,6 +275,8 @@
       try { currentProfile = await getProfile(currentUser.id); } catch { currentProfile = null; }
       window._openUserProfile = (uid) => openUserProfile(supabase, uid, currentUser.id);
       initNotifications(supabase, currentUser.id).catch(e => console.warn('notif:', e));
+    } else {
+      initNotificationsBell();
     }
     renderNavbar();
     renderMobileNav('feed');

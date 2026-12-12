@@ -120,7 +120,7 @@
     import { supabase, getCurrentUser, getProfile, signOut } from './src/js/supabase.js';
     import { toast, timeAgo, avatarUrl, esc, whatsappLink, initTheme, toggleTheme, requireAuth, getOptionalUser, debounce } from './src/js/utils.js';
     import { Home, ShoppingBag, Building2, MessageCircle, User, Sun, Moon, LogOut, MapPin, Bed, Bath, Maximize2, Instagram, Twitter, Facebook, Download } from './src/js/icons.js';
-    import { initNotifications } from './src/js/notifications.js';
+    import { initNotifications, initNotificationsBell } from './src/js/notifications.js';
     import { renderMobileNav } from './src/js/mobile-nav.js';
 
     initTheme();
@@ -138,6 +138,7 @@
     renderNavbar();
     renderMobileNav('realestate');
     if (user) await initNotifications(supabase, user.id).catch(e => console.warn('notif:', e));
+    else initNotificationsBell();
     load();
     renderFooter();
     window.addEventListener('scroll', () => { if (window.innerHeight + scrollY >= document.body.offsetHeight - 300 && !loading && !done) load(); });
@@ -259,6 +260,13 @@
 
     window.openListModal = () => {
       if (!user) { sessionStorage.setItem('linka_next', location.href); window.location.href = 'login.html'; return; }
+      // Only sellers and admins can list properties
+      if (profile?.role !== 'seller' && profile?.role !== 'admin') {
+        if (confirm('You need a Seller account to list properties.\n\nContact our admin to apply. Would you like to go to your profile?')) {
+          location.href = 'profile.html';
+        }
+        return;
+      }
       document.getElementById('modal-list').classList.add('open');
     };
     window.closePropModal = (e) => { if (e.target === e.currentTarget) closeModal('modal-house'); };

@@ -417,7 +417,7 @@
         Sun,
         User,
       } from "./src/js/icons.js";
-      import { initNotifications } from "./src/js/notifications.js";
+      import { initNotifications, initNotificationsBell } from "./src/js/notifications.js";
       import { openUserProfile } from "./src/js/userProfile.js";
       import { renderMobileNav } from "./src/js/mobile-nav.js";
 
@@ -558,6 +558,8 @@
             profile = await getProfile(u.id);
           } catch {}
           initNotifications(supabase, u.id).catch(() => {});
+        } else {
+          initNotificationsBell();
         }
         renderNavbar();
       }).catch(() => {});
@@ -1272,7 +1274,8 @@
         const qty = selQty ?? 1;
         // Use the currently-viewed image (set by thumbnail click), fallback to first image
         const imgUrl = (selProd && selProd._activeImgUrl) || p.images?.[0] || "";
-        const msgText = "Hello! I want to order:\n\n*" + name + "*\nPrice: " + price + " RWF\nQty: " + qty + "\nLocation: " + loc + "\n\n_via Linka Web_";
+        const imgLine = imgUrl ? "\n\nProduct image:\n" + imgUrl : "";
+        const msgText = "Hello! I want to order:\n\n*" + name + "*\nPrice: " + price + " RWF\nQty: " + qty + "\nLocation: " + loc + imgLine + "\n\n_via Linka Web_";
         const waUrl = "https://wa.me/" + phone.replace(/\D/g,"").replace(/^0/,"250") + "?text=" + encodeURIComponent(msgText);
 
         // On mobile: try Web Share API to send the actual image
@@ -1323,6 +1326,13 @@
         if (!user) {
           sessionStorage.setItem("linka_next", location.href);
           location.href = "login.html";
+          return;
+        }
+        // Only sellers and admins can list products
+        if (profile?.role !== 'seller' && profile?.role !== 'admin') {
+          if (confirm('You need a Seller account to list products.\n\nContact our admin to apply. Would you like to go to your profile?')) {
+            location.href = 'profile.html';
+          }
           return;
         }
         // reset preview

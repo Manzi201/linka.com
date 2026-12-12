@@ -1259,24 +1259,37 @@
       };
 
       // Ã¢â€â‚¬Ã¢â€â‚¬ WhatsApp Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
-      window.doWhatsApp = (id) => {
+      window.doWhatsApp = async (id) => {
         const p = products.find((x) => x.id === id) ?? selProd;
         const phone = p?.seller_phone ?? p?.seller?.phone ?? "";
-        if (!phone) {
-          toast("No WhatsApp number", "error");
-          return;
+        if (!phone) { toast("No WhatsApp number", "error"); return; }
+        const price = Number(p.price).toLocaleString();
+        const name = p.name ?? "";
+        const loc = p.location ?? "Rwanda";
+        const qty = selQty ?? 1;
+        const imgUrl = p.images?.[0] ?? "";
+        const msgText = "Hello! I want to order:\n\n*" + name + "*\nPrice: " + price + " RWF\nQty: " + qty + "\nLocation: " + loc + "\n\n_via Linka Web_";
+        const waUrl = "https://wa.me/" + phone.replace(/\D/g,"").replace(/^0/,"250") + "?text=" + encodeURIComponent(msgText);
+
+        // Try Web Share API with image (works on mobile)
+        if (imgUrl && navigator.share && navigator.canShare) {
+          try {
+            const resp = await fetch(imgUrl);
+            const blob = await resp.blob();
+            const ext = blob.type.includes("png") ? "png" : "jpg";
+            const file = new File([blob], "product." + ext, { type: blob.type });
+            if (navigator.canShare({ files: [file] })) {
+              await navigator.share({
+                title: name,
+                text: msgText,
+                files: [file],
+              });
+              return;
+            }
+          } catch(e) { /* fall through to wa.me */ }
         }
-        const msg = `Hello! I want to order:\n\n*${p.name}*\nPrice: ${
-          Number(p.price).toLocaleString()
-        } RWF\nQty: ${selQty}\nLocation: ${p.location ?? "Rwanda"}\n${
-          p.images?.[0] ? "Product image: " + p.images[0] : ""
-        }\n\n_via Linka Web_`;
-        window.open(
-          `https://wa.me/${
-            phone.replace(/\D/g, "").replace(/^0/, "250")
-          }?text=${encodeURIComponent(msg)}`,
-          "_blank",
-        );
+        // Fallback: open wa.me link
+        window.open(waUrl, "_blank");
       };
 
       // Ã¢â€â‚¬Ã¢â€â‚¬ Delete product Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬

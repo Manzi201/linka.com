@@ -2,9 +2,11 @@
 <html lang="en" data-theme="light">
 
 <head>
+  <!-- Block Netlify Identity widget -->
+  <meta name="netlify-identity-widget" content="false">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Linka — Social Feed</title>
+  <title>Linka â€” Social Feed</title>
   <link rel="icon" href="assets/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
@@ -34,7 +36,7 @@
               </div>
             </div>
             <div style="margin-top:16px;display:flex;flex-direction:column;gap:4px;" id="sidebar-nav"></div>
-            <!-- Sidebar ads slot — filled by loadSidebarAds() -->
+            <!-- Sidebar ads slot â€” filled by loadSidebarAds() -->
             <div id="sidebar-ads" style="margin-top:16px;display:flex;flex-direction:column;gap:12px;"></div>
             <div class="card" style="padding:20px;margin-top:16px;display:none;" id="friends-card">
               <h3 style="font-size:14px;font-weight:900;margin-bottom:12px;">Friends</h3>
@@ -118,7 +120,7 @@
           <div class="stories-row" id="stories-row">
             <div class="story-item" style="opacity:.4;">
               <div style="width:60px;height:60px;border-radius:50%;background:var(--surface-2);"></div>
-              <span class="story-name">Loading…</span>
+              <span class="story-name">Loadingâ€¦</span>
             </div>
           </div>
 
@@ -173,7 +175,7 @@
       <div class="modal-body">
         <div style="display:flex;align-items:flex-start;gap:12px;">
           <img id="post-modal-avatar" class="avatar avatar-md avatar-circle" src="" alt="">
-          <textarea class="input" id="post-content" placeholder="Share something with the community…" rows="4"
+          <textarea class="input" id="post-content" placeholder="Share something with the communityâ€¦" rows="4"
             style="resize:none;line-height:1.6;"></textarea>
         </div>
         <div style="margin-top:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
@@ -230,7 +232,7 @@
   </script>
 
   <script type="module">
-    // ── Single clean import block ─────────────────
+    // â”€â”€ Single clean import block â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     import { supabase, getProfile, signOut } from './src/js/supabase.js';
     import {
       toast, timeAgo, avatarUrl, esc,
@@ -248,7 +250,7 @@
 
     initTheme();
 
-    // ── State ─────────────────────────────────────
+    // â”€â”€ State â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     let currentUser = null;
     let currentProfile = null;
     let authResolved = false;
@@ -258,7 +260,7 @@
     let noMorePosts = false;
     const uploadedImageUrls = [];
 
-    // ── Init ──────────────────────────────────────
+    // â”€â”€ Init â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     // Race auth against a 3-second timeout so a hanging Supabase call
     // never blocks the entire page from rendering.
     try {
@@ -298,7 +300,7 @@
       }
     });
 
-    // ── Navbar ────────────────────────────────────
+    // â”€â”€ Navbar â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     function renderNavbar() {
       const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
       const authSection = currentUser
@@ -337,7 +339,7 @@
     window._so = signOut;
     window._hb = () => { document.getElementById('hamburger').classList.toggle('open'); document.getElementById('nav-drawer').classList.toggle('open'); };
 
-    // ── Sidebar profile ───────────────────────────
+    // â”€â”€ Sidebar profile â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     function renderSidebarProfile() {
       const p = currentProfile;
       if (!p) {
@@ -370,7 +372,7 @@
       const isAdmin = currentProfile?.role === 'admin';
       const isSeller = currentProfile?.role === 'seller' || isAdmin;
 
-      // No page nav links here — those are in the top navbar and mobile bottom nav.
+      // No page nav links here â€” those are in the top navbar and mobile bottom nav.
       // This sidebar shows only contextual tools for the logged-in user.
       document.getElementById('sidebar-nav').innerHTML = `
   ${isSeller ? `
@@ -386,7 +388,7 @@
   </a>` : ''}`;
     }
 
-    // ── Sidebar ads (admin-approved, left column) ──
+    // â”€â”€ Sidebar ads (admin-approved, left column) â”€â”€
     async function loadSidebarAds() {
       const slot = document.getElementById('sidebar-ads');
       if (!slot) return;
@@ -418,7 +420,7 @@
       } catch (e) { console.warn('sidebar ads:', e); }
     }
 
-    // ── Feed hero + create-post card ──────────────
+    // â”€â”€ Feed hero + create-post card â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     function renderFeedHero() {
       const hero = document.getElementById('feed-hero');
       // Show hero ONLY for confirmed guests (auth resolved and no user)
@@ -457,7 +459,7 @@
       }
     }
 
-    // ── Stories ───────────────────────────────────
+    // â”€â”€ Stories â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     const SEEN_KEY = 'linka_seen_stories';
     function getSeenStories() {
       try { return new Set(JSON.parse(localStorage.getItem(SEEN_KEY) ?? '[]')); } catch { return new Set(); }
@@ -491,7 +493,7 @@
         data = res.data ?? [];
       } catch (e) {
         console.warn('stories fetch', e);
-        // hide the row entirely — no distracting error message
+        // hide the row entirely â€” no distracting error message
         const row = document.getElementById('stories-row');
         if (row) row.style.display = 'none';
         return;
@@ -556,13 +558,13 @@
       loadStories(); // refresh rings
     };
 
-    // ── Posts ─────────────────────────────────────
+    // â”€â”€ Posts â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     async function loadPosts() {
       if (loadingPosts || noMorePosts) return;
       loadingPosts = true;
       let data = [];
       try {
-        // Fetch posts without join — avoids FK ambiguity that blocks the whole query
+        // Fetch posts without join â€” avoids FK ambiguity that blocks the whole query
         const res = await supabase.from('posts')
           .select('id, user_id, content, media_urls, media_type, created_at')
           .order('created_at', { ascending: false })
@@ -624,7 +626,7 @@
       postOffset += data.length;
       data.forEach(post => container.insertAdjacentHTML('beforeend', renderPost(post)));
       if (noMorePosts && postOffset > 0) document.getElementById('posts-load-more').innerHTML =
-        `<p style="color:var(--text-muted);font-size:13px;padding:8px;">You've seen it all 🎉</p>`;
+        `<p style="color:var(--text-muted);font-size:13px;padding:8px;">You've seen it all ðŸŽ‰</p>`;
     }
 
     function renderPost(post) {
@@ -635,7 +637,7 @@
       const likeCount = post.likeCount ?? 0;
       const likedByMe = post.likedByMe ?? false;
 
-      // Build media section — detect videos by URL extension or media_type field
+      // Build media section â€” detect videos by URL extension or media_type field
       const isVideoUrl = (url) => /\.(mp4|webm|mov|ogg|m4v)(\?|$)/i.test(url);
       let mediaHtml = '';
       if (media.length === 1) {
@@ -709,7 +711,7 @@
         } else {
           await supabase.from('post_likes').delete().eq('post_id', postId).eq('user_id', currentUser.id);
         }
-      } catch { /* table may not exist yet — UI already updated */ }
+      } catch { /* table may not exist yet â€” UI already updated */ }
     };
     window.sharePost = (id) => { navigator.clipboard?.writeText(`${location.origin}/index.html#post-${id}`); toast('Link copied!', 'success'); };
 
@@ -757,7 +759,7 @@
       }
     };
 
-    // ── Create post ───────────────────────────────
+    // â”€â”€ Create post â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     window.openCreatePost = () => {
       if (!currentUser) { sessionStorage.setItem('linka_next', location.href); window.location.href = 'login.html'; return; }
       document.getElementById('modal-create-post').classList.add('open');
@@ -809,7 +811,7 @@
       loadPosts();
     };
 
-    // ── Featured sellers ──────────────────────────
+    // â”€â”€ Featured sellers â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     window._followGuard = (profileId) => {
       if (!currentUser) { window.location.href = 'login.html'; return; }
       window._openUserProfile && window._openUserProfile(profileId);
@@ -838,15 +840,15 @@
     <div style="flex:1;min-width:0;">
       <div style="font-size:13px;font-weight:800;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"
            onclick="window._openUserProfile && window._openUserProfile('${esc(p.id)}')">${esc(p.full_name ?? p.username)}
-        ${p.is_verified ? '<span style="color:#007AFF;font-size:11px;" title="Verified">✓</span>' : ''}
+        ${p.is_verified ? '<span style="color:#007AFF;font-size:11px;" title="Verified">âœ“</span>' : ''}
       </div>
-      <div style="font-size:11px;color:var(--text-muted);">@${esc(p.username)} · ${p.followers_count ?? 0} followers</div>
+      <div style="font-size:11px;color:var(--text-muted);">@${esc(p.username)} Â· ${p.followers_count ?? 0} followers</div>
     </div>
     <button class="btn btn-secondary btn-sm" onclick="window._followGuard('${esc(p.id)}')">Follow</button>
   </div>`).join('') || '<p style="font-size:13px;color:var(--text-muted);">No sellers yet</p>';
     }
 
-    // ── Trending ──────────────────────────────────
+    // â”€â”€ Trending â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     async function loadTrending() {
       let data = [];
       try {
@@ -868,7 +870,7 @@
   </a>`).join('') || '<p style="font-size:13px;color:var(--text-muted);">No products yet</p>';
     }
 
-    // ── Friends (mutual follows) ──────────────────
+    // â”€â”€ Friends (mutual follows) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     async function loadFriends() {
       const list = document.getElementById('friends-list');
       const card = document.getElementById('friends-card');
@@ -885,11 +887,11 @@
           .filter(id => setB.has(id) && id !== currentUser.id);
       } catch (e) {
         console.warn('friends fetch', e);
-        // hide card — don't show error
+        // hide card â€” don't show error
         return;
       }
       if (!friendIds.length) {
-        // no mutual follows yet — keep card hidden
+        // no mutual follows yet â€” keep card hidden
         return;
       }
       let profiles = [];
@@ -917,7 +919,7 @@
   </div>`).join('');
     }
 
-    // ── Sponsored ads (home) ──────────────────────
+    // â”€â”€ Sponsored ads (home) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     async function loadHomeAds() {
       const slot = document.getElementById('home-ads');
       if (!slot) return;
@@ -962,7 +964,7 @@
   </div>`).join('');
     }
 
-    // ── Promoted ads ─────────────────────────────
+    // â”€â”€ Promoted ads â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     async function loadPromotedAds() {
       try {
         const today = new Date().toISOString().slice(0, 10);
@@ -998,7 +1000,7 @@
       }
     }
 
-    // ── Ads ticker ────────────────────────────────
+    // â”€â”€ Ads ticker â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     async function loadAdsTicker() {
       try {
         const today = new Date().toISOString().slice(0, 10);
@@ -1013,7 +1015,7 @@
             <img src="${esc(ad.image_url ?? '')}" style="width:28px;height:28px;border-radius:6px;object-fit:cover;flex-shrink:0;" onerror="this.style.display='none'">
             <span style="font-size:13px;font-weight:700;">${esc(ad.title ?? '')}</span>
             <span style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--text-muted);padding:2px 7px;border-radius:999px;background:var(--surface-2);">Ad</span>
-          </a>`).join('<span style="color:var(--border);padding:0 4px;">•</span>');
+          </a>`).join('<span style="color:var(--border);padding:0 4px;">â€¢</span>');
         ticker.innerHTML = `
           <div style="display:flex;align-items:center;height:48px;animation:tickerScroll ${Math.max(15, data.length * 6)}s linear infinite;width:max-content;" id="ticker-inner">
             ${items}
@@ -1022,7 +1024,7 @@
       } catch (e) { console.warn('ads ticker:', e); }
     }
 
-    // ── Footer ────────────────────────────────────
+    // â”€â”€ Footer â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     function renderFooter() {
       const el = document.getElementById('site-footer');
       if (!el) return;

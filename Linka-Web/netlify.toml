@@ -6,3 +6,12 @@
   from   = "/"
   to     = "/index.html"
   status = 302
+
+# Disable Netlify Identity widget injection
+[build.environment]
+  NETLIFY_IDENTITY = "false"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Netlify-No-Identity = "true"

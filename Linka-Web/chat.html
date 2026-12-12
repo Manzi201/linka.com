@@ -2,9 +2,11 @@
 <html lang="en" data-theme="light">
 
 <head>
+  <!-- Block Netlify Identity widget -->
+  <meta name="netlify-identity-widget" content="false">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Messages â€” Linka</title>
+  <title>Messages Ã¢â‚¬â€ Linka</title>
   <link rel="icon" href="assets/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
@@ -25,7 +27,7 @@
         <!-- Conversations list -->
         <div class="chat-list-col">
           <div class="chat-search">
-            <input class="input" placeholder="Search conversationsâ€¦" oninput="filterConvos(this.value)"
+            <input class="input" placeholder="Search conversationsÃ¢â‚¬Â¦" oninput="filterConvos(this.value)"
               id="convo-search">
           </div>
           <!-- Single ad slot (no duplicate) -->
@@ -78,14 +80,14 @@
     let allConvos = [];
     let unreadCounts = {};
 
-    // â”€â”€ Helpers â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // Ã¢â€â‚¬Ã¢â€â‚¬ Helpers Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
     const conversationId = (a, b) => [a, b].sort().join('_');
 
     /** Detect AES-encrypted format: "base64iv:base64cipher" */
     const looksEncrypted = (t) => {
       if (!t) return false;
       const s = String(t);
-      // App uses "IV_base64:cipher_base64" â€” colon-separated two base64 chunks
+      // App uses "IV_base64:cipher_base64" Ã¢â‚¬â€ colon-separated two base64 chunks
       if (s.includes(':')) {
         const parts = s.split(':');
         if (parts.length === 2 &&
@@ -96,13 +98,13 @@
     };
 
     function previewOf(msg) {
-      if (msg?.media_url) return 'ðŸ“Ž Attachment';
-      if (looksEncrypted(msg?.text)) return 'ðŸ”’';
+      if (msg?.media_url) return 'Ã°Å¸â€œÅ½ Attachment';
+      if (looksEncrypted(msg?.text)) return 'Ã°Å¸â€â€™';
       const t = msg?.text ?? '';
-      return esc(t.length > 60 ? t.slice(0, 60) + 'â€¦' : t);
+      return esc(t.length > 60 ? t.slice(0, 60) + 'Ã¢â‚¬Â¦' : t);
     }
 
-    // â”€â”€ Navbar â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // Ã¢â€â‚¬Ã¢â€â‚¬ Navbar Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
     function renderNavbar() {
       const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
       document.getElementById('navbar').innerHTML = `
@@ -133,7 +135,7 @@
     window._signOut = signOut;
     window.toggleDrawer = () => { document.getElementById('hamburger').classList.toggle('open'); document.getElementById('nav-drawer').classList.toggle('open'); };
 
-    // â”€â”€ Chat Ad (single definition) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // Ã¢â€â‚¬Ã¢â€â‚¬ Chat Ad (single definition) Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
     async function loadChatAd() {
       try {
         const today = new Date().toISOString().slice(0, 10);
@@ -163,7 +165,7 @@
       } catch (e) { console.warn('ad load:', e); }
     }
 
-    // â”€â”€ Conversations â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // Ã¢â€â‚¬Ã¢â€â‚¬ Conversations Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
     async function loadConversations() {
       const list = document.getElementById('convos-list');
       try {
@@ -256,7 +258,7 @@
       renderConvos(allConvos.filter(c => c.username.toLowerCase().includes(q.toLowerCase())));
     };
 
-    // â”€â”€ Open thread â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // Ã¢â€â‚¬Ã¢â€â‚¬ Open thread Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
     window.openConvoById = (partnerId) => {
       const c = allConvos.find(x => x.id === partnerId);
       if (!c) return;
@@ -278,7 +280,7 @@
       const thread = document.getElementById('chat-thread-col');
       thread.innerHTML = `
   <div class="chat-thread-header">
-    <button class="btn btn-ghost btn-sm" id="back-btn" onclick="backToList()" style="display:none;">â† Back</button>
+    <button class="btn btn-ghost btn-sm" id="back-btn" onclick="backToList()" style="display:none;">Ã¢â€ Â Back</button>
     <img class="avatar avatar-md avatar-circle" src="${avatarUrl(partnerAvatar, partnerName)}" alt="">
     <div>
       <div style="font-weight:900;font-size:15px;">${esc(partnerName)}</div>
@@ -298,7 +300,7 @@
       <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
       <input type="file" id="file-input" style="display:none;" accept="image/*,video/*,.pdf,.doc,.docx,.zip" onchange="previewFile(this)">
     </label>
-    <textarea class="input" id="msg-input" placeholder="Write a messageâ€¦" rows="1"
+    <textarea class="input" id="msg-input" placeholder="Write a messageÃ¢â‚¬Â¦" rows="1"
       onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMsg()}"
       oninput="this.style.height='auto';this.style.height=Math.min(this.scrollHeight,120)+'px'"
       style="border-radius:20px;padding:10px 16px;"></textarea>
@@ -355,7 +357,7 @@
         : '';
 
       // resolvedText is passed from loadMessages (pre-decrypted)
-      // For realtime messages it may be undefined â€” resolve synchronously
+      // For realtime messages it may be undefined Ã¢â‚¬â€ resolve synchronously
       const displayText = (resolvedText !== undefined)
         ? resolvedText
         : (looksEncrypted(msg.text) ? null : (msg.text ?? ''));
@@ -375,8 +377,8 @@
         }
         if (displayText) div.innerHTML += `<div style="margin-top:4px;font-size:14px;">${linkify(esc(displayText))}</div>`;
       } else if (displayText === null) {
-        // Encrypted â€” show lock emoji only
-        div.innerHTML = `<span style="opacity:.55;font-size:16px;">ðŸ”’</span>`;
+        // Encrypted Ã¢â‚¬â€ show lock emoji only
+        div.innerHTML = `<span style="opacity:.55;font-size:16px;">Ã°Å¸â€â€™</span>`;
       } else {
         div.innerHTML = `<span style="white-space:pre-wrap;word-break:break-word;">${linkify(esc(displayText))}</span>`;
       }
@@ -392,7 +394,7 @@
         '<a href="$1" target="_blank" rel="noopener" style="text-decoration:underline;opacity:.85;">$1</a>');
     }
 
-    // â”€â”€ File attachment â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // Ã¢â€â‚¬Ã¢â€â‚¬ File attachment Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
     let pendingFile = null;
 
     window.previewFile = (input) => {
@@ -489,7 +491,7 @@
         new Date(b.lastMsg?.timestamp ?? 0) - new Date(a.lastMsg?.timestamp ?? 0));
     }
 
-    // â”€â”€ Realtime: one inbox channel for all incoming messages â”€â”€
+    // Ã¢â€â‚¬Ã¢â€â‚¬ Realtime: one inbox channel for all incoming messages Ã¢â€â‚¬Ã¢â€â‚¬
     supabase.channel(`chat_inbox_${user.id}`)
       .on('postgres_changes', {
         event: 'INSERT', schema: 'public', table: 'messages',
@@ -506,7 +508,7 @@
         }
       }).subscribe();
 
-    // â”€â”€ Init â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // Ã¢â€â‚¬Ã¢â€â‚¬ Init Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
     renderNavbar();
     renderMobileNav('chat');
     initNotifications(supabase, user.id).catch(e => console.warn('notif:', e));

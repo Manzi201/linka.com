@@ -2,9 +2,11 @@
 <html lang="en" data-theme="light">
 
 <head>
+  <!-- Block Netlify Identity widget -->
+  <meta name="netlify-identity-widget" content="false">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Profile â€” Linka</title>
+  <title>Profile Ã¢â‚¬â€ Linka</title>
   <link rel="icon" href="assets/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
@@ -21,7 +23,7 @@
   <main class="page-root">
     <div style="max-width:960px;margin:0 auto;padding:24px 16px 48px;">
 
-      <!-- â”€â”€ Profile card â”€â”€ -->
+      <!-- Ã¢â€â‚¬Ã¢â€â‚¬ Profile card Ã¢â€â‚¬Ã¢â€â‚¬ -->
       <div class="card" style="overflow:visible;padding:0;margin-bottom:24px;">
 
         <!-- Banner -->
@@ -53,7 +55,7 @@
         <!-- Name + actions -->
         <div class="profile-info-row">
           <div>
-            <div class="profile-name" id="p-fullname">Loadingâ€¦</div>
+            <div class="profile-name" id="p-fullname">LoadingÃ¢â‚¬Â¦</div>
             <div class="profile-username" id="p-username" style="margin-top:2px;"></div>
             <div style="margin-top:8px;font-size:14px;color:var(--text-secondary);max-width:400px;line-height:1.5;"
               id="p-bio"></div>
@@ -83,25 +85,25 @@
         <!-- Stats row -->
         <div class="profile-stats-row" id="profile-stats-row">
           <div class="stat-item">
-            <div class="stat-num" id="p-posts">â€”</div>
+            <div class="stat-num" id="p-posts">Ã¢â‚¬â€</div>
             <div class="stat-label">Posts</div>
           </div>
           <div class="stat-item">
-            <div class="stat-num" id="p-followers">â€”</div>
+            <div class="stat-num" id="p-followers">Ã¢â‚¬â€</div>
             <div class="stat-label">Followers</div>
           </div>
           <div class="stat-item">
-            <div class="stat-num" id="p-following">â€”</div>
+            <div class="stat-num" id="p-following">Ã¢â‚¬â€</div>
             <div class="stat-label">Following</div>
           </div>
           <div class="stat-item">
-            <div class="stat-num" id="p-products">â€”</div>
+            <div class="stat-num" id="p-products">Ã¢â‚¬â€</div>
             <div class="stat-label">Products</div>
           </div>
         </div>
       </div>
 
-      <!-- â”€â”€ Tabs â”€â”€ -->
+      <!-- Ã¢â€â‚¬Ã¢â€â‚¬ Tabs Ã¢â€â‚¬Ã¢â€â‚¬ -->
       <div class="card" style="padding:0;">
         <div class="profile-tabs" id="profile-tabs">
           <div class="profile-tab active" data-tab="posts" onclick="switchTab('posts',this)">
@@ -183,7 +185,7 @@
           <div>
             <label class="form-label"
               style="font-size:12px;font-weight:700;color:var(--text-secondary);display:block;margin-bottom:6px;">Bio</label>
-            <textarea class="input" id="e-bio" placeholder="Tell people about yourselfâ€¦" rows="3"
+            <textarea class="input" id="e-bio" placeholder="Tell people about yourselfÃ¢â‚¬Â¦" rows="3"
               style="resize:none;"></textarea>
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
@@ -191,7 +193,7 @@
               <label class="form-label"
                 style="font-size:12px;font-weight:700;color:var(--text-secondary);display:block;margin-bottom:6px;">Phone
                 (WhatsApp)</label>
-              <input class="input" id="e-phone" type="tel" placeholder="078â€¦">
+              <input class="input" id="e-phone" type="tel" placeholder="078Ã¢â‚¬Â¦">
             </div>
             <div>
               <label class="form-label"
@@ -233,7 +235,7 @@
     loadTab('posts');
     renderFooter();
 
-    // â”€â”€ Navbar â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // Ã¢â€â‚¬Ã¢â€â‚¬ Navbar Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
     function renderNavbar() {
       const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
       document.getElementById('navbar').innerHTML = `
@@ -264,7 +266,7 @@
     window.signOut = _signOut;
     window.toggleDrawer = () => { document.getElementById('hamburger').classList.toggle('open'); document.getElementById('nav-drawer').classList.toggle('open'); };
 
-    // â”€â”€ Profile header â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // Ã¢â€â‚¬Ã¢â€â‚¬ Profile header Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
     function renderProfile() {
       const p = profile;
       document.getElementById('profile-img').src = avatarUrl(p?.profile_image, p?.username);
@@ -285,7 +287,7 @@
       }
     }
 
-    // â”€â”€ Tabs â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // Ã¢â€â‚¬Ã¢â€â‚¬ Tabs Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
     window.switchTab = (tab, el) => {
       document.querySelectorAll('.profile-tab').forEach(t => t.classList.remove('active'));
       el.classList.add('active');
@@ -301,7 +303,7 @@
       if (tab === 'settings') renderSettings(content);
     }
 
-    // â”€â”€ Posts tab â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // Ã¢â€â‚¬Ã¢â€â‚¬ Posts tab Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
     async function loadPosts(container) {
       const { data, count } = await supabase.from('posts').select('*', { count: 'exact' })
         .eq('user_id', user.id).order('created_at', { ascending: false });
@@ -318,7 +320,7 @@
   </div>`).join('')}</div>`;
     }
 
-    // â”€â”€ Products tab â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // Ã¢â€â‚¬Ã¢â€â‚¬ Products tab Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
     async function loadProducts(container) {
       const { data, count } = await supabase.from('products').select('*', { count: 'exact' })
         .eq('seller_id', user.id).order('created_at', { ascending: false });
@@ -347,7 +349,7 @@
   </div>`).join('')}</div>`;
     }
 
-    // â”€â”€ Orders tab â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // Ã¢â€â‚¬Ã¢â€â‚¬ Orders tab Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
     async function loadOrders(container) {
       const { data } = await supabase.from('orders')
         .select('*, products(name, images, price)')
@@ -371,7 +373,7 @@
     <img src="${esc(o.products?.images?.[0] ?? '')}" style="width:60px;height:60px;border-radius:12px;object-fit:cover;flex-shrink:0;" onerror="this.style.background='var(--surface-2)'">
     <div style="flex:1;min-width:0;">
       <div style="font-weight:800;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(o.products?.name ?? 'Product')}</div>
-      <div style="font-size:13px;color:var(--linka-pink);font-weight:900;margin-top:2px;">${Number(o.products?.price ?? 0).toLocaleString()} RWF Ã— ${o.quantity ?? 1}</div>
+      <div style="font-size:13px;color:var(--linka-pink);font-weight:900;margin-top:2px;">${Number(o.products?.price ?? 0).toLocaleString()} RWF Ãƒâ€” ${o.quantity ?? 1}</div>
       <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">${timeAgo(o.created_at)}</div>
     </div>
     <div>${badge}</div>
@@ -379,7 +381,7 @@
       }).join('')}</div>`;
     }
 
-    // â”€â”€ Settings tab â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // Ã¢â€â‚¬Ã¢â€â‚¬ Settings tab Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
     function renderSettings(container) {
       const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
       container.innerHTML = `
@@ -426,7 +428,7 @@
   </div>`;
     }
 
-    // â”€â”€ Edit profile modal â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // Ã¢â€â‚¬Ã¢â€â‚¬ Edit profile modal Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
     window.openEditModal = () => {
       const p = profile;
       document.getElementById('e-fullname').value = p?.full_name ?? '';
@@ -440,7 +442,7 @@
     window.saveProfile = async (e) => {
       e.preventDefault();
       const btn = document.getElementById('save-btn');
-      btn.textContent = 'Savingâ€¦'; btn.disabled = true;
+      btn.textContent = 'SavingÃ¢â‚¬Â¦'; btn.disabled = true;
       const { data, error } = await supabase.from('profiles').update({
         full_name: document.getElementById('e-fullname').value,
         username: document.getElementById('e-username').value,
@@ -458,11 +460,11 @@
 
     window.closeModal = (id) => document.getElementById(id).classList.remove('open');
 
-    // â”€â”€ Avatar upload â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // Ã¢â€â‚¬Ã¢â€â‚¬ Avatar upload Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
     window.uploadAvatar = async (input) => {
       const file = input.files[0];
       if (!file) return;
-      toast('Uploadingâ€¦', 'info');
+      toast('UploadingÃ¢â‚¬Â¦', 'info');
       const path = `avatars/${user.id}_${Date.now()}.${file.name.split('.').pop()}`;
       const { error } = await supabase.storage.from('ads').upload(path, file, { upsert: true });
       if (error) { toast(error.message, 'error'); return; }
@@ -473,7 +475,7 @@
       toast('Avatar updated!', 'success');
     };
 
-    // â”€â”€ Delete product â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // Ã¢â€â‚¬Ã¢â€â‚¬ Delete product Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
     window.deleteProduct = async (id) => {
       if (!confirm('Delete this product?')) return;
       await supabase.from('products').delete().eq('id', id);

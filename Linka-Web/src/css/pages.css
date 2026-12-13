@@ -6,6 +6,7 @@
 .page-root {
   padding-top: var(--nav-h);
   min-height: 100vh;
+  overflow-x: hidden;
 }
 
 /* ── Auth pages ─────────────────────────────── */
@@ -202,37 +203,43 @@
   text-decoration: underline;
 }
 
-/* ── Feed page ──────────────────────────────── */
+/* ── Feed page — fixed viewport layout ─────── */
 .feed-layout {
   display: grid;
   grid-template-columns: 280px 1fr 300px;
   gap: 24px;
+  /* Fill the viewport below the navbar — nothing scrolls the whole page */
+  height: calc(100vh - var(--nav-h));
+  overflow: hidden;
   align-items: start;
-  padding: 24px 0;
+  padding: 16px 0 0;
 }
 
+/* Sidebars: fixed height, internal scroll only */
 .feed-left-col,
 .feed-right-col {
-  position: sticky;
-  top: calc(var(--nav-h) + 16px);
+  height: 100%;
+  overflow: hidden;
   align-self: start;
-  max-height: calc(100vh - var(--nav-h) - 32px);
-  scrollbar-width: thin;
 }
 
-/* Inner scroll wrapper — overflow goes here, NOT on the sticky element */
 .feed-left-col > .feed-col-inner,
 .feed-right-col > .feed-col-inner {
+  height: calc(100vh - var(--nav-h) - 32px);
   overflow-y: auto;
-  max-height: inherit;
   scrollbar-width: thin;
+  padding-bottom: 24px;
 }
 
-/* Center column must never overflow its grid cell */
-.feed-layout>section {
-  min-width: 0;
-  max-width: 100%;
+/* Center column: this is the ONLY thing that scrolls */
+.feed-layout > section {
+  height: calc(100vh - var(--nav-h) - 16px);
+  overflow-y: auto;
   overflow-x: hidden;
+  min-width: 0;
+  padding-right: 4px;
+  padding-bottom: 80px; /* space above mobile nav */
+  scrollbar-width: thin;
 }
 
 /* Story row */
@@ -447,67 +454,71 @@
   font-weight: 800;
 }
 
-/* ── Marketplace & Services layout ──────────── */
+/* ── Marketplace & Services — fixed viewport layout ── */
 .marketplace-layout {
   display: grid;
   grid-template-columns: 220px 1fr;
   gap: 24px;
+  height: calc(100vh - var(--nav-h));
+  overflow: hidden;
   align-items: start;
-  padding: 24px 0;
 }
 
+/* Category sidebar: never moves */
 .marketplace-left-col {
-  position: sticky;
-  top: calc(var(--nav-h) + 16px);
-  align-self: start;
-  max-height: calc(100vh - var(--nav-h) - 32px);
-  scrollbar-width: thin;
+  height: calc(100vh - var(--nav-h));
+  overflow: hidden;
 }
-
-/* Inner scroll on the card, NOT the sticky column */
 .marketplace-left-col > .card {
+  height: calc(100vh - var(--nav-h) - 24px);
   overflow-y: auto;
-  max-height: inherit;
+  scrollbar-width: thin;
+  margin-top: 16px;
+}
+
+/* Main column: flex column, header fixed, grid scrolls */
+.marketplace-main {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - var(--nav-h));
+  overflow: hidden;
+  min-width: 0;
+}
+.marketplace-header {
+  flex-shrink: 0;
+  background: var(--bg);
+  padding: 16px 0 12px;
+  border-bottom: 1px solid var(--border);
+  z-index: 10;
+}
+/* The scrollable products/services grid */
+.marketplace-main > .grid-auto,
+.marketplace-main > #products-grid,
+.marketplace-main > #services-grid {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 16px 4px 80px;
   scrollbar-width: thin;
 }
-
-/* Main column: header sticky + products scroll */
-.marketplace-main {
-  min-width: 0;
-  flex: 1;
-}
-
-/* Marketplace/Services header stays at top on scroll */
-.marketplace-header {
-  position: sticky;
-  top: calc(var(--nav-h) - 1px);
-  z-index: 10;
-  background: var(--bg);
-  padding-top: 16px;
-  padding-bottom: 12px;
-  margin-bottom: 4px;
-  border-bottom: 1px solid var(--border);
-  margin-top: -16px;
+/* Pagination end line */
+.marketplace-main > #products-end,
+.marketplace-main > #services-end {
+  flex-shrink: 0;
 }
 
 @media (max-width: 1024px) {
-  .marketplace-layout {
-    grid-template-columns: 180px 1fr;
-  }
+  .marketplace-layout { grid-template-columns: 180px 1fr; }
 }
 
 @media (max-width: 768px) {
-  .marketplace-layout {
-    grid-template-columns: 1fr;
-  }
-
-  .marketplace-left-col {
-    display: none;
-  }
-
-  .marketplace-header {
-    padding-top: 10px;
-  }
+  .marketplace-layout { grid-template-columns: 1fr; height: auto; overflow: visible; }
+  .marketplace-left-col { display: none !important; }
+  .marketplace-main { height: auto; overflow: visible; }
+  .marketplace-main > .grid-auto,
+  .marketplace-main > #products-grid,
+  .marketplace-main > #services-grid { overflow: visible; padding: 16px 0 80px; }
+  .marketplace-header { position: sticky; top: var(--nav-h); z-index: 10; }
 }
 
 .cat-sidebar-item {
@@ -1395,10 +1406,19 @@
     grid-template-columns: 1fr;
     gap: 0;
     padding: 16px 0;
+    height: auto;
+    overflow: visible;
   }
 
-  .feed-left-col {
+  .feed-left-col,
+  .feed-right-col {
     display: none;
+  }
+
+  .feed-layout > section {
+    height: auto;
+    overflow: visible;
+    padding-bottom: 80px;
   }
 }
 

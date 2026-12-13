@@ -20,21 +20,20 @@
 <body>
   <nav class="navbar" id="navbar"></nav>
 
-  <main class="page-root">
-    <div class="container">
+  <main class="page-root" style="height:calc(100vh - var(--nav-h));overflow:hidden;display:flex;flex-direction:column;">
+    <div class="container" style="flex:1;display:flex;flex-direction:column;overflow:hidden;">
 
-      <!-- Header -->
-      <div
-        style="padding:32px 0 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;">
-        <div>
-          <h1 style="font-size:clamp(1.5rem,5vw,2rem);font-weight:900;letter-spacing:-.5px;">Real Estate</h1>
-          <p style="color:var(--text-secondary);font-size:14px;margin-top:4px;">Houses, Apartments &amp; Land in Rwanda
-          </p>
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-          <input class="input" placeholder="Search location, title..." id="re-search" oninput="onSearch(this.value)"
-            style="flex:1;min-width:160px;">
+      <!-- Sticky header -->
+      <div class="marketplace-header" style="flex-shrink:0;">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:10px;">
+          <div>
+            <h1 style="font-size:clamp(1.4rem,4vw,1.8rem);font-weight:900;letter-spacing:-.5px;">Real Estate</h1>
+            <p style="color:var(--text-secondary);font-size:13px;margin-top:2px;">Houses, Apartments &amp; Land in Rwanda</p>
+          </div>
           <button class="btn btn-primary" onclick="openListModal()">+ List Property</button>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px;">
+          <input class="input" placeholder="Search location, title..." id="re-search" oninput="onSearch(this.value)" style="flex:1;min-width:160px;">
         </div>
         <!-- Type filter chips -->
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;">
@@ -57,13 +56,15 @@
         </div>
       </div>
 
-      <!-- Grid -->
-      <div class="grid-auto" id="houses-grid">
-        <div class="loading-center" style="grid-column:1/-1;">
-          <div class="spinner"></div>
+      <!-- Scrollable grid -->
+      <div style="flex:1;overflow-y:auto;overflow-x:hidden;padding:12px 0 80px;scrollbar-width:thin;">
+        <div class="grid-auto" id="houses-grid">
+          <div class="loading-center" style="grid-column:1/-1;">
+            <div class="spinner"></div>
+          </div>
         </div>
+        <div id="houses-end" style="text-align:center;padding:24px;"></div>
       </div>
-      <div id="houses-end" style="text-align:center;padding:24px;"></div>
 
     </div>
   </main>

@@ -845,7 +845,7 @@
            onclick="window._openUserProfile && window._openUserProfile('${esc(p.id)}')">${esc(p.full_name ?? p.username)}
         ${p.is_verified ? '<span style="color:#007AFF;font-size:11px;" title="Verified">âœ“</span>' : ''}
       </div>
-      <div style="font-size:11px;color:var(--text-muted);">@${esc(p.username)} Â· ${p.followers_count ?? 0} followers</div>
+      <div style="font-size:11px;color:var(--text-muted);">@${esc(p.username)} &middot; ${p.followers_count ?? 0} followers</div>
     </div>
     <button class="btn btn-secondary btn-sm" onclick="window._followGuard('${esc(p.id)}')">Follow</button>
   </div>`).join('') || '<p style="font-size:13px;color:var(--text-muted);">No sellers yet</p>';

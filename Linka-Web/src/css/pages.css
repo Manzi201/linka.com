@@ -449,43 +449,56 @@
 
 /* ── Marketplace & Services layout ──────────── */
 .marketplace-layout {
-  display: flex;
+  display: grid;
+  grid-template-columns: 220px 1fr;
   gap: 24px;
   align-items: start;
   padding: 24px 0;
 }
 
 .marketplace-left-col {
-  width: 220px;
-  flex-shrink: 0;
   position: sticky;
   top: calc(var(--nav-h) + 16px);
   align-self: start;
   max-height: calc(100vh - var(--nav-h) - 32px);
-  overflow-y: auto;
   scrollbar-width: thin;
 }
 
-/* Marketplace/Services header stays fixed on scroll */
+/* Inner scroll on the card, NOT the sticky column */
+.marketplace-left-col > .card {
+  overflow-y: auto;
+  max-height: inherit;
+  scrollbar-width: thin;
+}
+
+/* Main column: header sticky + products scroll */
+.marketplace-main {
+  min-width: 0;
+  flex: 1;
+}
+
+/* Marketplace/Services header stays at top on scroll */
 .marketplace-header {
   position: sticky;
-  top: var(--nav-h);
+  top: calc(var(--nav-h) - 1px);
   z-index: 10;
   background: var(--bg);
+  padding-top: 16px;
   padding-bottom: 12px;
   margin-bottom: 4px;
   border-bottom: 1px solid var(--border);
+  margin-top: -16px;
 }
 
 @media (max-width: 1024px) {
-  .marketplace-left-col {
-    width: 180px;
+  .marketplace-layout {
+    grid-template-columns: 180px 1fr;
   }
 }
 
 @media (max-width: 768px) {
   .marketplace-layout {
-    flex-direction: column;
+    grid-template-columns: 1fr;
   }
 
   .marketplace-left-col {
@@ -2053,7 +2066,7 @@
   }
 
   .marketplace-layout {
-    flex-direction: column;
+    grid-template-columns: 1fr;
   }
 
   #search-input {

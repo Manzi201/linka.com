@@ -6,7 +6,7 @@
   <meta name="netlify-identity-widget" content="false">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Linka â€” Social Feed</title>
+  <title>Linka -- Social Feed</title>
   <link rel="icon" href="assets/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
@@ -36,7 +36,7 @@
               </div>
             </div>
             <div style="margin-top:16px;display:flex;flex-direction:column;gap:4px;" id="sidebar-nav"></div>
-            <!-- Sidebar ads slot â€” filled by loadSidebarAds() -->
+            <!-- Sidebar ads slot -- filled by loadSidebarAds() -->
             <div id="sidebar-ads" style="margin-top:16px;display:flex;flex-direction:column;gap:12px;"></div>
             <div class="card" style="padding:20px;margin-top:16px;display:none;" id="friends-card">
               <h3 style="font-size:14px;font-weight:900;margin-bottom:12px;">Friends</h3>
@@ -233,7 +233,7 @@
   </script>
 
   <script type="module">
-    // â”€â”€ Single clean import block â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // --”€â”€ Single clean import block â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     import { supabase, getProfile, signOut } from './src/js/supabase.js';
     import {
       toast, timeAgo, avatarUrl, esc,
@@ -251,7 +251,7 @@
 
     initTheme();
 
-    // â”€â”€ State â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // --”€â”€ State â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     let currentUser = null;
     let currentProfile = null;
     let authResolved = false;
@@ -261,7 +261,7 @@
     let noMorePosts = false;
     const uploadedImageUrls = [];
 
-    // â”€â”€ Init â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // --”€â”€ Init â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     // Race auth against a 3-second timeout so a hanging Supabase call
     // never blocks the entire page from rendering.
     try {
@@ -303,7 +303,7 @@
       }
     });
 
-    // â”€â”€ Navbar â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // --”€â”€ Navbar â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     function renderNavbar() {
       const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
       const authSection = currentUser
@@ -342,7 +342,7 @@
     window._so = signOut;
     window._hb = () => { document.getElementById('hamburger').classList.toggle('open'); document.getElementById('nav-drawer').classList.toggle('open'); };
 
-    // â”€â”€ Sidebar profile â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // --”€â”€ Sidebar profile â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     function renderSidebarProfile() {
       const p = currentProfile;
       if (!p) {
@@ -375,7 +375,7 @@
       const isAdmin = currentProfile?.role === 'admin';
       const isSeller = currentProfile?.role === 'seller' || isAdmin;
 
-      // No page nav links here â€” those are in the top navbar and mobile bottom nav.
+      // No page nav links here -- those are in the top navbar and mobile bottom nav.
       // This sidebar shows only contextual tools for the logged-in user.
       document.getElementById('sidebar-nav').innerHTML = `
   ${isSeller ? `
@@ -391,7 +391,7 @@
   </a>` : ''}`;
     }
 
-    // â”€â”€ Sidebar ads (admin-approved, left column) â”€â”€
+    // --”€â”€ Sidebar ads (admin-approved, left column) â”€â”€
     async function loadSidebarAds() {
       const slot = document.getElementById('sidebar-ads');
       if (!slot) return;
@@ -423,7 +423,7 @@
       } catch (e) { console.warn('sidebar ads:', e); }
     }
 
-    // â”€â”€ Feed hero + create-post card â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // --”€â”€ Feed hero + create-post card â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     function renderFeedHero() {
       const hero = document.getElementById('feed-hero');
       // Show hero ONLY for confirmed guests (auth resolved and no user)
@@ -462,7 +462,7 @@
       }
     }
 
-    // â”€â”€ Stories â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // --”€â”€ Stories â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     const SEEN_KEY = 'linka_seen_stories';
     function getSeenStories() {
       try { return new Set(JSON.parse(localStorage.getItem(SEEN_KEY) ?? '[]')); } catch { return new Set(); }
@@ -496,7 +496,7 @@
         data = res.data ?? [];
       } catch (e) {
         console.warn('stories fetch', e);
-        // hide the row entirely â€” no distracting error message
+        // hide the row entirely -- no distracting error message
         const row = document.getElementById('stories-row');
         if (row) row.style.display = 'none';
         return;
@@ -561,13 +561,13 @@
       loadStories(); // refresh rings
     };
 
-    // â”€â”€ Posts â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // --”€â”€ Posts â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     async function loadPosts() {
       if (loadingPosts || noMorePosts) return;
       loadingPosts = true;
       let data = [];
       try {
-        // Fetch posts without join â€” avoids FK ambiguity that blocks the whole query
+        // Fetch posts without join -- avoids FK ambiguity that blocks the whole query
         const res = await supabase.from('posts')
           .select('id, user_id, content, media_urls, media_type, created_at')
           .order('created_at', { ascending: false })
@@ -640,7 +640,7 @@
       const likeCount = post.likeCount ?? 0;
       const likedByMe = post.likedByMe ?? false;
 
-      // Build media section â€” detect videos by URL extension or media_type field
+      // Build media section -- detect videos by URL extension or media_type field
       const isVideoUrl = (url) => /\.(mp4|webm|mov|ogg|m4v)(\?|$)/i.test(url);
       let mediaHtml = '';
       if (media.length === 1) {
@@ -714,7 +714,7 @@
         } else {
           await supabase.from('post_likes').delete().eq('post_id', postId).eq('user_id', currentUser.id);
         }
-      } catch { /* table may not exist yet â€” UI already updated */ }
+      } catch { /* table may not exist yet -- UI already updated */ }
     };
     window.sharePost = (id) => { navigator.clipboard?.writeText(`${location.origin}/index.html#post-${id}`); toast('Link copied!', 'success'); };
 
@@ -762,7 +762,7 @@
       }
     };
 
-    // â”€â”€ Create post â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // --”€â”€ Create post â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     window.openCreatePost = () => {
       if (!currentUser) { sessionStorage.setItem('linka_next', location.href); window.location.href = 'login.html'; return; }
       document.getElementById('modal-create-post').classList.add('open');
@@ -814,7 +814,7 @@
       loadPosts();
     };
 
-    // â”€â”€ Featured sellers â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // --”€â”€ Featured sellers â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     window._followGuard = (profileId) => {
       if (!currentUser) { window.location.href = 'login.html'; return; }
       window._openUserProfile && window._openUserProfile(profileId);
@@ -851,7 +851,7 @@
   </div>`).join('') || '<p style="font-size:13px;color:var(--text-muted);">No sellers yet</p>';
     }
 
-    // â”€â”€ Trending â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // --”€â”€ Trending â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     async function loadTrending() {
       let data = [];
       try {
@@ -873,7 +873,7 @@
   </a>`).join('') || '<p style="font-size:13px;color:var(--text-muted);">No products yet</p>';
     }
 
-    // â”€â”€ Friends (mutual follows) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // --”€â”€ Friends (mutual follows) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     async function loadFriends() {
       const list = document.getElementById('friends-list');
       const card = document.getElementById('friends-card');
@@ -890,11 +890,11 @@
           .filter(id => setB.has(id) && id !== currentUser.id);
       } catch (e) {
         console.warn('friends fetch', e);
-        // hide card â€” don't show error
+        // hide card -- don't show error
         return;
       }
       if (!friendIds.length) {
-        // no mutual follows yet â€” keep card hidden
+        // no mutual follows yet -- keep card hidden
         return;
       }
       let profiles = [];
@@ -922,7 +922,7 @@
   </div>`).join('');
     }
 
-    // â”€â”€ Sponsored ads (home) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // --”€â”€ Sponsored ads (home) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     async function loadHomeAds() {
       const slot = document.getElementById('home-ads');
       if (!slot) return;
@@ -967,7 +967,7 @@
   </div>`).join('');
     }
 
-    // â”€â”€ Promoted ads â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // --”€â”€ Promoted ads â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     async function loadPromotedAds() {
       try {
         const today = new Date().toISOString().slice(0, 10);
@@ -1003,7 +1003,7 @@
       }
     }
 
-    // â”€â”€ Ads ticker â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // --”€â”€ Ads ticker â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     async function loadAdsTicker() {
       try {
         const today = new Date().toISOString().slice(0, 10);
@@ -1018,7 +1018,7 @@
             <img src="${esc(ad.image_url ?? '')}" style="width:28px;height:28px;border-radius:6px;object-fit:cover;flex-shrink:0;" onerror="this.style.display='none'">
             <span style="font-size:13px;font-weight:700;">${esc(ad.title ?? '')}</span>
             <span style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--text-muted);padding:2px 7px;border-radius:999px;background:var(--surface-2);">Ad</span>
-          </a>`).join('<span style="color:var(--border);padding:0 4px;">â€¢</span>');
+          </a>`).join('<span style="color:var(--border);padding:0 4px;">&bull;</span>');
         ticker.innerHTML = `
           <div style="display:flex;align-items:center;height:48px;animation:tickerScroll ${Math.max(15, data.length * 6)}s linear infinite;width:max-content;" id="ticker-inner">
             ${items}
@@ -1027,7 +1027,7 @@
       } catch (e) { console.warn('ads ticker:', e); }
     }
 
-    // â”€â”€ Footer â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // --”€â”€ Footer â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     function renderFooter() {
       const el = document.getElementById('site-footer');
       if (!el) return;

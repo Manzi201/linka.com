@@ -5,7 +5,7 @@
   <meta name="netlify-identity-widget" content="false">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Linka â€” Reset Password</title>
+  <title>Linka -- Reset Password</title>
   <link rel="icon" href="assets/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -28,7 +28,7 @@
       min-height: 100vh;
     }
 
-    /* â”€â”€ Left â€” Kigali photo â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+    /* â”€â”€ Left -- Kigali photo â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
     .visual {
       flex: 0 0 48%;
       position: relative;
@@ -108,7 +108,7 @@
       border: 1px solid rgba(255,255,255,.18);
     }
 
-    /* â”€â”€ Right â€” form â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+    /* â”€â”€ Right -- form â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
     .form-panel {
       flex: 1;
       display: flex;
@@ -331,7 +331,7 @@
 </head>
 <body>
 
-<!-- Left â€” Kigali photo -->
+<!-- Left -- Kigali photo -->
 <div class="visual">
   <div class="visual-bg"></div>
   <div class="visual-content">
@@ -364,7 +364,7 @@
   </div>
 </div>
 
-<!-- Right â€” form -->
+<!-- Right -- form -->
 <div class="form-panel">
   <div class="form-box">
 
@@ -431,7 +431,7 @@
     </div>
 
     <p style="font-size:11px;color:rgba(255,255,255,.18);text-align:center;margin-top:28px;line-height:1.6;font-weight:500;">
-      &copy; 2026 Linka App Ltd. Â· Rwanda
+      &copy; 2026 Linka App Ltd. &middot; Rwanda
     </p>
 
   </div>
@@ -501,7 +501,7 @@ window.resendEmail = async () => {
   if (!lastEmail) return;
   const btn = document.querySelector('#screen-done .submit-btn');
   btn.disabled = true;
-  btn.textContent = 'Sendingâ€¦';
+  btn.textContent = 'Sending...';
 
   await supabase.auth.resetPasswordForEmail(lastEmail, {
     redirectTo: `${location.origin}/reset-password.html`,

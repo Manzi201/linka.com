@@ -447,7 +447,7 @@
   font-weight: 800;
 }
 
-/* ── Marketplace ───────────────────────────── */
+/* ── Marketplace & Services layout ──────────── */
 .marketplace-layout {
   display: flex;
   gap: 24px;
@@ -458,6 +458,23 @@
 .marketplace-left-col {
   width: 220px;
   flex-shrink: 0;
+  position: sticky;
+  top: calc(var(--nav-h) + 16px);
+  align-self: start;
+  max-height: calc(100vh - var(--nav-h) - 32px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+/* Marketplace/Services header stays fixed on scroll */
+.marketplace-header {
+  position: sticky;
+  top: var(--nav-h);
+  z-index: 10;
+  background: var(--bg);
+  padding-bottom: 12px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--border);
 }
 
 @media (max-width: 1024px) {
@@ -473,6 +490,10 @@
 
   .marketplace-left-col {
     display: none;
+  }
+
+  .marketplace-header {
+    padding-top: 10px;
   }
 }
 

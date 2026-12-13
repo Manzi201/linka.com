@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
-  <!-- Block Netlify Identity widget -->
   <meta name="netlify-identity-widget" content="false">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -19,39 +18,37 @@
 
   <main class="page-root">
     <div class="container">
+      <div class="marketplace-layout">
 
-      <!-- Header -->
-      <div style="padding:28px 0 20px;">
-        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
-          <div>
-            <h1 style="font-size:clamp(1.5rem,5vw,2rem);font-weight:900;letter-spacing:-.5px;">Services</h1>
-            <p style="color:var(--text-secondary);font-size:14px;margin-top:4px;">Professionals offering services in Rwanda</p>
+        <!-- Left sidebar: service categories -->
+        <aside class="marketplace-left-col">
+          <div class="card" style="padding:14px;">
+            <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.7px;color:var(--text-muted);padding:0 6px 10px;">Categories</div>
+            <div id="svc-cat-sidebar"></div>
           </div>
-          <button class="btn btn-primary" onclick="openListServiceModal()">+ Offer a Service</button>
-        </div>
-        <!-- Search + Category filter -->
-        <div style="display:flex;flex-direction:column;gap:10px;">
-          <input class="input" id="svc-search" placeholder="Search services..." style="width:100%;max-width:400px;" oninput="onSearch(this.value)">
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="re-chip active" data-cat="" onclick="setCategory('',this)">All</button>
-            <button class="re-chip" data-cat="Cleaning" onclick="setCategory('Cleaning',this)">&#129529; Cleaning</button>
-            <button class="re-chip" data-cat="Plumbing" onclick="setCategory('Plumbing',this)">&#128295; Plumbing</button>
-            <button class="re-chip" data-cat="Electrical" onclick="setCategory('Electrical',this)">&#9889; Electrical</button>
-            <button class="re-chip" data-cat="Tutoring" onclick="setCategory('Tutoring',this)">&#128218; Tutoring</button>
-            <button class="re-chip" data-cat="Tailoring" onclick="setCategory('Tailoring',this)">&#129525; Tailoring</button>
-            <button class="re-chip" data-cat="Photography" onclick="setCategory('Photography',this)">&#128247; Photography</button>
-            <button class="re-chip" data-cat="Transport" onclick="setCategory('Transport',this)">&#128665; Transport</button>
-            <button class="re-chip" data-cat="Beauty" onclick="setCategory('Beauty',this)">&#128138; Beauty</button>
-            <button class="re-chip" data-cat="IT & Tech" onclick="setCategory('IT &amp; Tech',this)">&#128187; IT &amp; Tech</button>
-            <button class="re-chip" data-cat="Other" onclick="setCategory('Other',this)">&#128736; Other</button>
+        </aside>
+
+        <!-- Main area -->
+        <div style="min-width:0;flex:1;">
+          <div class="marketplace-header">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;">
+              <div>
+                <h1 class="marketplace-title">Services</h1>
+                <p style="color:var(--text-secondary);font-size:13px;margin-top:2px;">Professionals offering services in Rwanda</p>
+              </div>
+              <button class="btn btn-primary" onclick="openListServiceModal()" style="flex-shrink:0;">+ Offer a Service</button>
+            </div>
+            <input class="input" id="svc-search" placeholder="Search services..." style="width:100%;max-width:360px;" oninput="onSearch(this.value)">
+            <!-- Mobile category chips -->
+            <div id="svc-mobile-chips" style="display:none;overflow-x:auto;white-space:nowrap;padding:10px 0 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch;"></div>
           </div>
+
+          <div class="grid-auto" id="services-grid">
+            <div class="loading-center" style="grid-column:1/-1;"><div class="spinner"></div></div>
+          </div>
+          <div id="services-end" style="text-align:center;padding:24px;"></div>
         </div>
       </div>
-
-      <div class="grid-auto" id="services-grid">
-        <div class="loading-center" style="grid-column:1/-1;"><div class="spinner"></div></div>
-      </div>
-      <div id="services-end" style="text-align:center;padding:24px;"></div>
     </div>
   </main>
 
@@ -84,16 +81,9 @@
               <label class="form-label">Category *</label>
               <select class="input" id="sv-cat" required>
                 <option value="">Select</option>
-                <option>Cleaning</option>
-                <option>Plumbing</option>
-                <option>Electrical</option>
-                <option>Tutoring</option>
-                <option>Tailoring</option>
-                <option>Photography</option>
-                <option>Transport</option>
-                <option>Beauty</option>
-                <option>IT &amp; Tech</option>
-                <option>Other</option>
+                <option>Cleaning</option><option>Plumbing</option><option>Electrical</option>
+                <option>Tutoring</option><option>Tailoring</option><option>Photography</option>
+                <option>Transport</option><option>Beauty</option><option>IT &amp; Tech</option><option>Other</option>
               </select>
             </div>
             <div>
@@ -103,7 +93,7 @@
           </div>
           <div>
             <label class="form-label">Description *</label>
-            <textarea class="input" id="sv-desc" rows="3" placeholder="Describe your service..." required style="resize:none;"></textarea>
+            <textarea class="input" id="sv-desc" rows="3" placeholder="Describe your service, experience, and what you offer..." required style="resize:none;"></textarea>
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
             <div>
@@ -128,28 +118,24 @@
   <footer class="site-footer" id="site-footer"></footer>
   <div id="toast-container"></div>
 
-  <!-- Remove Netlify badge -->
   <script>
     (function() {
-      function removeNetlify() {
-        document.querySelectorAll('a[href*="netlify.com"]').forEach(function(el){
-          if (el.style.position === 'fixed' || getComputedStyle(el).position === 'fixed') el.remove();
-        });
-      }
-      removeNetlify();
-      new MutationObserver(removeNetlify).observe(document.documentElement, { childList: true, subtree: true });
+      function rn() { document.querySelectorAll('a[href*="netlify.com"]').forEach(function(el){ if(getComputedStyle(el).position==='fixed') el.remove(); }); }
+      rn(); new MutationObserver(rn).observe(document.documentElement,{childList:true,subtree:true});
     })();
   </script>
 
   <script type="module">
     import { supabase, getProfile, signOut } from './src/js/supabase.js';
-    import { toast, avatarUrl, esc, whatsappLink, initTheme, toggleTheme, getOptionalUser, debounce, timeAgo } from './src/js/utils.js';
-    import { Home, ShoppingBag, Building2, MessageCircle, User, Sun, Moon, LogOut, MapPin, Briefcase } from './src/js/icons.js';
+    import { toast, avatarUrl, esc, initTheme, toggleTheme, getOptionalUser, debounce, timeAgo } from './src/js/utils.js';
+    import {
+      Home, ShoppingBag, Building2, MessageCircle, User, Sun, Moon, LogOut, MapPin, Briefcase,
+      Heart, Settings, Package, Star
+    } from './src/js/icons.js';
     import { initNotifications, initNotificationsBell } from './src/js/notifications.js';
     import { renderMobileNav } from './src/js/mobile-nav.js';
 
     initTheme();
-
     let user = null, profile = null;
     let activeCategory = '';
     let searchQuery = '';
@@ -157,9 +143,78 @@
     const PER = 20;
     let services = [];
 
+    // Category definitions with SVG icons
+    const CATS = [
+      { label: 'All',          icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>`, value: '' },
+      { label: 'Cleaning',     icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 3 1.5 1.5"/><path d="M9 9l2.5 2.5"/><path d="m15 15 2.5 2.5"/><path d="m21 21-1.5-1.5"/><path d="M21 3 3 21"/></svg>` },
+      { label: 'Plumbing',     icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>` },
+      { label: 'Electrical',   icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>` },
+      { label: 'Tutoring',     icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>` },
+      { label: 'Tailoring',    icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>` },
+      { label: 'Photography',  icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>` },
+      { label: 'Transport',    icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>` },
+      { label: 'Beauty',       icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>` },
+      { label: 'IT & Tech',    icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>` },
+      { label: 'Other',        icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>` },
+    ];
+
+    // Render sidebar and mobile chips
+    function renderCatSidebar() {
+      const sidebar = document.getElementById('svc-cat-sidebar');
+      if (sidebar) {
+        sidebar.innerHTML = CATS.map(c => {
+          const isActive = activeCategory === c.value;
+          return `<button type="button"
+            style="display:flex;align-items:center;gap:8px;width:100%;padding:8px 10px;border-radius:10px;font-size:13px;font-weight:${isActive?'800':'600'};color:${isActive?'var(--linka-pink)':'var(--text-secondary)'};background:${isActive?'rgba(255,0,138,.07)':'transparent'};border:none;cursor:pointer;font-family:inherit;text-align:left;transition:background .15s;"
+            data-catval="${c.value ?? ''}"
+            onmouseover="if(!this.dataset.active)this.style.background='var(--surface-2)'"
+            onmouseout="if(!this.dataset.active)this.style.background='${isActive?'rgba(255,0,138,.07)':'transparent'}'"
+            ${isActive ? 'data-active="1"' : ''}>
+            ${c.icon} ${c.label}
+          </button>`;
+        }).join('');
+        sidebar.addEventListener('click', e => {
+          const btn = e.target.closest('[data-catval]');
+          if (!btn) return;
+          activeCategory = btn.dataset.catval;
+          renderCatSidebar();
+          renderMobileChips();
+          reset(); loadServices();
+        });
+      }
+
+      // Mobile chips
+      const chips = document.getElementById('svc-mobile-chips');
+      if (chips) {
+        chips.style.display = window.innerWidth <= 768 ? 'block' : 'none';
+        chips.innerHTML = CATS.map(c => {
+          const isActive = activeCategory === c.value;
+          return `<button type="button" data-chipval="${c.value??''}"
+            style="display:inline-flex;align-items:center;gap:5px;padding:6px 12px;margin-right:6px;border-radius:999px;font-size:12px;font-weight:700;border:1.5px solid ${isActive?'var(--linka-pink)':'var(--border)'};background:${isActive?'rgba(255,0,138,.1)':'var(--surface)'};color:${isActive?'var(--linka-pink)':'var(--text-secondary)'};cursor:pointer;font-family:inherit;white-space:nowrap;flex-shrink:0;">
+            ${c.icon} ${c.label}
+          </button>`;
+        }).join('');
+        chips.addEventListener('click', e => {
+          const btn = e.target.closest('[data-chipval]');
+          if (!btn) return;
+          activeCategory = btn.dataset.chipval;
+          renderCatSidebar();
+          renderMobileChips();
+          reset(); loadServices();
+        });
+      }
+    }
+    function renderMobileChips() { renderCatSidebar(); }
+
+    window.addEventListener('resize', () => {
+      const chips = document.getElementById('svc-mobile-chips');
+      if (chips) chips.style.display = window.innerWidth <= 768 ? 'block' : 'none';
+    });
+
     // Boot
     renderNavbar();
     renderMobileNav('services');
+    renderCatSidebar();
     loadServices();
     renderFooter();
 
@@ -186,7 +241,7 @@
   <div class="container">
     <a href="index.html" class="nav-logo"><img src="assets/logo.png" onerror="this.style.display='none'"><span>Linka</span></a>
     <nav class="nav-links">
-      <a href="index.html" class="nav-link">${Home} Feed</a>
+      <a href="index.html" class="nav-link">${Home} Home</a>
       <a href="marketplace.html" class="nav-link">${ShoppingBag} Marketplace</a>
       <a href="realestate.html" class="nav-link">${Building2} Real Estate</a>
       <a href="services.html" class="nav-link active">${Briefcase} Services</a>
@@ -198,7 +253,7 @@
     <button class="nav-hamburger" id="hamburger" onclick="window._hb()"><span></span><span></span><span></span></button>
   </div>
   <div class="nav-drawer" id="nav-drawer">
-    <a href="index.html" class="nav-link">${Home} Feed</a>
+    <a href="index.html" class="nav-link">${Home} Home</a>
     <a href="marketplace.html" class="nav-link">${ShoppingBag} Marketplace</a>
     <a href="realestate.html" class="nav-link">${Building2} Real Estate</a>
     <a href="services.html" class="nav-link active">${Briefcase} Services</a>
@@ -209,14 +264,12 @@
     window._hb = () => { document.getElementById('hamburger').classList.toggle('open'); document.getElementById('nav-drawer').classList.toggle('open'); };
 
     window.onSearch = debounce(q => { searchQuery = q.trim().toLowerCase(); reset(); loadServices(); }, 400);
-    window.setCategory = (cat, el) => {
-      activeCategory = cat;
-      document.querySelectorAll('.re-chip').forEach(c => c.classList.remove('active'));
-      el.classList.add('active');
-      reset(); loadServices();
-    };
 
-    function reset() { services = []; page = 0; loading = false; done = false; document.getElementById('services-grid').innerHTML = '<div class="loading-center" style="grid-column:1/-1;"><div class="spinner"></div></div>'; document.getElementById('services-end').innerHTML = ''; }
+    function reset() {
+      services = []; page = 0; loading = false; done = false;
+      document.getElementById('services-grid').innerHTML = '<div class="loading-center" style="grid-column:1/-1;"><div class="spinner"></div></div>';
+      document.getElementById('services-end').innerHTML = '';
+    }
 
     async function loadServices() {
       if (loading || done) return;
@@ -225,6 +278,7 @@
       try {
         let q = supabase.from('services')
           .select('*, seller:profiles!services_seller_id_fkey(id,username,full_name,profile_image,is_verified)')
+          .eq('is_active', true)
           .order('created_at', { ascending: false })
           .range(page * PER, page * PER + PER - 1);
         if (activeCategory) q = q.eq('category', activeCategory);
@@ -236,35 +290,50 @@
         if (rows.length < PER) done = true;
         if (page === 1) grid.innerHTML = '';
         if (!rows.length && page === 1) {
-          grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1;padding:48px;"><h3>No services found</h3><p>Be the first to offer a service!</p></div>';
+          grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;padding:48px 24px;">
+            ${Briefcase}<h3>${activeCategory ? activeCategory + ' services' : 'No services yet'}</h3>
+            <p>Be the first to offer a service in Rwanda!</p>
+            <button class="btn btn-primary btn-sm" style="margin-top:12px;" onclick="openListServiceModal()">+ Offer a Service</button>
+          </div>`;
           return;
         }
         rows.forEach(s => { services.push(s); grid.insertAdjacentHTML('beforeend', serviceCard(s)); });
         if (done && page > 1) document.getElementById('services-end').innerHTML = '<p style="color:var(--text-muted);font-size:13px;">All services loaded &#10003;</p>';
       } catch(e) {
-        console.error(e);
-        grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1;padding:48px;"><h3>Could not load services</h3></div>';
+        console.error('loadServices:', e);
+        if (page === 1) grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;padding:48px 24px;">
+          ${Briefcase}<h3>Could not load services</h3>
+          <p style="font-size:13px;color:var(--text-muted);">The services table may not be set up yet. Run the migration in Supabase.</p>
+        </div>`;
       } finally { loading = false; }
+    }
+
+    function getCatIcon(cat) {
+      const c = CATS.find(x => x.label === cat);
+      return c ? c.icon : CATS[CATS.length-1].icon;
     }
 
     function serviceCard(s) {
       const seller = s.seller ?? {};
       return `
-<div class="card product-card fade-up" onclick="openService('${s.id}')">
-  <div class="product-img-wrap">
+<div class="card product-card fade-up" style="cursor:pointer;" onclick="openService('${s.id}')">
+  <div class="product-img-wrap" style="background:var(--surface-2);">
     ${s.image_url
-      ? `<img src="${esc(s.image_url)}" alt="${esc(s.title)}" style="width:100%;aspect-ratio:16/9;object-fit:cover;" loading="lazy">`
-      : `<div style="width:100%;aspect-ratio:16/9;background:var(--gradient-primary);display:flex;align-items:center;justify-content:center;font-size:40px;">&#128736;</div>`}
+      ? `<img src="${esc(s.image_url)}" alt="${esc(s.title)}" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;">`
+      : `<div style="width:100%;aspect-ratio:16/9;background:var(--gradient-primary);display:flex;align-items:center;justify-content:center;opacity:.15;">${getCatIcon(s.category)}</div>`}
   </div>
   <div class="product-info">
-    <span class="badge badge-blue" style="font-size:10px;margin-bottom:6px;">${esc(s.category ?? 'Service')}</span>
+    <div style="display:flex;align-items:center;gap:6px;margin-bottom:6px;">
+      ${getCatIcon(s.category)}
+      <span class="badge badge-blue" style="font-size:10px;">${esc(s.category ?? 'Service')}</span>
+    </div>
     <div class="product-name">${esc(s.title)}</div>
-    ${s.price ? `<div class="product-price">From ${Number(s.price).toLocaleString()} RWF</div>` : '<div style="font-size:13px;font-weight:700;color:var(--text-secondary);">Price on request</div>'}
+    ${s.price ? `<div class="product-price" style="font-size:14px;">From ${Number(s.price).toLocaleString()} RWF</div>` : '<div style="font-size:13px;font-weight:700;color:var(--text-secondary);">Price on request</div>'}
     <div style="display:flex;align-items:center;gap:5px;margin-top:6px;">
-      <img class="avatar avatar-sm avatar-circle" src="${avatarUrl(seller.profile_image, seller.username)}" style="width:20px;height:20px;">
+      <img class="avatar avatar-circle" src="${avatarUrl(seller.profile_image, seller.username)}" style="width:20px;height:20px;flex-shrink:0;">
       <span style="font-size:12px;font-weight:600;color:var(--text-secondary);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(seller.full_name ?? seller.username ?? '')}</span>
     </div>
-    ${s.phone ? `<button class="product-whatsapp-btn" onclick="event.stopPropagation();contactService('${s.id}')">${MessageCircle} Contact via WhatsApp</button>` : ''}
+    ${s.phone ? `<button class="product-whatsapp-btn" onclick="event.stopPropagation();contactService('${s.id}')" style="margin-top:8px;">${MessageCircle} Contact via WhatsApp</button>` : ''}
   </div>
 </div>`;
     }
@@ -275,11 +344,14 @@
       const seller = s.seller ?? {};
       document.getElementById('modal-svc-title').textContent = s.title;
       document.getElementById('modal-svc-body').innerHTML = `
-${s.image_url ? `<img src="${esc(s.image_url)}" style="width:100%;max-height:280px;object-fit:cover;border-radius:12px;margin-bottom:16px;">` : ''}
-<span class="badge badge-blue">${esc(s.category ?? 'Service')}</span>
-${s.price ? `<div style="font-size:28px;font-weight:900;color:var(--linka-pink);margin:8px 0;">From ${Number(s.price).toLocaleString()} RWF</div>` : ''}
+${s.image_url ? `<img src="${esc(s.image_url)}" style="width:100%;max-height:260px;object-fit:cover;border-radius:12px;margin-bottom:16px;">` : ''}
+<div style="display:flex;align-items:center;gap:6px;margin-bottom:8px;">
+  ${getCatIcon(s.category)}
+  <span class="badge badge-blue">${esc(s.category ?? 'Service')}</span>
+</div>
+${s.price ? `<div style="font-size:28px;font-weight:900;color:var(--linka-pink);margin-bottom:8px;">From ${Number(s.price).toLocaleString()} RWF</div>` : ''}
 <p style="font-size:14px;color:var(--text-secondary);line-height:1.6;margin-bottom:12px;">${esc(s.description ?? '')}</p>
-${s.location ? `<div style="font-size:13px;margin-bottom:8px;">${MapPin} ${esc(s.location)}</div>` : ''}
+${s.location ? `<div style="font-size:13px;margin-bottom:12px;display:flex;align-items:center;gap:4px;">${MapPin} ${esc(s.location)}</div>` : ''}
 <div style="display:flex;align-items:center;gap:10px;padding:12px;background:var(--surface-2);border-radius:12px;margin-bottom:16px;">
   <img class="avatar avatar-circle" src="${avatarUrl(seller.profile_image, seller.username)}" style="width:40px;height:40px;">
   <div>
@@ -294,17 +366,23 @@ ${s.phone ? `<button class="btn" style="background:#25D366;color:#fff;width:100%
     window.contactService = id => {
       const s = services.find(x => x.id === id);
       if (!s?.phone) { toast('No WhatsApp number', 'error'); return; }
-      const msg = `Hello! I'm interested in your service on Linka:\n\n*${s.title}*\n${s.price ? 'From ' + Number(s.price).toLocaleString() + ' RWF' : ''}\n\nIs it still available?`;
+      const msg = `Hello! I found your service on Linka:\n\n*${s.title}*\n${s.price ? 'From ' + Number(s.price).toLocaleString() + ' RWF' : ''}\n\nIs it available?`;
       window.open(`https://wa.me/${s.phone.replace(/\D/g,'').replace(/^0/,'250')}?text=${encodeURIComponent(msg)}`, '_blank');
     };
 
     window.openListServiceModal = () => {
-      if (!user) { sessionStorage.setItem('linka_next', location.href); location.href = 'login.html'; return; }
-      if (profile?.role !== 'seller' && profile?.role !== 'admin') {
-        if (confirm('You need a Seller account to offer services.\n\nWould you like to apply?')) location.href = 'profile.html';
+      if (!user) {
+        sessionStorage.setItem('linka_next', location.href);
+        location.href = 'login.html';
         return;
       }
-      document.getElementById('modal-list-svc').classList.add('open');
+      if (profile?.role !== 'seller' && profile?.role !== 'admin') {
+        // Redirect to profile apply form instead of showing a confirm dialog
+        sessionStorage.setItem('linka_apply_trigger', '1');
+        location.href = 'profile.html#apply';
+        return;
+      }
+      requestAnimationFrame(() => document.getElementById('modal-list-svc').classList.add('open'));
     };
 
     window.handleListService = async e => {
@@ -327,6 +405,7 @@ ${s.phone ? `<button class="btn" style="background:#25D366;color:#fff;width:100%
         phone: document.getElementById('sv-phone').value,
         location: document.getElementById('sv-loc').value || 'Rwanda',
         image_url: imageUrl,
+        is_active: true,
       });
       btn.textContent = 'Publish Service'; btn.disabled = false;
       if (error) { toast(error.message, 'error'); return; }

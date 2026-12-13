@@ -6,7 +6,7 @@
   <meta name="netlify-identity-widget" content="false">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Real Estate --Â Linka</title>
+  <title>Real Estate --Ã‚Â Linka</title>
   <link rel="icon" href="assets/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
@@ -157,7 +157,7 @@
   <div class="container">
     <a href="index.html" class="nav-logo"><img src="assets/logo.png" onerror="this.style.display='none'"><span>Linka</span></a>
     <nav class="nav-links">
-      <a href="index.html" class="nav-link">${Home} Feed</a>
+      <a href="index.html" class="nav-link">${Home} Home</a>
       <a href="marketplace.html" class="nav-link">${ShoppingBag} Marketplace</a>
       <a href="realestate.html" class="nav-link active">${Building2} Real Estate</a>
       <a href="services.html" class="nav-link">${Briefcase} Services</a>
@@ -169,7 +169,7 @@
     <button class="nav-hamburger" id="hamburger" onclick="toggleDrawer()"><span></span><span></span><span></span></button>
   </div>
   <div class="nav-drawer" id="nav-drawer">
-    <a href="index.html" class="nav-link">${Home} Feed</a>
+    <a href="index.html" class="nav-link">${Home} Home</a>
     <a href="marketplace.html" class="nav-link">${ShoppingBag} Marketplace</a>
     <a href="realestate.html" class="nav-link active">${Building2} Real Estate</a>
       <a href="services.html" class="nav-link">${Briefcase} Services</a>
@@ -219,7 +219,7 @@
       const metaItems = [
         h.bedrooms ? `${Bed} ${h.bedrooms} beds` : '',
         h.bathrooms ? `${Bath} ${h.bathrooms} baths` : '',
-        h.area ? `${Maximize2} ${h.area}mÂ²` : '',
+        h.area ? `${Maximize2} ${h.area}mÃ‚Â²` : '',
       ].filter(Boolean);
       return `
   <div class="card house-card fade-up" onclick="openHouse('${h.id}')">
@@ -253,7 +253,7 @@
     <div style="display:flex;gap:20px;flex-wrap:wrap;">
       ${h.bedrooms ? `<span style="font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:4px;">${Bed} ${h.bedrooms} Bedrooms</span>` : ''}
       ${h.bathrooms ? `<span style="font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:4px;">${Bath} ${h.bathrooms} Bathrooms</span>` : ''}
-      ${h.area ? `<span style="font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:4px;">${Maximize2} ${h.area} mÂ²</span>` : ''}
+      ${h.area ? `<span style="font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:4px;">${Maximize2} ${h.area} mÃ‚Â²</span>` : ''}
     </div>
     <p style="color:var(--text-secondary);font-size:14px;line-height:1.6;">${esc(h.description ?? 'No description.')}</p>
     <div style="display:inline-flex;align-items:center;gap:4px;">${MapPin} ${esc(h.location)}</div>
@@ -276,9 +276,8 @@
       if (!user) { sessionStorage.setItem('linka_next', location.href); window.location.href = 'login.html'; return; }
       // Only sellers and admins can list properties
       if (profile?.role !== 'seller' && profile?.role !== 'admin') {
-        if (confirm('You need a Seller account to list properties.\n\nContact our admin to apply. Would you like to go to your profile?')) {
-          location.href = 'profile.html';
-        }
+        sessionStorage.setItem('linka_apply_trigger', '1');
+        location.href = 'profile.html#apply';
         return;
       }
       // Pre-select category from active chip

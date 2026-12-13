@@ -2130,3 +2130,19 @@
   border-color: var(--linka-pink);
   color: #fff;
 }
+
+/* -- Product card image slideshow -- */
+.product-img-wrap img {
+  transition: opacity .15s ease;
+}
+.slide-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  transition: background .2s, transform .2s;
+  flex-shrink: 0;
+}
+.slide-dot.active {
+  background: #fff !important;
+  transform: scale(1.2);
+}

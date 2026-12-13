@@ -233,7 +233,7 @@
   </script>
 
   <script type="module">
-    // --”€â”€ Single clean import block â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // --â€â‚¬Ã¢â€â‚¬ Single clean import block Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
     import { supabase, getProfile, signOut } from './src/js/supabase.js';
     import {
       toast, timeAgo, avatarUrl, esc,
@@ -243,7 +243,7 @@
       Home, ShoppingBag, Building2, MessageCircle, User,
       Heart, Share2, Sun, Moon, LogOut,
       Package, Instagram, Twitter, Facebook, Download,
-      Plus, Shield
+      Plus, Shield, Briefcase
     } from './src/js/icons.js';
     import { initNotifications, initNotificationsBell } from './src/js/notifications.js';
     import { openUserProfile } from './src/js/userProfile.js';
@@ -251,7 +251,7 @@
 
     initTheme();
 
-    // --”€â”€ State â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // --â€â‚¬Ã¢â€â‚¬ State Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
     let currentUser = null;
     let currentProfile = null;
     let authResolved = false;
@@ -261,7 +261,7 @@
     let noMorePosts = false;
     const uploadedImageUrls = [];
 
-    // --”€â”€ Init â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // --â€â‚¬Ã¢â€â‚¬ Init Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
     // Race auth against a 3-second timeout so a hanging Supabase call
     // never blocks the entire page from rendering.
     try {
@@ -303,7 +303,7 @@
       }
     });
 
-    // --”€â”€ Navbar â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // --â€â‚¬Ã¢â€â‚¬ Navbar Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
     function renderNavbar() {
       const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
       const authSection = currentUser
@@ -324,6 +324,7 @@
       <a href="index.html"       class="nav-link active">${Home} Feed</a>
       <a href="marketplace.html" class="nav-link">${ShoppingBag} Marketplace</a>
       <a href="realestate.html"  class="nav-link">${Building2} Real Estate</a>
+      <a href="services.html" class="nav-link">${Briefcase} Services</a>
     </nav>
     <div class="nav-right">
       <button class="theme-toggle" onclick="window._tt()" title="Toggle theme">${isDark ? Sun : Moon}</button>
@@ -336,13 +337,14 @@
     <a href="index.html"       class="nav-link active">${Home} Feed</a>
     <a href="marketplace.html" class="nav-link">${ShoppingBag} Marketplace</a>
     <a href="realestate.html"  class="nav-link">${Building2} Real Estate</a>
+      <a href="services.html" class="nav-link">${Briefcase} Services</a>
   </div>`;
     }
     window._tt = () => { const t = toggleTheme(); const b = document.querySelector('.theme-toggle'); if (b) b.innerHTML = t === 'dark' ? Sun : Moon; };
     window._so = signOut;
     window._hb = () => { document.getElementById('hamburger').classList.toggle('open'); document.getElementById('nav-drawer').classList.toggle('open'); };
 
-    // --”€â”€ Sidebar profile â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // --â€â‚¬Ã¢â€â‚¬ Sidebar profile Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
     function renderSidebarProfile() {
       const p = currentProfile;
       if (!p) {
@@ -391,7 +393,7 @@
   </a>` : ''}`;
     }
 
-    // --”€â”€ Sidebar ads (admin-approved, left column) â”€â”€
+    // --â€â‚¬Ã¢â€â‚¬ Sidebar ads (admin-approved, left column) Ã¢â€â‚¬Ã¢â€â‚¬
     async function loadSidebarAds() {
       const slot = document.getElementById('sidebar-ads');
       if (!slot) return;
@@ -423,7 +425,7 @@
       } catch (e) { console.warn('sidebar ads:', e); }
     }
 
-    // --”€â”€ Feed hero + create-post card â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // --â€â‚¬Ã¢â€â‚¬ Feed hero + create-post card Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
     function renderFeedHero() {
       const hero = document.getElementById('feed-hero');
       // Show hero ONLY for confirmed guests (auth resolved and no user)
@@ -629,7 +631,7 @@
       postOffset += data.length;
       data.forEach(post => container.insertAdjacentHTML('beforeend', renderPost(post)));
       if (noMorePosts && postOffset > 0) document.getElementById('posts-load-more').innerHTML =
-        `<p style="color:var(--text-muted);font-size:13px;padding:8px;">You've seen it all 🎉</p>`;
+        `<p style="color:var(--text-muted);font-size:13px;padding:8px;">You've seen it all ðŸŽ‰</p>`;
     }
 
     function renderPost(post) {
@@ -814,7 +816,7 @@
       loadPosts();
     };
 
-    // --”€â”€ Featured sellers â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // --â€â‚¬Ã¢â€â‚¬ Featured sellers Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
     window._followGuard = (profileId) => {
       if (!currentUser) { window.location.href = 'login.html'; return; }
       window._openUserProfile && window._openUserProfile(profileId);
@@ -851,7 +853,7 @@
   </div>`).join('') || '<p style="font-size:13px;color:var(--text-muted);">No sellers yet</p>';
     }
 
-    // --”€â”€ Trending â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // --â€â‚¬Ã¢â€â‚¬ Trending Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
     async function loadTrending() {
       let data = [];
       try {
@@ -873,7 +875,7 @@
   </a>`).join('') || '<p style="font-size:13px;color:var(--text-muted);">No products yet</p>';
     }
 
-    // --”€â”€ Friends (mutual follows) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // --â€â‚¬Ã¢â€â‚¬ Friends (mutual follows) Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
     async function loadFriends() {
       const list = document.getElementById('friends-list');
       const card = document.getElementById('friends-card');
@@ -967,7 +969,7 @@
   </div>`).join('');
     }
 
-    // --”
+    // --â€
     async function loadPromotedAds() {
       try {
         const today = new Date().toISOString().slice(0, 10);

@@ -94,6 +94,14 @@
         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="16.5" y1="9.4" x2="7.5" y2="4.21"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
         Orders
       </button>
+      <button class="admin-nav-item" data-section="sellers" onclick="showSection('sellers',this)">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+        Seller Apps
+      </button>
+      <button class="admin-nav-item" data-section="promotions" onclick="showSection('promotions',this)">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        Promotions
+      </button>
       <button class="admin-nav-item" data-section="ads" onclick="showSection('ads',this)">
         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 19-9-9 19-2-8-8-2z"/></svg>
         Ads
@@ -143,6 +151,24 @@
         <p style="color:var(--text-secondary);font-size:14px;margin-bottom:24px;">All marketplace listings</p>
         <div class="card" style="padding:0;overflow:hidden;">
           <div id="products-table"><div class="loading-center" style="padding:48px;"><div class="spinner"></div></div></div>
+        </div>
+      </div>
+
+      <!-- Seller Applications -->
+      <div class="admin-section" id="section-sellers">
+        <h1 style="font-size:24px;font-weight:900;margin-bottom:4px;">Seller Applications</h1>
+        <p style="color:var(--text-secondary);font-size:14px;margin-bottom:24px;">Review and approve users who want to become sellers</p>
+        <div class="card" style="padding:0;overflow:hidden;">
+          <div id="sellers-table"><div class="loading-center" style="padding:48px;"><div class="spinner"></div></div></div>
+        </div>
+      </div>
+
+      <!-- Promotion Requests -->
+      <div class="admin-section" id="section-promotions">
+        <h1 style="font-size:24px;font-weight:900;margin-bottom:4px;">Promotion Requests</h1>
+        <p style="color:var(--text-secondary);font-size:14px;margin-bottom:24px;">Approve products to appear in Promoted and Featured Sellers</p>
+        <div class="card" style="padding:0;overflow:hidden;">
+          <div id="promotions-table"><div class="loading-center" style="padding:48px;"><div class="spinner"></div></div></div>
         </div>
       </div>
 
@@ -245,10 +271,12 @@ window.showSection = (name, el) => {
 };
 
 function lazyLoad(name) {
-  if (name === 'users')    loadUsers();
-  if (name === 'products') loadProducts();
-  if (name === 'orders')   loadOrders();
-  if (name === 'ads')      loadAds();
+  if (name === 'users')      loadUsers();
+  if (name === 'products')   loadProducts();
+  if (name === 'orders')     loadOrders();
+  if (name === 'ads')        loadAds();
+  if (name === 'sellers')    loadSellerApplications();
+  if (name === 'promotions') loadPromotionRequests();
 }
 
 // ── Overview ──────────────────────────────────
@@ -396,6 +424,91 @@ async function loadOrders() {
     </tbody>
   </table></div>`;
 }
+
+// ── Seller Applications ───────────────────────
+async function loadSellerApplications() {
+  const tbl = document.getElementById('sellers-table');
+  tbl.innerHTML = '<div class="loading-center" style="padding:48px;"><div class="spinner"></div></div>';
+  const { data } = await supabase.from('seller_applications')
+    .select('*, user:profiles!seller_applications_user_id_fkey(username, full_name, email, profile_image)')
+    .order('created_at', { ascending: false });
+  if (!data?.length) { tbl.innerHTML = '<div class="empty-state" style="padding:48px;"><p>No applications yet</p></div>'; return; }
+  const sc = { pending:'#F59E0B', approved:'#10B981', rejected:'#EF4444' };
+  tbl.innerHTML = `<table class="admin-table"><thead><tr><th>Applicant</th><th>Business</th><th>Type</th><th>Phone</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+    ${data.map(a => `<tr>
+      <td style="display:flex;align-items:center;gap:8px;">
+        <img src="${a.user?.profile_image||''}" style="width:32px;height:32px;border-radius:50%;object-fit:cover;background:var(--surface-2);" onerror="this.style.background='var(--surface-2)'">
+        <div><div style="font-weight:700;">${a.user?.full_name||a.user?.username||'Unknown'}</div><div style="font-size:11px;color:var(--text-muted);">${a.user?.email||''}</div></div>
+      </td>
+      <td>${a.business_name||'—'}</td>
+      <td>${a.business_type||'—'}</td>
+      <td>${a.phone||'—'}</td>
+      <td><span style="padding:3px 8px;border-radius:999px;font-size:10px;font-weight:800;background:${sc[a.status]||'#94A3B8'}22;color:${sc[a.status]||'#94A3B8'};">${(a.status||'pending').toUpperCase()}</span></td>
+      <td style="display:flex;gap:6px;">
+        ${a.status==='pending' ? `
+        <button class="btn btn-primary btn-sm" onclick="approveSellerApp('${a.id}','${a.user_id}')">Approve</button>
+        <button class="btn btn-sm" style="background:rgba(239,68,68,.1);color:#EF4444;" onclick="rejectSellerApp('${a.id}')">Reject</button>` : '—'}
+      </td>
+    </tr>`).join('')}
+  </tbody></table>`;
+}
+
+window.approveSellerApp = async (appId, userId) => {
+  if (!confirm('Approve this seller application? This will change their role to "seller".')) return;
+  await supabase.from('seller_applications').update({ status: 'approved' }).eq('id', appId);
+  await supabase.from('profiles').update({ role: 'seller' }).eq('id', userId);
+  toast('Seller approved!', 'success');
+  loadSellerApplications();
+};
+
+window.rejectSellerApp = async (appId) => {
+  const note = prompt('Rejection reason (optional):');
+  await supabase.from('seller_applications').update({ status: 'rejected', admin_note: note||null }).eq('id', appId);
+  toast('Application rejected', 'info');
+  loadSellerApplications();
+};
+
+// ── Promotion Requests ────────────────────────
+async function loadPromotionRequests() {
+  const tbl = document.getElementById('promotions-table');
+  tbl.innerHTML = '<div class="loading-center" style="padding:48px;"><div class="spinner"></div></div>';
+  const { data } = await supabase.from('promotion_requests')
+    .select('*, product:products(name,images,price,seller_id), seller:profiles!promotion_requests_seller_id_fkey(username,profile_image)')
+    .order('created_at', { ascending: false });
+  if (!data?.length) { tbl.innerHTML = '<div class="empty-state" style="padding:48px;"><p>No promotion requests yet</p></div>'; return; }
+  const sc = { pending:'#F59E0B', approved:'#10B981', rejected:'#EF4444' };
+  tbl.innerHTML = `<table class="admin-table"><thead><tr><th>Product</th><th>Seller</th><th>Price</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+    ${data.map(r => `<tr>
+      <td style="display:flex;align-items:center;gap:8px;">
+        <img src="${r.product?.images?.[0]||''}" style="width:40px;height:40px;border-radius:8px;object-fit:contain;background:var(--surface-2);flex-shrink:0;" onerror="this.style.background='var(--surface-2)'">
+        <span style="font-weight:700;">${r.product?.name||'—'}</span>
+      </td>
+      <td>@${r.seller?.username||'—'}</td>
+      <td style="color:var(--linka-pink);font-weight:800;">${Number(r.product?.price||0).toLocaleString()} RWF</td>
+      <td><span style="padding:3px 8px;border-radius:999px;font-size:10px;font-weight:800;background:${sc[r.status]||'#94A3B8'}22;color:${sc[r.status]||'#94A3B8'};">${(r.status||'pending').toUpperCase()}</span></td>
+      <td style="display:flex;gap:6px;">
+        ${r.status==='pending' ? `
+        <button class="btn btn-primary btn-sm" onclick="approvePromotion('${r.id}','${r.product_id}','${r.product?.seller_id}')">Approve</button>
+        <button class="btn btn-sm" style="background:rgba(239,68,68,.1);color:#EF4444;" onclick="rejectPromotion('${r.id}','${r.product_id}')">Reject</button>` : '—'}
+      </td>
+    </tr>`).join('')}
+  </tbody></table>`;
+}
+
+window.approvePromotion = async (reqId, productId, sellerId) => {
+  await supabase.from('promotion_requests').update({ status: 'approved' }).eq('id', reqId);
+  await supabase.from('products').update({ is_featured: true }).eq('id', productId);
+  if (sellerId) await supabase.from('profiles').update({ is_featured: true }).eq('id', sellerId);
+  toast('Product promoted! It will appear in Promoted Products and Featured Sellers.', 'success');
+  loadPromotionRequests();
+};
+
+window.rejectPromotion = async (reqId, productId) => {
+  await supabase.from('promotion_requests').update({ status: 'rejected' }).eq('id', reqId);
+  await supabase.from('products').update({ is_featured: false }).eq('id', productId);
+  toast('Promotion rejected', 'info');
+  loadPromotionRequests();
+};
 
 // ── Ads ───────────────────────────────────────
 async function loadAds() {

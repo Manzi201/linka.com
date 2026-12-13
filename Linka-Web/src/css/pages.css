@@ -2089,3 +2089,23 @@
   .site-footer { display: none !important; }
 }
 
+
+/* -- Real Estate type chips -- */
+.re-chip {
+  padding: 7px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all .15s;
+  font-family: inherit;
+}
+.re-chip:hover { border-color: var(--linka-pink); color: var(--linka-pink); }
+.re-chip.active {
+  background: var(--linka-pink);
+  border-color: var(--linka-pink);
+  color: #fff;
+}

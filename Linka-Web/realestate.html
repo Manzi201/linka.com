@@ -6,7 +6,7 @@
   <meta name="netlify-identity-widget" content="false">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Real Estate -- Linka</title>
+  <title>Real Estate --Â Linka</title>
   <link rel="icon" href="assets/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
@@ -33,14 +33,15 @@
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
           <input class="input" placeholder="Search location, title..." id="re-search" oninput="onSearch(this.value)"
-            style="width:220px;">
-          <select class="input" id="re-filter" onchange="onFilter(this.value)" style="width:140px;">
-            <option value="">All Types</option>
-            <option>For Rent</option>
-            <option>For Sale</option>
-            <option>Land</option>
-          </select>
+            style="flex:1;min-width:160px;">
           <button class="btn btn-primary" onclick="openListModal()">+ List Property</button>
+        </div>
+        <!-- Type filter chips -->
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;">
+          <button class="re-chip active" data-type="" onclick="setReType('',this)">All</button>
+          <button class="re-chip" data-type="For Rent" onclick="setReType('For Rent',this)">&#127968; For Rent</button>
+          <button class="re-chip" data-type="For Sale" onclick="setReType('For Sale',this)">&#127979; For Sale</button>
+          <button class="re-chip" data-type="Land" onclick="setReType('Land',this)">&#127795; Land</button>
         </div>
       </div>
 
@@ -94,10 +95,10 @@
               <option value="Land">Land</option>
             </select>
           </div>
-          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;">
+          <div id="l-beds-row" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;">
             <input class="input" id="l-beds" type="number" placeholder="Bedrooms" min="0">
             <input class="input" id="l-baths" type="number" placeholder="Bathrooms" min="0">
-            <input class="input" id="l-area" type="number" placeholder="Area (m²)">
+            <input class="input" id="l-area" type="number" placeholder="Area (m&#178;)">
           </div>
           <input class="input" id="l-loc" placeholder="Location *" required>
           <textarea class="input" id="l-desc" rows="3" placeholder="Description" style="resize:none;"></textarea>
@@ -119,7 +120,7 @@
   <script type="module">
     import { supabase, getCurrentUser, getProfile, signOut } from './src/js/supabase.js';
     import { toast, timeAgo, avatarUrl, esc, whatsappLink, initTheme, toggleTheme, requireAuth, getOptionalUser, debounce } from './src/js/utils.js';
-    import { Home, ShoppingBag, Building2, MessageCircle, User, Sun, Moon, LogOut, MapPin, Bed, Bath, Maximize2, Instagram, Twitter, Facebook, Download } from './src/js/icons.js';
+    import { Home, ShoppingBag, Building2, MessageCircle, User, Sun, Moon, LogOut, MapPin, Bed, Bath, Maximize2, Instagram, Twitter, Facebook, Download, Briefcase } from './src/js/icons.js';
     import { initNotifications, initNotificationsBell } from './src/js/notifications.js';
     import { renderMobileNav } from './src/js/mobile-nav.js';
 
@@ -159,6 +160,7 @@
       <a href="index.html" class="nav-link">${Home} Feed</a>
       <a href="marketplace.html" class="nav-link">${ShoppingBag} Marketplace</a>
       <a href="realestate.html" class="nav-link active">${Building2} Real Estate</a>
+      <a href="services.html" class="nav-link">${Briefcase} Services</a>
     </nav>
     <div class="nav-right">
       <button class="theme-toggle" onclick="window._t()">${isDark ? Sun : Moon}</button>
@@ -170,6 +172,7 @@
     <a href="index.html" class="nav-link">${Home} Feed</a>
     <a href="marketplace.html" class="nav-link">${ShoppingBag} Marketplace</a>
     <a href="realestate.html" class="nav-link active">${Building2} Real Estate</a>
+      <a href="services.html" class="nav-link">${Briefcase} Services</a>
   </div>`;
     }
     window._t = () => { const t = toggleTheme(); const btn = document.querySelector('.theme-toggle'); if (btn) btn.innerHTML = t === 'dark' ? Sun : Moon; };
@@ -179,6 +182,17 @@
     function reset() { houses = []; page = 0; done = false; document.getElementById('houses-grid').innerHTML = '<div class="loading-center" style="grid-column:1/-1;"><div class="spinner"></div></div>'; document.getElementById('houses-end').innerHTML = ''; }
     window.onSearch = debounce((q) => { searchQ = q.toLowerCase(); reset(); load(); }, 400);
     window.onFilter = (v) => { catFilter = v; reset(); load(); };
+    window.setReType = (type, el) => {
+      catFilter = type;
+      document.querySelectorAll('.re-chip').forEach(c => c.classList.remove('active'));
+      el.classList.add('active');
+      // Auto-set category in listing modal if open
+      const lCat = document.getElementById('l-cat');
+      if (lCat && type) lCat.value = type;
+      // Land always has no beds/baths
+      toggleLandFields(type);
+      reset(); load();
+    };
 
     async function load() {
       if (loading || done) return;
@@ -205,7 +219,7 @@
       const metaItems = [
         h.bedrooms ? `${Bed} ${h.bedrooms} beds` : '',
         h.bathrooms ? `${Bath} ${h.bathrooms} baths` : '',
-        h.area ? `${Maximize2} ${h.area}m²` : '',
+        h.area ? `${Maximize2} ${h.area}mÂ²` : '',
       ].filter(Boolean);
       return `
   <div class="card house-card fade-up" onclick="openHouse('${h.id}')">
@@ -239,7 +253,7 @@
     <div style="display:flex;gap:20px;flex-wrap:wrap;">
       ${h.bedrooms ? `<span style="font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:4px;">${Bed} ${h.bedrooms} Bedrooms</span>` : ''}
       ${h.bathrooms ? `<span style="font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:4px;">${Bath} ${h.bathrooms} Bathrooms</span>` : ''}
-      ${h.area ? `<span style="font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:4px;">${Maximize2} ${h.area} m²</span>` : ''}
+      ${h.area ? `<span style="font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:4px;">${Maximize2} ${h.area} mÂ²</span>` : ''}
     </div>
     <p style="color:var(--text-secondary);font-size:14px;line-height:1.6;">${esc(h.description ?? 'No description.')}</p>
     <div style="display:inline-flex;align-items:center;gap:4px;">${MapPin} ${esc(h.location)}</div>
@@ -267,8 +281,23 @@
         }
         return;
       }
+      // Pre-select category from active chip
+      const lCat = document.getElementById('l-cat');
+      if (lCat && catFilter) lCat.value = catFilter;
+      toggleLandFields(catFilter);
+      // Add listener for category changes inside modal
+      lCat.onchange = () => toggleLandFields(lCat.value);
       document.getElementById('modal-list').classList.add('open');
     };
+
+    function toggleLandFields(type) {
+      const bedsRow = document.getElementById('l-beds-row');
+      const isLand = type === 'Land';
+      if (bedsRow) bedsRow.style.display = isLand ? 'none' : '';
+      // Land is always For Sale
+      const lCat = document.getElementById('l-cat');
+      if (lCat && isLand) lCat.value = 'Land';
+    }
     window.closePropModal = (e) => { if (e.target === e.currentTarget) closeModal('modal-house'); };
     window.closeModal = (id) => document.getElementById(id).classList.remove('open');
 

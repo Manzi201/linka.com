@@ -6,7 +6,7 @@
   <meta name="netlify-identity-widget" content="false">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Profile -- Linka</title>
+  <title>Profile --Â Linka</title>
   <link rel="icon" href="assets/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
@@ -23,7 +23,7 @@
   <main class="page-root">
     <div style="max-width:960px;margin:0 auto;padding:24px 16px 48px;">
 
-      <!-- Ã¢"â‚¬Ã¢"â‚¬ Profile card Ã¢"â‚¬Ã¢"â‚¬ -->
+      <!-- ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ Profile card ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ -->
       <div class="card" style="overflow:visible;padding:0;margin-bottom:24px;">
 
         <!-- Banner -->
@@ -85,25 +85,25 @@
         <!-- Stats row -->
         <div class="profile-stats-row" id="profile-stats-row">
           <div class="stat-item">
-            <div class="stat-num" id="p-posts">--</div>
+            <div class="stat-num" id="p-posts">--Â</div>
             <div class="stat-label">Posts</div>
           </div>
           <div class="stat-item">
-            <div class="stat-num" id="p-followers">--</div>
+            <div class="stat-num" id="p-followers">--Â</div>
             <div class="stat-label">Followers</div>
           </div>
           <div class="stat-item">
-            <div class="stat-num" id="p-following">--</div>
+            <div class="stat-num" id="p-following">--Â</div>
             <div class="stat-label">Following</div>
           </div>
           <div class="stat-item">
-            <div class="stat-num" id="p-products">--</div>
+            <div class="stat-num" id="p-products">--Â</div>
             <div class="stat-label">Products</div>
           </div>
         </div>
       </div>
 
-      <!-- Ã¢"â‚¬Ã¢"â‚¬ Tabs Ã¢"â‚¬Ã¢"â‚¬ -->
+      <!-- ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ Tabs ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ -->
       <div class="card" style="padding:0;">
         <div class="profile-tabs" id="profile-tabs">
           <div class="profile-tab active" data-tab="posts" onclick="switchTab('posts',this)">
@@ -134,7 +134,14 @@
               <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
               <line x1="12" y1="22.08" x2="12" y2="12" />
             </svg>
-            Orders
+            My Orders
+          </div>
+          <div class="profile-tab" id="tab-seller" data-tab="seller" onclick="switchTab('seller',this)" style="display:none;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+            </svg>
+            Seller
           </div>
           <div class="profile-tab" data-tab="settings" onclick="switchTab('settings',this)">
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
@@ -209,6 +216,81 @@
     </div>
   </div>
 
+  <!-- Seller Apply Modal -->
+  <div class="modal-backdrop" id="modal-seller-apply" onclick="if(event.target===this)closeModal('modal-seller-apply')">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h2 style="font-weight:900;">Apply to Become a Seller</h2>
+        <button onclick="closeModal('modal-seller-apply')" class="modal-close">&#215;</button>
+      </div>
+      <div class="modal-body">
+        <!-- Payment info banner -->
+        <div style="padding:14px;background:rgba(99,102,241,.08);border:1.5px solid rgba(99,102,241,.2);border-radius:14px;margin-bottom:16px;">
+          <div style="font-weight:900;font-size:14px;color:#6366f1;margin-bottom:8px;">&#128176; Seller Account Pricing</div>
+          <div style="font-size:13px;color:var(--text-secondary);line-height:1.7;">
+            <div>&#10003; <strong>Setup fee:</strong> 10,000 RWF (one-time)</div>
+            <div>&#10003; <strong>Monthly:</strong> 5,000 RWF/month</div>
+            <div>&#10003; <strong>Free trial:</strong> 15 days (no charge)</div>
+            <div style="margin-top:8px;font-size:12px;">Payment via MTN MoMo / Airtel Money to admin account shown after approval.</div>
+          </div>
+        </div>
+        <form onsubmit="submitSellerApply(event)" style="display:flex;flex-direction:column;gap:14px;">
+          <div>
+            <label class="form-label">Business Name *</label>
+            <input class="input" id="sa-business" placeholder="Your shop or business name" required>
+          </div>
+          <div>
+            <label class="form-label">Business Type *</label>
+            <select class="input" id="sa-type" required>
+              <option value="">Select type</option>
+              <option>Fashion &amp; Clothing</option>
+              <option>Electronics</option>
+              <option>Food &amp; Beverages</option>
+              <option>Beauty &amp; Health</option>
+              <option>Home &amp; Living</option>
+              <option>Vehicles</option>
+              <option>Real Estate</option>
+              <option>Services</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div>
+            <label class="form-label">WhatsApp Number *</label>
+            <input class="input" id="sa-phone" type="tel" placeholder="078..." required>
+          </div>
+          <div>
+            <label class="form-label">Location *</label>
+            <input class="input" id="sa-location" placeholder="e.g. Kigali, Nyarugenge" required>
+          </div>
+          <div>
+            <label class="form-label">Tell us about your business</label>
+            <textarea class="input" id="sa-desc" rows="3" placeholder="What do you sell? How long have you been in business?" style="resize:none;"></textarea>
+          </div>
+          <div style="padding:12px;background:var(--surface-2);border-radius:12px;">
+            <label class="form-label" style="margin-bottom:8px;">Start Option *</label>
+            <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;margin-bottom:8px;">
+              <input type="radio" name="sa-start" value="trial" checked style="margin-top:3px;accent-color:var(--linka-pink);">
+              <div>
+                <div style="font-weight:800;font-size:13px;">Start with 15-day FREE trial</div>
+                <div style="font-size:12px;color:var(--text-muted);">After 15 days you'll be asked to pay to continue. Trial accounts cannot access promoted listings.</div>
+              </div>
+            </label>
+            <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;">
+              <input type="radio" name="sa-start" value="paid" style="margin-top:3px;accent-color:var(--linka-pink);">
+              <div>
+                <div style="font-weight:800;font-size:13px;">Start as Verified Seller (Paid)</div>
+                <div style="font-size:12px;color:var(--text-muted);">10,000 RWF setup + 5,000 RWF/month. Full access including promotions and featured placement.</div>
+              </div>
+            </label>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;" id="sa-btn">
+            Submit Application
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
   <footer class="site-footer" id="site-footer"></footer>
   <div id="toast-container"></div>
 
@@ -219,7 +301,7 @@
       Home, ShoppingBag, Building2, MessageCircle, User,
       Sun, Moon, LogOut, Pencil, Trash2, Settings, Package,
       Grid, CheckCircle, AlertCircle, Clock, MapPin, Phone,
-      Heart, Share2, Camera, Download, Instagram, Twitter, Facebook
+      Heart, Share2, Camera, Download, Instagram, Twitter, Facebook, Briefcase
     } from './src/js/icons.js';
     import { initNotifications } from './src/js/notifications.js';
     import { renderMobileNav } from './src/js/mobile-nav.js';
@@ -235,7 +317,7 @@
     loadTab('posts');
     renderFooter();
 
-    // --¢"â‚¬Ã¢"â‚¬ Navbar Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬
+    // --Â¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ Navbar ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬
     function renderNavbar() {
       const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
       document.getElementById('navbar').innerHTML = `
@@ -245,6 +327,7 @@
       <a href="index.html" class="nav-link">${Home} Feed</a>
       <a href="marketplace.html" class="nav-link">${ShoppingBag} Marketplace</a>
       <a href="realestate.html" class="nav-link">${Building2} Real Estate</a>
+      <a href="services.html" class="nav-link">${Briefcase} Services</a>
     </nav>
     <div class="nav-right">
       <button class="theme-toggle" onclick="window._t()">${isDark ? Sun : Moon}</button>
@@ -259,6 +342,7 @@
     <a href="index.html" class="nav-link">${Home} Feed</a>
     <a href="marketplace.html" class="nav-link">${ShoppingBag} Marketplace</a>
     <a href="realestate.html" class="nav-link">${Building2} Real Estate</a>
+      <a href="services.html" class="nav-link">${Briefcase} Services</a>
   </div>`;
     }
     window._t = () => { const t = toggleTheme(); const btn = document.querySelector('.theme-toggle'); if (btn) btn.innerHTML = t === 'dark' ? Sun : Moon; };
@@ -266,17 +350,25 @@
     window.signOut = _signOut;
     window.toggleDrawer = () => { document.getElementById('hamburger').classList.toggle('open'); document.getElementById('nav-drawer').classList.toggle('open'); };
 
-    // --¢"â‚¬Ã¢"â‚¬ Profile header Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬
+    // -- Profile header --
     function renderProfile() {
       const p = profile;
       document.getElementById('profile-img').src = avatarUrl(p?.profile_image, p?.username);
       document.getElementById('p-fullname').textContent = p?.full_name ?? p?.username ?? 'User';
-      document.getElementById('p-username').textContent = '@' + (p?.username ?? '');
+
+      // Role badge
+      const roleBadges = {
+        admin:  '<span style="display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:800;background:rgba(255,0,138,.12);color:var(--linka-pink);">&#9679; Admin</span>',
+        seller: '<span style="display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:800;background:rgba(99,102,241,.12);color:#6366f1;">&#9679; Seller</span>',
+        buyer:  '<span style="display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:800;background:rgba(16,185,129,.12);color:#10b981;">&#9679; Buyer</span>',
+        user:   '<span style="display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:800;background:rgba(100,116,139,.12);color:var(--text-secondary);">&#9679; Member</span>',
+      };
+      document.getElementById('p-username').innerHTML = '@' + esc(p?.username ?? '') + '&nbsp;' + (roleBadges[p?.role] ?? roleBadges.user);
       document.getElementById('p-bio').textContent = p?.bio ?? '';
       document.getElementById('p-followers').textContent = p?.followers_count ?? 0;
       document.getElementById('p-following').textContent = p?.following_count ?? 0;
 
-      // Meta chips (location, phone)
+      // Meta chips
       const meta = [];
       if (p?.location) meta.push(`<span style="display:inline-flex;align-items:center;gap:4px;font-size:13px;color:var(--text-secondary);font-weight:600;">${MapPin}${esc(p.location)}</span>`);
       if (p?.phone) meta.push(`<span style="display:inline-flex;align-items:center;gap:4px;font-size:13px;color:var(--text-secondary);font-weight:600;">${Phone}${esc(p.phone)}</span>`);
@@ -287,7 +379,7 @@
       }
     }
 
-    // --¢"â‚¬Ã¢"â‚¬ Tabs Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬
+    // -- Tabs --
     window.switchTab = (tab, el) => {
       document.querySelectorAll('.profile-tab').forEach(t => t.classList.remove('active'));
       el.classList.add('active');
@@ -300,10 +392,141 @@
       if (tab === 'posts') await loadPosts(content);
       if (tab === 'products') await loadProducts(content);
       if (tab === 'orders') await loadOrders(content);
+      if (tab === 'seller') await loadSellerDashboard(content);
       if (tab === 'settings') renderSettings(content);
     }
 
-    // --¢"â‚¬Ã¢"â‚¬ Posts tab Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬
+    // Show seller tab if seller/admin, else show apply card in settings
+    function initSellerTab() {
+      const role = profile?.role;
+      if (role === 'seller' || role === 'admin') {
+        const tab = document.getElementById('tab-seller');
+        if (tab) tab.style.display = '';
+      }
+    }
+    initSellerTab();
+
+    // -- Seller dashboard tab (orders received + products + promote request) --
+    async function loadSellerDashboard(container) {
+      container.innerHTML = '<div class="loading-center"><div class="spinner"></div></div>';
+      try {
+        // Check subscription status
+        const subStatus = profile?.seller_subscription_status ?? 'active';
+        const trialEnds = profile?.seller_trial_ends_at ? new Date(profile.seller_trial_ends_at) : null;
+        const daysLeft = trialEnds ? Math.max(0, Math.ceil((trialEnds - Date.now()) / 86400000)) : null;
+        const isTrialExpired = trialEnds && trialEnds < new Date();
+
+        // Show subscription banner
+        let subBanner = '';
+        if (subStatus === 'trial' && daysLeft !== null) {
+          subBanner = isTrialExpired
+            ? `<div style="padding:14px;background:rgba(239,68,68,.1);border:1.5px solid rgba(239,68,68,.3);border-radius:14px;margin-bottom:16px;"><strong style="color:#EF4444;">&#9888; Trial Expired</strong><p style="font-size:13px;color:var(--text-secondary);margin-top:4px;">Your 15-day free trial has ended. Contact admin to pay 10,000 RWF setup + 5,000 RWF/month to continue.</p></div>`
+            : `<div style="padding:14px;background:rgba(245,158,11,.08);border:1.5px solid rgba(245,158,11,.3);border-radius:14px;margin-bottom:16px;"><strong style="color:#F59E0B;">&#8987; Free Trial: ${daysLeft} day${daysLeft!==1?'s':''} left</strong><p style="font-size:13px;color:var(--text-secondary);margin-top:4px;">After trial ends, pay 10,000 RWF setup + 5,000 RWF/month to continue. Promotions not available during trial.</p></div>`;
+        } else if (subStatus === 'active') {
+          subBanner = `<div style="padding:10px 14px;background:rgba(16,185,129,.08);border:1.5px solid rgba(16,185,129,.2);border-radius:12px;margin-bottom:16px;font-size:13px;font-weight:700;color:#10B981;">&#10003; Verified Seller â€” Active Subscription</div>`;
+        }
+        const [ordersRes, productsRes] = await Promise.all([
+          supabase.from('orders')
+            .select('*, products(name,images,price), buyer:profiles!orders_buyer_id_fkey(username,profile_image)')
+            .eq('seller_id', user.id)
+            .order('created_at', { ascending: false })
+            .limit(50),
+          supabase.from('products')
+            .select('id,name,price,images,stock_quantity,views,is_featured,created_at')
+            .eq('seller_id', user.id)
+            .order('created_at', { ascending: false }),
+        ]);
+        const orders  = ordersRes.data  ?? [];
+        const prods   = productsRes.data ?? [];
+
+        const statusColor = { pending:'#F59E0B', confirmed:'#3B82F6', shipped:'#8B5CF6', delivered:'#10B981', cancelled:'#EF4444' };
+
+        container.innerHTML = `
+<div style="display:flex;flex-direction:column;gap:24px;">
+  ${subBanner}
+
+  <!-- Stats row -->
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
+    <div class="card" style="padding:16px;text-align:center;">
+      <div style="font-size:28px;font-weight:900;color:var(--linka-pink);">${orders.length}</div>
+      <div style="font-size:12px;color:var(--text-muted);font-weight:600;">Orders</div>
+    </div>
+    <div class="card" style="padding:16px;text-align:center;">
+      <div style="font-size:28px;font-weight:900;color:#6366f1;">${prods.length}</div>
+      <div style="font-size:12px;color:var(--text-muted);font-weight:600;">Products</div>
+    </div>
+    <div class="card" style="padding:16px;text-align:center;">
+      <div style="font-size:28px;font-weight:900;color:#10B981;">${prods.reduce((s,p)=>s+(p.views||0),0)}</div>
+      <div style="font-size:12px;color:var(--text-muted);font-weight:600;">Views</div>
+    </div>
+  </div>
+
+  <!-- Orders received -->
+  <div class="card" style="padding:20px;">
+    <h3 style="font-weight:900;font-size:15px;margin-bottom:16px;">Orders Received</h3>
+    ${!orders.length ? '<p style="font-size:13px;color:var(--text-muted);">No orders yet</p>' :
+    `<div style="display:flex;flex-direction:column;gap:10px;">${orders.map(o => `
+    <div style="display:flex;align-items:center;gap:12px;padding:12px;background:var(--surface-2);border-radius:12px;">
+      <img src="${esc(o.products?.images?.[0]??'')}" style="width:52px;height:52px;border-radius:10px;object-fit:cover;flex-shrink:0;" onerror="this.style.background='var(--border)'">
+      <div style="flex:1;min-width:0;">
+        <div style="font-weight:800;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(o.products?.name??'Product')}</div>
+        <div style="font-size:12px;color:var(--text-muted);">by @${esc(o.buyer?.username??'buyer')} &middot; Qty: ${o.quantity??1}</div>
+        <div style="font-size:12px;font-weight:800;color:var(--linka-pink);">${Number((o.products?.price??0)*(o.quantity??1)).toLocaleString()} RWF</div>
+        ${o.delivery_address ? `<div style="font-size:11px;color:var(--text-muted);">&#128205; ${esc(o.delivery_address)}</div>` : ''}
+        ${o.buyer_phone ? `<div style="font-size:11px;color:#10B981;">&#128222; ${esc(o.buyer_phone)}</div>` : ''}
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;">
+        <span style="padding:3px 8px;border-radius:999px;font-size:10px;font-weight:800;background:${statusColor[o.status]||'#94A3B8'}22;color:${statusColor[o.status]||'#94A3B8'};">${(o.status||'pending').toUpperCase()}</span>
+        <select style="font-size:11px;padding:3px 6px;border-radius:6px;border:1px solid var(--border);background:var(--surface);cursor:pointer;" onchange="updateOrderStatus('${o.id}',this.value)">
+          ${['pending','confirmed','shipped','delivered','cancelled'].map(s=>`<option value="${s}"${o.status===s?' selected':''}>${s}</option>`).join('')}
+        </select>
+      </div>
+    </div>`).join('')}</div>`}
+  </div>
+
+  <!-- My products with views + promote -->
+  <div class="card" style="padding:20px;">
+    <h3 style="font-weight:900;font-size:15px;margin-bottom:16px;">My Products</h3>
+    ${!prods.length ? '<p style="font-size:13px;color:var(--text-muted);">No products listed yet</p>' :
+    `<div style="display:flex;flex-direction:column;gap:8px;">${prods.map(p => `
+    <div style="display:flex;align-items:center;gap:10px;padding:10px;background:var(--surface-2);border-radius:10px;">
+      <img src="${esc(p.images?.[0]??'')}" style="width:48px;height:48px;border-radius:8px;object-fit:contain;background:var(--border);flex-shrink:0;" onerror="this.style.background='var(--border)'">
+      <div style="flex:1;min-width:0;">
+        <div style="font-weight:800;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(p.name)}</div>
+        <div style="font-size:12px;color:var(--linka-pink);font-weight:800;">${Number(p.price).toLocaleString()} RWF</div>
+        <div style="font-size:11px;color:var(--text-muted);">&#128065; ${p.views||0} views</div>
+      </div>
+      <div style="display:flex;gap:6px;flex-shrink:0;">
+        ${p.is_featured ? '<span style="font-size:10px;font-weight:800;color:#F59E0B;">&#11088; Featured</span>' :
+          `<button onclick="requestPromotion('${p.id}')" class="btn btn-secondary btn-sm" style="font-size:11px;padding:4px 8px;">Promote</button>`}
+      </div>
+    </div>`).join('')}</div>`}
+  </div>
+
+</div>`;
+      } catch(e) {
+        container.innerHTML = `<div class="empty-state"><h3>Could not load dashboard</h3><p>${e.message}</p></div>`;
+      }
+    }
+
+    window.updateOrderStatus = async (orderId, status) => {
+      const { error } = await supabase.from('orders').update({ status }).eq('id', orderId);
+      if (error) toast(error.message, 'error');
+      else toast('Order status updated', 'success');
+    };
+
+    window.requestPromotion = async (productId) => {
+      // Trial sellers cannot request promotions
+      if (profile?.seller_subscription_status === 'trial') {
+        toast('Promotions are not available during the free trial. Upgrade to a paid plan to access this feature.', 'error');
+        return;
+      }
+      const { error } = await supabase.from('promotion_requests').upsert({
+        product_id: productId, seller_id: user.id, status: 'pending'
+      });
+      if (error) toast(error.message, 'error');
+      else toast('Promotion request sent to admin!', 'success');
+    };
     async function loadPosts(container) {
       const { data, count } = await supabase.from('posts').select('*', { count: 'exact' })
         .eq('user_id', user.id).order('created_at', { ascending: false });
@@ -320,7 +543,7 @@
   </div>`).join('')}</div>`;
     }
 
-    // --¢"â‚¬Ã¢"â‚¬ Products tab Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬
+    // --Â¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ Products tab ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬
     async function loadProducts(container) {
       const { data, count } = await supabase.from('products').select('*', { count: 'exact' })
         .eq('seller_id', user.id).order('created_at', { ascending: false });
@@ -349,7 +572,7 @@
   </div>`).join('')}</div>`;
     }
 
-    // --¢"â‚¬Ã¢"â‚¬ Orders tab Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬
+    // --Â¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ Orders tab ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬
     async function loadOrders(container) {
       const { data } = await supabase.from('orders')
         .select('*, products(name, images, price)')
@@ -373,7 +596,7 @@
     <img src="${esc(o.products?.images?.[0] ?? '')}" style="width:60px;height:60px;border-radius:12px;object-fit:cover;flex-shrink:0;" onerror="this.style.background='var(--surface-2)'">
     <div style="flex:1;min-width:0;">
       <div style="font-weight:800;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(o.products?.name ?? 'Product')}</div>
-      <div style="font-size:13px;color:var(--linka-pink);font-weight:900;margin-top:2px;">${Number(o.products?.price ?? 0).toLocaleString()} RWF Ãƒ-- ${o.quantity ?? 1}</div>
+      <div style="font-size:13px;color:var(--linka-pink);font-weight:900;margin-top:2px;">${Number(o.products?.price ?? 0).toLocaleString()} RWF ÃƒÆ’-- ${o.quantity ?? 1}</div>
       <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">${timeAgo(o.created_at)}</div>
     </div>
     <div>${badge}</div>
@@ -381,14 +604,23 @@
       }).join('')}</div>`;
     }
 
-    // --¢"â‚¬Ã¢"â‚¬ Settings tab Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬
+    // -- Settings tab --
     function renderSettings(container) {
       const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      const role = profile?.role ?? 'user';
       container.innerHTML = `
   <div style="display:flex;flex-direction:column;gap:16px;max-width:520px;">
     <div class="card" style="padding:20px;">
       <h3 style="font-weight:900;font-size:15px;margin-bottom:16px;">Account</h3>
       <p style="font-size:14px;color:var(--text-secondary);margin-bottom:12px;">Signed in as <strong>${esc(user.email ?? '')}</strong></p>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+        <div style="font-size:13px;font-weight:600;color:var(--text-secondary);">Role:</div>
+        <span style="padding:3px 10px;border-radius:999px;font-size:12px;font-weight:800;
+          background:${role==='admin'?'rgba(255,0,138,.1)':role==='seller'?'rgba(99,102,241,.1)':'rgba(100,116,139,.1)'};
+          color:${role==='admin'?'var(--linka-pink)':role==='seller'?'#6366f1':'var(--text-secondary)'};">
+          ${role.charAt(0).toUpperCase()+role.slice(1)}
+        </span>
+      </div>
       <button class="btn btn-secondary" style="width:100%;justify-content:center;" onclick="openEditModal()">
         ${Pencil} Edit Profile
       </button>
@@ -405,17 +637,25 @@
         </button>
       </div>
     </div>
-    <div class="card" style="padding:20px;">
-      <h3 style="font-weight:900;font-size:15px;margin-bottom:8px;">Notifications</h3>
-      <p style="font-size:14px;color:var(--text-secondary);">Push notifications coming soon.</p>
-    </div>
+    ${role === 'user' ? `
+    <div class="card" style="padding:20px;border-color:rgba(99,102,241,.3);">
+      <h3 style="font-weight:900;font-size:15px;color:#6366f1;margin-bottom:8px;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:4px;"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        Become a Seller
+      </h3>
+      <p style="font-size:13px;color:var(--text-secondary);margin-bottom:14px;line-height:1.6;">List your products on Linka, manage orders and grow your business. Submit an application and our admin will review it.</p>
+      <div id="seller-apply-status"></div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="openSellerApply()">
+        Apply to Become Seller
+      </button>
+    </div>` : ''}
     <div class="card" style="padding:20px;border-color:rgba(239,68,68,.2);">
       <h3 style="font-weight:900;font-size:15px;color:#EF4444;margin-bottom:12px;">Danger Zone</h3>
       <button class="btn" style="background:#EF4444;color:#fff;width:100%;justify-content:center;" onclick="signOut()">
         ${LogOut} Sign Out
       </button>
     </div>
-    ${profile?.role === 'admin' ? `
+    ${role === 'admin' ? `
     <div class="card" style="padding:20px;border-color:rgba(255,0,138,.2);background:rgba(255,0,138,.03);">
       <h3 style="font-weight:900;font-size:15px;color:var(--linka-pink);margin-bottom:12px;">
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:4px;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
@@ -426,9 +666,25 @@
       </a>
     </div>` : ''}
   </div>`;
+
+      // Check existing application status
+      if (role === 'user') {
+        supabase.from('seller_applications').select('status,created_at').eq('user_id', user.id).maybeSingle()
+          .then(({ data }) => {
+            const el = document.getElementById('seller-apply-status');
+            if (!el) return;
+            if (data?.status === 'pending') {
+              el.innerHTML = '<div style="padding:10px;background:rgba(245,158,11,.1);border-radius:10px;font-size:13px;color:#F59E0B;font-weight:700;margin-bottom:12px;">&#8987; Application pending review</div>';
+            } else if (data?.status === 'approved') {
+              el.innerHTML = '<div style="padding:10px;background:rgba(16,185,129,.1);border-radius:10px;font-size:13px;color:#10B981;font-weight:700;margin-bottom:12px;">&#10003; Application approved! Admin will update your role shortly.</div>';
+            } else if (data?.status === 'rejected') {
+              el.innerHTML = `<div style="padding:10px;background:rgba(239,68,68,.1);border-radius:10px;font-size:13px;color:#EF4444;font-weight:700;margin-bottom:12px;">&#10005; Application rejected. ${data.admin_note ? 'Note: '+data.admin_note : 'You may reapply.'}</div>`;
+            }
+          });
+      }
     }
 
-    // --¢"â‚¬Ã¢"â‚¬ Edit profile modal Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬
+    // --Â¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ Edit profile modal ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬
     window.openEditModal = () => {
       const p = profile;
       document.getElementById('e-fullname').value = p?.full_name ?? '';
@@ -460,7 +716,33 @@
 
     window.closeModal = (id) => document.getElementById(id).classList.remove('open');
 
-    // --¢"â‚¬Ã¢"â‚¬ Avatar upload Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬
+    window.openSellerApply = () => {
+      document.getElementById('modal-seller-apply').classList.add('open');
+    };
+
+    window.submitSellerApply = async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('sa-btn');
+      btn.textContent = 'Submitting...'; btn.disabled = true;
+      const startOption = document.querySelector('input[name="sa-start"]:checked')?.value ?? 'trial';
+      const { error } = await supabase.from('seller_applications').upsert({
+        user_id: user.id,
+        business_name: document.getElementById('sa-business').value,
+        business_type: document.getElementById('sa-type').value,
+        phone: document.getElementById('sa-phone').value,
+        location: document.getElementById('sa-location').value,
+        description: document.getElementById('sa-desc').value,
+        start_option: startOption,
+        status: 'pending',
+      });
+      btn.textContent = 'Submit Application'; btn.disabled = false;
+      if (error) { toast(error.message, 'error'); return; }
+      toast('Application submitted! Admin will review it.', 'success');
+      closeModal('modal-seller-apply');
+      loadTab('settings');
+    };
+
+    // --Â¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ Avatar upload ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬
     window.uploadAvatar = async (input) => {
       const file = input.files[0];
       if (!file) return;
@@ -475,7 +757,7 @@
       toast('Avatar updated!', 'success');
     };
 
-    // --¢"â‚¬Ã¢"â‚¬ Delete product Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬Ã¢"â‚¬
+    // --Â¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ Delete product ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬ÃƒÂ¢"Ã¢â€šÂ¬
     window.deleteProduct = async (id) => {
       if (!confirm('Delete this product?')) return;
       await supabase.from('products').delete().eq('id', id);

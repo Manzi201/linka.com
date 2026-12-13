@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <!-- Block Netlify Identity widget -->
+  <meta name="netlify-identity-widget" content="false">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services -- Linka</title>
+  <link rel="icon" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="src/css/variables.css">
+  <link rel="stylesheet" href="src/css/base.css">
+  <link rel="stylesheet" href="src/css/navbar.css">
+  <link rel="stylesheet" href="src/css/pages.css">
+</head>
+<body>
+  <nav class="navbar" id="navbar"></nav>
+
+  <main class="page-root">
+    <div class="container">
+
+      <!-- Header -->
+      <div style="padding:28px 0 20px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
+          <div>
+            <h1 style="font-size:clamp(1.5rem,5vw,2rem);font-weight:900;letter-spacing:-.5px;">Services</h1>
+            <p style="color:var(--text-secondary);font-size:14px;margin-top:4px;">Professionals offering services in Rwanda</p>
+          </div>
+          <button class="btn btn-primary" onclick="openListServiceModal()">+ Offer a Service</button>
+        </div>
+        <!-- Search + Category filter -->
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <input class="input" id="svc-search" placeholder="Search services..." style="width:100%;max-width:400px;" oninput="onSearch(this.value)">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="re-chip active" data-cat="" onclick="setCategory('',this)">All</button>
+            <button class="re-chip" data-cat="Cleaning" onclick="setCategory('Cleaning',this)">&#129529; Cleaning</button>
+            <button class="re-chip" data-cat="Plumbing" onclick="setCategory('Plumbing',this)">&#128295; Plumbing</button>
+            <button class="re-chip" data-cat="Electrical" onclick="setCategory('Electrical',this)">&#9889; Electrical</button>
+            <button class="re-chip" data-cat="Tutoring" onclick="setCategory('Tutoring',this)">&#128218; Tutoring</button>
+            <button class="re-chip" data-cat="Tailoring" onclick="setCategory('Tailoring',this)">&#129525; Tailoring</button>
+            <button class="re-chip" data-cat="Photography" onclick="setCategory('Photography',this)">&#128247; Photography</button>
+            <button class="re-chip" data-cat="Transport" onclick="setCategory('Transport',this)">&#128665; Transport</button>
+            <button class="re-chip" data-cat="Beauty" onclick="setCategory('Beauty',this)">&#128138; Beauty</button>
+            <button class="re-chip" data-cat="IT & Tech" onclick="setCategory('IT &amp; Tech',this)">&#128187; IT &amp; Tech</button>
+            <button class="re-chip" data-cat="Other" onclick="setCategory('Other',this)">&#128736; Other</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-auto" id="services-grid">
+        <div class="loading-center" style="grid-column:1/-1;"><div class="spinner"></div></div>
+      </div>
+      <div id="services-end" style="text-align:center;padding:24px;"></div>
+    </div>
+  </main>
+
+  <!-- Service detail modal -->
+  <div class="modal-backdrop" id="modal-svc" onclick="if(event.target===this)closeModal('modal-svc')">
+    <div class="modal" style="max-width:600px;" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h2 id="modal-svc-title" style="font-weight:900;"></h2>
+        <button onclick="closeModal('modal-svc')" class="modal-close">&#215;</button>
+      </div>
+      <div id="modal-svc-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- List Service Modal -->
+  <div class="modal-backdrop" id="modal-list-svc" onclick="if(event.target===this)closeModal('modal-list-svc')">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h2 style="font-weight:900;">Offer a Service</h2>
+        <button onclick="closeModal('modal-list-svc')" class="modal-close">&#215;</button>
+      </div>
+      <div class="modal-body">
+        <form id="svc-form" onsubmit="handleListService(event)" style="display:flex;flex-direction:column;gap:14px;">
+          <div>
+            <label class="form-label">Service Title *</label>
+            <input class="input" id="sv-title" placeholder="e.g. Professional Plumbing Services" required>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div>
+              <label class="form-label">Category *</label>
+              <select class="input" id="sv-cat" required>
+                <option value="">Select</option>
+                <option>Cleaning</option>
+                <option>Plumbing</option>
+                <option>Electrical</option>
+                <option>Tutoring</option>
+                <option>Tailoring</option>
+                <option>Photography</option>
+                <option>Transport</option>
+                <option>Beauty</option>
+                <option>IT &amp; Tech</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label">Starting Price (RWF)</label>
+              <input class="input" id="sv-price" type="number" placeholder="5000" min="0">
+            </div>
+          </div>
+          <div>
+            <label class="form-label">Description *</label>
+            <textarea class="input" id="sv-desc" rows="3" placeholder="Describe your service..." required style="resize:none;"></textarea>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div>
+              <label class="form-label">WhatsApp *</label>
+              <input class="input" id="sv-phone" type="tel" placeholder="078..." required>
+            </div>
+            <div>
+              <label class="form-label">Location</label>
+              <input class="input" id="sv-loc" placeholder="Kigali, Rwanda">
+            </div>
+          </div>
+          <div>
+            <label class="form-label">Photo (optional)</label>
+            <input type="file" class="input" id="sv-image" accept="image/*">
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;" id="svc-btn">Publish Service</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer" id="site-footer"></footer>
+  <div id="toast-container"></div>
+
+  <!-- Remove Netlify badge -->
+  <script>
+    (function() {
+      function removeNetlify() {
+        document.querySelectorAll('a[href*="netlify.com"]').forEach(function(el){
+          if (el.style.position === 'fixed' || getComputedStyle(el).position === 'fixed') el.remove();
+        });
+      }
+      removeNetlify();
+      new MutationObserver(removeNetlify).observe(document.documentElement, { childList: true, subtree: true });
+    })();
+  </script>
+
+  <script type="module">
+    import { supabase, getProfile, signOut } from './src/js/supabase.js';
+    import { toast, avatarUrl, esc, whatsappLink, initTheme, toggleTheme, getOptionalUser, debounce, timeAgo } from './src/js/utils.js';
+    import { Home, ShoppingBag, Building2, MessageCircle, User, Sun, Moon, LogOut, MapPin, Briefcase } from './src/js/icons.js';
+    import { initNotifications, initNotificationsBell } from './src/js/notifications.js';
+    import { renderMobileNav } from './src/js/mobile-nav.js';
+
+    initTheme();
+
+    let user = null, profile = null;
+    let activeCategory = '';
+    let searchQuery = '';
+    let page = 0, loading = false, done = false;
+    const PER = 20;
+    let services = [];
+
+    // Boot
+    renderNavbar();
+    renderMobileNav('services');
+    loadServices();
+    renderFooter();
+
+    getOptionalUser(supabase).then(async u => {
+      user = u;
+      if (u) {
+        try { profile = await getProfile(u.id); } catch {}
+        initNotifications(supabase, u.id).catch(() => {});
+      } else {
+        initNotificationsBell();
+      }
+      renderNavbar();
+    }).catch(() => {});
+
+    function renderNavbar() {
+      const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+      const auth = user
+        ? `<button class="nav-avatar-btn" onclick="location.href='profile.html'">
+           <img src="${avatarUrl(profile?.profile_image, profile?.username)}" alt=""><span>${esc(profile?.username ?? 'Me')}</span>
+         </button><button class="nav-sign-out" onclick="window._so()" title="Sign out">${LogOut}</button>`
+        : `<a href="login.html" class="btn btn-secondary btn-sm">Sign In</a>
+           <a href="login.html?tab=signup" class="btn btn-primary btn-sm">Get Started</a>`;
+      document.getElementById('navbar').innerHTML = `
+  <div class="container">
+    <a href="index.html" class="nav-logo"><img src="assets/logo.png" onerror="this.style.display='none'"><span>Linka</span></a>
+    <nav class="nav-links">
+      <a href="index.html" class="nav-link">${Home} Feed</a>
+      <a href="marketplace.html" class="nav-link">${ShoppingBag} Marketplace</a>
+      <a href="realestate.html" class="nav-link">${Building2} Real Estate</a>
+      <a href="services.html" class="nav-link active">${Briefcase} Services</a>
+    </nav>
+    <div class="nav-right">
+      <button class="theme-toggle" onclick="window._tt()">${dark ? Sun : Moon}</button>
+      <div id="notif-bell"></div>${auth}
+    </div>
+    <button class="nav-hamburger" id="hamburger" onclick="window._hb()"><span></span><span></span><span></span></button>
+  </div>
+  <div class="nav-drawer" id="nav-drawer">
+    <a href="index.html" class="nav-link">${Home} Feed</a>
+    <a href="marketplace.html" class="nav-link">${ShoppingBag} Marketplace</a>
+    <a href="realestate.html" class="nav-link">${Building2} Real Estate</a>
+    <a href="services.html" class="nav-link active">${Briefcase} Services</a>
+  </div>`;
+    }
+    window._tt = () => { const t = toggleTheme(); const b = document.querySelector('.theme-toggle'); if (b) b.innerHTML = t === 'dark' ? Sun : Moon; };
+    window._so = signOut;
+    window._hb = () => { document.getElementById('hamburger').classList.toggle('open'); document.getElementById('nav-drawer').classList.toggle('open'); };
+
+    window.onSearch = debounce(q => { searchQuery = q.trim().toLowerCase(); reset(); loadServices(); }, 400);
+    window.setCategory = (cat, el) => {
+      activeCategory = cat;
+      document.querySelectorAll('.re-chip').forEach(c => c.classList.remove('active'));
+      el.classList.add('active');
+      reset(); loadServices();
+    };
+
+    function reset() { services = []; page = 0; loading = false; done = false; document.getElementById('services-grid').innerHTML = '<div class="loading-center" style="grid-column:1/-1;"><div class="spinner"></div></div>'; document.getElementById('services-end').innerHTML = ''; }
+
+    async function loadServices() {
+      if (loading || done) return;
+      loading = true;
+      const grid = document.getElementById('services-grid');
+      try {
+        let q = supabase.from('services')
+          .select('*, seller:profiles!services_seller_id_fkey(id,username,full_name,profile_image,is_verified)')
+          .order('created_at', { ascending: false })
+          .range(page * PER, page * PER + PER - 1);
+        if (activeCategory) q = q.eq('category', activeCategory);
+        if (searchQuery) q = q.ilike('title', `%${searchQuery}%`);
+        const { data, error } = await q;
+        if (error) throw error;
+        const rows = data ?? [];
+        page++;
+        if (rows.length < PER) done = true;
+        if (page === 1) grid.innerHTML = '';
+        if (!rows.length && page === 1) {
+          grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1;padding:48px;"><h3>No services found</h3><p>Be the first to offer a service!</p></div>';
+          return;
+        }
+        rows.forEach(s => { services.push(s); grid.insertAdjacentHTML('beforeend', serviceCard(s)); });
+        if (done && page > 1) document.getElementById('services-end').innerHTML = '<p style="color:var(--text-muted);font-size:13px;">All services loaded &#10003;</p>';
+      } catch(e) {
+        console.error(e);
+        grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1;padding:48px;"><h3>Could not load services</h3></div>';
+      } finally { loading = false; }
+    }
+
+    function serviceCard(s) {
+      const seller = s.seller ?? {};
+      return `
+<div class="card product-card fade-up" onclick="openService('${s.id}')">
+  <div class="product-img-wrap">
+    ${s.image_url
+      ? `<img src="${esc(s.image_url)}" alt="${esc(s.title)}" style="width:100%;aspect-ratio:16/9;object-fit:cover;" loading="lazy">`
+      : `<div style="width:100%;aspect-ratio:16/9;background:var(--gradient-primary);display:flex;align-items:center;justify-content:center;font-size:40px;">&#128736;</div>`}
+  </div>
+  <div class="product-info">
+    <span class="badge badge-blue" style="font-size:10px;margin-bottom:6px;">${esc(s.category ?? 'Service')}</span>
+    <div class="product-name">${esc(s.title)}</div>
+    ${s.price ? `<div class="product-price">From ${Number(s.price).toLocaleString()} RWF</div>` : '<div style="font-size:13px;font-weight:700;color:var(--text-secondary);">Price on request</div>'}
+    <div style="display:flex;align-items:center;gap:5px;margin-top:6px;">
+      <img class="avatar avatar-sm avatar-circle" src="${avatarUrl(seller.profile_image, seller.username)}" style="width:20px;height:20px;">
+      <span style="font-size:12px;font-weight:600;color:var(--text-secondary);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(seller.full_name ?? seller.username ?? '')}</span>
+    </div>
+    ${s.phone ? `<button class="product-whatsapp-btn" onclick="event.stopPropagation();contactService('${s.id}')">${MessageCircle} Contact via WhatsApp</button>` : ''}
+  </div>
+</div>`;
+    }
+
+    window.openService = id => {
+      const s = services.find(x => x.id === id);
+      if (!s) return;
+      const seller = s.seller ?? {};
+      document.getElementById('modal-svc-title').textContent = s.title;
+      document.getElementById('modal-svc-body').innerHTML = `
+${s.image_url ? `<img src="${esc(s.image_url)}" style="width:100%;max-height:280px;object-fit:cover;border-radius:12px;margin-bottom:16px;">` : ''}
+<span class="badge badge-blue">${esc(s.category ?? 'Service')}</span>
+${s.price ? `<div style="font-size:28px;font-weight:900;color:var(--linka-pink);margin:8px 0;">From ${Number(s.price).toLocaleString()} RWF</div>` : ''}
+<p style="font-size:14px;color:var(--text-secondary);line-height:1.6;margin-bottom:12px;">${esc(s.description ?? '')}</p>
+${s.location ? `<div style="font-size:13px;margin-bottom:8px;">${MapPin} ${esc(s.location)}</div>` : ''}
+<div style="display:flex;align-items:center;gap:10px;padding:12px;background:var(--surface-2);border-radius:12px;margin-bottom:16px;">
+  <img class="avatar avatar-circle" src="${avatarUrl(seller.profile_image, seller.username)}" style="width:40px;height:40px;">
+  <div>
+    <div style="font-weight:800;">${esc(seller.full_name ?? seller.username ?? '')}</div>
+    <div style="font-size:12px;color:var(--text-muted);">@${esc(seller.username ?? '')}</div>
+  </div>
+</div>
+${s.phone ? `<button class="btn" style="background:#25D366;color:#fff;width:100%;justify-content:center;" onclick="contactService('${s.id}')">${MessageCircle} Contact via WhatsApp</button>` : ''}`;
+      document.getElementById('modal-svc').classList.add('open');
+    };
+
+    window.contactService = id => {
+      const s = services.find(x => x.id === id);
+      if (!s?.phone) { toast('No WhatsApp number', 'error'); return; }
+      const msg = `Hello! I'm interested in your service on Linka:\n\n*${s.title}*\n${s.price ? 'From ' + Number(s.price).toLocaleString() + ' RWF' : ''}\n\nIs it still available?`;
+      window.open(`https://wa.me/${s.phone.replace(/\D/g,'').replace(/^0/,'250')}?text=${encodeURIComponent(msg)}`, '_blank');
+    };
+
+    window.openListServiceModal = () => {
+      if (!user) { sessionStorage.setItem('linka_next', location.href); location.href = 'login.html'; return; }
+      if (profile?.role !== 'seller' && profile?.role !== 'admin') {
+        if (confirm('You need a Seller account to offer services.\n\nWould you like to apply?')) location.href = 'profile.html';
+        return;
+      }
+      document.getElementById('modal-list-svc').classList.add('open');
+    };
+
+    window.handleListService = async e => {
+      e.preventDefault();
+      const btn = document.getElementById('svc-btn');
+      btn.textContent = 'Publishing...'; btn.disabled = true;
+      let imageUrl = null;
+      const imgFile = document.getElementById('sv-image').files[0];
+      if (imgFile) {
+        const path = `services/${Date.now()}_${imgFile.name}`;
+        const { error: upErr } = await supabase.storage.from('ads').upload(path, imgFile);
+        if (!upErr) imageUrl = supabase.storage.from('ads').getPublicUrl(path).data.publicUrl;
+      }
+      const { error } = await supabase.from('services').insert({
+        seller_id: user.id,
+        title: document.getElementById('sv-title').value,
+        category: document.getElementById('sv-cat').value,
+        price: Number(document.getElementById('sv-price').value) || null,
+        description: document.getElementById('sv-desc').value,
+        phone: document.getElementById('sv-phone').value,
+        location: document.getElementById('sv-loc').value || 'Rwanda',
+        image_url: imageUrl,
+      });
+      btn.textContent = 'Publish Service'; btn.disabled = false;
+      if (error) { toast(error.message, 'error'); return; }
+      toast('Service published!', 'success');
+      closeModal('modal-list-svc');
+      reset(); loadServices();
+    };
+
+    window.closeModal = id => document.getElementById(id)?.classList.remove('open');
+
+    function renderFooter() {
+      const el = document.getElementById('site-footer');
+      if (el) el.innerHTML = `<div class="container"><div class="footer-inner">
+        <div class="footer-logo-sm"><img src="assets/logo.png" onerror="this.style.display='none'"><span>Linka</span></div>
+        <span class="footer-copy-sm">&copy; ${new Date().getFullYear()} Linka App Ltd. &middot; Rwanda</span>
+        <div class="footer-links-sm"><a href="#">Privacy</a><a href="#">Terms</a></div>
+      </div></div>`;
+    }
+
+    window.addEventListener('scroll', () => {
+      if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 300 && !loading && !done) loadServices();
+    });
+  </script>
+</body>
+</html>

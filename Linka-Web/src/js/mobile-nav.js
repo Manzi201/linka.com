@@ -1,7 +1,7 @@
 // ═══════════════════════════════════════════════════════
 // Linka — Mobile Bottom Navigation Bar
 // Call renderMobileNav(activePage) on every page after DOM ready
-// activePage: 'feed' | 'marketplace' | 'realestate' | 'chat' | 'profile'
+// activePage: 'feed' | 'marketplace' | 'realestate' | 'services' | 'chat' | 'profile'
 // ═══════════════════════════════════════════════════════
 
 const _tabs = [
@@ -18,10 +18,10 @@ const _tabs = [
     icon:  `<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>`,
   },
   {
-    id:    'realestate',
-    href:  'realestate.html',
-    label: 'Housing',
-    icon:  `<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>`,
+    id:    'services',
+    href:  'services.html',
+    label: 'Services',
+    icon:  `<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>`,
   },
   {
     id:    'chat',

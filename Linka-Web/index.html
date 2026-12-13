@@ -107,12 +107,13 @@
                 </svg> Chat
               </div>
               <a href="assets/linka.apk" download="Linka.apk"
-                style="display:inline-flex;align-items:center;gap:6px;padding:7px 14px;background:var(--surface);border:1.5px solid var(--border);border-radius:999px;white-space:nowrap;font-size:12px;font-weight:700;text-decoration:none;color:inherit;flex-shrink:0;">
+                style="display:inline-flex;align-items:center;gap:6px;padding:7px 14px;background:var(--gradient-primary);border-radius:999px;white-space:nowrap;font-size:12px;font-weight:800;text-decoration:none;color:#fff;flex-shrink:0;">
                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
                   stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="5" y="2" width="14" height="20" rx="2" ry="2" />
-                  <line x1="12" y1="18" x2="12.01" y2="18" />
-                </svg> Mobile App
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg> Download App &#8595; New
               </a>
             </div>
           </div>
@@ -120,7 +121,7 @@
           <div class="stories-row" id="stories-row">
             <div class="story-item" style="opacity:.4;">
               <div style="width:60px;height:60px;border-radius:50%;background:var(--surface-2);"></div>
-              <span class="story-name">Loadingâ€¦</span>
+              <span class="story-name">Loading...</span>
             </div>
           </div>
 
@@ -175,7 +176,7 @@
       <div class="modal-body">
         <div style="display:flex;align-items:flex-start;gap:12px;">
           <img id="post-modal-avatar" class="avatar avatar-md avatar-circle" src="" alt="">
-          <textarea class="input" id="post-content" placeholder="Share something with the communityâ€¦" rows="4"
+          <textarea class="input" id="post-content" placeholder="Share something with the community..." rows="4"
             style="resize:none;line-height:1.6;"></textarea>
         </div>
         <div style="margin-top:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
@@ -1054,10 +1055,13 @@
     onmouseout="this.style.transform='';this.style.boxShadow='0 4px 20px rgba(255,0,138,.35)'">
     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
       stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-      <rect x="5" y="2" width="14" height="20" rx="2" ry="2" />
-      <line x1="12" y1="18" x2="12.01" y2="18" />
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+      <polyline points="7 10 12 15 17 10" />
+      <line x1="12" y1="15" x2="12" y2="3" />
     </svg>
     Download App
+    <span
+      style="background:rgba(255,255,255,.25);border-radius:999px;padding:2px 7px;font-size:10px;font-weight:900;letter-spacing:.3px;">NEW</span>
   </a>
 
 </body>

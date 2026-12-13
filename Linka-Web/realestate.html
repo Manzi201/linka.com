@@ -275,7 +275,7 @@
     window.handleList = async (e) => {
       e.preventDefault();
       const btn = document.getElementById('list-btn');
-      btn.textContent = 'UploadingÃ¢â‚¬Â¦'; btn.disabled = true;
+      btn.textContent = 'Uploading...'; btn.disabled = true;
       const files = document.getElementById('l-images').files;
       const urls = [];
       for (const f of files) {
@@ -325,9 +325,9 @@
   </script>
   <!-- Remove Netlify badge -->
   <script>
-    (function() {
+    (function () {
       function removeNetlify() {
-        document.querySelectorAll('a[href*="netlify.com"],div[id*="netlify"],div[class*="netlify"],[data-netlify]').forEach(function(el){el.remove();});
+        document.querySelectorAll('a[href*="netlify.com"],div[id*="netlify"],div[class*="netlify"],[data-netlify]').forEach(function (el) { el.remove(); });
       }
       removeNetlify();
       var ob = new MutationObserver(removeNetlify);

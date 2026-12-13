@@ -297,6 +297,13 @@
     loadAdsTicker().catch(e => console.warn('ads ticker', e));
     loadSidebarAds().catch(e => console.warn('sidebar ads', e));
 
+    // Listen on the feed section (the actual scrolling element)
+    document.querySelector('.feed-layout > section')?.addEventListener('scroll', function() {
+      if (this.scrollTop + this.clientHeight >= this.scrollHeight - 300) {
+        if (!loadingPosts && !noMorePosts) loadPosts();
+      }
+    });
+    // Fallback for mobile where window scrolls
     window.addEventListener('scroll', () => {
       if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 300) {
         if (!loadingPosts && !noMorePosts) loadPosts();
@@ -645,7 +652,7 @@
       postOffset += data.length;
       data.forEach(post => container.insertAdjacentHTML('beforeend', renderPost(post)));
       if (noMorePosts && postOffset > 0) document.getElementById('posts-load-more').innerHTML =
-        `<p style="color:var(--text-muted);font-size:13px;padding:8px;">You've seen it all Ã°Å¸Å½â€°</p>`;
+        `<p style="color:var(--text-muted);font-size:13px;padding:8px;">You've seen it all 🎉</p>`;
     }
 
     function renderPost(post) {

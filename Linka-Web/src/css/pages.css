@@ -2269,3 +2269,36 @@
     height: 140px !important;
   }
 }
+
+/* -- Real Estate sidebar category items -- */
+.re-chip-side {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 9px 10px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  text-align: left;
+  transition: background .15s, color .15s;
+}
+.re-chip-side:hover { background: var(--surface-2); color: var(--text-primary); }
+.re-chip-side.active { background: rgba(255,0,138,.07); color: var(--linka-pink); font-weight: 800; }
+.re-chip-side svg { flex-shrink: 0; }
+
+/* -- Theme-aware scrollbars -- */
+:root { --scrollbar-thumb: #cbd5e1; --scrollbar-track: transparent; }
+[data-theme="dark"] { --scrollbar-thumb: #334155; --scrollbar-track: transparent; }
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--scrollbar-track); }
+::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: var(--linka-pink); }
+
+* { scrollbar-width: thin; scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track); }

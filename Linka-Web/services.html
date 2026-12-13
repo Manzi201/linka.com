@@ -43,10 +43,10 @@
             <div id="svc-mobile-chips" style="display:none;overflow-x:auto;white-space:nowrap;padding:10px 0 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch;"></div>
           </div>
 
-          <div class="grid-auto" id="services-grid">
+          <div class="grid-auto" id="services-grid" style="flex:1;overflow-y:auto;overflow-x:hidden;padding:16px 4px 80px;min-height:0;">
             <div class="loading-center" style="grid-column:1/-1;"><div class="spinner"></div></div>
           </div>
-          <div id="services-end" style="text-align:center;padding:24px;"></div>
+          <div id="services-end" style="flex-shrink:0;text-align:center;padding:8px;font-size:13px;color:var(--text-muted);"></div>
         </div>
       </div>
     </div>
@@ -425,9 +425,7 @@ ${s.phone ? `<button class="btn" style="background:#25D366;color:#fff;width:100%
       </div></div>`;
     }
 
-    window.addEventListener('scroll', () => {
-      if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 300 && !loading && !done) loadServices();
-    });
+    document.getElementById('services-grid')?.addEventListener('scroll', function() { if (this.scrollTop + this.clientHeight >= this.scrollHeight - 300 && !loading && !done) loadServices(); });
   </script>
 </body>
 </html>

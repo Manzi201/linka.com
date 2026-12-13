@@ -217,7 +217,7 @@ class _CallHistoryScreenState extends State<CallHistoryScreen> {
             width: 100,
             height: 100,
             decoration: BoxDecoration(
-              color: const Color(0xFF007AFF).withValues(alpha: 0.05),
+              color: const Color(0xFF007AFF).withOpacity(0.05),
               shape: BoxShape.circle,
             ),
             child: const Icon(Icons.call_rounded,
@@ -299,7 +299,7 @@ class _CallHistoryScreenState extends State<CallHistoryScreen> {
         border: Border.all(color: theme.dividerColor),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.02),
+            color: Colors.black.withOpacity(0.02),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),
@@ -317,8 +317,8 @@ class _CallHistoryScreenState extends State<CallHistoryScreen> {
               shape: BoxShape.circle,
               border: Border.all(
                 color: status == 'missed' && !isCaller
-                    ? const Color(0xFFEF4444).withValues(alpha: 0.2)
-                    : const Color(0xFF007AFF).withValues(alpha: 0.2),
+                    ? const Color(0xFFEF4444).withOpacity(0.2)
+                    : const Color(0xFF007AFF).withOpacity(0.2),
               ),
             ),
             child: CircleAvatar(
@@ -377,7 +377,7 @@ class _CallHistoryScreenState extends State<CallHistoryScreen> {
           trailing: Container(
             padding: const EdgeInsets.all(10),
             decoration: BoxDecoration(
-              color: const Color(0xFF007AFF).withValues(alpha: 0.08),
+              color: const Color(0xFF007AFF).withOpacity(0.08),
               shape: BoxShape.circle,
             ),
             child: Icon(

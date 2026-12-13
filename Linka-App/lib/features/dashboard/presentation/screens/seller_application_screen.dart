@@ -165,7 +165,7 @@ class _SellerApplicationScreenState
                 Container(
                   padding: const EdgeInsets.all(20),
                   decoration: BoxDecoration(
-                    color: const Color(0xFF10B981).withValues(alpha: 0.1),
+                    color: const Color(0xFF10B981).withOpacity(0.1),
                     shape: BoxShape.circle,
                   ),
                   child: const Icon(Icons.check_circle_rounded,
@@ -353,7 +353,7 @@ class _SellerApplicationScreenState
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.red.withValues(alpha: 0.1),
+        color: Colors.red.withOpacity(0.1),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: Colors.red.withAlpha(50)),
       ),
@@ -432,7 +432,7 @@ class _SellerApplicationScreenState
         boxShadow: isCurrent
             ? [
                 BoxShadow(
-                    color: theme.colorScheme.primary.withValues(alpha: 0.4),
+                    color: theme.colorScheme.primary.withOpacity(0.4),
                     blurRadius: 12)
               ]
             : null,
@@ -478,7 +478,7 @@ class _SellerApplicationScreenState
         const SizedBox(height: 8),
         Text('Tell us about yourself so we can verify your identity.',
             style: TextStyle(
-                color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
+                color: theme.colorScheme.onSurface.withOpacity(0.6),
                 fontSize: 13,
                 fontWeight: FontWeight.w500)),
         const SizedBox(height: 28),
@@ -545,7 +545,7 @@ class _SellerApplicationScreenState
         const SizedBox(height: 8),
         Text('Tell us about your business and what you want to sell.',
             style: TextStyle(
-                color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
+                color: theme.colorScheme.onSurface.withOpacity(0.6),
                 fontSize: 13,
                 fontWeight: FontWeight.w500)),
         const SizedBox(height: 28),
@@ -613,7 +613,7 @@ class _SellerApplicationScreenState
         const SizedBox(height: 8),
         Text('Where is your business or shop located?',
             style: TextStyle(
-                color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
+                color: theme.colorScheme.onSurface.withOpacity(0.6),
                 fontSize: 13,
                 fontWeight: FontWeight.w500)),
         const SizedBox(height: 28),
@@ -659,10 +659,10 @@ class _SellerApplicationScreenState
         Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            color: theme.colorScheme.primary.withValues(alpha: 0.05),
+            color: theme.colorScheme.primary.withOpacity(0.05),
             borderRadius: BorderRadius.circular(16),
             border: Border.all(
-                color: theme.colorScheme.primary.withValues(alpha: 0.1)),
+                color: theme.colorScheme.primary.withOpacity(0.1)),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -682,7 +682,7 @@ class _SellerApplicationScreenState
                 style: TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w500,
-                    color: theme.colorScheme.onSurface.withValues(alpha: 0.7),
+                    color: theme.colorScheme.onSurface.withOpacity(0.7),
                     height: 1.6),
               ),
               const SizedBox(height: 12),
@@ -737,7 +737,7 @@ class _SellerApplicationScreenState
       child: Row(
         children: [
           Icon(Icons.work_history_rounded,
-              color: theme.colorScheme.primary.withValues(alpha: 0.5),
+              color: theme.colorScheme.primary.withOpacity(0.5),
               size: 20),
           const SizedBox(width: 12),
           Expanded(
@@ -784,7 +784,7 @@ class _SellerApplicationScreenState
       child: Container(
         padding: const EdgeInsets.all(6),
         decoration: BoxDecoration(
-          color: theme.colorScheme.primary.withValues(alpha: 0.1),
+          color: theme.colorScheme.primary.withOpacity(0.1),
           shape: BoxShape.circle,
         ),
         child: Icon(icon, size: 18, color: theme.colorScheme.primary),
@@ -800,7 +800,7 @@ class _SellerApplicationScreenState
         const SizedBox(height: 4),
         Text('Choose one — this determines what you can post.',
             style: TextStyle(
-                color: theme.colorScheme.onSurface.withValues(alpha: 0.5),
+                color: theme.colorScheme.onSurface.withOpacity(0.5),
                 fontSize: 11,
                 fontWeight: FontWeight.w500)),
         const SizedBox(height: 12),
@@ -849,13 +849,13 @@ class _SellerApplicationScreenState
         padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 12),
         decoration: BoxDecoration(
           color: isSelected
-              ? theme.colorScheme.primary.withValues(alpha: 0.1)
+              ? theme.colorScheme.primary.withOpacity(0.1)
               : (isDark ? const Color(0xFF1E293B) : const Color(0xFFF8FAFC)),
           borderRadius: BorderRadius.circular(24),
           border: Border.all(
             color: isSelected
                 ? theme.colorScheme.primary
-                : theme.colorScheme.onSurface.withValues(alpha: 0.05),
+                : theme.colorScheme.onSurface.withOpacity(0.05),
             width: 2,
           ),
         ),
@@ -892,7 +892,7 @@ class _SellerApplicationScreenState
         color: theme.scaffoldBackgroundColor,
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.05),
+            color: Colors.black.withOpacity(0.05),
             blurRadius: 10,
             offset: const Offset(0, -4),
           ),
@@ -913,7 +913,7 @@ class _SellerApplicationScreenState
                         borderRadius: BorderRadius.circular(20)),
                     side: BorderSide(
                         color:
-                            theme.colorScheme.onSurface.withValues(alpha: 0.2)),
+                            theme.colorScheme.onSurface.withOpacity(0.2)),
                   ),
                   child: Text('Back',
                       style: TextStyle(
@@ -932,7 +932,7 @@ class _SellerApplicationScreenState
                       colors: [Color(0xFF007AFF), Color(0xFF6366F1)]),
                   boxShadow: [
                     BoxShadow(
-                      color: const Color(0xFF007AFF).withValues(alpha: 0.3),
+                      color: const Color(0xFF007AFF).withOpacity(0.3),
                       blurRadius: 15,
                       offset: const Offset(0, 8),
                     ),
@@ -999,11 +999,11 @@ class _SellerApplicationScreenState
           decoration: InputDecoration(
             hintText: hint,
             hintStyle: TextStyle(
-                color: theme.colorScheme.onSurface.withValues(alpha: 0.3),
+                color: theme.colorScheme.onSurface.withOpacity(0.3),
                 fontSize: 12,
                 fontWeight: FontWeight.w500),
             prefixIcon: Icon(icon,
-                color: theme.colorScheme.primary.withValues(alpha: 0.5)),
+                color: theme.colorScheme.primary.withOpacity(0.5)),
             filled: true,
             fillColor:
                 isDark ? const Color(0xFF1E293B) : const Color(0xFFF8FAFC),

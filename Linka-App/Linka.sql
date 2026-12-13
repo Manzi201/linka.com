@@ -2027,3 +2027,143 @@ BEGIN
     UPDATE public.posts SET media_type = 'text' WHERE media_type IS NULL;
   END IF;
 END $$;
+
+-- ============================================================
+-- WEB APP MIGRATIONS — Added by Linka Web (2026)
+-- New tables: services, seller_applications (updated),
+-- promotion_requests, admin_settings, product views
+-- Safe to re-run.
+-- ============================================================
+
+-- -- Product views column ----------------------------------------------
+ALTER TABLE public.products ADD COLUMN IF NOT EXISTS views INTEGER DEFAULT 0;
+
+CREATE OR REPLACE FUNCTION increment_product_views(product_id UUID)
+RETURNS void AS $$
+  UPDATE public.products SET views = views + 1 WHERE id = product_id;
+$$ LANGUAGE SQL SECURITY DEFINER;
+
+-- -- Services table -----------------------------------------------------
+CREATE TABLE IF NOT EXISTS public.services (
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  seller_id UUID REFERENCES public.profiles(id) ON DELETE CASCADE NOT NULL,
+  title TEXT NOT NULL,
+  description TEXT,
+  category TEXT,
+  price DECIMAL,
+  image_url TEXT,
+  phone TEXT,
+  location TEXT,
+  views INTEGER DEFAULT 0,
+  is_active BOOLEAN DEFAULT TRUE,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+CREATE INDEX IF NOT EXISTS idx_services_category ON public.services(category);
+CREATE INDEX IF NOT EXISTS idx_services_seller ON public.services(seller_id);
+ALTER TABLE public.services ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "Services readable by all" ON public.services;
+CREATE POLICY "Services readable by all" ON public.services FOR SELECT USING (true);
+DROP POLICY IF EXISTS "Sellers manage own services" ON public.services;
+CREATE POLICY "Sellers manage own services" ON public.services FOR ALL TO authenticated USING (auth.uid() = seller_id);
+DROP POLICY IF EXISTS "Admins manage all services" ON public.services;
+CREATE POLICY "Admins manage all services" ON public.services FOR ALL USING (public.is_admin());
+
+-- -- Seller applications — new columns --------------------------------
+ALTER TABLE public.seller_applications ADD COLUMN IF NOT EXISTS business_type TEXT;
+ALTER TABLE public.seller_applications ADD COLUMN IF NOT EXISTS business_location TEXT;
+ALTER TABLE public.seller_applications ADD COLUMN IF NOT EXISTS start_option TEXT DEFAULT 'trial' CHECK (start_option IN ('trial', 'paid'));
+ALTER TABLE public.seller_applications ADD COLUMN IF NOT EXISTS trial_ends_at TIMESTAMPTZ;
+ALTER TABLE public.seller_applications ADD COLUMN IF NOT EXISTS subscription_status TEXT DEFAULT 'inactive';
+
+-- -- Profile subscription fields ---------------------------------------
+ALTER TABLE public.profiles ADD COLUMN IF NOT EXISTS seller_trial_ends_at TIMESTAMPTZ;
+ALTER TABLE public.profiles ADD COLUMN IF NOT EXISTS seller_subscription_status TEXT DEFAULT 'inactive';
+ALTER TABLE public.profiles ADD COLUMN IF NOT EXISTS seller_is_active BOOLEAN DEFAULT FALSE;
+
+-- -- Admin settings (seller fees) -------------------------------------
+CREATE TABLE IF NOT EXISTS public.admin_settings (
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  key TEXT UNIQUE NOT NULL,
+  value TEXT,
+  updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+INSERT INTO public.admin_settings (key, value) VALUES
+  ('seller_setup_fee',    '10000'),
+  ('seller_monthly_fee',  '5000'),
+  ('seller_trial_days',   '15'),
+  ('payment_method',      'MTN MoMo / Airtel Money'),
+  ('payment_account',     '0788000000'),
+  ('payment_name',        'Linka App Ltd')
+ON CONFLICT (key) DO NOTHING;
+ALTER TABLE public.admin_settings ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "Anyone can read settings" ON public.admin_settings;
+CREATE POLICY "Anyone can read settings" ON public.admin_settings FOR SELECT USING (true);
+DROP POLICY IF EXISTS "Only admins change settings" ON public.admin_settings;
+CREATE POLICY "Only admins change settings" ON public.admin_settings FOR ALL USING (public.is_admin());
+
+-- -- Promotion requests ------------------------------------------------
+CREATE TABLE IF NOT EXISTS public.promotion_requests (
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  product_id UUID REFERENCES public.products(id) ON DELETE CASCADE,
+  seller_id UUID REFERENCES public.profiles(id) ON DELETE CASCADE,
+  status TEXT DEFAULT 'pending' CHECK (status IN ('pending','approved','rejected')),
+  admin_note TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_promo_req_product ON public.promotion_requests(product_id);
+ALTER TABLE public.promotion_requests ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "Sellers see own requests" ON public.promotion_requests;
+CREATE POLICY "Sellers see own requests" ON public.promotion_requests FOR SELECT USING (auth.uid() = seller_id);
+DROP POLICY IF EXISTS "Sellers submit requests" ON public.promotion_requests;
+CREATE POLICY "Sellers submit requests" ON public.promotion_requests FOR INSERT TO authenticated WITH CHECK (auth.uid() = seller_id);
+DROP POLICY IF EXISTS "Admins manage promotion requests" ON public.promotion_requests;
+CREATE POLICY "Admins manage promotion requests" ON public.promotion_requests FOR ALL USING (public.is_admin());
+
+-- -- Web orders — additional columns ----------------------------------
+ALTER TABLE public.orders ADD COLUMN IF NOT EXISTS buyer_name TEXT;
+ALTER TABLE public.orders ADD COLUMN IF NOT EXISTS delivery_option TEXT;
+ALTER TABLE public.orders ADD COLUMN IF NOT EXISTS total_price DECIMAL;
+ALTER TABLE public.orders ADD COLUMN IF NOT EXISTS note TEXT;
+ALTER TABLE public.orders ADD COLUMN IF NOT EXISTS payment_method TEXT DEFAULT 'Cash on Delivery';
+
+-- -- Approve seller function -------------------------------------------
+CREATE OR REPLACE FUNCTION approve_seller_application(app_id UUID)
+RETURNS void AS $$
+DECLARE
+  app RECORD;
+  trial_days INTEGER;
+BEGIN
+  SELECT * INTO app FROM public.seller_applications WHERE id = app_id;
+  SELECT CAST(value AS INTEGER) INTO trial_days FROM public.admin_settings WHERE key = 'seller_trial_days';
+  trial_days := COALESCE(trial_days, 15);
+  UPDATE public.seller_applications SET
+    status = 'approved',
+    trial_ends_at = CASE WHEN app.start_option = 'trial' THEN NOW() + (trial_days || ' days')::INTERVAL ELSE NULL END,
+    subscription_status = CASE WHEN app.start_option = 'trial' THEN 'trial' ELSE 'active' END
+  WHERE id = app_id;
+  UPDATE public.profiles SET
+    role = 'seller',
+    seller_is_active = TRUE,
+    seller_subscription_status = CASE WHEN app.start_option = 'trial' THEN 'trial' ELSE 'active' END,
+    seller_trial_ends_at = CASE WHEN app.start_option = 'trial' THEN NOW() + (trial_days || ' days')::INTERVAL ELSE NULL END
+  WHERE id = app.user_id;
+END;
+$$ LANGUAGE plpgsql SECURITY DEFINER;
+
+-- -- Realtime for new tables --------------------------------------------
+DO $$
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_publication_tables WHERE pubname='supabase_realtime' AND tablename='services') THEN
+    ALTER PUBLICATION supabase_realtime ADD TABLE public.services;
+  END IF;
+EXCEPTION WHEN OTHERS THEN END $$;
+
+DO $$
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_publication_tables WHERE pubname='supabase_realtime' AND tablename='promotion_requests') THEN
+    ALTER PUBLICATION supabase_realtime ADD TABLE public.promotion_requests;
+  END IF;
+EXCEPTION WHEN OTHERS THEN END $$;
+
+-- Refresh PostgREST cache
+NOTIFY pgrst, 'reload schema';

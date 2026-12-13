@@ -213,11 +213,11 @@ class _AudioPlayerWidgetState extends ConsumerState<AudioPlayerWidget> {
     final profileAsync = ref.watch(userProfileProvider(widget.senderId));
 
     final textColor = widget.isMe 
-        ? Colors.white.withValues(alpha: 0.9)
+        ? Colors.white.withOpacity(0.9)
         : (isDark ? const Color(0xFF8696A0) : Colors.black54);
     final secondaryTextColor = widget.isMe
-        ? Colors.white.withValues(alpha: 0.7)
-        : (isDark ? const Color(0xFF8696A0).withValues(alpha: 0.7) : Colors.black38);
+        ? Colors.white.withOpacity(0.7)
+        : (isDark ? const Color(0xFF8696A0).withOpacity(0.7) : Colors.black38);
 
     return Column(
       crossAxisAlignment:
@@ -275,7 +275,7 @@ class _AudioPlayerWidgetState extends ConsumerState<AudioPlayerWidget> {
                                 shape: BoxShape.circle,
                                 boxShadow: [
                                   BoxShadow(
-                                    color: Colors.black.withValues(alpha: 0.1),
+                                    color: Colors.black.withOpacity(0.1),
                                     blurRadius: 4,
                                   ),
                                 ],
@@ -411,7 +411,7 @@ class _AudioPlayerWidgetState extends ConsumerState<AudioPlayerWidget> {
                   color: played
                       ? (widget.isMe ? Colors.white : const Color(0xFF00A3FF))
                       : (widget.isMe 
-                          ? Colors.white.withValues(alpha: 0.35)
+                          ? Colors.white.withOpacity(0.35)
                           : (isDark ? const Color(0xFF4B5D67) : Colors.black12)),
                   borderRadius: BorderRadius.circular(1),
                 ),
@@ -484,7 +484,7 @@ class ChatDocumentBubble extends StatelessWidget {
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.1),
+            color: Colors.black.withOpacity(0.1),
             blurRadius: 8,
             offset: const Offset(0, 4),
           ),
@@ -558,8 +558,8 @@ class ChatDocumentBubble extends StatelessWidget {
                   padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
                     color: isPdf
-                        ? Colors.red.withValues(alpha: 0.2)
-                        : Colors.blue.withValues(alpha: 0.2),
+                        ? Colors.red.withOpacity(0.2)
+                        : Colors.blue.withOpacity(0.2),
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Icon(
@@ -589,7 +589,7 @@ class ChatDocumentBubble extends StatelessWidget {
                       Text(
                         '${pages != null ? '$pages pages • ' : ''}$ext • $fileSize',
                         style: TextStyle(
-                          color: textColor.withValues(alpha: 0.6),
+                          color: textColor.withOpacity(0.6),
                           fontSize: 10,
                           fontWeight: FontWeight.w500,
                         ),
@@ -627,7 +627,7 @@ class ChatDocumentBubble extends StatelessWidget {
                 Container(
                     width: 1,
                     height: 16,
-                    color: textColor.withValues(alpha: 0.1)),
+                    color: textColor.withOpacity(0.1)),
                 Expanded(
                   child: TextButton.icon(
                     onPressed: onSaveAs,

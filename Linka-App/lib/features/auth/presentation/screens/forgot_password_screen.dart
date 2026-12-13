@@ -157,7 +157,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen>
         Text(
           'No worries! Enter your email and we\'ll send you a link to reset your password.',
           style: TextStyle(
-            color: theme.colorScheme.onSurface.withValues(alpha: 0.55),
+            color: theme.colorScheme.onSurface.withOpacity(0.55),
             fontSize: 14,
             height: 1.6,
           ),
@@ -198,10 +198,10 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen>
       decoration: BoxDecoration(
         color: isDark
             ? const Color(0xFF1E293B)
-            : theme.colorScheme.onSurface.withValues(alpha: 0.04),
+            : theme.colorScheme.onSurface.withOpacity(0.04),
         borderRadius: BorderRadius.circular(18),
         border: Border.all(
-          color: theme.colorScheme.onSurface.withValues(alpha: 0.08),
+          color: theme.colorScheme.onSurface.withOpacity(0.08),
         ),
       ),
       padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
@@ -220,12 +220,12 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen>
           labelStyle: TextStyle(
             fontSize: 13,
             fontWeight: FontWeight.w500,
-            color: theme.colorScheme.onSurface.withValues(alpha: 0.45),
+            color: theme.colorScheme.onSurface.withOpacity(0.45),
           ),
           hintText: 'you@example.com',
           hintStyle: TextStyle(
             fontSize: 14,
-            color: theme.colorScheme.onSurface.withValues(alpha: 0.25),
+            color: theme.colorScheme.onSurface.withOpacity(0.25),
           ),
           prefixIcon: Icon(Icons.email_rounded,
               color: theme.colorScheme.primary, size: 20),
@@ -258,7 +258,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen>
                 gradient: LinearGradient(
                   colors: [
                     theme.colorScheme.primary,
-                    theme.colorScheme.primary.withValues(alpha: 0.85),
+                    theme.colorScheme.primary.withOpacity(0.85),
                   ],
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
@@ -266,7 +266,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen>
                 borderRadius: BorderRadius.circular(20),
                 boxShadow: [
                   BoxShadow(
-                    color: theme.colorScheme.primary.withValues(alpha: 0.35),
+                    color: theme.colorScheme.primary.withOpacity(0.35),
                     blurRadius: 20,
                     offset: const Offset(0, 8),
                   ),
@@ -320,12 +320,12 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen>
               shape: BoxShape.circle,
               gradient: LinearGradient(
                 colors: [
-                  const Color(0xFF10B981).withValues(alpha: 0.2),
-                  const Color(0xFF10B981).withValues(alpha: 0.05),
+                  const Color(0xFF10B981).withOpacity(0.2),
+                  const Color(0xFF10B981).withOpacity(0.05),
                 ],
               ),
               border: Border.all(
-                color: const Color(0xFF10B981).withValues(alpha: 0.4),
+                color: const Color(0xFF10B981).withOpacity(0.4),
                 width: 2,
               ),
             ),
@@ -352,7 +352,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen>
         Text(
           'We\'ve sent a password reset link to',
           style: TextStyle(
-            color: theme.colorScheme.onSurface.withValues(alpha: 0.55),
+            color: theme.colorScheme.onSurface.withOpacity(0.55),
             fontSize: 14,
             height: 1.5,
           ),
@@ -372,7 +372,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen>
         Text(
           'Check your inbox (and spam folder) for the reset link.',
           style: TextStyle(
-            color: theme.colorScheme.onSurface.withValues(alpha: 0.45),
+            color: theme.colorScheme.onSurface.withOpacity(0.45),
             fontSize: 13,
             height: 1.5,
           ),
@@ -386,24 +386,24 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen>
           decoration: BoxDecoration(
             color: isDark
                 ? const Color(0xFF1E293B)
-                : theme.colorScheme.onSurface.withValues(alpha: 0.04),
+                : theme.colorScheme.onSurface.withOpacity(0.04),
             borderRadius: BorderRadius.circular(20),
             border: Border.all(
-              color: theme.colorScheme.onSurface.withValues(alpha: 0.07),
+              color: theme.colorScheme.onSurface.withOpacity(0.07),
             ),
           ),
           child: Row(
             children: [
               Icon(Icons.info_outline_rounded,
                   size: 20,
-                  color: theme.colorScheme.primary.withValues(alpha: 0.7)),
+                  color: theme.colorScheme.primary.withOpacity(0.7)),
               const SizedBox(width: 12),
               Expanded(
                 child: Text(
                   'The link expires in 1 hour. If you don\'t see it, check your spam folder.',
                   style: TextStyle(
                     fontSize: 13,
-                    color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
+                    color: theme.colorScheme.onSurface.withOpacity(0.6),
                     height: 1.4,
                   ),
                 ),
@@ -426,7 +426,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen>
           },
           style: OutlinedButton.styleFrom(
             side: BorderSide(
-                color: theme.colorScheme.primary.withValues(alpha: 0.4)),
+                color: theme.colorScheme.primary.withOpacity(0.4)),
             padding: const EdgeInsets.symmetric(vertical: 16),
             shape:
                 RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
@@ -447,11 +447,11 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen>
           onPressed: () => Navigator.pop(context),
           icon: Icon(Icons.arrow_back_rounded,
               size: 16,
-              color: theme.colorScheme.onSurface.withValues(alpha: 0.5)),
+              color: theme.colorScheme.onSurface.withOpacity(0.5)),
           label: Text(
             'Back to Login',
             style: TextStyle(
-              color: theme.colorScheme.onSurface.withValues(alpha: 0.5),
+              color: theme.colorScheme.onSurface.withOpacity(0.5),
               fontWeight: FontWeight.w600,
               fontSize: 14,
             ),

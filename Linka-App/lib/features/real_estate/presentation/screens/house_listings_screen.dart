@@ -111,14 +111,14 @@ class _HouseListingsScreenState extends ConsumerState<HouseListingsScreen>
         decoration: InputDecoration(
           hintText: t('search_house_hint'), // Use translation if possible, else hardcode
           hintStyle: TextStyle(
-              color: theme.colorScheme.onSurface.withValues(alpha: 0.4),
+              color: theme.colorScheme.onSurface.withOpacity(0.4),
               fontSize: 15,
               fontWeight: FontWeight.w600),
           prefixIcon: Icon(Icons.search_rounded,
-              color: theme.colorScheme.onSurface.withValues(alpha: 0.4),
+              color: theme.colorScheme.onSurface.withOpacity(0.4),
               size: 22),
           filled: true,
-          fillColor: theme.colorScheme.onSurface.withValues(alpha: 0.08),
+          fillColor: theme.colorScheme.onSurface.withOpacity(0.08),
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(28),
             borderSide: BorderSide.none,
@@ -168,7 +168,7 @@ class _HouseListingsScreenState extends ConsumerState<HouseListingsScreen>
                         ? const Color(0xFF1E293B)
                         : Colors.white),
                 borderRadius: BorderRadius.circular(12),
-                boxShadow: [],
+                boxShadow: const [],
               ),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
@@ -177,14 +177,14 @@ class _HouseListingsScreenState extends ConsumerState<HouseListingsScreen>
                       size: 14,
                       color: isSelected
                           ? Colors.white
-                          : theme.colorScheme.onSurface.withValues(alpha: 0.5)),
+                          : theme.colorScheme.onSurface.withOpacity(0.5)),
                   const SizedBox(width: 6),
                   Text(
                     label,
                     style: TextStyle(
                       color: isSelected
                           ? Colors.white
-                          : theme.colorScheme.onSurface.withValues(alpha: 0.7),
+                          : theme.colorScheme.onSurface.withOpacity(0.7),
                       fontWeight:
                           isSelected ? FontWeight.w900 : FontWeight.w700,
                       fontSize: 11,
@@ -213,13 +213,13 @@ class _HouseListingsScreenState extends ConsumerState<HouseListingsScreen>
                 Container(
                   padding: const EdgeInsets.all(24),
                   decoration: BoxDecoration(
-                    color: theme.colorScheme.onSurface.withValues(alpha: 0.05),
+                    color: theme.colorScheme.onSurface.withOpacity(0.05),
                     shape: BoxShape.circle,
                   ),
                   child: Icon(Icons.villa_rounded,
                       size: 64,
                       color:
-                          theme.colorScheme.onSurface.withValues(alpha: 0.1)),
+                          theme.colorScheme.onSurface.withOpacity(0.1)),
                 ),
                 const SizedBox(height: 24),
                 Text(
@@ -234,7 +234,7 @@ class _HouseListingsScreenState extends ConsumerState<HouseListingsScreen>
                   'Be the first to post a property in this category!',
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                      color: theme.colorScheme.onSurface.withValues(alpha: 0.5),
+                      color: theme.colorScheme.onSurface.withOpacity(0.5),
                       fontWeight: FontWeight.w500,
                       fontSize: 14),
                 ),
@@ -336,7 +336,7 @@ class _HouseCard extends ConsumerWidget {
         decoration: BoxDecoration(
           color: isDark ? const Color(0xFF1E293B) : Colors.white,
           borderRadius: BorderRadius.circular(28),
-          boxShadow: [],
+          boxShadow: const [],
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -398,7 +398,7 @@ class _HouseCard extends ConsumerWidget {
                     decoration: BoxDecoration(
                         color: isDark
                             ? Colors.black38
-                            : Colors.white.withValues(alpha: 0.9),
+                            : Colors.white.withOpacity(0.9),
                         shape: BoxShape.circle),
                     child: const Icon(Icons.favorite_border_rounded,
                         color: Color(0xFFFF008A), size: 20),
@@ -462,7 +462,7 @@ class _HouseCard extends ConsumerWidget {
                           house.location,
                           style: TextStyle(
                               color: theme.colorScheme.onSurface
-                                  .withValues(alpha: 0.6),
+                                  .withOpacity(0.6),
                               fontSize: 12,
                               fontWeight: FontWeight.w700),
                           maxLines: 1,
@@ -540,13 +540,13 @@ class _HouseCard extends ConsumerWidget {
         children: [
           Icon(icon,
               size: 13,
-              color: theme.colorScheme.onSurface.withValues(alpha: 0.5)),
+              color: theme.colorScheme.onSurface.withOpacity(0.5)),
           const SizedBox(width: 4),
           Text(label,
               style: TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.w800,
-                  color: theme.colorScheme.onSurface.withValues(alpha: 0.7))),
+                  color: theme.colorScheme.onSurface.withOpacity(0.7))),
         ],
       ),
     );

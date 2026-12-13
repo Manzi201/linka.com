@@ -206,7 +206,7 @@ class LinkaThemes {
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: Colors.transparent,
         surfaceTintColor: Colors.transparent,
-        indicatorColor: primary.withValues(alpha: 0.1),
+        indicatorColor: primary.withOpacity(0.1),
         labelTextStyle: WidgetStateProperty.resolveWith((states) {
           if (states.contains(WidgetState.selected)) {
             return TextStyle(
@@ -215,14 +215,14 @@ class LinkaThemes {
           return TextStyle(
               fontSize: 11,
               fontWeight: FontWeight.w600,
-              color: Colors.black.withValues(alpha: 0.5));
+              color: Colors.black.withOpacity(0.5));
         }),
         iconTheme: WidgetStateProperty.resolveWith((states) {
           if (states.contains(WidgetState.selected)) {
             return IconThemeData(color: primary, size: 24);
           }
           return IconThemeData(
-              color: Colors.black.withValues(alpha: 0.5), size: 24);
+              color: Colors.black.withOpacity(0.5), size: 24);
         }),
       ),
       bottomNavigationBarTheme: BottomNavigationBarThemeData(
@@ -305,7 +305,7 @@ class LinkaThemes {
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: Colors.transparent,
         surfaceTintColor: Colors.transparent,
-        indicatorColor: primary.withValues(alpha: 0.1),
+        indicatorColor: primary.withOpacity(0.1),
         labelTextStyle: WidgetStateProperty.resolveWith((states) {
           if (states.contains(WidgetState.selected)) {
             return TextStyle(
@@ -314,14 +314,14 @@ class LinkaThemes {
           return TextStyle(
               fontSize: 11,
               fontWeight: FontWeight.w600,
-              color: Colors.white.withValues(alpha: 0.5));
+              color: Colors.white.withOpacity(0.5));
         }),
         iconTheme: WidgetStateProperty.resolveWith((states) {
           if (states.contains(WidgetState.selected)) {
             return IconThemeData(color: primary, size: 24);
           }
           return IconThemeData(
-              color: Colors.white.withValues(alpha: 0.5), size: 24);
+              color: Colors.white.withOpacity(0.5), size: 24);
         }),
       ),
       bottomNavigationBarTheme: BottomNavigationBarThemeData(

@@ -112,13 +112,13 @@ class _RewardClaimScreenState extends ConsumerState<RewardClaimScreen> {
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
                 color: isDark
-                    ? Colors.white.withValues(alpha: 0.05)
-                    : Colors.blue.withValues(alpha: 0.05),
+                    ? Colors.white.withOpacity(0.05)
+                    : Colors.blue.withOpacity(0.05),
                 borderRadius: BorderRadius.circular(20),
                 border: Border.all(
                   color: isDark
                       ? Colors.white12
-                      : Colors.blue.withValues(alpha: 0.1),
+                      : Colors.blue.withOpacity(0.1),
                 ),
               ),
               child: Column(
@@ -144,7 +144,7 @@ class _RewardClaimScreenState extends ConsumerState<RewardClaimScreen> {
                     style: TextStyle(
                       fontSize: 12,
                       color: theme.textTheme.bodySmall?.color
-                          ?.withValues(alpha: 0.6),
+                          ?.withOpacity(0.6),
                     ),
                   ),
                 ],
@@ -165,8 +165,8 @@ class _RewardClaimScreenState extends ConsumerState<RewardClaimScreen> {
               padding: const EdgeInsets.all(24),
               decoration: BoxDecoration(
                 color: widget.verifiedByWatch
-                    ? Colors.green.withValues(alpha: 0.1)
-                    : Colors.amber.withValues(alpha: 0.1),
+                    ? Colors.green.withOpacity(0.1)
+                    : Colors.amber.withOpacity(0.1),
                 borderRadius: BorderRadius.circular(20),
                 border: Border.all(
                     color: widget.verifiedByWatch ? Colors.green : Colors.amber,
@@ -247,10 +247,10 @@ class _RewardClaimScreenState extends ConsumerState<RewardClaimScreen> {
                 width: double.infinity,
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: Colors.orange.withValues(alpha: 0.1),
+                  color: Colors.orange.withOpacity(0.1),
                   borderRadius: BorderRadius.circular(16),
                   border:
-                      Border.all(color: Colors.orange.withValues(alpha: 0.2)),
+                      Border.all(color: Colors.orange.withOpacity(0.2)),
                 ),
                 child: const Row(
                   children: [

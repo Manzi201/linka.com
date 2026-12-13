@@ -73,16 +73,16 @@ class _AnnouncementsTickerState extends ConsumerState<AnnouncementsTicker> {
           width: double.infinity,
           decoration: BoxDecoration(
             color: isDark 
-                ? theme.colorScheme.primary.withValues(alpha: 0.1)
+                ? theme.colorScheme.primary.withOpacity(0.1)
                 : Colors.white,
             borderRadius: BorderRadius.circular(16),
             border: Border.all(
-              color: theme.colorScheme.primary.withValues(alpha: 0.2),
+              color: theme.colorScheme.primary.withOpacity(0.2),
               width: 1.5,
             ),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withValues(alpha: 0.05),
+                color: Colors.black.withOpacity(0.05),
                 blurRadius: 10,
                 offset: const Offset(0, 4),
               ),
@@ -94,7 +94,7 @@ class _AnnouncementsTickerState extends ConsumerState<AnnouncementsTicker> {
                 margin: const EdgeInsets.all(8),
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
-                  color: theme.colorScheme.primary.withValues(alpha: 0.1),
+                  color: theme.colorScheme.primary.withOpacity(0.1),
                   shape: BoxShape.circle,
                 ),
                 child: Icon(

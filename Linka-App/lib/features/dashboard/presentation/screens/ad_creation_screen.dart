@@ -320,7 +320,7 @@ class _AdCreationScreenState extends ConsumerState<AdCreationScreen>
                   height: 160,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: Colors.white.withValues(alpha: 0.07),
+                    color: Colors.white.withOpacity(0.07),
                   ),
                 ),
               ),
@@ -332,7 +332,7 @@ class _AdCreationScreenState extends ConsumerState<AdCreationScreen>
                   height: 120,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: Colors.white.withValues(alpha: 0.07),
+                    color: Colors.white.withOpacity(0.07),
                   ),
                 ),
               ),
@@ -456,13 +456,13 @@ class _AdCreationScreenState extends ConsumerState<AdCreationScreen>
             borderRadius: BorderRadius.circular(18),
             border: Border.all(
               color:
-                  selected ? Colors.transparent : Colors.grey.withValues(alpha: 0.15),
+                  selected ? Colors.transparent : Colors.grey.withOpacity(0.15),
               width: 1.5,
             ),
             boxShadow: selected
                 ? [
                     BoxShadow(
-                      color: accent.withValues(alpha: 0.3),
+                      color: accent.withOpacity(0.3),
                       blurRadius: 16,
                       offset: const Offset(0, 6),
                     )
@@ -492,7 +492,7 @@ class _AdCreationScreenState extends ConsumerState<AdCreationScreen>
                   padding:
                       const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                   decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: 0.2),
+                    color: Colors.white.withOpacity(0.2),
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: const Text('✓ Selected',
@@ -548,8 +548,8 @@ class _AdCreationScreenState extends ConsumerState<AdCreationScreen>
               borderRadius: BorderRadius.circular(20),
               border: Border.all(
                 color: hasFile
-                    ? accent.withValues(alpha: 0.5)
-                    : Colors.grey.withValues(alpha: 0.2),
+                    ? accent.withOpacity(0.5)
+                    : Colors.grey.withOpacity(0.2),
                 width: hasFile ? 2 : 1,
               ),
               image: (hasFile && !isVideo)
@@ -565,7 +565,7 @@ class _AdCreationScreenState extends ConsumerState<AdCreationScreen>
                             Container(
                               padding: const EdgeInsets.all(14),
                               decoration: BoxDecoration(
-                                color: Colors.amber.withValues(alpha: 0.15),
+                                color: Colors.amber.withOpacity(0.15),
                                 shape: BoxShape.circle,
                               ),
                               child: const Icon(Icons.video_file_rounded,
@@ -630,7 +630,7 @@ class _AdCreationScreenState extends ConsumerState<AdCreationScreen>
                         child: Container(
                           padding: const EdgeInsets.all(16),
                           decoration: BoxDecoration(
-                            color: accent.withValues(alpha: 0.1),
+                            color: accent.withOpacity(0.1),
                             shape: BoxShape.circle,
                           ),
                           child: Icon(
@@ -693,7 +693,7 @@ class _AdCreationScreenState extends ConsumerState<AdCreationScreen>
         ),
         boxShadow: [
           BoxShadow(
-            color: accent.withValues(alpha: 0.35),
+            color: accent.withOpacity(0.35),
             blurRadius: 20,
             offset: const Offset(0, 8),
           ),
@@ -775,8 +775,8 @@ class _AdCreationScreenState extends ConsumerState<AdCreationScreen>
           decoration: InputDecoration(
             hintText: hint,
             hintStyle:
-                TextStyle(color: Colors.grey.withValues(alpha: 0.5), fontSize: 13),
-            prefixIcon: Icon(icon, color: accent.withValues(alpha: 0.7), size: 20),
+                TextStyle(color: Colors.grey.withOpacity(0.5), fontSize: 13),
+            prefixIcon: Icon(icon, color: accent.withOpacity(0.7), size: 20),
             filled: true,
             fillColor:
                 isDark ? const Color(0xFF1E293B) : const Color(0xFFF1F5F9),
@@ -786,7 +786,7 @@ class _AdCreationScreenState extends ConsumerState<AdCreationScreen>
             ),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(16),
-              borderSide: BorderSide(color: accent.withValues(alpha: 0.1), width: 1),
+              borderSide: BorderSide(color: accent.withOpacity(0.1), width: 1),
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(16),

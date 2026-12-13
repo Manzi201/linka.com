@@ -28,8 +28,8 @@ class AuthBackground extends StatelessWidget {
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
                   colors: [
-                    (isDark ? const Color(0xFF060817) : Colors.white).withValues(alpha: 0.8),
-                    (isDark ? const Color(0xFF060817) : Colors.white).withValues(alpha: 0.95),
+                    (isDark ? const Color(0xFF060817) : Colors.white).withOpacity(0.8),
+                    (isDark ? const Color(0xFF060817) : Colors.white).withOpacity(0.95),
                   ],
                 ),
               ),

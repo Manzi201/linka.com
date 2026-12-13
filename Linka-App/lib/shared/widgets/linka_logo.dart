@@ -36,7 +36,7 @@ class LinkaLogo extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
             decoration: BoxDecoration(
-              color: const Color(0xFF007AFF).withValues(alpha: 0.05),
+              color: const Color(0xFF007AFF).withOpacity(0.05),
               borderRadius: BorderRadius.circular(100),
             ),
             child: Row(

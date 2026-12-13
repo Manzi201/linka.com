@@ -322,7 +322,7 @@ class ConnectivityOverlay extends ConsumerWidget {
             child: Material(
               color: Colors.transparent,
               child: Container(
-                color: Colors.redAccent.withValues(alpha: 0.9),
+                color: Colors.redAccent.withOpacity(0.9),
                 padding: const EdgeInsets.symmetric(vertical: 8),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,

@@ -184,14 +184,14 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               border: Border.all(
-                color: theme.colorScheme.primary.withValues(alpha: 0.2),
+                color: theme.colorScheme.primary.withOpacity(0.2),
                 width: 2,
               ),
             ),
             child: CircleAvatar(
               radius: 60,
               backgroundColor:
-                  theme.colorScheme.onSurface.withValues(alpha: 0.1),
+                  theme.colorScheme.onSurface.withOpacity(0.1),
               backgroundImage: _imageFile != null
                   ? FileImage(_imageFile!)
                   : (profileImage != null
@@ -200,7 +200,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
               child: _imageFile == null && profileImage == null
                   ? Icon(Icons.person,
                       size: 60,
-                      color: theme.colorScheme.onSurface.withValues(alpha: 0.2))
+                      color: theme.colorScheme.onSurface.withOpacity(0.2))
                   : null,
             ),
           ),
@@ -220,7 +220,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
                   ),
                   boxShadow: [
                     BoxShadow(
-                      color: theme.colorScheme.primary.withValues(alpha: 0.3),
+                      color: theme.colorScheme.primary.withOpacity(0.3),
                       blurRadius: 10,
                       offset: const Offset(0, 4),
                     ),
@@ -254,9 +254,9 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
           decoration: InputDecoration(
             hintText: hint,
             hintStyle: TextStyle(
-                color: theme.colorScheme.onSurface.withValues(alpha: 0.3)),
+                color: theme.colorScheme.onSurface.withOpacity(0.3)),
             filled: true,
-            fillColor: theme.colorScheme.onSurface.withValues(alpha: 0.05),
+            fillColor: theme.colorScheme.onSurface.withOpacity(0.05),
             border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
                 borderSide: BorderSide.none),

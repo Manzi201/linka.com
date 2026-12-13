@@ -43,7 +43,7 @@ class AboutLinkaScreen extends ConsumerWidget {
                       ),
                       boxShadow: [
                         BoxShadow(
-                          color: const Color(0xFFFF008A).withValues(alpha: 0.2),
+                          color: const Color(0xFFFF008A).withOpacity(0.2),
                           blurRadius: 20,
                           offset: const Offset(0, 10),
                         ),
@@ -65,7 +65,7 @@ class AboutLinkaScreen extends ConsumerWidget {
                     '${t('version')} 2.0.1 (Premium)',
                     style: TextStyle(
                       fontSize: 14,
-                      color: theme.colorScheme.onSurface.withValues(alpha: 0.5),
+                      color: theme.colorScheme.onSurface.withOpacity(0.5),
                       fontWeight: FontWeight.w700,
                     ),
                   ),
@@ -96,7 +96,7 @@ class AboutLinkaScreen extends ConsumerWidget {
               child: Text(
                 '© 2026 Linka Inc. All Rights Reserved.',
                 style: TextStyle(
-                  color: theme.colorScheme.onSurface.withValues(alpha: 0.3),
+                  color: theme.colorScheme.onSurface.withOpacity(0.3),
                   fontSize: 12,
                   fontWeight: FontWeight.w700,
                 ),
@@ -125,19 +125,19 @@ class AboutLinkaScreen extends ConsumerWidget {
           padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(
             color: isTerms
-                ? theme.colorScheme.primary.withValues(alpha: 0.03)
-                : theme.colorScheme.onSurface.withValues(alpha: 0.03),
+                ? theme.colorScheme.primary.withOpacity(0.03)
+                : theme.colorScheme.onSurface.withOpacity(0.03),
             borderRadius: BorderRadius.circular(20),
             border: isTerms
                 ? Border.all(
-                    color: theme.colorScheme.primary.withValues(alpha: 0.1))
+                    color: theme.colorScheme.primary.withOpacity(0.1))
                 : null,
           ),
           child: Text(
             content,
             style: TextStyle(
               fontSize: 14,
-              color: theme.colorScheme.onSurface.withValues(alpha: 0.8),
+              color: theme.colorScheme.onSurface.withOpacity(0.8),
               height: 1.6,
               fontWeight: FontWeight.w600,
             ),

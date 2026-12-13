@@ -211,7 +211,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                 icon: Container(
                   padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
-                    color: theme.colorScheme.onSurface.withValues(alpha: 0.05),
+                    color: theme.colorScheme.onSurface.withOpacity(0.05),
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Icon(Icons.add_box_outlined,
@@ -231,7 +231,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                 icon: Container(
                   padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
-                    color: theme.colorScheme.onSurface.withValues(alpha: 0.05),
+                    color: theme.colorScheme.onSurface.withOpacity(0.05),
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Icon(Icons.settings_outlined,
@@ -269,9 +269,9 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                                   gradient: LinearGradient(
                                     colors: [
                                       const Color(0xFFFF008A)
-                                          .withValues(alpha: 0.2),
+                                          .withOpacity(0.2),
                                       const Color(0xFF007AFF)
-                                          .withValues(alpha: 0.2),
+                                          .withOpacity(0.2),
                                     ],
                                   ),
                                 ),
@@ -325,7 +325,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                                           ? Icon(Icons.person,
                                               size: 48,
                                               color: theme.colorScheme.onSurface
-                                                  .withValues(alpha: 0.5))
+                                                  .withOpacity(0.5))
                                           : null,
                                     ),
                                   ),
@@ -374,7 +374,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                               style: TextStyle(
                                   fontSize: 12,
                                   color: theme.colorScheme.onSurface
-                                      .withValues(alpha: 0.7),
+                                      .withOpacity(0.7),
                                   fontWeight: FontWeight.w600,
                                   height: 1.5),
                             ),
@@ -391,7 +391,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                             borderRadius: BorderRadius.circular(24),
                             border: Border.all(
                                 color: theme.colorScheme.onSurface
-                                    .withValues(alpha: 0.05)),
+                                    .withOpacity(0.05)),
                           ),
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -470,7 +470,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
             borderRadius: BorderRadius.circular(22),
             boxShadow: [
               BoxShadow(
-                color: const Color(0xFF0052D4).withValues(alpha: 0.35),
+                color: const Color(0xFF0052D4).withOpacity(0.35),
                 blurRadius: 18,
                 offset: const Offset(0, 8),
               )
@@ -481,7 +481,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
               Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: Colors.white.withValues(alpha: 0.25),
+                  color: Colors.white.withOpacity(0.25),
                   borderRadius: BorderRadius.circular(14),
                 ),
                 child: const Icon(Icons.dashboard_customize_rounded,
@@ -504,7 +504,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                     Text(
                       t('manage_business'),
                       style: TextStyle(
-                          color: Colors.white.withValues(alpha: 0.8),
+                          color: Colors.white.withOpacity(0.8),
                           fontSize: 11,
                           fontWeight: FontWeight.w600),
                     ),
@@ -527,7 +527,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
       child: Container(
         padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(
-          color: theme.colorScheme.onSurface.withValues(alpha: 0.05),
+          color: theme.colorScheme.onSurface.withOpacity(0.05),
           borderRadius: BorderRadius.circular(22),
         ),
         child: Row(
@@ -535,7 +535,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
             Container(
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: Colors.orange.withValues(alpha: 0.1),
+                color: Colors.orange.withOpacity(0.1),
                 borderRadius: BorderRadius.circular(14),
               ),
               child: const Icon(Icons.hourglass_empty_rounded,
@@ -558,7 +558,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                     t('reviewing_request'),
                     style: TextStyle(
                         color:
-                            theme.colorScheme.onSurface.withValues(alpha: 0.6),
+                            theme.colorScheme.onSurface.withOpacity(0.6),
                         fontSize: 11,
                         fontWeight: FontWeight.w600),
                   ),
@@ -594,7 +594,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
             borderRadius: BorderRadius.circular(22),
             boxShadow: [
               BoxShadow(
-                color: const Color(0xFF6366F1).withValues(alpha: 0.35),
+                color: const Color(0xFF6366F1).withOpacity(0.35),
                 blurRadius: 18,
                 offset: const Offset(0, 8),
               )
@@ -605,7 +605,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
               Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: Colors.white.withValues(alpha: 0.25),
+                  color: Colors.white.withOpacity(0.25),
                   borderRadius: BorderRadius.circular(14),
                 ),
                 child: const Icon(Icons.verified_user_rounded,
@@ -628,7 +628,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                     Text(
                       t('start_selling'),
                       style: TextStyle(
-                          color: Colors.white.withValues(alpha: 0.8),
+                          color: Colors.white.withOpacity(0.8),
                           fontSize: 11,
                           fontWeight: FontWeight.w600),
                     ),
@@ -667,7 +667,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
             borderRadius: BorderRadius.circular(22),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withValues(alpha: 0.35),
+                color: Colors.black.withOpacity(0.35),
                 blurRadius: 18,
                 offset: const Offset(0, 8),
               )
@@ -678,7 +678,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
               Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: Colors.white.withValues(alpha: 0.25),
+                  color: Colors.white.withOpacity(0.25),
                   borderRadius: BorderRadius.circular(14),
                 ),
                 child: const Icon(Icons.admin_panel_settings_rounded,
@@ -701,7 +701,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                     Text(
                       'Admin Console & Controls',
                       style: TextStyle(
-                          color: Colors.white.withValues(alpha: 0.8),
+                          color: Colors.white.withOpacity(0.8),
                           fontSize: 11,
                           fontWeight: FontWeight.w600),
                     ),
@@ -737,14 +737,14 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                 : const Color(0xFFF8FAFC),
             borderRadius: BorderRadius.circular(22),
             border: Border.all(
-                color: theme.colorScheme.onSurface.withValues(alpha: 0.05)),
+                color: theme.colorScheme.onSurface.withOpacity(0.05)),
           ),
           child: Row(
             children: [
               Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF10B981).withValues(alpha: 0.1),
+                  color: const Color(0xFF10B981).withOpacity(0.1),
                   borderRadius: BorderRadius.circular(14),
                 ),
                 child: const Icon(Icons.shopping_bag_outlined,
@@ -768,7 +768,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                       t('orders_bookings_requests'),
                       style: TextStyle(
                         color:
-                            theme.colorScheme.onSurface.withValues(alpha: 0.6),
+                            theme.colorScheme.onSurface.withOpacity(0.6),
                         fontSize: 11,
                         fontWeight: FontWeight.w600,
                       ),
@@ -777,7 +777,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                 ),
               ),
               Icon(Icons.arrow_forward_ios_rounded,
-                  color: theme.colorScheme.onSurface.withValues(alpha: 0.3),
+                  color: theme.colorScheme.onSurface.withOpacity(0.3),
                   size: 14),
             ],
           ),
@@ -807,7 +807,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
             child: Text(label,
                 style: TextStyle(
                     fontSize: 11,
-                    color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
+                    color: theme.colorScheme.onSurface.withOpacity(0.6),
                     fontWeight: FontWeight.w700)),
           ),
         ],
@@ -819,7 +819,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     return Container(
       width: 1,
       height: 25,
-      color: theme.colorScheme.onSurface.withValues(alpha: 0.1),
+      color: theme.colorScheme.onSurface.withOpacity(0.1),
     );
   }
 
@@ -846,11 +846,11 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                 child: Container(
                   padding: const EdgeInsets.symmetric(vertical: 14),
                   decoration: BoxDecoration(
-                    color: theme.colorScheme.onSurface.withValues(alpha: 0.05),
+                    color: theme.colorScheme.onSurface.withOpacity(0.05),
                     borderRadius: BorderRadius.circular(16),
                     border: Border.all(
                         color: theme.colorScheme.onSurface
-                            .withValues(alpha: 0.05)),
+                            .withOpacity(0.05)),
                   ),
                   child: Center(
                     child: Text('Edit Profile',
@@ -873,10 +873,10 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                 child: Container(
                   padding: const EdgeInsets.symmetric(vertical: 14),
                   decoration: BoxDecoration(
-                    color: const Color(0xFF10B981).withValues(alpha: 0.1),
+                    color: const Color(0xFF10B981).withOpacity(0.1),
                     borderRadius: BorderRadius.circular(16),
                     border: Border.all(
-                        color: const Color(0xFF10B981).withValues(alpha: 0.1)),
+                        color: const Color(0xFF10B981).withOpacity(0.1)),
                   ),
                   child: const Center(
                     child: Text('Share Profile',

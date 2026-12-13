@@ -89,7 +89,7 @@ class WallpaperPickerScreen extends ConsumerWidget {
         fontSize: 12,
         fontWeight: FontWeight.w900,
         letterSpacing: 1.2,
-        color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.6),
+        color: Theme.of(context).colorScheme.onSurface.withOpacity(0.6),
       ),
     );
   }
@@ -102,10 +102,10 @@ class WallpaperPickerScreen extends ConsumerWidget {
       decoration: BoxDecoration(
         color: theme.cardColor,
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: theme.dividerColor.withValues(alpha: 0.1)),
+        border: Border.all(color: theme.dividerColor.withOpacity(0.1)),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.1),
+            color: Colors.black.withOpacity(0.1),
             blurRadius: 10,
             offset: const Offset(0, 4),
           )
@@ -122,7 +122,7 @@ class WallpaperPickerScreen extends ConsumerWidget {
                 padding:
                     const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                 decoration: BoxDecoration(
-                  color: Colors.white.withValues(alpha: 0.9),
+                  color: Colors.white.withOpacity(0.9),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: const Text(
@@ -167,11 +167,11 @@ class WallpaperPickerScreen extends ConsumerWidget {
       onTap: onTap,
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-      tileColor: theme.cardColor.withValues(alpha: 0.5),
+      tileColor: theme.cardColor.withOpacity(0.5),
       leading: Container(
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
-          color: color.withValues(alpha: 0.1),
+          color: color.withOpacity(0.1),
           shape: BoxShape.circle,
         ),
         child: Icon(icon, color: color, size: 24),
@@ -180,7 +180,7 @@ class WallpaperPickerScreen extends ConsumerWidget {
       subtitle: Text(subtitle,
           style: TextStyle(
               fontSize: 12,
-              color: theme.colorScheme.onSurface.withValues(alpha: 0.7))),
+              color: theme.colorScheme.onSurface.withOpacity(0.7))),
       trailing: const Icon(Icons.chevron_right_rounded, size: 20),
     );
   }
@@ -198,7 +198,7 @@ class WallpaperPickerScreen extends ConsumerWidget {
           borderRadius: const BorderRadius.vertical(top: Radius.circular(40)),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withValues(alpha: 0.2),
+              color: Colors.black.withOpacity(0.2),
               blurRadius: 20,
               offset: const Offset(0, -10),
             )
@@ -227,7 +227,7 @@ class WallpaperPickerScreen extends ConsumerWidget {
                     color: Theme.of(context)
                         .colorScheme
                         .onSurface
-                        .withValues(alpha: 0.6),
+                        .withOpacity(0.6),
                     fontSize: 14)),
             const SizedBox(height: 24),
             Expanded(
@@ -259,12 +259,12 @@ class WallpaperPickerScreen extends ConsumerWidget {
                         border: Border.all(
                           color: isCurrent
                               ? Theme.of(context).colorScheme.primary
-                              : Colors.white.withValues(alpha: 0.1),
+                              : Colors.white.withOpacity(0.1),
                           width: isCurrent ? 3 : 1,
                         ),
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.black.withValues(alpha: 0.1),
+                            color: Colors.black.withOpacity(0.1),
                             blurRadius: 8,
                             offset: const Offset(0, 4),
                           )

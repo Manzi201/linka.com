@@ -95,11 +95,11 @@ class _FollowsListScreenState extends ConsumerState<FollowsListScreen> {
             child: Container(
               decoration: BoxDecoration(
                 color: isDark
-                    ? const Color(0xFF1E293B).withValues(alpha: 0.6)
-                    : Colors.white.withValues(alpha: 0.6),
+                    ? const Color(0xFF1E293B).withOpacity(0.6)
+                    : Colors.white.withOpacity(0.6),
                 borderRadius: BorderRadius.circular(20),
                 border: Border.all(
-                  color: theme.colorScheme.onSurface.withValues(alpha: 0.1),
+                  color: theme.colorScheme.onSurface.withOpacity(0.1),
                   width: 1,
                 ),
               ),
@@ -111,12 +111,12 @@ class _FollowsListScreenState extends ConsumerState<FollowsListScreen> {
                 decoration: InputDecoration(
                   hintText: 'Search ${widget.title.toLowerCase()}...',
                   hintStyle: TextStyle(
-                    color: theme.colorScheme.onSurface.withValues(alpha: 0.3),
+                    color: theme.colorScheme.onSurface.withOpacity(0.3),
                     fontWeight: FontWeight.w600,
                   ),
                   prefixIcon: Icon(
                     Icons.search_rounded,
-                    color: theme.colorScheme.onSurface.withValues(alpha: 0.4),
+                    color: theme.colorScheme.onSurface.withOpacity(0.4),
                   ),
                   border: InputBorder.none,
                   contentPadding: const EdgeInsets.symmetric(vertical: 15),
@@ -151,13 +151,13 @@ class _FollowsListScreenState extends ConsumerState<FollowsListScreen> {
           Container(
             padding: const EdgeInsets.all(24),
             decoration: BoxDecoration(
-              color: theme.colorScheme.onSurface.withValues(alpha: 0.05),
+              color: theme.colorScheme.onSurface.withOpacity(0.05),
               shape: BoxShape.circle,
             ),
             child: Icon(
               Icons.person_search_rounded,
               size: 64,
-              color: theme.colorScheme.onSurface.withValues(alpha: 0.2),
+              color: theme.colorScheme.onSurface.withOpacity(0.2),
             ),
           ),
           const SizedBox(height: 24),
@@ -180,7 +180,7 @@ class _FollowsListScreenState extends ConsumerState<FollowsListScreen> {
                   : 'Try searching for someone else.',
               textAlign: TextAlign.center,
               style: TextStyle(
-                color: theme.colorScheme.onSurface.withValues(alpha: 0.5),
+                color: theme.colorScheme.onSurface.withOpacity(0.5),
                 fontSize: 14,
                 fontWeight: FontWeight.w600,
               ),
@@ -211,11 +211,11 @@ class _FollowsListScreenState extends ConsumerState<FollowsListScreen> {
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
             color: isDark
-                ? const Color(0xFF1E293B).withValues(alpha: 0.8)
-                : Colors.white.withValues(alpha: 0.6),
+                ? const Color(0xFF1E293B).withOpacity(0.8)
+                : Colors.white.withOpacity(0.6),
             borderRadius: BorderRadius.circular(24),
             border: Border.all(
-              color: theme.colorScheme.onSurface.withValues(alpha: 0.05),
+              color: theme.colorScheme.onSurface.withOpacity(0.05),
               width: 1.5,
             ),
           ),
@@ -230,7 +230,7 @@ class _FollowsListScreenState extends ConsumerState<FollowsListScreen> {
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       border: Border.all(
-                        color: theme.colorScheme.primary.withValues(alpha: 0.2),
+                        color: theme.colorScheme.primary.withOpacity(0.2),
                         width: 2,
                       ),
                     ),
@@ -246,7 +246,7 @@ class _FollowsListScreenState extends ConsumerState<FollowsListScreen> {
                             )
                           : Container(
                               color: theme.colorScheme.primary
-                                  .withValues(alpha: 0.1),
+                                  .withOpacity(0.1),
                               child: Icon(Icons.person_rounded,
                                   color: theme.colorScheme.primary, size: 28),
                             ),
@@ -291,7 +291,7 @@ class _FollowsListScreenState extends ConsumerState<FollowsListScreen> {
                       style: TextStyle(
                         fontSize: 12,
                         color:
-                            theme.colorScheme.onSurface.withValues(alpha: 0.5),
+                            theme.colorScheme.onSurface.withOpacity(0.5),
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -306,13 +306,13 @@ class _FollowsListScreenState extends ConsumerState<FollowsListScreen> {
                   gradient: LinearGradient(
                     colors: [
                       theme.colorScheme.primary,
-                      theme.colorScheme.primary.withValues(alpha: 0.8),
+                      theme.colorScheme.primary.withOpacity(0.8),
                     ],
                   ),
                   borderRadius: BorderRadius.circular(16),
                   boxShadow: [
                     BoxShadow(
-                      color: theme.colorScheme.primary.withValues(alpha: 0.2),
+                      color: theme.colorScheme.primary.withOpacity(0.2),
                       blurRadius: 10,
                       offset: const Offset(0, 4),
                     ),

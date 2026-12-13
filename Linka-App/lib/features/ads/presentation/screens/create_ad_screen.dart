@@ -58,7 +58,7 @@ class _CreateAdScreenState extends State<CreateAdScreen> {
               'Reach thousands of potential customers in Rwanda. Your ad will appear in the main feed and marketplace.',
               style: TextStyle(
                 fontSize: 14,
-                color: theme.colorScheme.onSurface.withValues(alpha: 0.7),
+                color: theme.colorScheme.onSurface.withOpacity(0.7),
                 height: 1.5,
               ),
             ),
@@ -120,13 +120,13 @@ class _CreateAdScreenState extends State<CreateAdScreen> {
                 gradient: LinearGradient(
                   colors: [
                     theme.colorScheme.primary,
-                    theme.colorScheme.primary.withValues(alpha: 0.8),
+                    theme.colorScheme.primary.withOpacity(0.8),
                   ],
                 ),
                 borderRadius: BorderRadius.circular(24),
                 boxShadow: [
                   BoxShadow(
-                    color: theme.colorScheme.primary.withValues(alpha: 0.3),
+                    color: theme.colorScheme.primary.withOpacity(0.3),
                     blurRadius: 15,
                     offset: const Offset(0, 8),
                   )
@@ -155,7 +155,7 @@ class _CreateAdScreenState extends State<CreateAdScreen> {
                   Text(
                     '~${_days == 3 ? "3,000" : "8,000"}+ estimated views',
                     style: TextStyle(
-                      color: Colors.white.withValues(alpha: 0.8),
+                      color: Colors.white.withOpacity(0.8),
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
                     ),
@@ -218,8 +218,8 @@ class _CreateAdScreenState extends State<CreateAdScreen> {
             prefixIcon: Icon(icon, color: theme.colorScheme.primary, size: 20),
             filled: true,
             fillColor: isDark
-                ? Colors.white.withValues(alpha: 0.05)
-                : Colors.black.withValues(alpha: 0.03),
+                ? Colors.white.withOpacity(0.05)
+                : Colors.black.withOpacity(0.03),
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(16),
               borderSide: BorderSide.none,
@@ -249,8 +249,8 @@ class _CreateAdScreenState extends State<CreateAdScreen> {
         padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(
           color: isSelected
-              ? theme.colorScheme.primary.withValues(alpha: 0.05)
-              : theme.colorScheme.onSurface.withValues(alpha: 0.03),
+              ? theme.colorScheme.primary.withOpacity(0.05)
+              : theme.colorScheme.onSurface.withOpacity(0.03),
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
             color: isSelected ? theme.colorScheme.primary : Colors.transparent,
@@ -274,7 +274,7 @@ class _CreateAdScreenState extends State<CreateAdScreen> {
               desc,
               style: TextStyle(
                 fontSize: 11,
-                color: theme.colorScheme.onSurface.withValues(alpha: 0.5),
+                color: theme.colorScheme.onSurface.withOpacity(0.5),
                 fontWeight: FontWeight.w700,
               ),
             ),

@@ -38,13 +38,13 @@ class LinkaDropdown<T> extends StatelessWidget {
           value: value,
           isExpanded: true,
           icon: Icon(Icons.keyboard_arrow_down_rounded,
-              color: theme.colorScheme.onSurface.withValues(alpha: 0.5)),
+              color: theme.colorScheme.onSurface.withOpacity(0.5)),
           hint: hint != null
               ? Text(hint!,
                   style: TextStyle(
                       fontSize: 13,
                       color:
-                          theme.colorScheme.onSurface.withValues(alpha: 0.5)))
+                          theme.colorScheme.onSurface.withOpacity(0.5)))
               : null,
           dropdownColor: isDark ? const Color(0xFF1E293B) : Colors.white,
           borderRadius: BorderRadius.circular(16),
@@ -57,7 +57,7 @@ class LinkaDropdown<T> extends StatelessWidget {
                     Icon(prefixIcon,
                         size: 18,
                         color:
-                            theme.colorScheme.primary.withValues(alpha: 0.7)),
+                            theme.colorScheme.primary.withOpacity(0.7)),
                     const SizedBox(width: 12),
                   ],
                   Text(

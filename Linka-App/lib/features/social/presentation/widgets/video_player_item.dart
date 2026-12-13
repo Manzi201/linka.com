@@ -82,7 +82,7 @@ class _VideoPlayerItemState extends State<VideoPlayerItem>
                 child: Icon(
                   Icons.play_arrow,
                   size: 80,
-                  color: Colors.white.withValues(alpha: 0.5),
+                  color: Colors.white.withOpacity(0.5),
                 ),
               ),
             Positioned.fill(
@@ -90,10 +90,10 @@ class _VideoPlayerItemState extends State<VideoPlayerItem>
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
                     colors: [
-                      Colors.black.withValues(alpha: 0.5),
+                      Colors.black.withOpacity(0.5),
                       Colors.transparent,
                       Colors.transparent,
-                      Colors.black.withValues(alpha: 0.5),
+                      Colors.black.withOpacity(0.5),
                     ],
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,

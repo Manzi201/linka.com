@@ -76,7 +76,7 @@ class CartScreen extends ConsumerWidget {
         children: [
           Icon(Icons.shopping_cart_outlined,
               size: 80,
-              color: theme.colorScheme.primary.withValues(alpha: 0.1)),
+              color: theme.colorScheme.primary.withOpacity(0.1)),
           const SizedBox(height: 24),
           Text('Your cart is empty',
               style: TextStyle(
@@ -87,7 +87,7 @@ class CartScreen extends ConsumerWidget {
           Text('Looks like you haven\'t added any items yet.',
               style: TextStyle(
                   fontSize: 14,
-                  color: theme.colorScheme.onSurface.withValues(alpha: 0.5))),
+                  color: theme.colorScheme.onSurface.withOpacity(0.5))),
         ],
       ),
     );
@@ -100,11 +100,11 @@ class CartScreen extends ConsumerWidget {
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: isDark
-            ? const Color(0xFF1E293B).withValues(alpha: 0.5)
+            ? const Color(0xFF1E293B).withOpacity(0.5)
             : Colors.white,
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
-            color: theme.colorScheme.onSurface.withValues(alpha: 0.05)),
+            color: theme.colorScheme.onSurface.withOpacity(0.05)),
       ),
       child: Row(
         children: [
@@ -134,7 +134,7 @@ class CartScreen extends ConsumerWidget {
                           fontSize: 11,
                           fontWeight: FontWeight.w700,
                           color: theme.colorScheme.onSurface
-                              .withValues(alpha: 0.6))),
+                              .withOpacity(0.6))),
                 ],
                 const SizedBox(height: 4),
                 Text('${item.product.price.toStringAsFixed(0)} RWF',
@@ -154,7 +154,7 @@ class CartScreen extends ConsumerWidget {
                           style: TextStyle(
                               fontSize: 10,
                               color: theme.colorScheme.onSurface
-                                  .withValues(alpha: 0.5))),
+                                  .withOpacity(0.5))),
                     ],
                   ),
               ],
@@ -184,12 +184,12 @@ class CartScreen extends ConsumerWidget {
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
         color: isDark
-            ? Colors.black.withValues(alpha: 0.3)
-            : Colors.white.withValues(alpha: 0.8),
+            ? Colors.black.withOpacity(0.3)
+            : Colors.white.withOpacity(0.8),
         borderRadius: const BorderRadius.vertical(top: Radius.circular(32)),
         boxShadow: [
           BoxShadow(
-              color: Colors.black.withValues(alpha: 0.05),
+              color: Colors.black.withOpacity(0.05),
               blurRadius: 20,
               offset: const Offset(0, -5))
         ],
@@ -234,7 +234,7 @@ class CartScreen extends ConsumerWidget {
         Text(label,
             style: TextStyle(
                 fontSize: 13,
-                color: theme.colorScheme.onSurface.withValues(alpha: 0.5),
+                color: theme.colorScheme.onSurface.withOpacity(0.5),
                 fontWeight: FontWeight.w600)),
         Text(value,
             style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w800)),
@@ -252,7 +252,7 @@ class CartScreen extends ConsumerWidget {
             colors: [Color(0xFFFF7A00), Color(0xFFFF008A)]),
         boxShadow: [
           BoxShadow(
-              color: const Color(0xFFFF008A).withValues(alpha: 0.3),
+              color: const Color(0xFFFF008A).withOpacity(0.3),
               blurRadius: 15,
               offset: const Offset(0, 8))
         ],

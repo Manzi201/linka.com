@@ -49,7 +49,7 @@ class IncomingCallScreen extends StatelessWidget {
                   padding:
                       const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
                   decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: 0.1),
+                    color: Colors.white.withOpacity(0.1),
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: Row(
@@ -103,7 +103,7 @@ class IncomingCallScreen extends StatelessWidget {
                 Text(
                   'Linka ${isVideoCall ? "Video" : "Audio"}',
                   style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.5),
+                    color: Colors.white.withOpacity(0.5),
                     fontSize: 14,
                     fontWeight: FontWeight.w400,
                   ),
@@ -255,7 +255,7 @@ class _AnimatedCallerAvatarState extends State<_AnimatedCallerAvatar>
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   border: Border.all(
-                    color: Colors.white.withValues(alpha: 0.1),
+                    color: Colors.white.withOpacity(0.1),
                     width: 2,
                   ),
                 ),
@@ -270,7 +270,7 @@ class _AnimatedCallerAvatarState extends State<_AnimatedCallerAvatar>
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   border: Border.all(
-                    color: Colors.white.withValues(alpha: 0.15),
+                    color: Colors.white.withOpacity(0.15),
                     width: 2,
                   ),
                 ),

@@ -71,7 +71,7 @@ class _PromotionsScreenState extends State<PromotionsScreen> {
                           itemCount: _ads.length,
                           separatorBuilder: (context, index) => Divider(
                             height: 1,
-                            color: theme.dividerColor.withValues(alpha: 0.1),
+                            color: theme.dividerColor.withOpacity(0.1),
                             indent: 80,
                           ),
                           itemBuilder: (context, index) {
@@ -100,7 +100,7 @@ class _PromotionsScreenState extends State<PromotionsScreen> {
                                 height: 52,
                                 decoration: BoxDecoration(
                                   color: theme.colorScheme.primary
-                                      .withValues(alpha: 0.1),
+                                      .withOpacity(0.1),
                                   borderRadius: BorderRadius.circular(16),
                                   image: imageUrl != null
                                       ? DecorationImage(
@@ -132,7 +132,7 @@ class _PromotionsScreenState extends State<PromotionsScreen> {
                                     overflow: TextOverflow.ellipsis,
                                     style: TextStyle(
                                       color: theme.colorScheme.onSurface
-                                          .withValues(alpha: 0.6),
+                                          .withOpacity(0.6),
                                       fontSize: 12,
                                       fontWeight: FontWeight.w500,
                                     ),
@@ -145,7 +145,7 @@ class _PromotionsScreenState extends State<PromotionsScreen> {
                                             horizontal: 8, vertical: 2),
                                         decoration: BoxDecoration(
                                           color: theme.colorScheme.primary
-                                              .withValues(alpha: 0.1),
+                                              .withOpacity(0.1),
                                           borderRadius:
                                               BorderRadius.circular(4),
                                         ),
@@ -164,7 +164,7 @@ class _PromotionsScreenState extends State<PromotionsScreen> {
                                         profile?['username'] ?? 'Partner',
                                         style: TextStyle(
                                           color: theme.colorScheme.onSurface
-                                              .withValues(alpha: 0.4),
+                                              .withOpacity(0.4),
                                           fontSize: 11,
                                           fontWeight: FontWeight.w600,
                                         ),
@@ -177,7 +177,7 @@ class _PromotionsScreenState extends State<PromotionsScreen> {
                                 Icons.arrow_forward_ios_rounded,
                                 size: 14,
                                 color: theme.colorScheme.onSurface
-                                    .withValues(alpha: 0.3),
+                                    .withOpacity(0.3),
                               ),
                             );
                           },
@@ -240,7 +240,7 @@ class PromotionDetailsScreen extends StatelessWidget {
                           colors: [
                             Colors.transparent,
                             theme.scaffoldBackgroundColor
-                                .withValues(alpha: 0.8),
+                                .withOpacity(0.8),
                             theme.scaffoldBackgroundColor,
                           ],
                           stops: const [0.6, 0.9, 1.0],
@@ -264,7 +264,7 @@ class PromotionDetailsScreen extends StatelessWidget {
                               horizontal: 12, vertical: 6),
                           decoration: BoxDecoration(
                             color: theme.colorScheme.primary
-                                .withValues(alpha: 0.1),
+                                .withOpacity(0.1),
                             borderRadius: BorderRadius.circular(20),
                           ),
                           child: Text(
@@ -323,7 +323,7 @@ class PromotionDetailsScreen extends StatelessWidget {
                               'Verified Partner',
                               style: TextStyle(
                                 color: theme.colorScheme.onSurface
-                                    .withValues(alpha: 0.5),
+                                    .withOpacity(0.5),
                                 fontSize: 12,
                                 fontWeight: FontWeight.w600,
                               ),
@@ -347,7 +347,7 @@ class PromotionDetailsScreen extends StatelessWidget {
                         fontSize: 16,
                         height: 1.6,
                         color:
-                            theme.colorScheme.onSurface.withValues(alpha: 0.8),
+                            theme.colorScheme.onSurface.withOpacity(0.8),
                         fontWeight: FontWeight.w500,
                       ),
                     ),
@@ -382,7 +382,7 @@ class PromotionDetailsScreen extends StatelessWidget {
                             boxShadow: [
                               BoxShadow(
                                 color: theme.colorScheme.primary
-                                    .withValues(alpha: 0.3),
+                                    .withOpacity(0.3),
                                 blurRadius: 20,
                                 offset: const Offset(0, 10),
                               )

@@ -189,7 +189,7 @@ class ChatSettingsScreen extends ConsumerWidget {
                           : Theme.of(context)
                               .colorScheme
                               .onSurface
-                              .withValues(alpha: 0.05),
+                              .withOpacity(0.05),
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: Text(
@@ -238,7 +238,7 @@ class ChatSettingsScreen extends ConsumerWidget {
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       decoration: BoxDecoration(
-        color: theme.colorScheme.onSurface.withValues(alpha: 0.03),
+        color: theme.colorScheme.onSurface.withOpacity(0.03),
         borderRadius: BorderRadius.circular(20),
       ),
       child: SwitchListTile(
@@ -248,10 +248,10 @@ class ChatSettingsScreen extends ConsumerWidget {
         subtitle: Text(subtitle,
             style: TextStyle(
                 fontSize: 11,
-                color: theme.colorScheme.onSurface.withValues(alpha: 0.5))),
+                color: theme.colorScheme.onSurface.withOpacity(0.5))),
         value: value,
         onChanged: onChanged,
-        activeTrackColor: theme.colorScheme.primary.withValues(alpha: 0.5),
+        activeTrackColor: theme.colorScheme.primary.withOpacity(0.5),
         activeThumbColor: theme.colorScheme.primary,
         contentPadding: EdgeInsets.zero,
       ),
@@ -271,7 +271,7 @@ class ChatSettingsScreen extends ConsumerWidget {
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
-        color: theme.colorScheme.onSurface.withValues(alpha: 0.03),
+        color: theme.colorScheme.onSurface.withOpacity(0.03),
         borderRadius: BorderRadius.circular(20),
       ),
       child: InkWell(
@@ -281,7 +281,7 @@ class ChatSettingsScreen extends ConsumerWidget {
             Container(
               padding: const EdgeInsets.all(10),
               decoration: BoxDecoration(
-                  color: color.withValues(alpha: 0.1), shape: BoxShape.circle),
+                  color: color.withOpacity(0.1), shape: BoxShape.circle),
               child: Icon(icon, color: color, size: 20),
             ),
             const SizedBox(width: 16),
@@ -295,12 +295,12 @@ class ChatSettingsScreen extends ConsumerWidget {
                   Text(subtitle,
                       style: TextStyle(
                           fontSize: 11,
-                          color: theme.colorScheme.onSurface.withValues(alpha: 0.5))),
+                          color: theme.colorScheme.onSurface.withOpacity(0.5))),
                 ],
               ),
             ),
             Icon(Icons.chevron_right_rounded,
-                color: theme.colorScheme.onSurface.withValues(alpha: 0.2)),
+                color: theme.colorScheme.onSurface.withOpacity(0.2)),
           ],
         ),
       ),

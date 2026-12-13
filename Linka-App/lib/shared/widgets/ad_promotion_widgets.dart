@@ -201,11 +201,11 @@ class _PromotedAdWidgetState extends State<PromotedAdWidget> with RouteAware {
                       : const Color(0xFFF1F5F9),
                   borderRadius: BorderRadius.circular(28),
                   border: Border.all(
-                      color: const Color(0xFFFF008A).withValues(alpha: 0.3),
+                      color: const Color(0xFFFF008A).withOpacity(0.3),
                       width: 1.5),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.15),
+                      color: Colors.black.withOpacity(0.15),
                       blurRadius: 20,
                       offset: const Offset(0, 10),
                     ),
@@ -270,7 +270,7 @@ class _PromotedAdWidgetState extends State<PromotedAdWidget> with RouteAware {
                                         horizontal: 8, vertical: 2),
                                     decoration: BoxDecoration(
                                       color: const Color(0xFFFF008A)
-                                          .withValues(alpha: 0.15),
+                                          .withOpacity(0.15),
                                       borderRadius: BorderRadius.circular(6),
                                     ),
                                     child: const Text(
@@ -331,8 +331,8 @@ class _PromotedAdWidgetState extends State<PromotedAdWidget> with RouteAware {
                             horizontal: 12, vertical: 10),
                         decoration: BoxDecoration(
                           color: isDark
-                              ? Colors.white.withValues(alpha: 0.06)
-                              : Colors.black.withValues(alpha: 0.04),
+                              ? Colors.white.withOpacity(0.06)
+                              : Colors.black.withOpacity(0.04),
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: Text(
@@ -341,8 +341,8 @@ class _PromotedAdWidgetState extends State<PromotedAdWidget> with RouteAware {
                             fontSize: 13,
                             fontWeight: FontWeight.w600,
                             color: isDark
-                                ? Colors.white.withValues(alpha: 0.85)
-                                : Colors.black.withValues(alpha: 0.75),
+                                ? Colors.white.withOpacity(0.85)
+                                : Colors.black.withOpacity(0.75),
                             height: 1.4,
                           ),
                         ),
@@ -381,7 +381,7 @@ class _PromotedAdWidgetState extends State<PromotedAdWidget> with RouteAware {
                               boxShadow: [
                                 BoxShadow(
                                   color: const Color(0xFFFF008A)
-                                      .withValues(alpha: 0.35),
+                                      .withOpacity(0.35),
                                   blurRadius: 8,
                                   offset: const Offset(0, 3),
                                 ),
@@ -513,7 +513,7 @@ class _AdPromotionScreenState extends ConsumerState<AdPromotionScreen> {
                   begin: Alignment.bottomCenter,
                   end: Alignment.topCenter,
                   colors: [
-                    Colors.black.withValues(alpha: 0.9),
+                    Colors.black.withOpacity(0.9),
                     Colors.transparent,
                   ],
                 ),
@@ -566,7 +566,7 @@ class _AdPromotionScreenState extends ConsumerState<AdPromotionScreen> {
                     Text(
                       ad['typing_text'] ?? '',
                       style: TextStyle(
-                        color: Colors.white.withValues(alpha: 0.8),
+                        color: Colors.white.withOpacity(0.8),
                         fontSize: 18,
                         fontWeight: FontWeight.w500,
                       ),
@@ -627,7 +627,7 @@ class _AdPromotionScreenState extends ConsumerState<AdPromotionScreen> {
                           child: Text(
                             'Learn More About Ads',
                             style: TextStyle(
-                                color: Colors.white.withValues(alpha: 0.6)),
+                                color: Colors.white.withOpacity(0.6)),
                           ),
                         ),
                       ],

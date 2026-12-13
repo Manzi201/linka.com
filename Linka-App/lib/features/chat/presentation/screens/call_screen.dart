@@ -402,7 +402,7 @@ class _CallScreenState extends State<CallScreen> {
                   children: [
                     Container(
                       decoration: BoxDecoration(
-                        color: Colors.black.withValues(alpha: 0.3),
+                        color: Colors.black.withOpacity(0.3),
                         shape: BoxShape.circle,
                       ),
                       child: LinkaBackButton(
@@ -415,10 +415,10 @@ class _CallScreenState extends State<CallScreen> {
                         padding: const EdgeInsets.symmetric(
                             horizontal: 16, vertical: 8),
                         decoration: BoxDecoration(
-                          color: Colors.black.withValues(alpha: 0.5),
+                          color: Colors.black.withOpacity(0.5),
                           borderRadius: BorderRadius.circular(20),
                           border: Border.all(
-                              color: Colors.white.withValues(alpha: 0.1)),
+                              color: Colors.white.withOpacity(0.1)),
                         ),
                         child: Text(
                           _formattedDuration,
@@ -449,10 +449,10 @@ class _CallScreenState extends State<CallScreen> {
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(20),
                     border: Border.all(
-                        color: Colors.white.withValues(alpha: 0.2), width: 2),
+                        color: Colors.white.withOpacity(0.2), width: 2),
                     boxShadow: [
                       BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.3),
+                          color: Colors.black.withOpacity(0.3),
                           blurRadius: 15,
                           offset: const Offset(0, 5)),
                     ],
@@ -489,7 +489,7 @@ class _CallScreenState extends State<CallScreen> {
           end: Alignment.bottomCenter,
           colors: [
             const Color(0xFF0F172A),
-            const Color(0xFF1E293B).withValues(alpha: 0.9),
+            const Color(0xFF1E293B).withOpacity(0.9),
             const Color(0xFF0F172A),
           ],
         ),
@@ -506,7 +506,7 @@ class _CallScreenState extends State<CallScreen> {
                 height: 180,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: Colors.white.withValues(alpha: 0.05),
+                  color: Colors.white.withOpacity(0.05),
                 ),
               ),
               CircleAvatar(
@@ -533,7 +533,7 @@ class _CallScreenState extends State<CallScreen> {
                 ? 'Ongoing Call'
                 : (widget.isCaller ? 'Calling...' : 'Ringing...'),
             style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.6),
+                color: Colors.white.withOpacity(0.6),
                 fontSize: 16,
                 fontWeight: FontWeight.w600),
           ),
@@ -546,9 +546,9 @@ class _CallScreenState extends State<CallScreen> {
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 10),
       decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.1),
+        color: Colors.white.withOpacity(0.1),
         borderRadius: BorderRadius.circular(30),
-        border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
+        border: Border.all(color: Colors.white.withOpacity(0.1)),
       ),
       child: FittedBox(
         fit: BoxFit.scaleDown,
@@ -559,8 +559,8 @@ class _CallScreenState extends State<CallScreen> {
             _buildToolBtn(
               icon: _muted ? Icons.mic_off_rounded : Icons.mic_rounded,
               color: _muted
-                  ? Colors.red.withValues(alpha: 0.8)
-                  : Colors.white.withValues(alpha: 0.1),
+                  ? Colors.red.withOpacity(0.8)
+                  : Colors.white.withOpacity(0.1),
               iconColor: Colors.white,
               onTap: _onToggleMute,
             ),
@@ -574,22 +574,22 @@ class _CallScreenState extends State<CallScreen> {
                     ? Icons.videocam_off_rounded
                     : Icons.videocam_rounded,
                 color: _cameraTurnedOff
-                    ? Colors.red.withValues(alpha: 0.8)
-                    : Colors.white.withValues(alpha: 0.1),
+                    ? Colors.red.withOpacity(0.8)
+                    : Colors.white.withOpacity(0.1),
                 iconColor: Colors.white,
                 onTap: _onToggleCamera,
               ),
               const SizedBox(width: 12),
               _buildToolBtn(
                 icon: Icons.switch_camera_rounded,
-                color: Colors.white.withValues(alpha: 0.1),
+                color: Colors.white.withOpacity(0.1),
                 iconColor: Colors.white,
                 onTap: _onSwitchCamera,
               ),
               const SizedBox(width: 12),
               _buildToolBtn(
                 icon: Icons.person_add_rounded,
-                color: Colors.white.withValues(alpha: 0.1),
+                color: Colors.white.withOpacity(0.1),
                 iconColor: Colors.white,
                 onTap: _onAddParticipant,
               ),

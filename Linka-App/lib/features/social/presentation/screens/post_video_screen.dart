@@ -115,7 +115,7 @@ class _PostVideoScreenState extends ConsumerState<PostVideoScreen> {
           Container(
             padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
-              color: theme.colorScheme.primary.withValues(alpha: 0.1),
+              color: theme.colorScheme.primary.withOpacity(0.1),
               borderRadius: BorderRadius.circular(20),
             ),
             child: Icon(icon, color: theme.colorScheme.primary, size: 32),
@@ -162,7 +162,7 @@ class _PostVideoScreenState extends ConsumerState<PostVideoScreen> {
                             padding: const EdgeInsets.all(10),
                             decoration: BoxDecoration(
                               color: const Color(0xFFFF0050)
-                                  .withValues(alpha: 0.1),
+                                  .withOpacity(0.1),
                               borderRadius: BorderRadius.circular(12),
                             ),
                             child: const Icon(Icons.music_note_rounded,
@@ -177,7 +177,7 @@ class _PostVideoScreenState extends ConsumerState<PostVideoScreen> {
                               style: TextStyle(
                                   fontSize: 11,
                                   color: theme.colorScheme.onSurface
-                                      .withValues(alpha: 0.6),
+                                      .withOpacity(0.6),
                                   fontWeight: FontWeight.w600)),
                           shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(16)),
@@ -291,7 +291,7 @@ class _PostVideoScreenState extends ConsumerState<PostVideoScreen> {
                   Text(t('uploading_video'),
                       style: TextStyle(
                           color: theme.colorScheme.onSurface
-                              .withValues(alpha: 0.6),
+                              .withOpacity(0.6),
                           fontWeight: FontWeight.w700,
                           fontSize: 14)),
                 ],
@@ -316,11 +316,11 @@ class _PostVideoScreenState extends ConsumerState<PostVideoScreen> {
                       width: double.infinity,
                       decoration: BoxDecoration(
                         color:
-                            theme.colorScheme.onSurface.withValues(alpha: 0.04),
+                            theme.colorScheme.onSurface.withOpacity(0.04),
                         borderRadius: BorderRadius.circular(28),
                         border: Border.all(
                             color: theme.colorScheme.onSurface
-                                .withValues(alpha: 0.06),
+                                .withOpacity(0.06),
                             width: 1.5),
                       ),
                       child: ClipRRect(
@@ -333,7 +333,7 @@ class _PostVideoScreenState extends ConsumerState<PostVideoScreen> {
                                     padding: const EdgeInsets.all(24),
                                     decoration: BoxDecoration(
                                       color: theme.colorScheme.primary
-                                          .withValues(alpha: 0.08),
+                                          .withOpacity(0.08),
                                       shape: BoxShape.circle,
                                     ),
                                     child: Icon(Icons.add_a_photo_rounded,
@@ -345,7 +345,7 @@ class _PostVideoScreenState extends ConsumerState<PostVideoScreen> {
                                     t('tap_pick_video'),
                                     style: TextStyle(
                                         color: theme.colorScheme.onSurface
-                                            .withValues(alpha: 0.5),
+                                            .withOpacity(0.5),
                                         fontWeight: FontWeight.w800,
                                         fontSize: 14),
                                   ),
@@ -384,11 +384,11 @@ class _PostVideoScreenState extends ConsumerState<PostVideoScreen> {
                           horizontal: 20, vertical: 18),
                       decoration: BoxDecoration(
                         color:
-                            theme.colorScheme.onSurface.withValues(alpha: 0.05),
+                            theme.colorScheme.onSurface.withOpacity(0.05),
                         borderRadius: BorderRadius.circular(20),
                         border: Border.all(
                             color: theme.colorScheme.onSurface
-                                .withValues(alpha: 0.05)),
+                                .withOpacity(0.05)),
                       ),
                       child: Row(
                         children: [
@@ -402,14 +402,14 @@ class _PostVideoScreenState extends ConsumerState<PostVideoScreen> {
                                   color: _selectedSong != null
                                       ? theme.colorScheme.onSurface
                                       : theme.colorScheme.onSurface
-                                          .withValues(alpha: 0.4),
+                                          .withOpacity(0.4),
                                   fontWeight: FontWeight.w800,
                                   fontSize: 13),
                             ),
                           ),
                           Icon(Icons.chevron_right_rounded,
                               color: theme.colorScheme.onSurface
-                                  .withValues(alpha: 0.3)),
+                                  .withOpacity(0.3)),
                         ],
                       ),
                     ),
@@ -425,11 +425,11 @@ class _PostVideoScreenState extends ConsumerState<PostVideoScreen> {
                   Container(
                     decoration: BoxDecoration(
                       color:
-                          theme.colorScheme.onSurface.withValues(alpha: 0.04),
+                          theme.colorScheme.onSurface.withOpacity(0.04),
                       borderRadius: BorderRadius.circular(24),
                       border: Border.all(
                           color: theme.colorScheme.onSurface
-                              .withValues(alpha: 0.06)),
+                              .withOpacity(0.06)),
                     ),
                     padding: const EdgeInsets.symmetric(
                         horizontal: 20, vertical: 12),
@@ -444,7 +444,7 @@ class _PostVideoScreenState extends ConsumerState<PostVideoScreen> {
                         hintText: t('caption_hint'),
                         hintStyle: TextStyle(
                             color: theme.colorScheme.onSurface
-                                .withValues(alpha: 0.3)),
+                                .withOpacity(0.3)),
                         border: InputBorder.none,
                       ),
                     ),
@@ -457,7 +457,7 @@ class _PostVideoScreenState extends ConsumerState<PostVideoScreen> {
                       hintText: t('optional_link'),
                       hintStyle: TextStyle(
                           color: theme.colorScheme.onSurface
-                              .withValues(alpha: 0.5)),
+                              .withOpacity(0.5)),
                       prefixIcon:
                           Icon(Icons.link, color: theme.colorScheme.primary),
                       filled: true,
@@ -480,14 +480,14 @@ class _PostVideoScreenState extends ConsumerState<PostVideoScreen> {
                         gradient: LinearGradient(
                           colors: [
                             theme.colorScheme.primary,
-                            theme.colorScheme.primary.withValues(alpha: 0.8),
+                            theme.colorScheme.primary.withOpacity(0.8),
                           ],
                         ),
                         borderRadius: BorderRadius.circular(22),
                         boxShadow: [
                           BoxShadow(
                             color: theme.colorScheme.primary
-                                .withValues(alpha: 0.3),
+                                .withOpacity(0.3),
                             blurRadius: 20,
                             offset: const Offset(0, 10),
                           ),

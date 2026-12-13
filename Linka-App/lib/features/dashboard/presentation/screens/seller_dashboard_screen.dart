@@ -134,7 +134,7 @@ class SellerDashboardScreen extends ConsumerWidget {
                   color: Theme.of(context)
                       .colorScheme
                       .onSurface
-                      .withValues(alpha: 0.05),
+                      .withOpacity(0.05),
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: const Text('No subscription history found.'),
@@ -156,7 +156,7 @@ class SellerDashboardScreen extends ConsumerWidget {
                     color: Theme.of(context)
                         .colorScheme
                         .onSurface
-                        .withValues(alpha: 0.05),
+                        .withOpacity(0.05),
                     borderRadius: BorderRadius.circular(16),
                   ),
                   child: Row(
@@ -176,7 +176,7 @@ class SellerDashboardScreen extends ConsumerWidget {
                               color: Theme.of(context)
                                   .colorScheme
                                   .onSurface
-                                  .withValues(alpha: 0.6),
+                                  .withOpacity(0.6),
                             ),
                           ),
                         ],
@@ -186,8 +186,8 @@ class SellerDashboardScreen extends ConsumerWidget {
                             horizontal: 10, vertical: 4),
                         decoration: BoxDecoration(
                           color: log['status'] == 'active'
-                              ? Colors.green.withValues(alpha: 0.1)
-                              : Colors.red.withValues(alpha: 0.1),
+                              ? Colors.green.withOpacity(0.1)
+                              : Colors.red.withOpacity(0.1),
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: Text(
@@ -219,13 +219,13 @@ class SellerDashboardScreen extends ConsumerWidget {
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
         color: isVerified
-            ? const Color(0xFF10B981).withValues(alpha: 0.1)
-            : const Color(0xFFF59E0B).withValues(alpha: 0.1),
+            ? const Color(0xFF10B981).withOpacity(0.1)
+            : const Color(0xFFF59E0B).withOpacity(0.1),
         borderRadius: BorderRadius.circular(24),
         border: Border.all(
           color: isVerified
-              ? const Color(0xFF10B981).withValues(alpha: 0.3)
-              : const Color(0xFFF59E0B).withValues(alpha: 0.3),
+              ? const Color(0xFF10B981).withOpacity(0.3)
+              : const Color(0xFFF59E0B).withOpacity(0.3),
         ),
       ),
       child: Column(
@@ -264,7 +264,7 @@ class SellerDashboardScreen extends ConsumerWidget {
               color: Theme.of(context)
                   .colorScheme
                   .onSurface
-                  .withValues(alpha: 0.7),
+                  .withOpacity(0.7),
               fontWeight: FontWeight.w500,
             ),
           ),
@@ -313,7 +313,7 @@ class SellerDashboardScreen extends ConsumerWidget {
         borderRadius: BorderRadius.circular(30),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF0052D4).withValues(alpha: 0.4),
+            color: const Color(0xFF0052D4).withOpacity(0.4),
             blurRadius: 25,
             offset: const Offset(0, 12),
           ),
@@ -325,7 +325,7 @@ class SellerDashboardScreen extends ConsumerWidget {
             right: -20,
             top: -20,
             child: Icon(Icons.account_balance_wallet,
-                size: 120, color: Colors.white.withValues(alpha: 0.1)),
+                size: 120, color: Colors.white.withOpacity(0.1)),
           ),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -354,7 +354,7 @@ class SellerDashboardScreen extends ConsumerWidget {
                   padding:
                       const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                   decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: 0.15),
+                    color: Colors.white.withOpacity(0.15),
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Row(
@@ -398,7 +398,7 @@ class SellerDashboardScreen extends ConsumerWidget {
                   const SizedBox(width: 12),
                   Container(
                     decoration: BoxDecoration(
-                      color: Colors.white.withValues(alpha: 0.2),
+                      color: Colors.white.withOpacity(0.2),
                       borderRadius: BorderRadius.circular(16),
                     ),
                     child: IconButton(
@@ -467,10 +467,10 @@ class SellerDashboardScreen extends ConsumerWidget {
       decoration: BoxDecoration(
         color: isDark ? const Color(0xFF1E293B) : Colors.white,
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: color.withValues(alpha: 0.1), width: 1.5),
+        border: Border.all(color: color.withOpacity(0.1), width: 1.5),
         boxShadow: [
           BoxShadow(
-            color: color.withValues(alpha: 0.05),
+            color: color.withOpacity(0.05),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),
@@ -494,7 +494,7 @@ class SellerDashboardScreen extends ConsumerWidget {
                     color: Theme.of(context)
                         .colorScheme
                         .onSurface
-                        .withValues(alpha: 0.6),
+                        .withOpacity(0.6),
                     fontWeight: FontWeight.w700,
                   ),
                 ),
@@ -574,7 +574,7 @@ class SellerDashboardScreen extends ConsumerWidget {
       borderRadius: BorderRadius.circular(16),
       child: Container(
         decoration: BoxDecoration(
-          color: color.withValues(alpha: 0.08),
+          color: color.withOpacity(0.08),
           borderRadius: BorderRadius.circular(16),
         ),
         child: Row(
@@ -616,7 +616,7 @@ class SellerDashboardScreen extends ConsumerWidget {
                 gradient: LinearGradient(
                   colors: [
                     theme.colorScheme.primary,
-                    theme.colorScheme.primary.withValues(alpha: 0.7),
+                    theme.colorScheme.primary.withOpacity(0.7),
                   ],
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
@@ -624,7 +624,7 @@ class SellerDashboardScreen extends ConsumerWidget {
                 shape: BoxShape.circle,
                 boxShadow: [
                   BoxShadow(
-                    color: theme.colorScheme.primary.withValues(alpha: 0.3),
+                    color: theme.colorScheme.primary.withOpacity(0.3),
                     blurRadius: 20,
                     offset: const Offset(0, 10),
                   ),
@@ -652,7 +652,7 @@ class SellerDashboardScreen extends ConsumerWidget {
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 15,
-                color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
+                color: theme.colorScheme.onSurface.withOpacity(0.6),
                 height: 1.5,
                 fontWeight: FontWeight.w500,
               ),
@@ -666,12 +666,12 @@ class SellerDashboardScreen extends ConsumerWidget {
                   gradient: LinearGradient(
                     colors: [
                       theme.colorScheme.primary,
-                      theme.colorScheme.primary.withValues(alpha: 0.8),
+                      theme.colorScheme.primary.withOpacity(0.8),
                     ],
                   ),
                   boxShadow: [
                     BoxShadow(
-                      color: theme.colorScheme.primary.withValues(alpha: 0.3),
+                      color: theme.colorScheme.primary.withOpacity(0.3),
                       blurRadius: 15,
                       offset: const Offset(0, 8),
                     ),
@@ -726,7 +726,7 @@ class SellerDashboardScreen extends ConsumerWidget {
           Container(
             padding: const EdgeInsets.all(32),
             decoration: BoxDecoration(
-              color: theme.colorScheme.primary.withValues(alpha: 0.1),
+              color: theme.colorScheme.primary.withOpacity(0.1),
               shape: BoxShape.circle,
             ),
             child: Icon(
@@ -762,7 +762,7 @@ class SellerDashboardScreen extends ConsumerWidget {
             textAlign: TextAlign.center,
             style: TextStyle(
               fontSize: 16,
-              color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
+              color: theme.colorScheme.onSurface.withOpacity(0.6),
               height: 1.5,
             ),
           ),
@@ -781,7 +781,7 @@ class SellerDashboardScreen extends ConsumerWidget {
                   ),
                   boxShadow: [
                     BoxShadow(
-                      color: theme.colorScheme.primary.withValues(alpha: 0.3),
+                      color: theme.colorScheme.primary.withOpacity(0.3),
                       blurRadius: 15,
                       offset: const Offset(0, 8),
                     ),
@@ -823,7 +823,7 @@ class SellerDashboardScreen extends ConsumerWidget {
                   ),
                   boxShadow: [
                     BoxShadow(
-                      color: const Color(0xFFF59E0B).withValues(alpha: 0.3),
+                      color: const Color(0xFFF59E0B).withOpacity(0.3),
                       blurRadius: 15,
                       offset: const Offset(0, 8),
                     ),
@@ -851,9 +851,9 @@ class SellerDashboardScreen extends ConsumerWidget {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
               decoration: BoxDecoration(
-                color: Colors.amber.withValues(alpha: 0.1),
+                color: Colors.amber.withOpacity(0.1),
                 borderRadius: BorderRadius.circular(20),
-                border: Border.all(color: Colors.amber.withValues(alpha: 0.2)),
+                border: Border.all(color: Colors.amber.withOpacity(0.2)),
               ),
               child: const Row(
                 mainAxisSize: MainAxisSize.min,
@@ -923,7 +923,7 @@ class SellerDashboardScreen extends ConsumerWidget {
       child: Container(
         padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(
-          border: Border.all(color: Colors.grey.withValues(alpha: 0.3)),
+          border: Border.all(color: Colors.grey.withOpacity(0.3)),
           borderRadius: BorderRadius.circular(16),
         ),
         child: Row(
@@ -983,7 +983,7 @@ class SellerDashboardScreen extends ConsumerWidget {
                 unselectedLabelColor: Theme.of(context)
                     .colorScheme
                     .onSurface
-                    .withValues(alpha: 0.5),
+                    .withOpacity(0.5),
                 indicatorSize: TabBarIndicatorSize.label,
                 indicatorWeight: 3,
                 tabs: const [
@@ -1120,7 +1120,7 @@ class SellerDashboardScreen extends ConsumerWidget {
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           color:
-              Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.05),
+              Theme.of(context).colorScheme.onSurface.withOpacity(0.05),
           borderRadius: BorderRadius.circular(20),
         ),
         child: Column(
@@ -1136,7 +1136,7 @@ class SellerDashboardScreen extends ConsumerWidget {
                     color: Theme.of(context)
                         .colorScheme
                         .onSurface
-                        .withValues(alpha: 0.08),
+                        .withOpacity(0.08),
                     image: displayImage != null
                         ? DecorationImage(
                             image: NetworkImage(displayImage),
@@ -1149,7 +1149,7 @@ class SellerDashboardScreen extends ConsumerWidget {
                           color: Theme.of(context)
                               .colorScheme
                               .onSurface
-                              .withValues(alpha: 0.3),
+                              .withOpacity(0.3),
                           size: 24)
                       : null,
                 ),
@@ -1183,7 +1183,7 @@ class SellerDashboardScreen extends ConsumerWidget {
                                     color: Theme.of(context)
                                         .colorScheme
                                         .onSurface
-                                        .withValues(alpha: 0.6)),
+                                        .withOpacity(0.6)),
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis),
                           ),
@@ -1223,7 +1223,7 @@ class SellerDashboardScreen extends ConsumerWidget {
                         color: Theme.of(context)
                             .colorScheme
                             .onSurface
-                            .withValues(alpha: 0.4))),
+                            .withOpacity(0.4))),
               ],
             ),
             if (order['buyer_address'] != null) ...[
@@ -1291,7 +1291,7 @@ class SellerDashboardScreen extends ConsumerWidget {
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.05),
+        color: Theme.of(context).colorScheme.onSurface.withOpacity(0.05),
         borderRadius: BorderRadius.circular(20),
       ),
       child: Column(
@@ -1319,7 +1319,7 @@ class SellerDashboardScreen extends ConsumerWidget {
                             color: Theme.of(context)
                                 .colorScheme
                                 .onSurface
-                                .withValues(alpha: 0.6))),
+                                .withOpacity(0.6))),
                   ],
                 ),
               ),
@@ -1341,7 +1341,7 @@ class SellerDashboardScreen extends ConsumerWidget {
                       color: Theme.of(context)
                           .colorScheme
                           .onSurface
-                          .withValues(alpha: 0.4))),
+                          .withOpacity(0.4))),
             ],
           ),
           const SizedBox(height: 12),
@@ -1389,9 +1389,9 @@ class SellerDashboardScreen extends ConsumerWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.1),
+        color: color.withOpacity(0.1),
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: color.withValues(alpha: 0.3)),
+        border: Border.all(color: color.withOpacity(0.3)),
       ),
       child: Text(
         status.toUpperCase(),
@@ -1411,14 +1411,14 @@ class SellerDashboardScreen extends ConsumerWidget {
               color: Theme.of(context)
                   .colorScheme
                   .onSurface
-                  .withValues(alpha: 0.2)),
+                  .withOpacity(0.2)),
           const SizedBox(height: 12),
           Text(message,
               style: TextStyle(
                   color: Theme.of(context)
                       .colorScheme
                       .onSurface
-                      .withValues(alpha: 0.4))),
+                      .withOpacity(0.4))),
         ],
       ),
     );
@@ -1463,7 +1463,7 @@ class SellerDashboardScreen extends ConsumerWidget {
               width: 40,
               height: 4,
               decoration: BoxDecoration(
-                color: theme.colorScheme.onSurface.withValues(alpha: 0.2),
+                color: theme.colorScheme.onSurface.withOpacity(0.2),
                 borderRadius: BorderRadius.circular(2),
               ),
             ),
@@ -1486,7 +1486,7 @@ class SellerDashboardScreen extends ConsumerWidget {
                             height: 220,
                             decoration: BoxDecoration(
                               color: theme.colorScheme.onSurface
-                                  .withValues(alpha: 0.08),
+                                  .withOpacity(0.08),
                               borderRadius: BorderRadius.circular(20),
                             ),
                             child: const Center(
@@ -1502,13 +1502,13 @@ class SellerDashboardScreen extends ConsumerWidget {
                         width: double.infinity,
                         decoration: BoxDecoration(
                           color: theme.colorScheme.onSurface
-                              .withValues(alpha: 0.08),
+                              .withOpacity(0.08),
                           borderRadius: BorderRadius.circular(20),
                         ),
                         child: Icon(Icons.inventory_2_outlined,
                             size: 48,
                             color: theme.colorScheme.onSurface
-                                .withValues(alpha: 0.2)),
+                                .withOpacity(0.2)),
                       ),
                     const SizedBox(height: 20),
                     // Product name & status
@@ -1533,7 +1533,7 @@ class SellerDashboardScreen extends ConsumerWidget {
                       padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
                         color: theme.colorScheme.primary
-                            .withValues(alpha: 0.08),
+                            .withOpacity(0.08),
                         borderRadius: BorderRadius.circular(16),
                       ),
                       child: Row(
@@ -1545,7 +1545,7 @@ class SellerDashboardScreen extends ConsumerWidget {
                                   style: TextStyle(
                                       fontSize: 11,
                                       color: theme.colorScheme.onSurface
-                                          .withValues(alpha: 0.5),
+                                          .withOpacity(0.5),
                                       fontWeight: FontWeight.w600)),
                               Text(
                                   '${NumberFormat('#,###').format(price)} RWF',
@@ -1559,7 +1559,7 @@ class SellerDashboardScreen extends ConsumerWidget {
                             width: 1,
                             height: 36,
                             color: theme.colorScheme.onSurface
-                                .withValues(alpha: 0.1),
+                                .withOpacity(0.1),
                           ),
                           const SizedBox(width: 20),
                           Column(
@@ -1569,7 +1569,7 @@ class SellerDashboardScreen extends ConsumerWidget {
                                   style: TextStyle(
                                       fontSize: 11,
                                       color: theme.colorScheme.onSurface
-                                          .withValues(alpha: 0.5),
+                                          .withOpacity(0.5),
                                       fontWeight: FontWeight.w600)),
                               Text('x$quantity',
                                   style: const TextStyle(
@@ -1582,7 +1582,7 @@ class SellerDashboardScreen extends ConsumerWidget {
                             width: 1,
                             height: 36,
                             color: theme.colorScheme.onSurface
-                                .withValues(alpha: 0.1),
+                                .withOpacity(0.1),
                           ),
                           const SizedBox(width: 20),
                           Column(
@@ -1592,7 +1592,7 @@ class SellerDashboardScreen extends ConsumerWidget {
                                   style: TextStyle(
                                       fontSize: 11,
                                       color: theme.colorScheme.onSurface
-                                          .withValues(alpha: 0.5),
+                                          .withOpacity(0.5),
                                       fontWeight: FontWeight.w600)),
                               Text(
                                   '${NumberFormat('#,###').format(totalPrice)} RWF',
@@ -1612,7 +1612,7 @@ class SellerDashboardScreen extends ConsumerWidget {
                             fontSize: 14,
                             fontWeight: FontWeight.w800,
                             color: theme.colorScheme.onSurface
-                                .withValues(alpha: 0.5))),
+                                .withOpacity(0.5))),
                     const SizedBox(height: 12),
                     Container(
                       padding: const EdgeInsets.all(16),
@@ -1655,7 +1655,7 @@ class SellerDashboardScreen extends ConsumerWidget {
                                           fontSize: 12,
                                           color: theme
                                               .colorScheme.onSurface
-                                              .withValues(alpha: 0.5)),
+                                              .withOpacity(0.5)),
                                     ),
                                 ],
                               ),
@@ -1778,7 +1778,7 @@ class SellerDashboardScreen extends ConsumerWidget {
       children: [
         Icon(icon,
             size: 16,
-            color: theme.colorScheme.onSurface.withValues(alpha: 0.4)),
+            color: theme.colorScheme.onSurface.withOpacity(0.4)),
         const SizedBox(width: 10),
         Expanded(
           child: Text(text,
@@ -1786,7 +1786,7 @@ class SellerDashboardScreen extends ConsumerWidget {
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
                   color: theme.colorScheme.onSurface
-                      .withValues(alpha: 0.7))),
+                      .withOpacity(0.7))),
         ),
       ],
     );
@@ -2068,13 +2068,13 @@ class SellerDashboardScreen extends ConsumerWidget {
           padding: const EdgeInsets.symmetric(vertical: 16),
           decoration: BoxDecoration(
             color: isSelected
-                ? const Color(0xFF6366F1).withValues(alpha: 0.1)
+                ? const Color(0xFF6366F1).withOpacity(0.1)
                 : Colors.transparent,
             borderRadius: BorderRadius.circular(16),
             border: Border.all(
               color: isSelected
                   ? const Color(0xFF6366F1)
-                  : Colors.grey.withValues(alpha: 0.3),
+                  : Colors.grey.withOpacity(0.3),
               width: 2,
             ),
           ),

@@ -429,11 +429,11 @@ class _GroupChatScreenState extends ConsumerState<GroupChatScreen> {
                 16, 12, 16, MediaQuery.of(context).padding.bottom + 20),
             decoration: BoxDecoration(
               color: isDark
-                  ? const Color(0xFF0F172A).withValues(alpha: 0.7)
-                  : Colors.white.withValues(alpha: 0.85),
+                  ? const Color(0xFF0F172A).withOpacity(0.7)
+                  : Colors.white.withOpacity(0.85),
               border: Border(
                 top: BorderSide(
-                    color: Colors.white.withValues(alpha: 0.2), width: 1.5),
+                    color: Colors.white.withOpacity(0.2), width: 1.5),
               ),
             ),
             child: Column(
@@ -445,7 +445,7 @@ class _GroupChatScreenState extends ConsumerState<GroupChatScreen> {
                   margin: const EdgeInsets.only(bottom: 20, top: 4),
                   decoration: BoxDecoration(
                     color: (isDark ? Colors.white : Colors.black)
-                        .withValues(alpha: 0.1),
+                        .withOpacity(0.1),
                     borderRadius: BorderRadius.circular(2),
                   ),
                 ),
@@ -538,7 +538,7 @@ class _GroupChatScreenState extends ConsumerState<GroupChatScreen> {
                 prefixIcon: const Icon(Icons.language_rounded, size: 20),
                 filled: true,
                 fillColor: theme.colorScheme.surfaceContainerHighest
-                    .withValues(alpha: 0.3),
+                    .withOpacity(0.3),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
                   borderSide: BorderSide.none,
@@ -748,7 +748,7 @@ class _GroupChatScreenState extends ConsumerState<GroupChatScreen> {
               shape: BoxShape.circle,
               boxShadow: [
                 BoxShadow(
-                  color: color.withValues(alpha: 0.3),
+                  color: color.withOpacity(0.3),
                   blurRadius: 12,
                   offset: const Offset(0, 4),
                 ),
@@ -829,7 +829,7 @@ class _GroupChatScreenState extends ConsumerState<GroupChatScreen> {
               width: 40,
               height: 4,
               decoration: BoxDecoration(
-                color: theme.colorScheme.onSurface.withValues(alpha: 0.1),
+                color: theme.colorScheme.onSurface.withOpacity(0.1),
                 borderRadius: BorderRadius.circular(2),
               ),
             ),
@@ -950,10 +950,10 @@ class _GroupChatScreenState extends ConsumerState<GroupChatScreen> {
       padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
         color: isMe
-            ? Colors.white.withValues(alpha: 0.1)
+            ? Colors.white.withOpacity(0.1)
             : (isDark
-                ? Colors.white.withValues(alpha: 0.05)
-                : Colors.grey.withValues(alpha: 0.1)),
+                ? Colors.white.withOpacity(0.05)
+                : Colors.grey.withOpacity(0.1)),
         borderRadius: BorderRadius.circular(8),
         border: Border(
             left: BorderSide(
@@ -984,7 +984,7 @@ class _GroupChatScreenState extends ConsumerState<GroupChatScreen> {
                         color: isMe
                             ? Colors.white70
                             : theme.colorScheme.onSurface
-                                .withValues(alpha: 0.6),
+                                .withOpacity(0.6),
                         fontStyle: FontStyle.italic)),
               ],
             )
@@ -996,7 +996,7 @@ class _GroupChatScreenState extends ConsumerState<GroupChatScreen> {
                   fontSize: 11,
                   color: isMe
                       ? Colors.white70
-                      : theme.colorScheme.onSurface.withValues(alpha: 0.6),
+                      : theme.colorScheme.onSurface.withOpacity(0.6),
                   fontStyle: FontStyle.italic),
             ),
     );
@@ -1038,7 +1038,7 @@ class _GroupChatScreenState extends ConsumerState<GroupChatScreen> {
                 CircleAvatar(
                   radius: 18,
                   backgroundColor:
-                      theme.colorScheme.primary.withValues(alpha: 0.2),
+                      theme.colorScheme.primary.withOpacity(0.2),
                   backgroundImage: widget.groupImage != null
                       ? NetworkImage(widget.groupImage!)
                       : null,
@@ -1069,7 +1069,7 @@ class _GroupChatScreenState extends ConsumerState<GroupChatScreen> {
                             fontSize: 11,
                             color: _typingUsers.isEmpty
                                 ? theme.colorScheme.onSurface
-                                    .withValues(alpha: 0.5)
+                                    .withOpacity(0.5)
                                 : theme.colorScheme.primary,
                             fontWeight: FontWeight.w600),
                       ),
@@ -1605,7 +1605,7 @@ class _GroupChatScreenState extends ConsumerState<GroupChatScreen> {
           color: theme.scaffoldBackgroundColor,
           border: Border(
               top: BorderSide(
-                  color: theme.colorScheme.onSurface.withValues(alpha: 0.1))),
+                  color: theme.colorScheme.onSurface.withOpacity(0.1))),
         ),
         child: SafeArea(
           child: Row(
@@ -1613,7 +1613,7 @@ class _GroupChatScreenState extends ConsumerState<GroupChatScreen> {
             children: [
               Icon(Icons.lock_outline_rounded,
                   size: 16,
-                  color: theme.colorScheme.onSurface.withValues(alpha: 0.5)),
+                  color: theme.colorScheme.onSurface.withOpacity(0.5)),
               const SizedBox(width: 8),
               Text(
                 'Only admins can send messages',
@@ -1621,7 +1621,7 @@ class _GroupChatScreenState extends ConsumerState<GroupChatScreen> {
                 style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
-                  color: theme.colorScheme.onSurface.withValues(alpha: 0.5),
+                  color: theme.colorScheme.onSurface.withOpacity(0.5),
                 ),
               ),
             ],
@@ -1648,7 +1648,7 @@ class _GroupChatScreenState extends ConsumerState<GroupChatScreen> {
               color: theme.scaffoldBackgroundColor,
               boxShadow: [
                 BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.05),
+                    color: Colors.black.withOpacity(0.05),
                     blurRadius: 20,
                     offset: const Offset(0, -5)),
               ],
@@ -1701,14 +1701,14 @@ class _GroupChatScreenState extends ConsumerState<GroupChatScreen> {
                                 colors: [
                                   theme.colorScheme.primary,
                                   theme.colorScheme.primary
-                                      .withValues(alpha: 0.8)
+                                      .withOpacity(0.8)
                                 ],
                               ),
                               borderRadius: BorderRadius.circular(16),
                               boxShadow: [
                                 BoxShadow(
                                     color: theme.colorScheme.primary
-                                        .withValues(alpha: 0.3),
+                                        .withOpacity(0.3),
                                     blurRadius: 8,
                                     offset: const Offset(0, 4)),
                               ],
@@ -1739,7 +1739,7 @@ class _GroupChatScreenState extends ConsumerState<GroupChatScreen> {
                                           : Icons
                                               .sentiment_satisfied_alt_outlined,
                                       color: theme.colorScheme.onSurface
-                                          .withValues(alpha: 0.4),
+                                          .withOpacity(0.4),
                                       size: 24),
                                   onPressed: () async {
                                     if (_showEmoji) {
@@ -1793,7 +1793,7 @@ class _GroupChatScreenState extends ConsumerState<GroupChatScreen> {
                                           color: _isRecording
                                               ? Colors.redAccent
                                               : theme.colorScheme.onSurface
-                                                  .withValues(alpha: 0.3),
+                                                  .withOpacity(0.3),
                                           fontSize: 13,
                                           fontWeight: FontWeight.w500),
                                       border: InputBorder.none,
@@ -1803,7 +1803,7 @@ class _GroupChatScreenState extends ConsumerState<GroupChatScreen> {
                                 IconButton(
                                   icon: Icon(Icons.attach_file_rounded,
                                       color: theme.colorScheme.onSurface
-                                          .withValues(alpha: 0.4),
+                                          .withOpacity(0.4),
                                       size: 22),
                                   onPressed: _pickAnyFile,
                                 ),
@@ -1814,7 +1814,7 @@ class _GroupChatScreenState extends ConsumerState<GroupChatScreen> {
                                       return IconButton(
                                         icon: Icon(Icons.camera_alt_outlined,
                                             color: theme.colorScheme.onSurface
-                                                .withValues(alpha: 0.4),
+                                                .withOpacity(0.4),
                                             size: 22),
                                         onPressed: () =>
                                             _pickFile('camera', pop: false),
@@ -1889,7 +1889,7 @@ class _GroupChatScreenState extends ConsumerState<GroupChatScreen> {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: Colors.amber.withValues(alpha: 0.1),
+        color: Colors.amber.withOpacity(0.1),
         border: const Border(
           left: BorderSide(color: Colors.amber, width: 4),
         ),
@@ -1938,7 +1938,7 @@ class _GroupChatScreenState extends ConsumerState<GroupChatScreen> {
           width: 250,
           margin: const EdgeInsets.only(bottom: 8),
           decoration: BoxDecoration(
-            color: Colors.black.withValues(alpha: 0.1),
+            color: Colors.black.withOpacity(0.1),
             borderRadius: BorderRadius.circular(16),
           ),
           child: Column(
@@ -1948,7 +1948,7 @@ class _GroupChatScreenState extends ConsumerState<GroupChatScreen> {
                 height: 120,
                 width: double.infinity,
                 decoration: BoxDecoration(
-                  color: Colors.blueGrey.withValues(alpha: 0.1),
+                  color: Colors.blueGrey.withOpacity(0.1),
                   borderRadius:
                       const BorderRadius.vertical(top: Radius.circular(16)),
                 ),
@@ -1995,7 +1995,7 @@ class _GroupChatScreenState extends ConsumerState<GroupChatScreen> {
         margin: const EdgeInsets.only(bottom: 8),
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
-          color: Colors.black.withValues(alpha: 0.1),
+          color: Colors.black.withOpacity(0.1),
           borderRadius: BorderRadius.circular(16),
         ),
         child: Row(
@@ -2049,7 +2049,7 @@ class _GroupChatScreenState extends ConsumerState<GroupChatScreen> {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: theme.colorScheme.primary.withValues(alpha: 0.1),
+        color: theme.colorScheme.primary.withOpacity(0.1),
         border: Border(
           left: BorderSide(color: theme.colorScheme.primary, width: 4),
         ),
@@ -2126,13 +2126,13 @@ class _GroupChatScreenState extends ConsumerState<GroupChatScreen> {
             gradient: LinearGradient(
               colors: [
                 theme.colorScheme.primary,
-                theme.colorScheme.primary.withValues(alpha: 0.8)
+                theme.colorScheme.primary.withOpacity(0.8)
               ],
             ),
             borderRadius: BorderRadius.circular(16),
             boxShadow: [
               BoxShadow(
-                  color: theme.colorScheme.primary.withValues(alpha: 0.3),
+                  color: theme.colorScheme.primary.withOpacity(0.3),
                   blurRadius: 8,
                   offset: const Offset(0, 4)),
             ],
@@ -2157,21 +2157,21 @@ class _GroupChatScreenState extends ConsumerState<GroupChatScreen> {
               : LinearGradient(
                   colors: [
                     theme.colorScheme.primary,
-                    theme.colorScheme.primary.withValues(alpha: 0.8)
+                    theme.colorScheme.primary.withOpacity(0.8)
                   ],
                 ),
           borderRadius: BorderRadius.circular(16),
           boxShadow: _isRecording
               ? [
                   BoxShadow(
-                    color: Colors.redAccent.withValues(alpha: 0.5),
+                    color: Colors.redAccent.withOpacity(0.5),
                     blurRadius: 12,
                     spreadRadius: 2,
                   )
                 ]
               : [
                   BoxShadow(
-                      color: theme.colorScheme.primary.withValues(alpha: 0.3),
+                      color: theme.colorScheme.primary.withOpacity(0.3),
                       blurRadius: 8,
                       offset: const Offset(0, 4)),
                 ],
@@ -2204,7 +2204,7 @@ class _GroupChatScreenState extends ConsumerState<GroupChatScreen> {
                   width: 40,
                   height: 4,
                   decoration: BoxDecoration(
-                    color: theme.colorScheme.onSurface.withValues(alpha: 0.1),
+                    color: theme.colorScheme.onSurface.withOpacity(0.1),
                     borderRadius: BorderRadius.circular(2),
                   ),
                 ),
@@ -2324,7 +2324,7 @@ class _GroupChatScreenState extends ConsumerState<GroupChatScreen> {
             Container(
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: Colors.grey.withValues(alpha: 0.1),
+                color: Colors.grey.withOpacity(0.1),
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Text(
@@ -2396,7 +2396,7 @@ class _GroupChatScreenState extends ConsumerState<GroupChatScreen> {
         children: [
           Expanded(
               child: Divider(
-                  color: theme.colorScheme.onSurface.withValues(alpha: 0.05))),
+                  color: theme.colorScheme.onSurface.withOpacity(0.05))),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 12),
             child: Text(
@@ -2404,14 +2404,14 @@ class _GroupChatScreenState extends ConsumerState<GroupChatScreen> {
               style: TextStyle(
                 fontSize: 11,
                 fontWeight: FontWeight.w800,
-                color: theme.colorScheme.onSurface.withValues(alpha: 0.4),
+                color: theme.colorScheme.onSurface.withOpacity(0.4),
                 letterSpacing: 0.5,
               ),
             ),
           ),
           Expanded(
               child: Divider(
-                  color: theme.colorScheme.onSurface.withValues(alpha: 0.05))),
+                  color: theme.colorScheme.onSurface.withOpacity(0.05))),
         ],
       ),
     );

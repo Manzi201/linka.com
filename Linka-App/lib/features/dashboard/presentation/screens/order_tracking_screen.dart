@@ -60,7 +60,7 @@ class OrderTrackingScreen extends StatelessWidget {
                   Text(
                     DateFormat('MMM dd, yyyy HH:mm').format(date.toLocal()),
                     style: TextStyle(
-                      color: theme.colorScheme.onSurface.withValues(alpha: 0.5),
+                      color: theme.colorScheme.onSurface.withOpacity(0.5),
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
                     ),
@@ -77,7 +77,7 @@ class OrderTrackingScreen extends StatelessWidget {
                   borderRadius: BorderRadius.circular(24),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.05),
+                      color: Colors.black.withOpacity(0.05),
                       blurRadius: 10,
                       offset: const Offset(0, 4),
                     ),
@@ -139,7 +139,7 @@ class OrderTrackingScreen extends StatelessWidget {
                   borderRadius: BorderRadius.circular(24),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.05),
+                      color: Colors.black.withOpacity(0.05),
                       blurRadius: 10,
                       offset: const Offset(0, 4),
                     ),
@@ -179,14 +179,14 @@ class OrderTrackingScreen extends StatelessWidget {
                                       )
                                     : null),
                             color: theme.colorScheme.onSurface
-                                .withValues(alpha: 0.1),
+                                .withOpacity(0.1),
                           ),
                           child: (order['selected_image'] == null &&
                                   (product['images'] == null ||
                                       product['images'].isEmpty))
                               ? Icon(Icons.image_not_supported,
                                   color: theme.colorScheme.onSurface
-                                      .withValues(alpha: 0.3))
+                                      .withOpacity(0.3))
                               : null,
                         ),
                         const SizedBox(width: 16),
@@ -211,7 +211,7 @@ class OrderTrackingScreen extends StatelessWidget {
                                   fontSize: 12,
                                   fontWeight: FontWeight.w600,
                                   color: theme.colorScheme.onSurface
-                                      .withValues(alpha: 0.5),
+                                      .withOpacity(0.5),
                                 ),
                               ),
                               const SizedBox(height: 8),
@@ -225,7 +225,7 @@ class OrderTrackingScreen extends StatelessWidget {
                                       fontSize: 13,
                                       fontWeight: FontWeight.w800,
                                       color: theme.colorScheme.onSurface
-                                          .withValues(alpha: 0.8),
+                                          .withOpacity(0.8),
                                     ),
                                   ),
                                   Text(
@@ -258,7 +258,7 @@ class OrderTrackingScreen extends StatelessWidget {
                     borderRadius: BorderRadius.circular(24),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withValues(alpha: 0.05),
+                        color: Colors.black.withOpacity(0.05),
                         blurRadius: 10,
                         offset: const Offset(0, 4),
                       ),
@@ -289,7 +289,7 @@ class OrderTrackingScreen extends StatelessWidget {
                           fontSize: 14,
                           fontWeight: FontWeight.w600,
                           color: theme.colorScheme.onSurface
-                              .withValues(alpha: 0.7),
+                              .withOpacity(0.7),
                           height: 1.5,
                         ),
                       ),
@@ -326,12 +326,12 @@ class OrderTrackingScreen extends StatelessWidget {
                 shape: BoxShape.circle,
                 color: isCompleted
                     ? theme.colorScheme.primary
-                    : theme.colorScheme.onSurface.withValues(alpha: 0.1),
+                    : theme.colorScheme.onSurface.withOpacity(0.1),
                 border: isCompleted
                     ? null
                     : Border.all(
                         color:
-                            theme.colorScheme.onSurface.withValues(alpha: 0.2),
+                            theme.colorScheme.onSurface.withOpacity(0.2),
                         width: 2,
                       ),
               ),
@@ -346,7 +346,7 @@ class OrderTrackingScreen extends StatelessWidget {
                 height: 40,
                 color: isCompleted
                     ? theme.colorScheme.primary
-                    : theme.colorScheme.onSurface.withValues(alpha: 0.1),
+                    : theme.colorScheme.onSurface.withOpacity(0.1),
               ),
           ],
         ),
@@ -362,7 +362,7 @@ class OrderTrackingScreen extends StatelessWidget {
                   fontSize: 14,
                   color: isCompleted
                       ? theme.colorScheme.onSurface
-                      : theme.colorScheme.onSurface.withValues(alpha: 0.5),
+                      : theme.colorScheme.onSurface.withOpacity(0.5),
                 ),
               ),
               const SizedBox(height: 4),
@@ -371,7 +371,7 @@ class OrderTrackingScreen extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w500,
-                  color: theme.colorScheme.onSurface.withValues(alpha: 0.4),
+                  color: theme.colorScheme.onSurface.withOpacity(0.4),
                 ),
               ),
               if (!isLast) const SizedBox(height: 24),

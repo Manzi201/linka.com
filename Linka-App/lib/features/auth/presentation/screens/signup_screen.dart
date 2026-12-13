@@ -203,7 +203,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                   child: LinearProgressIndicator(
                     value: (_currentStep + 1) / _totalSteps,
                     backgroundColor:
-                        theme.colorScheme.primary.withValues(alpha: 0.1),
+                        theme.colorScheme.primary.withOpacity(0.1),
                     valueColor: AlwaysStoppedAnimation<Color>(
                         theme.colorScheme.primary),
                     minHeight: 4,
@@ -253,7 +253,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
             const SizedBox(height: 12),
             Text(tr('name_official_desc'),
                 style: TextStyle(
-                    color: theme.colorScheme.onSurface.withValues(alpha: 0.5),
+                    color: theme.colorScheme.onSurface.withOpacity(0.5),
                     fontSize: 14,
                     fontWeight: FontWeight.w500,
                     height: 1.5)),
@@ -279,7 +279,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                 Expanded(
                     child: Divider(
                         color: theme.colorScheme.onSurface
-                            .withValues(alpha: 0.1))),
+                            .withOpacity(0.1))),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 16),
                   child: Text(
@@ -288,14 +288,14 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                       fontSize: 10,
                       fontWeight: FontWeight.w900,
                       letterSpacing: 1.0,
-                      color: theme.colorScheme.onSurface.withValues(alpha: 0.3),
+                      color: theme.colorScheme.onSurface.withOpacity(0.3),
                     ),
                   ),
                 ),
                 Expanded(
                     child: Divider(
                         color: theme.colorScheme.onSurface
-                            .withValues(alpha: 0.1))),
+                            .withOpacity(0.1))),
               ],
             ),
             const SizedBox(height: 32),
@@ -325,7 +325,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                       alpha: theme.brightness == Brightness.dark ? 0.3 : 1.0),
                   borderRadius: BorderRadius.circular(16),
                   border: Border.all(
-                      color: theme.colorScheme.outline.withValues(alpha: 0.1)),
+                      color: theme.colorScheme.outline.withOpacity(0.1)),
                 ),
                 child: Row(
                   children: [
@@ -384,7 +384,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
             const SizedBox(height: 12),
             Text(tr('phone_desc'),
                 style: TextStyle(
-                    color: theme.colorScheme.onSurface.withValues(alpha: 0.5),
+                    color: theme.colorScheme.onSurface.withOpacity(0.5),
                     fontSize: 14,
                     fontWeight: FontWeight.w500,
                     height: 1.5)),
@@ -433,7 +433,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
             const SizedBox(height: 12),
             Text(tr('password_security_desc'),
                 style: TextStyle(
-                    color: theme.colorScheme.onSurface.withValues(alpha: 0.5),
+                    color: theme.colorScheme.onSurface.withOpacity(0.5),
                     fontSize: 14,
                     fontWeight: FontWeight.w500,
                     height: 1.5)),
@@ -481,7 +481,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
               tr('email_confirm_desc')
                   .replaceAll('{email}', _emailController.text.trim()),
               style: TextStyle(
-                  color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
+                  color: theme.colorScheme.onSurface.withOpacity(0.6),
                   fontSize: 14,
                   height: 1.6,
                   fontWeight: FontWeight.w500),
@@ -491,10 +491,10 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
             Container(
               padding: const EdgeInsets.all(24),
               decoration: BoxDecoration(
-                color: theme.colorScheme.primary.withValues(alpha: 0.05),
+                color: theme.colorScheme.primary.withOpacity(0.05),
                 borderRadius: BorderRadius.circular(24),
                 border: Border.all(
-                    color: theme.colorScheme.primary.withValues(alpha: 0.1)),
+                    color: theme.colorScheme.primary.withOpacity(0.1)),
               ),
               child: Row(
                 children: [
@@ -545,11 +545,11 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
         labelStyle: TextStyle(
             fontSize: 14,
             fontWeight: FontWeight.w500,
-            color: theme.colorScheme.onSurface.withValues(alpha: 0.6)),
+            color: theme.colorScheme.onSurface.withOpacity(0.6)),
         hintText: hint,
         hintStyle: TextStyle(
             fontSize: 14,
-            color: theme.colorScheme.onSurface.withValues(alpha: 0.3)),
+            color: theme.colorScheme.onSurface.withOpacity(0.3)),
         prefixIcon: Icon(icon, color: theme.colorScheme.primary, size: 22),
         suffixIcon: isPassword
             ? IconButton(
@@ -557,7 +557,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                   obscureText
                       ? Icons.visibility_off_rounded
                       : Icons.visibility_rounded,
-                  color: theme.colorScheme.onSurface.withValues(alpha: 0.3),
+                  color: theme.colorScheme.onSurface.withOpacity(0.3),
                   size: 20,
                 ),
                 onPressed: onTogglePassword,
@@ -565,7 +565,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
             : null,
         filled: true,
         fillColor: theme.colorScheme.surfaceContainerHighest
-            .withValues(alpha: isDark ? 0.3 : 1.0),
+            .withOpacity(isDark ? 0.3 : 1.0),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
           borderSide: BorderSide.none,
@@ -573,7 +573,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
           borderSide: BorderSide(
-              color: theme.colorScheme.outline.withValues(alpha: 0.1)),
+              color: theme.colorScheme.outline.withOpacity(0.1)),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
@@ -595,14 +595,14 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
         decoration: BoxDecoration(
           color: isSelected
-              ? theme.colorScheme.primary.withValues(alpha: 0.08)
+              ? theme.colorScheme.primary.withOpacity(0.08)
               : theme.colorScheme.surfaceContainerHighest.withValues(
                   alpha: theme.brightness == Brightness.dark ? 0.2 : 0.5),
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
             color: isSelected
                 ? theme.colorScheme.primary
-                : theme.colorScheme.outline.withValues(alpha: 0.1),
+                : theme.colorScheme.outline.withOpacity(0.1),
             width: isSelected ? 2 : 1,
           ),
         ),
@@ -693,10 +693,10 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
       child: Container(
         height: 60,
         decoration: BoxDecoration(
-          color: isDark ? Colors.white.withValues(alpha: 0.05) : Colors.white,
+          color: isDark ? Colors.white.withOpacity(0.05) : Colors.white,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-              color: theme.colorScheme.onSurface.withValues(alpha: 0.1)),
+              color: theme.colorScheme.onSurface.withOpacity(0.1)),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,

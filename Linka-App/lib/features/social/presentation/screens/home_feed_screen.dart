@@ -545,7 +545,7 @@ class _HomeFeedScreenState extends ConsumerState<HomeFeedScreen>
                 height: 36,
                 decoration: BoxDecoration(
                   color: theme.colorScheme.surfaceContainerHighest
-                      .withValues(alpha: 0.5),
+                      .withOpacity(0.5),
                   shape: BoxShape.circle,
                 ),
                 padding: const EdgeInsets.all(4),
@@ -591,7 +591,7 @@ class _HomeFeedScreenState extends ConsumerState<HomeFeedScreen>
             ),
             IconButton(
               icon: Icon(Icons.people_outline_rounded,
-                  color: theme.colorScheme.onSurface.withValues(alpha: 0.7),
+                  color: theme.colorScheme.onSurface.withOpacity(0.7),
                   size: 24),
               onPressed: () {
                 Navigator.push(
@@ -690,14 +690,14 @@ class _HomeFeedScreenState extends ConsumerState<HomeFeedScreen>
         decoration: InputDecoration(
           hintText: t('search_placeholder_home'),
           hintStyle: TextStyle(
-              color: theme.colorScheme.onSurface.withValues(alpha: 0.4),
+              color: theme.colorScheme.onSurface.withOpacity(0.4),
               fontSize: 15,
               fontWeight: FontWeight.w600),
           prefixIcon: Icon(Icons.search_rounded,
-              color: theme.colorScheme.onSurface.withValues(alpha: 0.4),
+              color: theme.colorScheme.onSurface.withOpacity(0.4),
               size: 22),
           filled: true,
-          fillColor: theme.colorScheme.onSurface.withValues(alpha: 0.08),
+          fillColor: theme.colorScheme.onSurface.withOpacity(0.08),
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(28),
             borderSide: BorderSide.none,
@@ -818,7 +818,7 @@ class _HomeFeedScreenState extends ConsumerState<HomeFeedScreen>
                           end: Alignment.bottomCenter,
                           colors: [
                             Colors.transparent,
-                            Colors.black.withValues(alpha: 0.6),
+                            Colors.black.withOpacity(0.6),
                           ],
                           stops: const [0.4, 1.0],
                         ),
@@ -840,7 +840,7 @@ class _HomeFeedScreenState extends ConsumerState<HomeFeedScreen>
                                 border: Border.all(
                                     color: hasStory
                                         ? const Color(0xFF007AFF)
-                                        : Colors.grey.withValues(alpha: 0.3),
+                                        : Colors.grey.withOpacity(0.3),
                                     width: 2.5),
                               ),
                               child: CircleAvatar(
@@ -956,7 +956,7 @@ class _HomeFeedScreenState extends ConsumerState<HomeFeedScreen>
                         end: Alignment.bottomCenter,
                         colors: [
                           Colors.transparent,
-                          Colors.black.withValues(alpha: 0.65),
+                          Colors.black.withOpacity(0.65),
                         ],
                         stops: const [0.45, 1.0],
                       ),
@@ -1131,8 +1131,8 @@ class _HomeFeedScreenState extends ConsumerState<HomeFeedScreen>
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
                       colors: [
-                        gradientColors[0].withValues(alpha: 0.8),
-                        gradientColors[1].withValues(alpha: 0.6),
+                        gradientColors[0].withOpacity(0.8),
+                        gradientColors[1].withOpacity(0.6),
                       ],
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
@@ -1146,8 +1146,8 @@ class _HomeFeedScreenState extends ConsumerState<HomeFeedScreen>
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
                     colors: [
-                      Colors.black.withValues(alpha: 0.1),
-                      Colors.black.withValues(alpha: 0.7),
+                      Colors.black.withOpacity(0.1),
+                      Colors.black.withOpacity(0.7),
                     ],
                   ),
                 ),
@@ -1240,7 +1240,7 @@ class _HomeFeedScreenState extends ConsumerState<HomeFeedScreen>
                     width: 100,
                     height: 100,
                     decoration: BoxDecoration(
-                      color: const Color(0xFFFFD700).withValues(alpha: 0.1),
+                      color: const Color(0xFFFFD700).withOpacity(0.1),
                       shape: BoxShape.circle,
                     ),
                   ),
@@ -1266,15 +1266,15 @@ class _HomeFeedScreenState extends ConsumerState<HomeFeedScreen>
               decoration: BoxDecoration(
                 gradient: LinearGradient(
                   colors: [
-                    colors[0].withValues(alpha: 0.5),
-                    colors[1].withValues(alpha: 0.3),
+                    colors[0].withOpacity(0.5),
+                    colors[1].withOpacity(0.3),
                   ],
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                 ),
                 borderRadius: BorderRadius.circular(28),
                 border: Border.all(
-                  color: Colors.white.withValues(alpha: 0.2),
+                  color: Colors.white.withOpacity(0.2),
                   width: 1.2,
                 ),
               ),
@@ -1301,7 +1301,7 @@ class _HomeFeedScreenState extends ConsumerState<HomeFeedScreen>
                     ),
                     const Spacer(),
                     Icon(promo['icon'] as IconData,
-                        color: Colors.white.withValues(alpha: 0.3), size: 40),
+                        color: Colors.white.withOpacity(0.3), size: 40),
                     const SizedBox(height: 8),
                     Text(
                       promo['title'] as String,
@@ -1319,7 +1319,7 @@ class _HomeFeedScreenState extends ConsumerState<HomeFeedScreen>
                     Text(
                       promo['subtitle'] as String,
                       style: TextStyle(
-                        color: Colors.white.withValues(alpha: 0.8),
+                        color: Colors.white.withOpacity(0.8),
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
                       ),
@@ -1343,14 +1343,14 @@ class _HomeFeedScreenState extends ConsumerState<HomeFeedScreen>
           borderRadius: BorderRadius.circular(32),
           gradient: LinearGradient(
             colors: [
-              theme.colorScheme.onSurface.withValues(alpha: 0.05),
-              theme.colorScheme.onSurface.withValues(alpha: 0.02),
+              theme.colorScheme.onSurface.withOpacity(0.05),
+              theme.colorScheme.onSurface.withOpacity(0.02),
             ],
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
           ),
           border: Border.all(
-              color: theme.colorScheme.onSurface.withValues(alpha: 0.05)),
+              color: theme.colorScheme.onSurface.withOpacity(0.05)),
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -1358,7 +1358,7 @@ class _HomeFeedScreenState extends ConsumerState<HomeFeedScreen>
             Container(
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
-                color: theme.colorScheme.primary.withValues(alpha: 0.1),
+                color: theme.colorScheme.primary.withOpacity(0.1),
                 shape: BoxShape.circle,
               ),
               child: Icon(Icons.people_outline_rounded,
@@ -1378,7 +1378,7 @@ class _HomeFeedScreenState extends ConsumerState<HomeFeedScreen>
             Text(
               'Be the first to discover Linka trade stars',
               style: TextStyle(
-                color: theme.colorScheme.onSurface.withValues(alpha: 0.5),
+                color: theme.colorScheme.onSurface.withOpacity(0.5),
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
               ),
@@ -1452,9 +1452,9 @@ class _HomeFeedScreenState extends ConsumerState<HomeFeedScreen>
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
           ),
-          boxShadow: [],
+          boxShadow: const [],
           border: Border.all(
-              color: theme.colorScheme.onSurface.withValues(alpha: 0.05)),
+              color: theme.colorScheme.onSurface.withOpacity(0.05)),
         ),
         child: Stack(
           children: [
@@ -1465,7 +1465,7 @@ class _HomeFeedScreenState extends ConsumerState<HomeFeedScreen>
               child: Icon(
                 Icons.star_rounded,
                 size: 120,
-                color: theme.colorScheme.primary.withValues(alpha: 0.03),
+                color: theme.colorScheme.primary.withOpacity(0.03),
               ),
             ),
             Padding(
@@ -1485,7 +1485,7 @@ class _HomeFeedScreenState extends ConsumerState<HomeFeedScreen>
                                 color: theme.colorScheme.primary,
                                 width: 3,
                               ),
-                              boxShadow: [],
+                              boxShadow: const [],
                             ),
                             child: ClipOval(
                               child: profileImage.isNotEmpty
@@ -1502,7 +1502,7 @@ class _HomeFeedScreenState extends ConsumerState<HomeFeedScreen>
                                       errorWidget: (context, url, error) =>
                                           Container(
                                         color: theme.colorScheme.primary
-                                            .withValues(alpha: 0.1),
+                                            .withOpacity(0.1),
                                         child: Icon(Icons.person,
                                             color: theme.colorScheme.primary,
                                             size: 40),
@@ -1510,7 +1510,7 @@ class _HomeFeedScreenState extends ConsumerState<HomeFeedScreen>
                                     )
                                   : Container(
                                       color: theme.colorScheme.primary
-                                          .withValues(alpha: 0.1),
+                                          .withOpacity(0.1),
                                       child: Icon(Icons.person,
                                           color: theme.colorScheme.primary,
                                           size: 40),
@@ -1564,13 +1564,13 @@ class _HomeFeedScreenState extends ConsumerState<HomeFeedScreen>
                                 Icon(Icons.location_on_rounded,
                                     size: 12,
                                     color: theme.colorScheme.onSurface
-                                        .withValues(alpha: 0.4)),
+                                        .withOpacity(0.4)),
                                 const SizedBox(width: 4),
                                 Text(
                                   location,
                                   style: TextStyle(
                                     color: theme.colorScheme.onSurface
-                                        .withValues(alpha: 0.5),
+                                        .withOpacity(0.5),
                                     fontSize: 11,
                                     fontWeight: FontWeight.w600,
                                   ),
@@ -1586,7 +1586,7 @@ class _HomeFeedScreenState extends ConsumerState<HomeFeedScreen>
                   Container(
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
-                      color: theme.colorScheme.onSurface.withValues(alpha: 0.03),
+                      color: theme.colorScheme.onSurface.withOpacity(0.03),
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: Row(
@@ -1597,7 +1597,7 @@ class _HomeFeedScreenState extends ConsumerState<HomeFeedScreen>
                             width: 1,
                             height: 24,
                             color: theme.colorScheme.onSurface
-                                .withValues(alpha: 0.1)),
+                                .withOpacity(0.1)),
                         _buildStat('Followers', followers.toString(), theme),
                       ],
                     ),
@@ -1632,7 +1632,7 @@ class _HomeFeedScreenState extends ConsumerState<HomeFeedScreen>
                       const SizedBox(width: 12),
                       Container(
                         decoration: BoxDecoration(
-                          color: theme.colorScheme.primary.withValues(alpha: 0.1),
+                          color: theme.colorScheme.primary.withOpacity(0.1),
                           borderRadius: BorderRadius.circular(16),
                         ),
                         child: IconButton(
@@ -1674,7 +1674,7 @@ class _HomeFeedScreenState extends ConsumerState<HomeFeedScreen>
         Text(
           label,
           style: TextStyle(
-            color: theme.colorScheme.onSurface.withValues(alpha: 0.5),
+            color: theme.colorScheme.onSurface.withOpacity(0.5),
             fontSize: 10,
             fontWeight: FontWeight.w700,
           ),
@@ -1724,7 +1724,7 @@ class _HomeFeedScreenState extends ConsumerState<HomeFeedScreen>
                   image: CachedNetworkImageProvider(product.images[0]),
                   fit: BoxFit.cover,
                   colorFilter: ColorFilter.mode(
-                    Colors.black.withValues(alpha: 0.45),
+                    Colors.black.withOpacity(0.45),
                     BlendMode.darken,
                   ),
                 )
@@ -1736,7 +1736,7 @@ class _HomeFeedScreenState extends ConsumerState<HomeFeedScreen>
                   end: Alignment.bottomRight,
                 )
               : null,
-          boxShadow: [],
+          boxShadow: const [],
         ),
         child: Padding(
           padding: const EdgeInsets.all(24),
@@ -1771,7 +1771,7 @@ class _HomeFeedScreenState extends ConsumerState<HomeFeedScreen>
                       border: Border.all(color: Colors.white, width: 2),
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.3),
+                          color: Colors.black.withOpacity(0.3),
                           blurRadius: 8,
                           offset: const Offset(0, 2),
                         ),
@@ -1841,7 +1841,7 @@ class _HomeFeedScreenState extends ConsumerState<HomeFeedScreen>
                         Text(
                           'by $sellerName',
                           style: TextStyle(
-                            color: Colors.white.withValues(alpha: 0.7),
+                            color: Colors.white.withOpacity(0.7),
                             fontSize: 11,
                             fontWeight: FontWeight.w600,
                           ),
@@ -1897,7 +1897,7 @@ class _HomeFeedScreenState extends ConsumerState<HomeFeedScreen>
                   image: CachedNetworkImageProvider(house.images[0]),
                   fit: BoxFit.cover,
                   colorFilter: ColorFilter.mode(
-                    Colors.black.withValues(alpha: 0.45),
+                    Colors.black.withOpacity(0.45),
                     BlendMode.darken,
                   ),
                 )
@@ -1909,7 +1909,7 @@ class _HomeFeedScreenState extends ConsumerState<HomeFeedScreen>
                   end: Alignment.bottomRight,
                 )
               : null,
-          boxShadow: [],
+          boxShadow: const [],
         ),
         child: Padding(
           padding: const EdgeInsets.all(24),
@@ -1976,7 +1976,7 @@ class _HomeFeedScreenState extends ConsumerState<HomeFeedScreen>
                         Text(
                           house.location,
                           style: TextStyle(
-                            color: Colors.white.withValues(alpha: 0.7),
+                            color: Colors.white.withOpacity(0.7),
                             fontSize: 11,
                             fontWeight: FontWeight.w600,
                           ),
@@ -2088,7 +2088,7 @@ class _CreatePostSheetState extends State<_CreatePostSheet> {
             width: 40,
             height: 4,
             decoration: BoxDecoration(
-              color: theme.colorScheme.onSurface.withValues(alpha: 0.1),
+              color: theme.colorScheme.onSurface.withOpacity(0.1),
               borderRadius: BorderRadius.circular(2),
             ),
           ),
@@ -2112,12 +2112,12 @@ class _CreatePostSheetState extends State<_CreatePostSheet> {
                     gradient: LinearGradient(
                       colors: [
                         theme.colorScheme.primary,
-                        theme.colorScheme.primary.withValues(alpha: 0.8),
+                        theme.colorScheme.primary.withOpacity(0.8),
                       ],
                     ),
                     boxShadow: [
                       BoxShadow(
-                        color: theme.colorScheme.primary.withValues(alpha: 0.2),
+                        color: theme.colorScheme.primary.withOpacity(0.2),
                         blurRadius: 12,
                         offset: const Offset(0, 4),
                       ),
@@ -2159,7 +2159,7 @@ class _CreatePostSheetState extends State<_CreatePostSheet> {
                     CircleAvatar(
                       radius: 20,
                       backgroundColor:
-                          theme.colorScheme.primary.withValues(alpha: 0.1),
+                          theme.colorScheme.primary.withOpacity(0.1),
                       child: const Icon(Icons.person),
                     ),
                     const SizedBox(width: 12),
@@ -2176,7 +2176,7 @@ class _CreatePostSheetState extends State<_CreatePostSheet> {
                     hintText: "What's on your mind?",
                     hintStyle: TextStyle(
                       fontSize: 18,
-                      color: theme.colorScheme.onSurface.withValues(alpha: 0.4),
+                      color: theme.colorScheme.onSurface.withOpacity(0.4),
                       fontWeight: FontWeight.w500,
                     ),
                     border: InputBorder.none,
@@ -2192,16 +2192,16 @@ class _CreatePostSheetState extends State<_CreatePostSheet> {
                   padding: const EdgeInsets.symmetric(vertical: 8),
                   decoration: BoxDecoration(
                     color: isDark
-                        ? const Color(0xFF1E293B).withValues(alpha: 0.5)
+                        ? const Color(0xFF1E293B).withOpacity(0.5)
                         : const Color(0xFFF8FAFC),
                     borderRadius: BorderRadius.circular(28),
                     border: Border.all(
                         color: theme.colorScheme.onSurface
-                            .withValues(alpha: 0.08)),
+                            .withOpacity(0.08)),
                     boxShadow: [
                       if (!isDark)
                         BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.02),
+                          color: Colors.black.withOpacity(0.02),
                           blurRadius: 20,
                           offset: const Offset(0, 10),
                         ),
@@ -2224,7 +2224,7 @@ class _CreatePostSheetState extends State<_CreatePostSheet> {
                         child: Divider(
                             height: 1,
                             color: theme.colorScheme.onSurface
-                                .withValues(alpha: 0.05)),
+                                .withOpacity(0.05)),
                       ),
                       _buildMediaOption(
                         icon: Icons.videocam_rounded,
@@ -2241,7 +2241,7 @@ class _CreatePostSheetState extends State<_CreatePostSheet> {
                         child: Divider(
                             height: 1,
                             color: theme.colorScheme.onSurface
-                                .withValues(alpha: 0.05)),
+                                .withOpacity(0.05)),
                       ),
                       _buildMediaOption(
                         icon: Icons.live_tv_rounded,
@@ -2258,7 +2258,7 @@ class _CreatePostSheetState extends State<_CreatePostSheet> {
                         child: Divider(
                             height: 1,
                             color: theme.colorScheme.onSurface
-                                .withValues(alpha: 0.05)),
+                                .withOpacity(0.05)),
                       ),
                       _buildMediaOption(
                         icon: Icons.attach_file_rounded,
@@ -2303,7 +2303,7 @@ class _CreatePostSheetState extends State<_CreatePostSheet> {
             Container(
               padding: const EdgeInsets.all(10),
               decoration: BoxDecoration(
-                color: color.withValues(alpha: 0.1),
+                color: color.withOpacity(0.1),
                 borderRadius: BorderRadius.circular(14),
               ),
               child: Icon(icon, color: color, size: 22),

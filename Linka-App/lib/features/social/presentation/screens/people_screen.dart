@@ -181,8 +181,8 @@ class _PeopleScreenState extends ConsumerState<PeopleScreen> {
                 height: 48,
                 decoration: BoxDecoration(
                   color: isDark
-                      ? const Color(0xFF1E293B).withValues(alpha: 0.4)
-                      : Colors.black.withValues(alpha: 0.04),
+                      ? const Color(0xFF1E293B).withOpacity(0.4)
+                      : Colors.black.withOpacity(0.04),
                   borderRadius: BorderRadius.circular(16),
                 ),
                 child: TextField(
@@ -193,9 +193,9 @@ class _PeopleScreenState extends ConsumerState<PeopleScreen> {
                   decoration: InputDecoration(
                     hintText: t('search_names_tags'),
                     hintStyle: TextStyle(
-                        color: theme.colorScheme.onSurface.withValues(alpha: 0.3)),
+                        color: theme.colorScheme.onSurface.withOpacity(0.3)),
                     prefixIcon: Icon(Icons.search_rounded,
-                        color: theme.colorScheme.onSurface.withValues(alpha: 0.3),
+                        color: theme.colorScheme.onSurface.withOpacity(0.3),
                         size: 20),
                     border: InputBorder.none,
                     contentPadding: const EdgeInsets.symmetric(vertical: 12),
@@ -212,7 +212,7 @@ class _PeopleScreenState extends ConsumerState<PeopleScreen> {
                   itemCount: _filteredUsers.length,
                   separatorBuilder: (_, __) => Divider(
                     height: 1,
-                    color: theme.colorScheme.onSurface.withValues(alpha: 0.03),
+                    color: theme.colorScheme.onSurface.withOpacity(0.03),
                     indent: 68,
                   ),
                   itemBuilder: (context, index) {
@@ -264,7 +264,7 @@ class _PeopleScreenState extends ConsumerState<PeopleScreen> {
                           : null,
                   child: profileImage == null || profileImage.isEmpty
                       ? Icon(Icons.person_rounded,
-                          color: theme.colorScheme.onSurface.withValues(alpha: 0.2),
+                          color: theme.colorScheme.onSurface.withOpacity(0.2),
                           size: 28)
                       : null,
                 ),
@@ -316,7 +316,7 @@ class _PeopleScreenState extends ConsumerState<PeopleScreen> {
                         child: Text(
                           specialty,
                           style: TextStyle(
-                            color: theme.colorScheme.onSurface.withValues(alpha: 0.4),
+                            color: theme.colorScheme.onSurface.withOpacity(0.4),
                             fontSize: 11,
                             fontWeight: FontWeight.w600,
                           ),
@@ -347,7 +347,7 @@ class _PeopleScreenState extends ConsumerState<PeopleScreen> {
               onPressed: () => _toggleFollow(user),
               style: ElevatedButton.styleFrom(
                 backgroundColor: isFollowing
-                    ? theme.colorScheme.onSurface.withValues(alpha: 0.12)
+                    ? theme.colorScheme.onSurface.withOpacity(0.12)
                     : theme.colorScheme.primary,
                 foregroundColor:
                     isFollowing ? theme.colorScheme.onSurface : Colors.white,
@@ -357,7 +357,7 @@ class _PeopleScreenState extends ConsumerState<PeopleScreen> {
                   borderRadius: BorderRadius.circular(10),
                   side: isFollowing
                       ? BorderSide(
-                          color: theme.colorScheme.onSurface.withValues(alpha: 0.25))
+                          color: theme.colorScheme.onSurface.withOpacity(0.25))
                       : BorderSide.none,
                 ),
               ),
@@ -377,7 +377,7 @@ class _PeopleScreenState extends ConsumerState<PeopleScreen> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
       decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.08),
+        color: color.withOpacity(0.08),
         borderRadius: BorderRadius.circular(4),
       ),
       child: Text(

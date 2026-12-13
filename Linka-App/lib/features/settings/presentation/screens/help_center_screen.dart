@@ -54,7 +54,7 @@ class HelpCenterScreen extends ConsumerWidget {
               t('help_contact_desc'),
               style: TextStyle(
                 fontSize: 14,
-                color: theme.colorScheme.onSurface.withValues(alpha: 0.7),
+                color: theme.colorScheme.onSurface.withOpacity(0.7),
                 height: 1.5,
                 fontWeight: FontWeight.w600,
               ),
@@ -100,10 +100,10 @@ class HelpCenterScreen extends ConsumerWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
-        color: theme.colorScheme.onSurface.withValues(alpha: 0.05),
+        color: theme.colorScheme.onSurface.withOpacity(0.05),
         borderRadius: BorderRadius.circular(24),
         border: Border.all(
-            color: theme.colorScheme.onSurface.withValues(alpha: 0.05)),
+            color: theme.colorScheme.onSurface.withOpacity(0.05)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -113,7 +113,7 @@ class HelpCenterScreen extends ConsumerWidget {
               Container(
                 padding: const EdgeInsets.all(10),
                 decoration: BoxDecoration(
-                  color: theme.colorScheme.primary.withValues(alpha: 0.1),
+                  color: theme.colorScheme.primary.withOpacity(0.1),
                   shape: BoxShape.circle,
                 ),
                 child: Icon(icon, color: theme.colorScheme.primary, size: 20),
@@ -147,7 +147,7 @@ class HelpCenterScreen extends ConsumerWidget {
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(
                           color: theme.colorScheme.onSurface
-                              .withValues(alpha: 0.05)),
+                              .withOpacity(0.05)),
                     ),
                     child: Row(
                       children: [
@@ -184,13 +184,13 @@ class HelpCenterScreen extends ConsumerWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: theme.colorScheme.onSurface.withValues(alpha: 0.03),
+        color: theme.colorScheme.onSurface.withOpacity(0.03),
         borderRadius: BorderRadius.circular(20),
       ),
       child: Row(
         children: [
           Icon(icon,
-              color: theme.colorScheme.onSurface.withValues(alpha: 0.4),
+              color: theme.colorScheme.onSurface.withOpacity(0.4),
               size: 24),
           const SizedBox(width: 20),
           Expanded(
@@ -207,7 +207,7 @@ class HelpCenterScreen extends ConsumerWidget {
                   description,
                   style: TextStyle(
                     fontSize: 12,
-                    color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
+                    color: theme.colorScheme.onSurface.withOpacity(0.6),
                     fontWeight: FontWeight.w600,
                   ),
                 ),

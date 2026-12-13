@@ -533,12 +533,12 @@ class _GroupInfoScreenState extends ConsumerState<GroupInfoScreen> {
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       border: Border.all(
-                        color: const Color(0xFFFF008A).withValues(alpha: 0.2),
+                        color: const Color(0xFFFF008A).withOpacity(0.2),
                         width: 4,
                       ),
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.1),
+                          color: Colors.black.withOpacity(0.1),
                           blurRadius: 20,
                           offset: const Offset(0, 10),
                         ),
@@ -553,7 +553,7 @@ class _GroupInfoScreenState extends ConsumerState<GroupInfoScreen> {
                             )
                           : Container(
                               color: const Color(0xFFFF008A)
-                                  .withValues(alpha: 0.1),
+                                  .withOpacity(0.1),
                               child: const Icon(Icons.group_rounded,
                                   size: 50, color: Color(0xFFFF008A)),
                             ),
@@ -611,7 +611,7 @@ class _GroupInfoScreenState extends ConsumerState<GroupInfoScreen> {
         color: isDark ? const Color(0xFF1E293B) : const Color(0xFFF8FAFC),
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
-          color: const Color(0xFFFF008A).withValues(alpha: 0.3),
+          color: const Color(0xFFFF008A).withOpacity(0.3),
           width: 1.5,
         ),
       ),
@@ -623,7 +623,7 @@ class _GroupInfoScreenState extends ConsumerState<GroupInfoScreen> {
               Container(
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFFF008A).withValues(alpha: 0.1),
+                  color: const Color(0xFFFF008A).withOpacity(0.1),
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: const Icon(Icons.edit_rounded,
@@ -655,7 +655,7 @@ class _GroupInfoScreenState extends ConsumerState<GroupInfoScreen> {
                   color: Color(0xFFFF008A), size: 20),
               filled: true,
               fillColor: isDark
-                  ? const Color(0xFF0F172A).withValues(alpha: 0.5)
+                  ? const Color(0xFF0F172A).withOpacity(0.5)
                   : Colors.white,
               border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(14),
@@ -663,7 +663,7 @@ class _GroupInfoScreenState extends ConsumerState<GroupInfoScreen> {
               enabledBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(14),
                 borderSide: BorderSide(
-                    color: theme.colorScheme.onSurface.withValues(alpha: 0.08)),
+                    color: theme.colorScheme.onSurface.withOpacity(0.08)),
               ),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(14),
@@ -695,7 +695,7 @@ class _GroupInfoScreenState extends ConsumerState<GroupInfoScreen> {
               ),
               filled: true,
               fillColor: isDark
-                  ? const Color(0xFF0F172A).withValues(alpha: 0.5)
+                  ? const Color(0xFF0F172A).withOpacity(0.5)
                   : Colors.white,
               border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(14),
@@ -703,7 +703,7 @@ class _GroupInfoScreenState extends ConsumerState<GroupInfoScreen> {
               enabledBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(14),
                 borderSide: BorderSide(
-                    color: theme.colorScheme.onSurface.withValues(alpha: 0.08)),
+                    color: theme.colorScheme.onSurface.withOpacity(0.08)),
               ),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(14),
@@ -795,7 +795,7 @@ class _GroupInfoScreenState extends ConsumerState<GroupInfoScreen> {
                   padding:
                       const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                   decoration: BoxDecoration(
-                      color: const Color(0xFFFF008A).withValues(alpha: 0.1),
+                      color: const Color(0xFFFF008A).withOpacity(0.1),
                       borderRadius: BorderRadius.circular(6)),
                   child: Text(count,
                       style: const TextStyle(
@@ -882,7 +882,7 @@ class _GroupInfoScreenState extends ConsumerState<GroupInfoScreen> {
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(14),
                 border: Border.all(
-                    color: const Color(0xFFFF008A).withValues(alpha: 0.18)),
+                    color: const Color(0xFFFF008A).withOpacity(0.18)),
               ),
               clipBehavior: Clip.antiAlias,
               child: Stack(
@@ -898,7 +898,7 @@ class _GroupInfoScreenState extends ConsumerState<GroupInfoScreen> {
                     child: Container(
                       padding: const EdgeInsets.symmetric(
                           horizontal: 6, vertical: 4),
-                      color: Colors.black.withValues(alpha: 0.55),
+                      color: Colors.black.withOpacity(0.55),
                       child: Text(
                         fileName.isNotEmpty
                             ? fileName
@@ -925,8 +925,8 @@ class _GroupInfoScreenState extends ConsumerState<GroupInfoScreen> {
                       color: Colors.transparent,
                       child: InkWell(
                         onTap: () => _openFile(m),
-                        splashColor: Colors.white.withValues(alpha: 0.15),
-                        highlightColor: Colors.white.withValues(alpha: 0.05),
+                        splashColor: Colors.white.withOpacity(0.15),
+                        highlightColor: Colors.white.withOpacity(0.05),
                       ),
                     ),
                   ),
@@ -1096,7 +1096,7 @@ class _GroupInfoScreenState extends ConsumerState<GroupInfoScreen> {
                   padding:
                       const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFFF008A).withValues(alpha: 0.1),
+                    color: const Color(0xFFFF008A).withOpacity(0.1),
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Text(t(lang, 'admin'),
@@ -1122,7 +1122,7 @@ class _GroupInfoScreenState extends ConsumerState<GroupInfoScreen> {
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: ListTile(
             onTap: _leaveGroup,
-            tileColor: Colors.red.withValues(alpha: 0.1),
+            tileColor: Colors.red.withOpacity(0.1),
             shape:
                 RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
             leading: const Icon(Icons.exit_to_app_rounded, color: Colors.red),
@@ -1137,7 +1137,7 @@ class _GroupInfoScreenState extends ConsumerState<GroupInfoScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: ListTile(
               onTap: _disbandGroup,
-              tileColor: Colors.red.withValues(alpha: 0.2),
+              tileColor: Colors.red.withOpacity(0.2),
               shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(16)),
               leading:
@@ -1275,7 +1275,7 @@ class _FullScreenVideoPlayerState extends State<_FullScreenVideoPlayer> {
                       Container(
                         padding: const EdgeInsets.all(16),
                         decoration: BoxDecoration(
-                          color: Colors.black.withValues(alpha: 0.5),
+                          color: Colors.black.withOpacity(0.5),
                           shape: BoxShape.circle,
                         ),
                         child: const Icon(Icons.play_arrow_rounded,

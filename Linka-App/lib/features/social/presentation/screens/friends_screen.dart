@@ -159,9 +159,9 @@ class _FriendsScreenState extends ConsumerState<FriendsScreen> {
                 decoration: BoxDecoration(
                   color: isDark ? const Color(0xFF1E293B) : Colors.white,
                   borderRadius: BorderRadius.circular(20),
-                  boxShadow: [],
+                  boxShadow: const [],
                   border: Border.all(
-                    color: theme.colorScheme.onSurface.withValues(alpha: 0.05),
+                    color: theme.colorScheme.onSurface.withOpacity(0.05),
                     width: 1,
                   ),
                 ),
@@ -173,13 +173,13 @@ class _FriendsScreenState extends ConsumerState<FriendsScreen> {
                   decoration: InputDecoration(
                     hintText: 'Search friends...',
                     hintStyle: TextStyle(
-                      color: theme.colorScheme.onSurface.withValues(alpha: 0.4),
+                      color: theme.colorScheme.onSurface.withOpacity(0.4),
                       fontSize: 15,
                       fontWeight: FontWeight.w500,
                     ),
                     prefixIcon: Icon(Icons.search_rounded,
                         color:
-                            theme.colorScheme.primary.withValues(alpha: 0.5)),
+                            theme.colorScheme.primary.withOpacity(0.5)),
                     border: InputBorder.none,
                     contentPadding: const EdgeInsets.symmetric(vertical: 18),
                   ),
@@ -198,7 +198,7 @@ class _FriendsScreenState extends ConsumerState<FriendsScreen> {
                         Icons.people_outline_rounded,
                         size: 80,
                         color:
-                            theme.colorScheme.onSurface.withValues(alpha: 0.1),
+                            theme.colorScheme.onSurface.withOpacity(0.1),
                       ),
                       const SizedBox(height: 20),
                       Text(
@@ -215,7 +215,7 @@ class _FriendsScreenState extends ConsumerState<FriendsScreen> {
                         'Follow people and have them follow you back\nto build your friend list.',
                         style: TextStyle(
                           color: theme.colorScheme.onSurface
-                              .withValues(alpha: 0.5),
+                              .withOpacity(0.5),
                           fontSize: 14,
                           fontWeight: FontWeight.w500,
                         ),
@@ -260,7 +260,7 @@ class _FriendsScreenState extends ConsumerState<FriendsScreen> {
         color: Colors.transparent,
         border: Border(
           bottom: BorderSide(
-            color: theme.colorScheme.onSurface.withValues(alpha: 0.05),
+            color: theme.colorScheme.onSurface.withOpacity(0.05),
             width: 1,
           ),
         ),
@@ -333,7 +333,7 @@ class _FriendsScreenState extends ConsumerState<FriendsScreen> {
                   Text(
                     '@$username is your friend',
                     style: TextStyle(
-                      color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
+                      color: theme.colorScheme.onSurface.withOpacity(0.6),
                       fontSize: 13,
                       fontWeight: FontWeight.w500,
                     ),
@@ -345,7 +345,7 @@ class _FriendsScreenState extends ConsumerState<FriendsScreen> {
                     padding:
                         const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                     decoration: BoxDecoration(
-                      color: const Color(0xFF00C853).withValues(alpha: 0.1),
+                      color: const Color(0xFF00C853).withOpacity(0.1),
                       borderRadius: BorderRadius.circular(6),
                     ),
                     child: const Text(
@@ -371,7 +371,7 @@ class _FriendsScreenState extends ConsumerState<FriendsScreen> {
                 onPressed: () => _toggleFollow(user),
                 icon: Icon(
                   Icons.person_remove_rounded,
-                  color: theme.colorScheme.onSurface.withValues(alpha: 0.3),
+                  color: theme.colorScheme.onSurface.withOpacity(0.3),
                   size: 24,
                 ),
                 tooltip: 'Unfriend',

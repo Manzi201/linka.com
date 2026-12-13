@@ -26,12 +26,12 @@ class ChatBackground extends ConsumerWidget {
                     ? [
                         const Color(0xFF020617), // Deepest slate/black
                         const Color(0xFF0F172A)
-                            .withValues(alpha: 0.9), // Slate 900
+                            .withOpacity(0.9), // Slate 900
                         const Color(0xFF020617),
                       ]
                     : [
                         const Color(0xFFF8FAFC),
-                        const Color(0xFFE2E8F0).withValues(alpha: 0.5),
+                        const Color(0xFFE2E8F0).withOpacity(0.5),
                         const Color(0xFFF8FAFC),
                       ],
               ),
@@ -50,8 +50,8 @@ class ChatBackground extends ConsumerWidget {
           Positioned.fill(
             child: Container(
               color: isDark
-                  ? Colors.black.withValues(alpha: 0.2)
-                  : Colors.white.withValues(alpha: 0.1),
+                  ? Colors.black.withOpacity(0.2)
+                  : Colors.white.withOpacity(0.1),
             ),
           ),
 

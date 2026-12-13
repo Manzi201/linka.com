@@ -190,14 +190,14 @@ class _UserProfileViewScreenState extends ConsumerState<UserProfileViewScreen>
             children: [
               Icon(Icons.person_off_rounded,
                   size: 64,
-                  color: theme.colorScheme.onSurface.withValues(alpha: 0.1)),
+                  color: theme.colorScheme.onSurface.withOpacity(0.1)),
               const SizedBox(height: 16),
               Text(
                 t('user_not_found'),
                 style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.w900,
-                  color: theme.colorScheme.onSurface.withValues(alpha: 0.5),
+                  color: theme.colorScheme.onSurface.withOpacity(0.5),
                 ),
               ),
               const SizedBox(height: 8),
@@ -206,7 +206,7 @@ class _UserProfileViewScreenState extends ConsumerState<UserProfileViewScreen>
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 13,
-                  color: theme.colorScheme.onSurface.withValues(alpha: 0.4),
+                  color: theme.colorScheme.onSurface.withOpacity(0.4),
                 ),
               ),
               const SizedBox(height: 24),
@@ -288,7 +288,7 @@ class _UserProfileViewScreenState extends ConsumerState<UserProfileViewScreen>
                     child: Container(
                       width: 40,
                       height: 40,
-                      color: Colors.white.withValues(alpha: 0.25),
+                      color: Colors.white.withOpacity(0.25),
                       child: IconButton(
                         icon: const Icon(Icons.favorite_border,
                             color: Colors.white, size: 18),
@@ -313,7 +313,7 @@ class _UserProfileViewScreenState extends ConsumerState<UserProfileViewScreen>
                         height: 200,
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          color: Colors.white.withValues(alpha: 0.08),
+                          color: Colors.white.withOpacity(0.08),
                         ),
                       ),
                     ),
@@ -325,7 +325,7 @@ class _UserProfileViewScreenState extends ConsumerState<UserProfileViewScreen>
                         height: 120,
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          color: Colors.white.withValues(alpha: 0.06),
+                          color: Colors.white.withOpacity(0.06),
                         ),
                       ),
                     ),
@@ -351,12 +351,12 @@ class _UserProfileViewScreenState extends ConsumerState<UserProfileViewScreen>
                                             const EdgeInsets.only(bottom: 8),
                                         decoration: BoxDecoration(
                                           color: Colors.white
-                                              .withValues(alpha: 0.25),
+                                              .withOpacity(0.25),
                                           borderRadius:
                                               BorderRadius.circular(20),
                                           border: Border.all(
                                               color: Colors.white
-                                                  .withValues(alpha: 0.5)),
+                                                  .withOpacity(0.5)),
                                         ),
                                         child: const Text(
                                           'FEATURED',
@@ -380,7 +380,7 @@ class _UserProfileViewScreenState extends ConsumerState<UserProfileViewScreen>
                                       handle,
                                       style: TextStyle(
                                           color: Colors.white
-                                              .withValues(alpha: 0.85),
+                                              .withOpacity(0.85),
                                           fontSize: 13,
                                           fontWeight: FontWeight.w500),
                                     ),
@@ -395,7 +395,7 @@ class _UserProfileViewScreenState extends ConsumerState<UserProfileViewScreen>
                                             location,
                                             style: TextStyle(
                                                 color: Colors.white
-                                                    .withValues(alpha: 0.9),
+                                                    .withOpacity(0.9),
                                                 fontSize: 13,
                                                 fontWeight: FontWeight.w600),
                                           ),
@@ -413,7 +413,7 @@ class _UserProfileViewScreenState extends ConsumerState<UserProfileViewScreen>
                                             '$specialization${experience > 0 ? ' | $experience+ Years of Experience' : ''}',
                                             style: TextStyle(
                                                 color: Colors.white
-                                                    .withValues(alpha: 0.9),
+                                                    .withOpacity(0.9),
                                                 fontSize: 12,
                                                 fontWeight: FontWeight.w600),
                                           ),
@@ -449,7 +449,7 @@ class _UserProfileViewScreenState extends ConsumerState<UserProfileViewScreen>
                                         boxShadow: [
                                           BoxShadow(
                                             color: Colors.black
-                                                .withValues(alpha: 0.15),
+                                                .withOpacity(0.15),
                                             blurRadius: 16,
                                             offset: const Offset(0, 6),
                                           )
@@ -463,7 +463,7 @@ class _UserProfileViewScreenState extends ConsumerState<UserProfileViewScreen>
                                       child: CircleAvatar(
                                         radius: 60,
                                         backgroundColor:
-                                            primary.withValues(alpha: 0.4),
+                                            primary.withOpacity(0.4),
                                         backgroundImage: profileImage != null
                                             ? CachedNetworkImageProvider(
                                                 profileImage)
@@ -512,11 +512,11 @@ class _UserProfileViewScreenState extends ConsumerState<UserProfileViewScreen>
                                     height: 44,
                                     decoration: BoxDecoration(
                                       color:
-                                          Colors.white.withValues(alpha: 0.25),
+                                          Colors.white.withOpacity(0.25),
                                       borderRadius: BorderRadius.circular(14),
                                       border: Border.all(
                                           color: Colors.white
-                                              .withValues(alpha: 0.5)),
+                                              .withOpacity(0.5)),
                                     ),
                                     child: Center(
                                       child: Text(t('message'),
@@ -563,7 +563,7 @@ class _UserProfileViewScreenState extends ConsumerState<UserProfileViewScreen>
                           Text(
                             '${formatCount(followersCount)} ${t('followers')}  •  ${t('following')} ${formatCount(followingCount)}',
                             style: TextStyle(
-                                color: Colors.white.withValues(alpha: 0.9),
+                                color: Colors.white.withOpacity(0.9),
                                 fontSize: 13,
                                 fontWeight: FontWeight.w700),
                           ),
@@ -585,7 +585,7 @@ class _UserProfileViewScreenState extends ConsumerState<UserProfileViewScreen>
                     const BorderRadius.vertical(top: Radius.circular(40)),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.05),
+                    color: Colors.black.withOpacity(0.05),
                     blurRadius: 20,
                     offset: const Offset(0, -6),
                   )
@@ -621,12 +621,12 @@ class _UserProfileViewScreenState extends ConsumerState<UserProfileViewScreen>
                       padding: const EdgeInsets.all(6),
                       decoration: BoxDecoration(
                         color: theme.brightness == Brightness.dark
-                            ? Colors.white.withValues(alpha: 0.05)
+                            ? Colors.white.withOpacity(0.05)
                             : Colors.white,
                         borderRadius: BorderRadius.circular(24),
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.black.withValues(alpha: 0.02),
+                            color: Colors.black.withOpacity(0.02),
                             blurRadius: 10,
                           )
                         ],
@@ -696,7 +696,7 @@ class _UserProfileViewScreenState extends ConsumerState<UserProfileViewScreen>
             style: TextStyle(
                 fontSize: 11,
                 fontWeight: FontWeight.w700,
-                color: theme.colorScheme.onSurface.withValues(alpha: 0.5))),
+                color: theme.colorScheme.onSurface.withOpacity(0.5))),
       ],
     );
   }
@@ -749,12 +749,12 @@ class _UserProfileViewScreenState extends ConsumerState<UserProfileViewScreen>
               color: Theme.of(context)
                   .colorScheme
                   .onSurface
-                  .withValues(alpha: 0.03),
+                  .withOpacity(0.03),
               border: Border.all(
                   color: Theme.of(context)
                       .colorScheme
                       .onSurface
-                      .withValues(alpha: 0.05)),
+                      .withOpacity(0.05)),
             ),
             clipBehavior: Clip.antiAlias,
             child: Column(
@@ -813,7 +813,7 @@ class _UserProfileViewScreenState extends ConsumerState<UserProfileViewScreen>
                 color: Theme.of(context)
                     .colorScheme
                     .primary
-                    .withValues(alpha: 0.2)),
+                    .withOpacity(0.2)),
             const SizedBox(height: 16),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 40),
@@ -876,7 +876,7 @@ class _UserProfileViewScreenState extends ConsumerState<UserProfileViewScreen>
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(16),
               border: Border.all(
-                  color: const Color(0xFFFF7A00).withValues(alpha: 0.3)),
+                  color: const Color(0xFFFF7A00).withOpacity(0.3)),
             ),
             clipBehavior: Clip.antiAlias,
             child: CachedNetworkImage(

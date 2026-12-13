@@ -131,7 +131,7 @@ class _ConversationsListScreenState
                       height: 36,
                       padding: const EdgeInsets.all(4),
                       decoration: BoxDecoration(
-                        color: theme.colorScheme.primary.withValues(alpha: 0.1),
+                        color: theme.colorScheme.primary.withOpacity(0.1),
                         shape: BoxShape.circle,
                       ),
                       child: Image.asset(
@@ -214,16 +214,16 @@ class _ConversationsListScreenState
                     hintText: t('search_conversations'),
                     hintStyle: TextStyle(
                         color:
-                            theme.colorScheme.onSurface.withValues(alpha: 0.4),
+                            theme.colorScheme.onSurface.withOpacity(0.4),
                         fontSize: 15,
                         fontWeight: FontWeight.w600),
                     prefixIcon: Icon(Icons.search_rounded,
                         color:
-                            theme.colorScheme.onSurface.withValues(alpha: 0.4),
+                            theme.colorScheme.onSurface.withOpacity(0.4),
                         size: 22),
                     filled: true,
                     fillColor:
-                        theme.colorScheme.onSurface.withValues(alpha: 0.08),
+                        theme.colorScheme.onSurface.withOpacity(0.08),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(28),
                       borderSide: BorderSide.none,
@@ -284,7 +284,7 @@ class _ConversationsListScreenState
                 dividerColor: Colors.transparent,
                 labelColor: isDark ? Colors.white : Colors.black,
                 unselectedLabelColor:
-                    theme.colorScheme.onSurface.withValues(alpha: 0.4),
+                    theme.colorScheme.onSurface.withOpacity(0.4),
                 labelStyle:
                     const TextStyle(fontWeight: FontWeight.w900, fontSize: 15),
                 unselectedLabelStyle:
@@ -365,13 +365,13 @@ class _ConversationsListScreenState
         children: [
           Icon(Icons.campaign_outlined,
               size: 64,
-              color: theme.colorScheme.primary.withValues(alpha: 0.2)),
+              color: theme.colorScheme.primary.withOpacity(0.2)),
           const SizedBox(height: 16),
           Text(
             _t('broadcast_coming_soon'),
             style: TextStyle(
               fontWeight: FontWeight.w800,
-              color: theme.colorScheme.onSurface.withValues(alpha: 0.5),
+              color: theme.colorScheme.onSurface.withOpacity(0.5),
             ),
           ),
         ],
@@ -420,7 +420,7 @@ class _ConversationsListScreenState
         child: Text(
           _t('no_archived_chats'),
           style: TextStyle(
-              color: theme.colorScheme.onSurface.withValues(alpha: 0.4)),
+              color: theme.colorScheme.onSurface.withOpacity(0.4)),
         ),
       );
     }
@@ -681,13 +681,13 @@ class _ConversationsListScreenState
                 width: 100,
                 height: 100,
                 decoration: BoxDecoration(
-                  color: theme.colorScheme.primary.withValues(alpha: 0.05),
+                  color: theme.colorScheme.primary.withOpacity(0.05),
                   shape: BoxShape.circle,
                 ),
                 child: Icon(
                   Icons.chat_bubble_outline_rounded,
                   size: 48,
-                  color: theme.colorScheme.primary.withValues(alpha: 0.4),
+                  color: theme.colorScheme.primary.withOpacity(0.4),
                 ),
               ),
               const SizedBox(height: 24),
@@ -706,7 +706,7 @@ class _ConversationsListScreenState
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 14,
-                  color: theme.colorScheme.onSurface.withValues(alpha: 0.5),
+                  color: theme.colorScheme.onSurface.withOpacity(0.5),
                   height: 1.5,
                 ),
               ),
@@ -759,7 +759,7 @@ class _ConversationsListScreenState
             children: [
               CircleAvatar(
                 radius: 28,
-                backgroundColor: theme.colorScheme.primary.withValues(alpha: 0.1),
+                backgroundColor: theme.colorScheme.primary.withOpacity(0.1),
                 backgroundImage: profileImage != null
                     ? CachedNetworkImageProvider(profileImage)
                     : null,
@@ -844,7 +844,7 @@ class _ConversationsListScreenState
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
       leading: CircleAvatar(
         radius: 28,
-        backgroundColor: const Color(0xFFFF008A).withValues(alpha: 0.1),
+        backgroundColor: const Color(0xFFFF008A).withOpacity(0.1),
         backgroundImage: group['group_image'] != null
             ? CachedNetworkImageProvider(group['group_image'])
             : null,
@@ -981,7 +981,7 @@ class _ConversationsListScreenState
           borderRadius: const BorderRadius.vertical(top: Radius.circular(32)),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withValues(alpha: 0.2),
+              color: Colors.black.withOpacity(0.2),
               blurRadius: 20,
               offset: const Offset(0, -5),
             ),
@@ -998,7 +998,7 @@ class _ConversationsListScreenState
               width: 40,
               height: 4,
               decoration: BoxDecoration(
-                color: theme.colorScheme.onSurface.withValues(alpha: 0.1),
+                color: theme.colorScheme.onSurface.withOpacity(0.1),
                 borderRadius: BorderRadius.circular(2),
               ),
             ),
@@ -1009,7 +1009,7 @@ class _ConversationsListScreenState
                   Container(
                     padding: const EdgeInsets.all(10),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFFF008A).withValues(alpha: 0.1),
+                      color: const Color(0xFFFF008A).withOpacity(0.1),
                       borderRadius: BorderRadius.circular(14),
                     ),
                     child: const Icon(Icons.group_add_rounded,
@@ -1033,7 +1033,7 @@ class _ConversationsListScreenState
                           style: TextStyle(
                             fontSize: 13,
                             color: theme.colorScheme.onSurface
-                                .withValues(alpha: 0.5),
+                                .withOpacity(0.5),
                           ),
                         ),
                       ],
@@ -1055,11 +1055,11 @@ class _ConversationsListScreenState
                         const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
                     decoration: BoxDecoration(
                       color:
-                          theme.colorScheme.onSurface.withValues(alpha: 0.03),
+                          theme.colorScheme.onSurface.withOpacity(0.03),
                       borderRadius: BorderRadius.circular(20),
                       border: Border.all(
                         color:
-                            theme.colorScheme.onSurface.withValues(alpha: 0.05),
+                            theme.colorScheme.onSurface.withOpacity(0.05),
                       ),
                     ),
                     child: ListTile(
@@ -1113,7 +1113,7 @@ class _ConversationsListScreenState
                               style: TextStyle(
                                 fontSize: 12,
                                 color: theme.colorScheme.onSurface
-                                    .withValues(alpha: 0.6),
+                                    .withOpacity(0.6),
                               ),
                             ),
                           ),
@@ -1155,7 +1155,7 @@ class _ConversationsListScreenState
     required VoidCallback onTap,
   }) {
     return Material(
-      color: color.withValues(alpha: 0.1),
+      color: color.withOpacity(0.1),
       borderRadius: BorderRadius.circular(12),
       child: InkWell(
         onTap: onTap,

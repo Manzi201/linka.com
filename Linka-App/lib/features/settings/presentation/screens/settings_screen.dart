@@ -235,7 +235,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   ref.read(themeProvider.notifier).toggleTheme();
                 },
                 activeTrackColor:
-                    theme.colorScheme.primary.withValues(alpha: 0.5),
+                    theme.colorScheme.primary.withOpacity(0.5),
                 activeThumbColor: theme.colorScheme.primary,
               ),
             ),
@@ -260,7 +260,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 value: _twoFactorEnabled,
                 onChanged: (val) => setState(() => _twoFactorEnabled = val),
                 activeTrackColor:
-                    const Color(0xFF6366F1).withValues(alpha: 0.5),
+                    const Color(0xFF6366F1).withOpacity(0.5),
                 activeThumbColor: const Color(0xFF6366F1),
               ),
             ),
@@ -275,7 +275,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 value: _pushNotifications,
                 onChanged: (val) => setState(() => _pushNotifications = val),
                 activeTrackColor:
-                    const Color(0xFF6366F1).withValues(alpha: 0.5),
+                    const Color(0xFF6366F1).withOpacity(0.5),
                 activeThumbColor: const Color(0xFF6366F1),
               ),
             ),
@@ -287,7 +287,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 value: _emailNotifications,
                 onChanged: (val) => setState(() => _emailNotifications = val),
                 activeTrackColor:
-                    const Color(0xFF6366F1).withValues(alpha: 0.5),
+                    const Color(0xFF6366F1).withOpacity(0.5),
                 activeThumbColor: const Color(0xFF6366F1),
               ),
             ),
@@ -392,7 +392,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                           style: TextStyle(
                               fontSize: 14,
                               color: theme.colorScheme.onSurface
-                                  .withValues(alpha: 0.7)),
+                                  .withOpacity(0.7)),
                         ),
                         actionsAlignment: MainAxisAlignment.center,
                         actionsPadding:
@@ -403,7 +403,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                             child: Text(t('cancel'),
                                 style: TextStyle(
                                     color: theme.colorScheme.onSurface
-                                        .withValues(alpha: 0.5),
+                                        .withOpacity(0.5),
                                     fontWeight: FontWeight.w800)),
                           ),
                           const SizedBox(width: 8),
@@ -457,7 +457,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                       const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12),
-                    side: BorderSide(color: Colors.red.withValues(alpha: 0.1)),
+                    side: BorderSide(color: Colors.red.withOpacity(0.1)),
                   ),
                 ),
               ),
@@ -659,7 +659,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     style: TextStyle(
                         fontSize: 13,
                         color:
-                            theme.colorScheme.onSurface.withValues(alpha: 0.6)),
+                            theme.colorScheme.onSurface.withOpacity(0.6)),
                   ),
                   const SizedBox(height: 24),
                   _buildVisibilityOption(0, 'Everyone', Icons.public,
@@ -719,12 +719,12 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         decoration: BoxDecoration(
           color: isSelected
-              ? theme.colorScheme.primary.withValues(alpha: 0.1)
-              : theme.colorScheme.onSurface.withValues(alpha: 0.03),
+              ? theme.colorScheme.primary.withOpacity(0.1)
+              : theme.colorScheme.onSurface.withOpacity(0.03),
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
               color: isSelected
-                  ? theme.colorScheme.primary.withValues(alpha: 0.5)
+                  ? theme.colorScheme.primary.withOpacity(0.5)
                   : Colors.transparent),
         ),
         child: Row(
@@ -732,7 +732,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             Icon(icon,
                 color: isSelected
                     ? theme.colorScheme.primary
-                    : theme.colorScheme.onSurface.withValues(alpha: 0.5),
+                    : theme.colorScheme.onSurface.withOpacity(0.5),
                 size: 24),
             const SizedBox(width: 16),
             Expanded(
@@ -788,7 +788,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     Icon(Icons.person_off_outlined,
                         size: 60,
                         color:
-                            theme.colorScheme.onSurface.withValues(alpha: 0.2)),
+                            theme.colorScheme.onSurface.withOpacity(0.2)),
                     const SizedBox(height: 16),
                     Text(
                       'No blocked users',
@@ -796,7 +796,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                           fontSize: 16,
                           fontWeight: FontWeight.bold,
                           color: theme.colorScheme.onSurface
-                              .withValues(alpha: 0.5)),
+                              .withOpacity(0.5)),
                     ),
                     const SizedBox(height: 8),
                     Text(
@@ -804,7 +804,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                       style: TextStyle(
                           fontSize: 13,
                           color: theme.colorScheme.onSurface
-                              .withValues(alpha: 0.4)),
+                              .withOpacity(0.4)),
                     ),
                   ],
                 ),
@@ -833,7 +833,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         child: Container(
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
-            color: theme.colorScheme.onSurface.withValues(alpha: 0.03),
+            color: theme.colorScheme.onSurface.withOpacity(0.03),
             borderRadius: BorderRadius.circular(16),
           ),
           child: Row(
@@ -841,7 +841,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               Container(
                 padding: const EdgeInsets.all(10),
                 decoration: BoxDecoration(
-                  color: color.withValues(alpha: 0.1),
+                  color: color.withOpacity(0.1),
                   shape: BoxShape.circle,
                 ),
                 child: Icon(icon, color: color, size: 18),
@@ -860,7 +860,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                       subtitle,
                       style: TextStyle(
                         color:
-                            theme.colorScheme.onSurface.withValues(alpha: 0.5),
+                            theme.colorScheme.onSurface.withOpacity(0.5),
                         fontSize: 11,
                         fontWeight: FontWeight.w500,
                       ),
@@ -872,7 +872,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 trailing
               else if (onTap != null)
                 Icon(Icons.chevron_right_rounded,
-                    color: theme.colorScheme.onSurface.withValues(alpha: 0.3)),
+                    color: theme.colorScheme.onSurface.withOpacity(0.3)),
             ],
           ),
         ),
@@ -885,7 +885,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: theme.colorScheme.onSurface.withValues(alpha: 0.03),
+        color: theme.colorScheme.onSurface.withOpacity(0.03),
         borderRadius: BorderRadius.circular(16),
       ),
       child: Column(
@@ -896,7 +896,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               Container(
                 padding: const EdgeInsets.all(10),
                 decoration: BoxDecoration(
-                  color: currentColor.withValues(alpha: 0.1),
+                  color: currentColor.withOpacity(0.1),
                   shape: BoxShape.circle,
                 ),
                 child:
@@ -949,7 +949,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     boxShadow: isSelected
                         ? [
                             BoxShadow(
-                              color: accent.color.withValues(alpha: 0.4),
+                              color: accent.color.withOpacity(0.4),
                               blurRadius: 8,
                               offset: const Offset(0, 2),
                             )

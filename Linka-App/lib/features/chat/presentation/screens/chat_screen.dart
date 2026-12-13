@@ -384,11 +384,11 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                 16, 12, 16, MediaQuery.of(context).padding.bottom + 20),
             decoration: BoxDecoration(
               color: isDark
-                  ? const Color(0xFF0F172A).withValues(alpha: 0.7)
-                  : Colors.white.withValues(alpha: 0.85),
+                  ? const Color(0xFF0F172A).withOpacity(0.7)
+                  : Colors.white.withOpacity(0.85),
               border: Border(
                 top: BorderSide(
-                    color: Colors.white.withValues(alpha: 0.2), width: 1.5),
+                    color: Colors.white.withOpacity(0.2), width: 1.5),
               ),
             ),
             child: Column(
@@ -400,7 +400,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                   margin: const EdgeInsets.only(bottom: 20, top: 4),
                   decoration: BoxDecoration(
                     color: (isDark ? Colors.white : Colors.black)
-                        .withValues(alpha: 0.1),
+                        .withOpacity(0.1),
                     borderRadius: BorderRadius.circular(2),
                   ),
                 ),
@@ -493,7 +493,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                 prefixIcon: const Icon(Icons.language_rounded, size: 20),
                 filled: true,
                 fillColor: theme.colorScheme.surfaceContainerHighest
-                    .withValues(alpha: 0.3),
+                    .withOpacity(0.3),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
                   borderSide: BorderSide.none,
@@ -779,7 +779,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                           hintText: '${t('search')}...',
                           hintStyle: TextStyle(
                               color:
-                                  theme.colorScheme.onSurface.withValues(alpha: 0.5)),
+                                  theme.colorScheme.onSurface.withOpacity(0.5)),
                           border: InputBorder.none,
                         ),
                         onChanged: (val) => setState(() => _searchBy = val),
@@ -812,16 +812,16 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                                     border: Border.all(
                                       color: _isOnline
                                           ? const Color(0xFF10B981)
-                                              .withValues(alpha: 0.5)
+                                              .withOpacity(0.5)
                                           : theme.colorScheme.primary
-                                              .withValues(alpha: 0.2),
+                                              .withOpacity(0.2),
                                       width: 2,
                                     ),
                                   ),
                                   padding: const EdgeInsets.all(2),
                                   child: CircleAvatar(
                                     backgroundColor: theme.colorScheme.primary
-                                        .withValues(alpha: 0.1),
+                                        .withOpacity(0.1),
                                     backgroundImage: imageUrl != null
                                         ? CachedNetworkImageProvider(imageUrl)
                                         : null,
@@ -902,7 +902,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                                           : (_isOnline
                                               ? const Color(0xFF10B981)
                                               : theme.colorScheme.onSurface
-                                                  .withValues(alpha: 0.4)),
+                                                  .withOpacity(0.4)),
                                     ),
                                   ),
                                 ],
@@ -1357,20 +1357,20 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
         children: [
           Expanded(
               child: Divider(
-                  color: theme.colorScheme.onSurface.withValues(alpha: 0.05))),
+                  color: theme.colorScheme.onSurface.withOpacity(0.05))),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 12),
             child: Text(
               dateText,
               style: TextStyle(
                   fontSize: 10,
-                  color: theme.colorScheme.onSurface.withValues(alpha: 0.4),
+                  color: theme.colorScheme.onSurface.withOpacity(0.4),
                   fontWeight: FontWeight.w800),
             ),
           ),
           Expanded(
               child: Divider(
-                  color: theme.colorScheme.onSurface.withValues(alpha: 0.05))),
+                  color: theme.colorScheme.onSurface.withOpacity(0.05))),
         ],
       ),
     );
@@ -1465,7 +1465,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
           color: theme.scaffoldBackgroundColor,
           border: Border(
             top: BorderSide(
-              color: theme.colorScheme.onSurface.withValues(alpha: 0.05),
+              color: theme.colorScheme.onSurface.withOpacity(0.05),
             ),
           ),
         ),
@@ -1474,10 +1474,10 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
           child: Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: theme.colorScheme.errorContainer.withValues(alpha: 0.1),
+              color: theme.colorScheme.errorContainer.withOpacity(0.1),
               borderRadius: BorderRadius.circular(16),
               border: Border.all(
-                color: theme.colorScheme.error.withValues(alpha: 0.1),
+                color: theme.colorScheme.error.withOpacity(0.1),
               ),
             ),
             child: Row(
@@ -1563,7 +1563,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
               color: theme.scaffoldBackgroundColor,
               boxShadow: [
                 BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.05),
+                    color: Colors.black.withOpacity(0.05),
                     blurRadius: 20,
                     offset: const Offset(0, -5)),
               ],
@@ -1616,14 +1616,14 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                                 colors: [
                                   theme.colorScheme.primary,
                                   theme.colorScheme.primary
-                                      .withValues(alpha: 0.8)
+                                      .withOpacity(0.8)
                                 ],
                               ),
                               borderRadius: BorderRadius.circular(16),
                               boxShadow: [
                                 BoxShadow(
                                     color: theme.colorScheme.primary
-                                        .withValues(alpha: 0.3),
+                                        .withOpacity(0.3),
                                     blurRadius: 8,
                                     offset: const Offset(0, 4)),
                               ],
@@ -1646,7 +1646,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                               boxShadow: [
                                 BoxShadow(
                                   color: Colors.black
-                                      .withValues(alpha: isDark ? 0.2 : 0.05),
+                                      .withOpacity(isDark ? 0.2 : 0.05),
                                   blurRadius: 10,
                                   offset: const Offset(0, 4),
                                 ),
@@ -1661,7 +1661,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                                           : Icons
                                               .sentiment_satisfied_alt_outlined,
                                       color: theme.colorScheme.onSurface
-                                          .withValues(alpha: 0.6),
+                                          .withOpacity(0.6),
                                       size: 24),
                                   onPressed: () async {
                                     if (_showEmoji) {
@@ -1722,7 +1722,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                                           color: _isRecording
                                               ? Colors.redAccent
                                               : theme.colorScheme.onSurface
-                                                  .withValues(alpha: 0.3),
+                                                  .withOpacity(0.3),
                                           fontSize: 15,
                                           fontWeight: FontWeight.w500),
                                       border: InputBorder.none,
@@ -1736,7 +1736,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                                 IconButton(
                                   icon: Icon(Icons.attach_file_rounded,
                                       color: theme.colorScheme.onSurface
-                                          .withValues(alpha: 0.6),
+                                          .withOpacity(0.6),
                                       size: 24),
                                   onPressed: _pickAnyFile,
                                 ),
@@ -1747,7 +1747,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                                       return IconButton(
                                         icon: Icon(Icons.camera_alt_outlined,
                                             color: theme.colorScheme.onSurface
-                                                .withValues(alpha: 0.6),
+                                                .withOpacity(0.6),
                                             size: 24),
                                         onPressed: () =>
                                             _pickFile('camera', pop: false),
@@ -1824,7 +1824,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: theme.colorScheme.primary.withValues(alpha: 0.1),
+        color: theme.colorScheme.primary.withOpacity(0.1),
         border: Border(
           left: BorderSide(color: theme.colorScheme.primary, width: 4),
         ),
@@ -1886,7 +1886,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
   Widget _buildEditPreview(ThemeData theme) {
     return Container(
       padding: const EdgeInsets.all(12),
-      color: Colors.amber.withValues(alpha: 0.1),
+      color: Colors.amber.withOpacity(0.1),
       child: Row(
         children: [
           const Icon(Icons.edit_rounded, size: 18, color: Colors.amber),
@@ -1928,7 +1928,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
             shape: BoxShape.circle,
             boxShadow: [
               BoxShadow(
-                color: theme.colorScheme.primary.withValues(alpha: 0.3),
+                color: theme.colorScheme.primary.withOpacity(0.3),
                 blurRadius: 10,
                 offset: const Offset(0, 4),
               )
@@ -1954,7 +1954,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
             BoxShadow(
               color:
                   (_isRecording ? Colors.redAccent : theme.colorScheme.primary)
-                      .withValues(alpha: 0.3),
+                      .withOpacity(0.3),
               blurRadius: 10,
               offset: const Offset(0, 4),
             )
@@ -1978,14 +1978,14 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
             height: 56,
             decoration: BoxDecoration(
               gradient: LinearGradient(
-                colors: [color, color.withValues(alpha: 0.8)],
+                colors: [color, color.withOpacity(0.8)],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
               ),
               shape: BoxShape.circle,
               boxShadow: [
                 BoxShadow(
-                  color: color.withValues(alpha: 0.4),
+                  color: color.withOpacity(0.4),
                   blurRadius: 12,
                   offset: const Offset(0, 6),
                 )
@@ -1999,7 +1999,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
             style: TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.w700,
-              color: theme.colorScheme.onSurface.withValues(alpha: 0.8),
+              color: theme.colorScheme.onSurface.withOpacity(0.8),
             ),
           ),
         ],
@@ -2183,7 +2183,7 @@ class _MessageBubbleState extends ConsumerState<_MessageBubble> {
                               colors: [
                                 theme.colorScheme.primary,
                                 theme.colorScheme.primary
-                                    .withValues(alpha: 0.85),
+                                    .withOpacity(0.85),
                               ],
                               begin: Alignment.topLeft,
                               end: Alignment.bottomRight,
@@ -2203,7 +2203,7 @@ class _MessageBubbleState extends ConsumerState<_MessageBubble> {
                       boxShadow: [
                         BoxShadow(
                             color: Colors.black
-                                .withValues(alpha: isDark ? 0.2 : 0.05),
+                                .withOpacity(isDark ? 0.2 : 0.05),
                             blurRadius: 10,
                             offset: const Offset(0, 4)),
                       ],
@@ -2211,7 +2211,7 @@ class _MessageBubbleState extends ConsumerState<_MessageBubble> {
                           ? null
                           : Border.all(
                               color: theme.colorScheme.onSurface
-                                  .withValues(alpha: isDark ? 0.05 : 0.05),
+                                  .withOpacity(isDark ? 0.05 : 0.05),
                               width: 0.5,
                             ),
                     ),
@@ -2264,7 +2264,7 @@ class _MessageBubbleState extends ConsumerState<_MessageBubble> {
                                           color: (isMe
                                                   ? Colors.white
                                                   : theme.colorScheme.onSurface)
-                                              .withValues(alpha: 0.4),
+                                              .withOpacity(0.4),
                                           fontStyle: FontStyle.italic))),
                             Text(
                                 DateFormat('hh:mm a')
@@ -2274,7 +2274,7 @@ class _MessageBubbleState extends ConsumerState<_MessageBubble> {
                                     color: (isMe
                                             ? Colors.white
                                             : theme.colorScheme.onSurface)
-                                        .withValues(alpha: 0.5),
+                                        .withOpacity(0.5),
                                     fontWeight: FontWeight.w600)),
                             if (isMe) ...[
                               const SizedBox(width: 4),
@@ -2286,11 +2286,11 @@ class _MessageBubbleState extends ConsumerState<_MessageBubble> {
                                           : Icons.done_rounded),
                                   size: 13,
                                   color: message.isPending
-                                      ? Colors.white.withValues(alpha: 0.3)
+                                      ? Colors.white.withOpacity(0.3)
                                       : (message.isSeen
                                           ? Colors.white
                                           : Colors.white
-                                              .withValues(alpha: 0.5))),
+                                              .withOpacity(0.5))),
                             ],
                           ],
                         ),
@@ -2352,7 +2352,7 @@ class _MessageBubbleState extends ConsumerState<_MessageBubble> {
                         color: isMe
                             ? Colors.white70
                             : theme.colorScheme.onSurface
-                                .withValues(alpha: 0.6),
+                                .withOpacity(0.6),
                         fontStyle: FontStyle.italic)),
               ],
             )
@@ -2364,7 +2364,7 @@ class _MessageBubbleState extends ConsumerState<_MessageBubble> {
                   fontSize: 11,
                   color: isMe
                       ? Colors.white70
-                      : theme.colorScheme.onSurface.withValues(alpha: 0.6),
+                      : theme.colorScheme.onSurface.withOpacity(0.6),
                   fontStyle: FontStyle.italic),
             ),
     );
@@ -2500,21 +2500,21 @@ class _MessageBubbleState extends ConsumerState<_MessageBubble> {
             height: 150,
             width: double.infinity,
             decoration: BoxDecoration(
-              color: theme.colorScheme.onSurface.withValues(alpha: 0.05),
+              color: theme.colorScheme.onSurface.withOpacity(0.05),
               borderRadius: BorderRadius.circular(12),
             ),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Icon(Icons.image_outlined,
-                    color: theme.colorScheme.onSurface.withValues(alpha: 0.3),
+                    color: theme.colorScheme.onSurface.withOpacity(0.3),
                     size: 32),
                 const SizedBox(height: 8),
                 Text('Image (${message.fileName ?? "unknown"})',
                     style: TextStyle(
                         fontSize: 10,
                         color:
-                            theme.colorScheme.onSurface.withValues(alpha: 0.4))),
+                            theme.colorScheme.onSurface.withOpacity(0.4))),
                 const SizedBox(height: 12),
                 ElevatedButton.icon(
                   onPressed: () => _handleMediaTap(context),
@@ -2537,7 +2537,7 @@ class _MessageBubbleState extends ConsumerState<_MessageBubble> {
         return Container(
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
-            color: theme.colorScheme.onSurface.withValues(alpha: 0.05),
+            color: theme.colorScheme.onSurface.withOpacity(0.05),
             borderRadius: BorderRadius.circular(12),
           ),
           child: Row(
@@ -2560,7 +2560,7 @@ class _MessageBubbleState extends ConsumerState<_MessageBubble> {
                         style: TextStyle(
                             fontSize: 10,
                             color: theme.colorScheme.onSurface
-                                .withValues(alpha: 0.4))),
+                                .withOpacity(0.4))),
                   ],
                 ),
               ),
@@ -2628,7 +2628,7 @@ class _MessageBubbleState extends ConsumerState<_MessageBubble> {
                     fit: BoxFit.cover,
                     placeholder: (context, url) => Container(
                       height: 200,
-                      color: theme.colorScheme.onSurface.withValues(alpha: 0.1),
+                      color: theme.colorScheme.onSurface.withOpacity(0.1),
                       child: const Center(child: CircularProgressIndicator())),
                     errorWidget: (context, url, error) => _buildFilePlaceholder(),
                   ),
@@ -2657,7 +2657,7 @@ class _MessageBubbleState extends ConsumerState<_MessageBubble> {
                   child: Container(
                     padding: const EdgeInsets.all(6),
                     decoration: BoxDecoration(
-                      color: Colors.black.withValues(alpha: 0.5),
+                      color: Colors.black.withOpacity(0.5),
                       shape: BoxShape.circle,
                     ),
                     child: const Icon(Icons.download_rounded,
@@ -2681,7 +2681,7 @@ class _MessageBubbleState extends ConsumerState<_MessageBubble> {
             Container(
               padding: const EdgeInsets.all(6),
               decoration: BoxDecoration(
-                color: isMe ? Colors.white24 : theme.colorScheme.primary.withValues(alpha: 0.1),
+                color: isMe ? Colors.white24 : theme.colorScheme.primary.withOpacity(0.1),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Icon(
@@ -2694,7 +2694,7 @@ class _MessageBubbleState extends ConsumerState<_MessageBubble> {
             Text(
               'NEW ORDER',
               style: TextStyle(
-                color: isMe ? Colors.white.withValues(alpha: 0.8) : theme.colorScheme.primary,
+                color: isMe ? Colors.white.withOpacity(0.8) : theme.colorScheme.primary,
                 fontSize: 10,
                 fontWeight: FontWeight.w900,
                 letterSpacing: 1.2,
@@ -2761,15 +2761,15 @@ class _MessageBubbleState extends ConsumerState<_MessageBubble> {
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: widget.isMe
-            ? Colors.white.withValues(alpha: 0.15)
+            ? Colors.white.withOpacity(0.15)
             : (Theme.of(context).brightness == Brightness.dark
                 ? const Color(0xFF1E293B)
                 : const Color(0xFFF1F5F9)),
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
           color: widget.isMe
-              ? Colors.white.withValues(alpha: 0.2)
-              : theme.dividerColor.withValues(alpha: 0.1),
+              ? Colors.white.withOpacity(0.2)
+              : theme.dividerColor.withOpacity(0.1),
           width: 0.5,
         ),
       ),
@@ -2778,7 +2778,7 @@ class _MessageBubbleState extends ConsumerState<_MessageBubble> {
           Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: iconColor.withValues(alpha: 0.15),
+              color: iconColor.withOpacity(0.15),
               borderRadius: BorderRadius.circular(16),
             ),
             child: Icon(iconData, color: iconColor, size: 32),
@@ -2814,7 +2814,7 @@ class _MessageBubbleState extends ConsumerState<_MessageBubble> {
                           color: widget.isMe
                               ? Colors.white70
                               : theme.colorScheme.onSurface
-                                  .withValues(alpha: 0.5),
+                                  .withOpacity(0.5),
                           letterSpacing: 0.8),
                     ),
                     const SizedBox(width: 8),
@@ -2824,7 +2824,7 @@ class _MessageBubbleState extends ConsumerState<_MessageBubble> {
                       decoration: BoxDecoration(
                         color: widget.isMe
                             ? Colors.white38
-                            : Colors.grey.withValues(alpha: 0.5),
+                            : Colors.grey.withOpacity(0.5),
                         shape: BoxShape.circle,
                       ),
                     ),
@@ -2837,7 +2837,7 @@ class _MessageBubbleState extends ConsumerState<_MessageBubble> {
                         color: widget.isMe
                             ? Colors.white70
                             : theme.colorScheme.onSurface
-                                .withValues(alpha: 0.5),
+                                .withOpacity(0.5),
                       ),
                     ),
                   ],

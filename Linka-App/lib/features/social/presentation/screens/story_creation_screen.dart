@@ -126,7 +126,7 @@ class _StoryCreationScreenState extends ConsumerState<StoryCreationScreen> {
                             padding: const EdgeInsets.all(10),
                             decoration: BoxDecoration(
                               color: const Color(0xFFFF0050)
-                                  .withValues(alpha: 0.1),
+                                  .withOpacity(0.1),
                               borderRadius: BorderRadius.circular(12),
                             ),
                             child: const Icon(Icons.music_note_rounded,
@@ -141,7 +141,7 @@ class _StoryCreationScreenState extends ConsumerState<StoryCreationScreen> {
                               style: TextStyle(
                                   fontSize: 11,
                                   color: theme.colorScheme.onSurface
-                                      .withValues(alpha: 0.6),
+                                      .withOpacity(0.6),
                                   fontWeight: FontWeight.w600)),
                           shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(16)),
@@ -310,7 +310,7 @@ class _StoryCreationScreenState extends ConsumerState<StoryCreationScreen> {
                           horizontal: 16, vertical: 12),
                       margin: const EdgeInsets.only(bottom: 12),
                       decoration: BoxDecoration(
-                        color: Colors.white.withValues(alpha: 0.1),
+                        color: Colors.white.withOpacity(0.1),
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: Row(
@@ -333,13 +333,13 @@ class _StoryCreationScreenState extends ConsumerState<StoryCreationScreen> {
                   decoration: InputDecoration(
                     hintText: 'Add a caption...',
                     hintStyle:
-                        TextStyle(color: Colors.white.withValues(alpha: 0.5)),
+                        TextStyle(color: Colors.white.withOpacity(0.5)),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
                       borderSide: BorderSide.none,
                     ),
                     filled: true,
-                    fillColor: Colors.white.withValues(alpha: 0.1),
+                    fillColor: Colors.white.withOpacity(0.1),
                   ),
                 ),
               ],

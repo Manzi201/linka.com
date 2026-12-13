@@ -166,13 +166,13 @@ class _MemberSelectionScreenState extends ConsumerState<MemberSelectionScreen> {
                             Icon(Icons.person_off_rounded,
                                 size: 64,
                                 color: theme.colorScheme.onSurface
-                                    .withValues(alpha: 0.2)),
+                                    .withOpacity(0.2)),
                             const SizedBox(height: 16),
                             Text(
                               t('no_users_found'),
                               style: TextStyle(
                                 color: theme.colorScheme.onSurface
-                                    .withValues(alpha: 0.5),
+                                    .withOpacity(0.5),
                                 fontWeight: FontWeight.w600,
                               ),
                             ),
@@ -191,7 +191,7 @@ class _MemberSelectionScreenState extends ConsumerState<MemberSelectionScreen> {
                             margin: const EdgeInsets.symmetric(vertical: 4),
                             decoration: BoxDecoration(
                               color: isSelected
-                                  ? primaryColor.withValues(alpha: 0.1)
+                                  ? primaryColor.withOpacity(0.1)
                                   : Colors.transparent,
                               borderRadius: BorderRadius.circular(16),
                             ),
@@ -217,7 +217,7 @@ class _MemberSelectionScreenState extends ConsumerState<MemberSelectionScreen> {
                                 child: user['profile_image'] == null
                                     ? Icon(Icons.person_rounded,
                                         color: theme.colorScheme.onSurface
-                                            .withValues(alpha: 0.5))
+                                            .withOpacity(0.5))
                                     : null,
                               ),
                               title: Text(

@@ -203,7 +203,7 @@ class _OrdersTab extends ConsumerWidget {
           Text(subtitle,
               style: TextStyle(
                   fontSize: 13,
-                  color: theme.colorScheme.onSurface.withValues(alpha: 0.5))),
+                  color: theme.colorScheme.onSurface.withOpacity(0.5))),
           const SizedBox(height: 24),
           OutlinedButton.icon(
             onPressed: onRefresh,
@@ -239,7 +239,7 @@ class _OrdersTab extends ConsumerWidget {
                 textAlign: TextAlign.center,
                 style: TextStyle(
                     fontSize: 12,
-                    color: theme.colorScheme.onSurface.withValues(alpha: 0.5))),
+                    color: theme.colorScheme.onSurface.withOpacity(0.5))),
             const SizedBox(height: 24),
             ElevatedButton.icon(
               onPressed: onRetry,
@@ -314,7 +314,7 @@ class _BookingsTab extends ConsumerWidget {
           Text(subtitle,
               style: TextStyle(
                   fontSize: 13,
-                  color: theme.colorScheme.onSurface.withValues(alpha: 0.5))),
+                  color: theme.colorScheme.onSurface.withOpacity(0.5))),
           const SizedBox(height: 24),
           OutlinedButton.icon(
             onPressed: onRefresh,
@@ -350,7 +350,7 @@ class _BookingsTab extends ConsumerWidget {
                 textAlign: TextAlign.center,
                 style: TextStyle(
                     fontSize: 12,
-                    color: theme.colorScheme.onSurface.withValues(alpha: 0.5))),
+                    color: theme.colorScheme.onSurface.withOpacity(0.5))),
             const SizedBox(height: 24),
             ElevatedButton.icon(
               onPressed: onRetry,
@@ -389,7 +389,7 @@ class _OrderCard extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(bottom: 16),
       decoration: BoxDecoration(
-        color: theme.colorScheme.onSurface.withValues(alpha: 0.05),
+        color: theme.colorScheme.onSurface.withOpacity(0.05),
         borderRadius: BorderRadius.circular(20),
       ),
       clipBehavior: Clip.hardEdge,
@@ -436,7 +436,7 @@ class _OrderCard extends StatelessWidget {
                             style: TextStyle(
                                 fontSize: 12,
                                 color: theme.colorScheme.onSurface
-                                    .withValues(alpha: 0.6))),
+                                    .withOpacity(0.6))),
                       ],
                     ),
                   ),
@@ -451,7 +451,7 @@ class _OrderCard extends StatelessWidget {
                       style: TextStyle(
                           fontSize: 12,
                           color: theme.colorScheme.onSurface
-                              .withValues(alpha: 0.4))),
+                              .withOpacity(0.4))),
                   Text('${product['price']} RWF',
                       style: const TextStyle(fontWeight: FontWeight.w900)),
                 ],
@@ -479,7 +479,7 @@ class _BookingCard extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 16),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.05),
+        color: Theme.of(context).colorScheme.onSurface.withOpacity(0.05),
         borderRadius: BorderRadius.circular(20),
       ),
       child: Column(
@@ -511,7 +511,7 @@ class _BookingCard extends StatelessWidget {
                             color: Theme.of(context)
                                 .colorScheme
                                 .onSurface
-                                .withValues(alpha: 0.6))),
+                                .withOpacity(0.6))),
                   ],
                 ),
               ),
@@ -528,7 +528,7 @@ class _BookingCard extends StatelessWidget {
                       color: Theme.of(context)
                           .colorScheme
                           .onSurface
-                          .withValues(alpha: 0.4))),
+                          .withOpacity(0.4))),
               Text('${house['price']} RWF',
                   style: const TextStyle(fontWeight: FontWeight.w900)),
             ],
@@ -579,7 +579,7 @@ class _RewardsTabState extends ConsumerState<_RewardsTab> {
                     style: TextStyle(
                         fontSize: 13,
                         color: theme.colorScheme.onSurface
-                            .withValues(alpha: 0.5))),
+                            .withOpacity(0.5))),
               ],
             ),
           );
@@ -608,10 +608,10 @@ class _RewardsTabState extends ConsumerState<_RewardsTab> {
                 padding:
                     const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF10B981).withValues(alpha: 0.1),
+                  color: const Color(0xFF10B981).withOpacity(0.1),
                   borderRadius: BorderRadius.circular(14),
                   border: Border.all(
-                      color: const Color(0xFF10B981).withValues(alpha: 0.3)),
+                      color: const Color(0xFF10B981).withOpacity(0.3)),
                 ),
                 child: Row(
                   children: [
@@ -625,7 +625,7 @@ class _RewardsTabState extends ConsumerState<_RewardsTab> {
                           fontSize: 11,
                           fontWeight: FontWeight.w700,
                           color: theme.colorScheme.onSurface
-                              .withValues(alpha: 0.7),
+                              .withOpacity(0.7),
                         ),
                       ),
                     ),
@@ -704,7 +704,7 @@ class _RewardsTabState extends ConsumerState<_RewardsTab> {
                   color: theme.scaffoldBackgroundColor,
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.1),
+                      color: Colors.black.withOpacity(0.1),
                       blurRadius: 10,
                       offset: const Offset(0, -4),
                     ),
@@ -722,7 +722,7 @@ class _RewardsTabState extends ConsumerState<_RewardsTab> {
                             fontSize: 12,
                             fontWeight: FontWeight.w700,
                             color: theme.colorScheme.onSurface
-                                .withValues(alpha: 0.5),
+                                .withOpacity(0.5),
                           ),
                         ),
                         Text(
@@ -806,7 +806,7 @@ class _RewardsTabState extends ConsumerState<_RewardsTab> {
                 width: double.infinity,
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF10B981).withValues(alpha: 0.1),
+                  color: const Color(0xFF10B981).withOpacity(0.1),
                   borderRadius: BorderRadius.circular(16),
                 ),
                 child: Column(
@@ -857,7 +857,7 @@ class _RewardsTabState extends ConsumerState<_RewardsTab> {
                   prefixIcon: const Icon(Icons.phone_rounded, size: 20),
                   filled: true,
                   fillColor: theme.colorScheme.surfaceContainerHighest
-                      .withValues(alpha: 0.3),
+                      .withOpacity(0.3),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(14),
                     borderSide: BorderSide.none,
@@ -957,8 +957,8 @@ class _MethodChip extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 12),
         decoration: BoxDecoration(
           color: isSelected
-              ? const Color(0xFF10B981).withValues(alpha: 0.15)
-              : Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.05),
+              ? const Color(0xFF10B981).withOpacity(0.15)
+              : Theme.of(context).colorScheme.onSurface.withOpacity(0.05),
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
             color: isSelected ? const Color(0xFF10B981) : Colors.transparent,
@@ -1010,12 +1010,12 @@ class _SelectableRewardCard extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           color: isSelected
-              ? const Color(0xFF10B981).withValues(alpha: 0.08)
-              : theme.colorScheme.onSurface.withValues(alpha: 0.05),
+              ? const Color(0xFF10B981).withOpacity(0.08)
+              : theme.colorScheme.onSurface.withOpacity(0.05),
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
             color: isSelected
-                ? const Color(0xFF10B981).withValues(alpha: 0.5)
+                ? const Color(0xFF10B981).withOpacity(0.5)
                 : Colors.transparent,
             width: 2,
           ),
@@ -1033,7 +1033,7 @@ class _SelectableRewardCard extends StatelessWidget {
                 border: Border.all(
                   color: isSelected
                       ? const Color(0xFF10B981)
-                      : theme.colorScheme.onSurface.withValues(alpha: 0.3),
+                      : theme.colorScheme.onSurface.withOpacity(0.3),
                   width: 2,
                 ),
               ),
@@ -1048,7 +1048,7 @@ class _SelectableRewardCard extends StatelessWidget {
               width: 44,
               height: 44,
               decoration: BoxDecoration(
-                color: const Color(0xFF10B981).withValues(alpha: 0.1),
+                color: const Color(0xFF10B981).withOpacity(0.1),
                 borderRadius: BorderRadius.circular(12),
               ),
               child: const Icon(Icons.stars_rounded, color: Color(0xFF10B981)),
@@ -1064,7 +1064,7 @@ class _SelectableRewardCard extends StatelessWidget {
                       style: TextStyle(
                           fontSize: 11,
                           color: theme.colorScheme.onSurface
-                              .withValues(alpha: 0.5))),
+                              .withOpacity(0.5))),
                 ],
               ),
             ),
@@ -1095,7 +1095,7 @@ class _RewardCard extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 16),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.05),
+        color: Theme.of(context).colorScheme.onSurface.withOpacity(0.05),
         borderRadius: BorderRadius.circular(20),
       ),
       child: Column(
@@ -1106,7 +1106,7 @@ class _RewardCard extends StatelessWidget {
                 width: 50,
                 height: 50,
                 decoration: BoxDecoration(
-                  color: Colors.blue.withValues(alpha: 0.1),
+                  color: Colors.blue.withOpacity(0.1),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: const Icon(Icons.stars_rounded, color: Colors.blue),
@@ -1124,7 +1124,7 @@ class _RewardCard extends StatelessWidget {
                             color: Theme.of(context)
                                 .colorScheme
                                 .onSurface
-                                .withValues(alpha: 0.6))),
+                                .withOpacity(0.6))),
                   ],
                 ),
               ),
@@ -1141,7 +1141,7 @@ class _RewardCard extends StatelessWidget {
                       color: Theme.of(context)
                           .colorScheme
                           .onSurface
-                          .withValues(alpha: 0.4))),
+                          .withOpacity(0.4))),
               Text('+$amount RWF',
                   style: const TextStyle(
                       fontWeight: FontWeight.w900, color: Colors.green)),
@@ -1182,9 +1182,9 @@ class _StatusBadge extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.1),
+        color: color.withOpacity(0.1),
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: color.withValues(alpha: 0.5)),
+        border: Border.all(color: color.withOpacity(0.5)),
       ),
       child: Text(
         status.toUpperCase(),

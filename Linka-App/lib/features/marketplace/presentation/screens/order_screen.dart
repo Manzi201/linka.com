@@ -407,7 +407,7 @@ class _OrderScreenState extends ConsumerState<OrderScreen> {
       return Container(
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
-          color: Colors.green.withValues(alpha: 0.1),
+          color: Colors.green.withOpacity(0.1),
           borderRadius: BorderRadius.circular(12),
         ),
         child: const Row(
@@ -435,10 +435,10 @@ class _OrderScreenState extends ConsumerState<OrderScreen> {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: theme.colorScheme.primary.withValues(alpha: 0.05),
+        color: theme.colorScheme.primary.withOpacity(0.05),
         borderRadius: BorderRadius.circular(24),
         border:
-            Border.all(color: theme.colorScheme.primary.withValues(alpha: 0.1)),
+            Border.all(color: theme.colorScheme.primary.withOpacity(0.1)),
       ),
       child: Column(
         children: [
@@ -477,10 +477,10 @@ class _OrderScreenState extends ConsumerState<OrderScreen> {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: theme.colorScheme.onSurface.withValues(alpha: 0.05),
+        color: theme.colorScheme.onSurface.withOpacity(0.05),
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
-            color: theme.colorScheme.onSurface.withValues(alpha: 0.1)),
+            color: theme.colorScheme.onSurface.withOpacity(0.1)),
       ),
       child: Row(
         children: [

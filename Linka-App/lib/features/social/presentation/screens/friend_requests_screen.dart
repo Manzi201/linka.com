@@ -162,7 +162,7 @@ class _FriendRequestsScreenState extends ConsumerState<FriendRequestsScreen> {
                 decoration: BoxDecoration(
                   color: isDark ? const Color(0xFF1E293B) : Colors.white,
                   borderRadius: BorderRadius.circular(20),
-                  boxShadow: [],
+                  boxShadow: const [],
                 ),
                 child: TextField(
                   controller: _searchController,
@@ -172,7 +172,7 @@ class _FriendRequestsScreenState extends ConsumerState<FriendRequestsScreen> {
                   decoration: InputDecoration(
                     hintText: 'Search requests...',
                     hintStyle: TextStyle(
-                      color: theme.colorScheme.onSurface.withValues(alpha: 0.4),
+                      color: theme.colorScheme.onSurface.withOpacity(0.4),
                       fontSize: 15,
                       fontWeight: FontWeight.w500,
                     ),
@@ -196,7 +196,7 @@ class _FriendRequestsScreenState extends ConsumerState<FriendRequestsScreen> {
                         Icons.person_add_disabled_rounded,
                         size: 80,
                         color:
-                            theme.colorScheme.onSurface.withValues(alpha: 0.1),
+                            theme.colorScheme.onSurface.withOpacity(0.1),
                       ),
                       const SizedBox(height: 20),
                       Text(
@@ -213,7 +213,7 @@ class _FriendRequestsScreenState extends ConsumerState<FriendRequestsScreen> {
                         'When someone follows you, you\'ll see them here.',
                         style: TextStyle(
                           color: theme.colorScheme.onSurface
-                              .withValues(alpha: 0.5),
+                              .withOpacity(0.5),
                           fontSize: 14,
                           fontWeight: FontWeight.w500,
                         ),
@@ -257,7 +257,7 @@ class _FriendRequestsScreenState extends ConsumerState<FriendRequestsScreen> {
         color: Colors.transparent,
         border: Border(
           bottom: BorderSide(
-            color: theme.colorScheme.onSurface.withValues(alpha: 0.05),
+            color: theme.colorScheme.onSurface.withOpacity(0.05),
             width: 1,
           ),
         ),
@@ -331,7 +331,7 @@ class _FriendRequestsScreenState extends ConsumerState<FriendRequestsScreen> {
                   Text(
                     '@$username started following you',
                     style: TextStyle(
-                      color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
+                      color: theme.colorScheme.onSurface.withOpacity(0.6),
                       fontSize: 13,
                       fontWeight: FontWeight.w500,
                     ),
@@ -342,7 +342,7 @@ class _FriendRequestsScreenState extends ConsumerState<FriendRequestsScreen> {
                   Text(
                     'Recently',
                     style: TextStyle(
-                      color: theme.colorScheme.onSurface.withValues(alpha: 0.3),
+                      color: theme.colorScheme.onSurface.withOpacity(0.3),
                       fontSize: 13,
                       fontWeight: FontWeight.bold,
                     ),
@@ -360,7 +360,7 @@ class _FriendRequestsScreenState extends ConsumerState<FriendRequestsScreen> {
                 onPressed: () => _toggleFollow(user),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: user['is_following'] == true
-                      ? theme.colorScheme.onSurface.withValues(alpha: 0.12)
+                      ? theme.colorScheme.onSurface.withOpacity(0.12)
                       : theme.colorScheme.primary,
                   foregroundColor: user['is_following'] == true
                       ? theme.colorScheme.onSurface
@@ -371,7 +371,7 @@ class _FriendRequestsScreenState extends ConsumerState<FriendRequestsScreen> {
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(14),
                     side: user['is_following'] == true
-                        ? BorderSide(color: theme.dividerColor.withValues(alpha: 0.5))
+                        ? BorderSide(color: theme.dividerColor.withOpacity(0.5))
                         : BorderSide.none,
                   ),
                 ),

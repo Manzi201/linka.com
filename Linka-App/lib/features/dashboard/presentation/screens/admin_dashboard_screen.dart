@@ -103,7 +103,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen>
               borderRadius: BorderRadius.circular(24),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withValues(alpha: isDark ? 0.3 : 0.05),
+                  color: Colors.black.withOpacity(isDark ? 0.3 : 0.05),
                   blurRadius: 20,
                   offset: const Offset(0, 10),
                 )
@@ -238,9 +238,9 @@ class _StatChip extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.1),
+        color: color.withOpacity(0.1),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: color.withValues(alpha: 0.2)),
+        border: Border.all(color: color.withOpacity(0.2)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -426,7 +426,7 @@ class _SellerCardState extends State<_SellerCard> {
               borderRadius: BorderRadius.circular(32),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withValues(alpha: isDark ? 0.5 : 0.1),
+                  color: Colors.black.withOpacity(isDark ? 0.5 : 0.1),
                   blurRadius: 40,
                   offset: const Offset(0, 20),
                 )
@@ -441,7 +441,7 @@ class _SellerCardState extends State<_SellerCard> {
                     width: 48,
                     height: 48,
                     decoration: BoxDecoration(
-                      color: accentColor.withValues(alpha: 0.1),
+                      color: accentColor.withOpacity(0.1),
                       shape: BoxShape.circle,
                     ),
                     child: Icon(
@@ -463,7 +463,7 @@ class _SellerCardState extends State<_SellerCard> {
                     hint,
                     textAlign: TextAlign.center,
                     style: TextStyle(
-                      color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
+                      color: theme.colorScheme.onSurface.withOpacity(0.6),
                       fontSize: 13,
                       fontWeight: FontWeight.w500,
                     ),
@@ -544,8 +544,8 @@ class _SellerCardState extends State<_SellerCard> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final cardBg = widget.surfaceColor;
     final detailsBg = isDark
-        ? Colors.black.withValues(alpha: 0.2)
-        : Colors.grey.withValues(alpha: 0.05);
+        ? Colors.black.withOpacity(0.2)
+        : Colors.grey.withOpacity(0.05);
     final name =
         widget.profile['full_name'] ?? widget.profile['username'] ?? 'Unknown';
     final email = widget.profile['email'] ?? 'N/A';
@@ -558,10 +558,10 @@ class _SellerCardState extends State<_SellerCard> {
         border: Border.all(
             color: isDark
                 ? const Color(0xFF1E293B)
-                : Colors.grey.withValues(alpha: 0.1)),
+                : Colors.grey.withOpacity(0.1)),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: isDark ? 0.3 : 0.05),
+            color: Colors.black.withOpacity(isDark ? 0.3 : 0.05),
             blurRadius: 12,
             offset: const Offset(0, 4),
           ),
@@ -573,8 +573,8 @@ class _SellerCardState extends State<_SellerCard> {
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
               color: isDark
-                  ? Colors.black.withValues(alpha: 0.2)
-                  : Colors.grey.withValues(alpha: 0.02),
+                  ? Colors.black.withOpacity(0.2)
+                  : Colors.grey.withOpacity(0.02),
               borderRadius:
                   const BorderRadius.vertical(top: Radius.circular(20)),
             ),
@@ -927,8 +927,8 @@ class _AdCardState extends State<_AdCard> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final cardBg = widget.surfaceColor;
     final detailsBg = isDark
-        ? Colors.black.withValues(alpha: 0.2)
-        : Colors.grey.withValues(alpha: 0.05);
+        ? Colors.black.withOpacity(0.2)
+        : Colors.grey.withOpacity(0.05);
     final mediaUrls = widget.ad['media_urls'] as List?;
     final firstImage = (mediaUrls != null && mediaUrls.isNotEmpty)
         ? mediaUrls.first as String?
@@ -943,10 +943,10 @@ class _AdCardState extends State<_AdCard> {
         border: Border.all(
             color: isDark
                 ? const Color(0xFF1E293B)
-                : Colors.grey.withValues(alpha: 0.1)),
+                : Colors.grey.withOpacity(0.1)),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: isDark ? 0.3 : 0.05),
+            color: Colors.black.withOpacity(isDark ? 0.3 : 0.05),
             blurRadius: 12,
             offset: const Offset(0, 4),
           ),
@@ -1161,7 +1161,7 @@ class _EmptyState extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(icon, size: 60, color: color.withValues(alpha: 0.2)),
+          Icon(icon, size: 60, color: color.withOpacity(0.2)),
           const SizedBox(height: 20),
           Text(title,
               style: TextStyle(
@@ -1436,13 +1436,13 @@ class _RewardCardState extends State<_RewardCard> {
         border: Border.all(
             color: isDark
                 ? const Color(0xFF1E293B)
-                : Colors.grey.withValues(alpha: 0.1)),
+                : Colors.grey.withOpacity(0.1)),
       ),
       child: Column(
         children: [
           ListTile(
             leading: CircleAvatar(
-              backgroundColor: Colors.amber.withValues(alpha: 0.1),
+              backgroundColor: Colors.amber.withOpacity(0.1),
               child: const Icon(Icons.person, color: Colors.amber),
             ),
             title: Text('@${widget.claim.username ?? "Unknown"}',
@@ -1499,7 +1499,7 @@ class _RewardCardState extends State<_RewardCard> {
                       );
                     },
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.blue.withValues(alpha: 0.1),
+                      backgroundColor: Colors.blue.withOpacity(0.1),
                       foregroundColor: Colors.blue,
                       elevation: 0,
                     ),
@@ -1535,9 +1535,9 @@ class _Badge extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.1),
+        color: color.withOpacity(0.1),
         borderRadius: BorderRadius.circular(6),
-        border: Border.all(color: color.withValues(alpha: 0.2)),
+        border: Border.all(color: color.withOpacity(0.2)),
       ),
       child: Text(
         label,
@@ -1709,13 +1709,13 @@ class _WithdrawalCardState extends State<_WithdrawalCard> {
         border: Border.all(
             color: isDark
                 ? const Color(0xFF1E293B)
-                : Colors.grey.withValues(alpha: 0.1)),
+                : Colors.grey.withOpacity(0.1)),
       ),
       child: Column(
         children: [
           ListTile(
             leading: CircleAvatar(
-              backgroundColor: Colors.red.withValues(alpha: 0.1),
+              backgroundColor: Colors.red.withOpacity(0.1),
               child: const Icon(Icons.account_balance_wallet_rounded,
                   color: Colors.redAccent),
             ),
@@ -1846,7 +1846,7 @@ class _AnnouncementCardState extends ConsumerState<_AnnouncementCard> {
         border: Border.all(
             color: isDark
                 ? const Color(0xFF1E293B)
-                : Colors.grey.withValues(alpha: 0.1)),
+                : Colors.grey.withOpacity(0.1)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1883,7 +1883,7 @@ class _AnnouncementCardState extends ConsumerState<_AnnouncementCard> {
             DateFormat('MMM dd, yyyy • HH:mm')
                 .format(DateTime.parse(widget.ann['created_at'])),
             style: TextStyle(
-                fontSize: 11, color: Colors.grey.withValues(alpha: 0.8)),
+                fontSize: 11, color: Colors.grey.withOpacity(0.8)),
           ),
         ],
       ),

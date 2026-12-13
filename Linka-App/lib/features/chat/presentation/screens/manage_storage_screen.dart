@@ -142,9 +142,9 @@ class _ManageStorageScreenState extends ConsumerState<ManageStorageScreen> {
     return Container(
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
-        color: theme.colorScheme.primary.withValues(alpha: 0.05),
+        color: theme.colorScheme.primary.withOpacity(0.05),
         borderRadius: BorderRadius.circular(30),
-        border: Border.all(color: theme.colorScheme.primary.withValues(alpha: 0.1)),
+        border: Border.all(color: theme.colorScheme.primary.withOpacity(0.1)),
       ),
       child: Column(
         children: [
@@ -159,7 +159,7 @@ class _ManageStorageScreenState extends ConsumerState<ManageStorageScreen> {
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w700,
-                      color: theme.colorScheme.onSurface.withValues(alpha: 0.5),
+                      color: theme.colorScheme.onSurface.withOpacity(0.5),
                     ),
                   ),
                   const SizedBox(height: 4),
@@ -173,7 +173,7 @@ class _ManageStorageScreenState extends ConsumerState<ManageStorageScreen> {
               Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: theme.colorScheme.primary.withValues(alpha: 0.1),
+                  color: theme.colorScheme.primary.withOpacity(0.1),
                   shape: BoxShape.circle,
                 ),
                 child: Icon(Icons.storage_rounded,
@@ -187,7 +187,7 @@ class _ManageStorageScreenState extends ConsumerState<ManageStorageScreen> {
             child: LinearProgressIndicator(
               value: progress,
               minHeight: 8,
-              backgroundColor: theme.colorScheme.onSurface.withValues(alpha: 0.05),
+              backgroundColor: theme.colorScheme.onSurface.withOpacity(0.05),
               valueColor:
                   AlwaysStoppedAnimation<Color>(theme.colorScheme.primary),
             ),
@@ -201,7 +201,7 @@ class _ManageStorageScreenState extends ConsumerState<ManageStorageScreen> {
                   style: TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.w600,
-                      color: theme.colorScheme.onSurface.withValues(alpha: 0.4))),
+                      color: theme.colorScheme.onSurface.withOpacity(0.4))),
               Text('${t('target_limit')} 2.0 GB',
                   style: const TextStyle(
                       fontSize: 11,
@@ -234,7 +234,7 @@ class _ManageStorageScreenState extends ConsumerState<ManageStorageScreen> {
       child: Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: theme.colorScheme.onSurface.withValues(alpha: 0.03),
+          color: theme.colorScheme.onSurface.withOpacity(0.03),
           borderRadius: BorderRadius.circular(20),
         ),
         child: Row(
@@ -242,7 +242,7 @@ class _ManageStorageScreenState extends ConsumerState<ManageStorageScreen> {
             Container(
               padding: const EdgeInsets.all(10),
               decoration: BoxDecoration(
-                  color: color.withValues(alpha: 0.1), shape: BoxShape.circle),
+                  color: color.withOpacity(0.1), shape: BoxShape.circle),
               child: Icon(icon, color: color, size: 20),
             ),
             const SizedBox(width: 16),
@@ -258,7 +258,7 @@ class _ManageStorageScreenState extends ConsumerState<ManageStorageScreen> {
               style: TextStyle(
                 fontWeight: FontWeight.w900,
                 fontSize: 13,
-                color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
+                color: theme.colorScheme.onSurface.withOpacity(0.6),
               ),
             ),
           ],
@@ -284,10 +284,10 @@ class _ManageStorageScreenState extends ConsumerState<ManageStorageScreen> {
         child: Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            color: theme.colorScheme.onSurface.withValues(alpha: 0.03),
+            color: theme.colorScheme.onSurface.withOpacity(0.03),
             borderRadius: BorderRadius.circular(20),
             border:
-                danger ? Border.all(color: Colors.red.withValues(alpha: 0.1)) : null,
+                danger ? Border.all(color: Colors.red.withOpacity(0.1)) : null,
           ),
           child: Row(
             children: [
@@ -311,7 +311,7 @@ class _ManageStorageScreenState extends ConsumerState<ManageStorageScreen> {
                       subtitle,
                       style: TextStyle(
                         fontSize: 11,
-                        color: theme.colorScheme.onSurface.withValues(alpha: 0.5),
+                        color: theme.colorScheme.onSurface.withOpacity(0.5),
                         fontWeight: FontWeight.w500,
                       ),
                     ),
@@ -342,7 +342,7 @@ class _ManageStorageScreenState extends ConsumerState<ManageStorageScreen> {
               borderRadius: BorderRadius.circular(32),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.2),
+                  color: Colors.black.withOpacity(0.2),
                   blurRadius: 20,
                   offset: const Offset(0, 10),
                 )
@@ -355,7 +355,7 @@ class _ManageStorageScreenState extends ConsumerState<ManageStorageScreen> {
                   width: 56,
                   height: 56,
                   decoration: BoxDecoration(
-                    color: Colors.red.withValues(alpha: 0.1),
+                    color: Colors.red.withOpacity(0.1),
                     shape: BoxShape.circle,
                   ),
                   child: const Icon(Icons.delete_sweep_rounded,

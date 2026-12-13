@@ -148,7 +148,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   fontSize: 16,
                   fontWeight: FontWeight.w800,
                   letterSpacing: 1.2,
-                  color: theme.colorScheme.onSurface.withValues(alpha: 0.7),
+                  color: theme.colorScheme.onSurface.withOpacity(0.7),
                 ),
               ),
               const SizedBox(height: 48),
@@ -223,7 +223,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   Expanded(
                       child: Divider(
                           color: theme.colorScheme.onSurface
-                              .withValues(alpha: 0.1))),
+                              .withOpacity(0.1))),
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 16),
                     child: Text(
@@ -233,14 +233,14 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         fontWeight: FontWeight.w900,
                         letterSpacing: 1.0,
                         color:
-                            theme.colorScheme.onSurface.withValues(alpha: 0.3),
+                            theme.colorScheme.onSurface.withOpacity(0.3),
                       ),
                     ),
                   ),
                   Expanded(
                       child: Divider(
                           color: theme.colorScheme.onSurface
-                              .withValues(alpha: 0.1))),
+                              .withOpacity(0.1))),
                 ],
               ),
               const SizedBox(height: 32),
@@ -256,7 +256,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   Text(
                     t('dont_have_account'),
                     style: TextStyle(
-                      color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
+                      color: theme.colorScheme.onSurface.withOpacity(0.6),
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
                     ),
@@ -313,11 +313,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         labelStyle: TextStyle(
             fontSize: 14,
             fontWeight: FontWeight.w500,
-            color: theme.colorScheme.onSurface.withValues(alpha: 0.6)),
+            color: theme.colorScheme.onSurface.withOpacity(0.6)),
         hintText: hint,
         hintStyle: TextStyle(
             fontSize: 14,
-            color: theme.colorScheme.onSurface.withValues(alpha: 0.3)),
+            color: theme.colorScheme.onSurface.withOpacity(0.3)),
         prefixIcon: Icon(icon, color: theme.colorScheme.primary, size: 22),
         suffixIcon: isPassword
             ? IconButton(
@@ -325,7 +325,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   obscureText
                       ? Icons.visibility_off_rounded
                       : Icons.visibility_rounded,
-                  color: theme.colorScheme.onSurface.withValues(alpha: 0.3),
+                  color: theme.colorScheme.onSurface.withOpacity(0.3),
                   size: 20,
                 ),
                 onPressed: onToggleVisibility,
@@ -333,7 +333,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             : null,
         filled: true,
         fillColor: theme.colorScheme.surfaceContainerHighest
-            .withValues(alpha: isDark ? 0.3 : 1.0),
+            .withOpacity(isDark ? 0.3 : 1.0),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
           borderSide: BorderSide.none,
@@ -341,7 +341,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
           borderSide: BorderSide(
-              color: theme.colorScheme.outline.withValues(alpha: 0.1)),
+              color: theme.colorScheme.outline.withOpacity(0.1)),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
@@ -386,10 +386,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       child: Container(
         height: 60,
         decoration: BoxDecoration(
-          color: isDark ? Colors.white.withValues(alpha: 0.05) : Colors.white,
+          color: isDark ? Colors.white.withOpacity(0.05) : Colors.white,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-              color: theme.colorScheme.onSurface.withValues(alpha: 0.1)),
+              color: theme.colorScheme.onSurface.withOpacity(0.1)),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,

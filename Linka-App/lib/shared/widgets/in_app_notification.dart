@@ -126,14 +126,14 @@ class _NotificationBannerState extends State<_NotificationBanner>
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
               decoration: BoxDecoration(
                 color: isDark
-                    ? const Color(0xFF1E293B).withValues(alpha: 0.95)
-                    : Colors.white.withValues(alpha: 0.95),
+                    ? const Color(0xFF1E293B).withOpacity(0.95)
+                    : Colors.white.withOpacity(0.95),
                 borderRadius: BorderRadius.circular(16),
-                boxShadow: [],
+                boxShadow: const [],
                 border: Border.all(
                   color: isDark
-                      ? Colors.white.withValues(alpha: 0.1)
-                      : Colors.black.withValues(alpha: 0.05),
+                      ? Colors.white.withOpacity(0.1)
+                      : Colors.black.withOpacity(0.05),
                 ),
               ),
               child: Row(
@@ -195,7 +195,7 @@ class _NotificationBannerState extends State<_NotificationBanner>
                             fontSize: 11,
                             fontWeight: FontWeight.w600,
                             color: isDark
-                                ? Colors.white.withValues(alpha: 0.6)
+                                ? Colors.white.withOpacity(0.6)
                                 : const Color(0xFF64748B),
                           ),
                           maxLines: 2,
@@ -212,7 +212,7 @@ class _NotificationBannerState extends State<_NotificationBanner>
                       fontSize: 10,
                       fontWeight: FontWeight.w700,
                       color: isDark
-                          ? Colors.white.withValues(alpha: 0.3)
+                          ? Colors.white.withOpacity(0.3)
                           : const Color(0xFF94A3B8),
                     ),
                   ),

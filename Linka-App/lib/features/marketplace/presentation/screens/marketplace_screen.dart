@@ -202,13 +202,13 @@ class _MarketplaceScreenState extends ConsumerState<MarketplaceScreen>
         decoration: InputDecoration(
           hintText: 'Search electronics, fashion…',
           hintStyle: TextStyle(
-              color: theme.colorScheme.onSurface.withValues(alpha: 0.4),
+              color: theme.colorScheme.onSurface.withOpacity(0.4),
               fontSize: 15,
               fontWeight: FontWeight.w600),
           prefixIcon: Icon(Icons.search_rounded,
-              color: theme.colorScheme.onSurface.withValues(alpha: 0.4), size: 22),
+              color: theme.colorScheme.onSurface.withOpacity(0.4), size: 22),
           filled: true,
-          fillColor: theme.colorScheme.onSurface.withValues(alpha: 0.08),
+          fillColor: theme.colorScheme.onSurface.withOpacity(0.08),
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(28),
             borderSide: BorderSide.none,
@@ -263,7 +263,7 @@ class _MarketplaceScreenState extends ConsumerState<MarketplaceScreen>
                         ? const Color(0xFF1E293B)
                         : Colors.white),
                 borderRadius: BorderRadius.circular(12),
-                boxShadow: [],
+                boxShadow: const [],
               ),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
@@ -272,14 +272,14 @@ class _MarketplaceScreenState extends ConsumerState<MarketplaceScreen>
                       size: 14,
                       color: isSelected
                           ? Colors.white
-                          : theme.colorScheme.onSurface.withValues(alpha: 0.5)),
+                          : theme.colorScheme.onSurface.withOpacity(0.5)),
                   const SizedBox(width: 6),
                   Text(
                     label,
                     style: TextStyle(
                       color: isSelected
                           ? Colors.white
-                          : theme.colorScheme.onSurface.withValues(alpha: 0.7),
+                          : theme.colorScheme.onSurface.withOpacity(0.7),
                       fontWeight:
                           isSelected ? FontWeight.w900 : FontWeight.w700,
                       fontSize: 11,
@@ -316,7 +316,7 @@ class _MarketplaceScreenState extends ConsumerState<MarketplaceScreen>
               style: TextStyle(
                 fontSize: 11,
                 fontWeight: FontWeight.w800,
-                color: theme.colorScheme.onSurface.withValues(alpha: 0.4),
+                color: theme.colorScheme.onSurface.withOpacity(0.4),
                 letterSpacing: 0.8,
               ),
             ),
@@ -354,9 +354,9 @@ class _MarketplaceScreenState extends ConsumerState<MarketplaceScreen>
                           ? null
                           : Border.all(
                               color: theme.colorScheme.onSurface
-                                  .withValues(alpha: 0.08),
+                                  .withOpacity(0.08),
                             ),
-                      boxShadow: [],
+                      boxShadow: const [],
                     ),
                     child: Text(
                       label,
@@ -367,7 +367,7 @@ class _MarketplaceScreenState extends ConsumerState<MarketplaceScreen>
                         color: isSelected
                             ? Colors.white
                             : theme.colorScheme.onSurface
-                                .withValues(alpha: 0.65),
+                                .withOpacity(0.65),
                       ),
                     ),
                   ),
@@ -394,13 +394,13 @@ class _MarketplaceScreenState extends ConsumerState<MarketplaceScreen>
                 Container(
                   padding: const EdgeInsets.all(24),
                   decoration: BoxDecoration(
-                    color: theme.colorScheme.onSurface.withValues(alpha: 0.05),
+                    color: theme.colorScheme.onSurface.withOpacity(0.05),
                     shape: BoxShape.circle,
                   ),
                   child: Icon(Icons.shopping_basket_rounded,
                       size: 64,
                       color:
-                          theme.colorScheme.onSurface.withValues(alpha: 0.1)),
+                          theme.colorScheme.onSurface.withOpacity(0.1)),
                 ),
                 const SizedBox(height: 24),
                 Text(
@@ -415,7 +415,7 @@ class _MarketplaceScreenState extends ConsumerState<MarketplaceScreen>
                   'Start your selling journey by adding your first product!',
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                      color: theme.colorScheme.onSurface.withValues(alpha: 0.5),
+                      color: theme.colorScheme.onSurface.withOpacity(0.5),
                       fontWeight: FontWeight.w500,
                       fontSize: 14),
                 ),
@@ -519,7 +519,7 @@ class _ProductCard extends ConsumerWidget {
         decoration: BoxDecoration(
           color: isDark ? const Color(0xFF1E293B) : Colors.white,
           borderRadius: BorderRadius.circular(22),
-          boxShadow: [],
+          boxShadow: const [],
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -549,7 +549,7 @@ class _ProductCard extends ConsumerWidget {
                               : const Color(0xFFF1F5F9),
                           child: Icon(Icons.image_outlined,
                               color: theme.colorScheme.onSurface
-                                  .withValues(alpha: 0.25),
+                                  .withOpacity(0.25),
                               size: 36),
                         ),
                       ),
@@ -564,7 +564,7 @@ class _ProductCard extends ConsumerWidget {
                       decoration: BoxDecoration(
                         color: isDark
                             ? Colors.black38
-                            : Colors.white.withValues(alpha: 0.9),
+                            : Colors.white.withOpacity(0.9),
                         shape: BoxShape.circle,
                       ),
                       child: const Icon(Icons.favorite_border_rounded,
@@ -632,9 +632,9 @@ class _ProductCard extends ConsumerWidget {
                                       child: Container(
                                         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                                         decoration: BoxDecoration(
-                                          color: theme.colorScheme.primary.withValues(alpha: 0.1),
+                                          color: theme.colorScheme.primary.withOpacity(0.1),
                                           borderRadius: BorderRadius.circular(12),
-                                          border: Border.all(color: theme.colorScheme.primary.withValues(alpha: 0.2)),
+                                          border: Border.all(color: theme.colorScheme.primary.withOpacity(0.2)),
                                         ),
                                         child: Text(size, style: TextStyle(fontWeight: FontWeight.w900, color: theme.colorScheme.primary)),
                                       ),
@@ -658,7 +658,7 @@ class _ProductCard extends ConsumerWidget {
                               gradient: const LinearGradient(
                                   colors: [Color(0xFF007AFF), Color(0xFF6366F1)]),
                               borderRadius: BorderRadius.circular(12),
-                              boxShadow: [],
+                              boxShadow: const [],
                             ),
                             child: const Icon(Icons.add_shopping_cart_rounded,
                                 size: 16, color: Colors.white),
@@ -690,7 +690,7 @@ class _ProductCard extends ConsumerWidget {
                     product.category,
                     style: TextStyle(
                         color:
-                            theme.colorScheme.onSurface.withValues(alpha: 0.45),
+                            theme.colorScheme.onSurface.withOpacity(0.45),
                         fontSize: 10,
                         fontWeight: FontWeight.w600),
                     maxLines: 1,
@@ -712,7 +712,7 @@ class _ProductCard extends ConsumerWidget {
                         Text(
                           '${product.oldPrice!.toStringAsFixed(0)} RWF',
                           style: TextStyle(
-                            color: theme.colorScheme.onSurface.withValues(alpha: 0.4),
+                            color: theme.colorScheme.onSurface.withOpacity(0.4),
                             fontWeight: FontWeight.w700,
                             fontSize: 10,
                             decoration: TextDecoration.lineThrough,
@@ -728,7 +728,7 @@ class _ProductCard extends ConsumerWidget {
                         padding: const EdgeInsets.all(4),
                         decoration: BoxDecoration(
                           color:
-                              theme.colorScheme.primary.withValues(alpha: 0.1),
+                              theme.colorScheme.primary.withOpacity(0.1),
                           shape: BoxShape.circle,
                         ),
                         child: Icon(Icons.person_rounded,
@@ -742,7 +742,7 @@ class _ProductCard extends ConsumerWidget {
                             fontSize: 10,
                             fontWeight: FontWeight.w800,
                             color: theme.colorScheme.onSurface
-                                .withValues(alpha: 0.6),
+                                .withOpacity(0.6),
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,

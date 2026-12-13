@@ -66,7 +66,7 @@ class NotificationsScreen extends ConsumerWidget {
                     Icon(Icons.notifications_none_rounded,
                         size: 80,
                         color:
-                            theme.colorScheme.primary.withValues(alpha: 0.2)),
+                            theme.colorScheme.primary.withOpacity(0.2)),
                     const SizedBox(height: 16),
                     Text(
                       'No notifications yet',
@@ -74,7 +74,7 @@ class NotificationsScreen extends ConsumerWidget {
                         fontSize: 18,
                         fontWeight: FontWeight.w600,
                         color:
-                            theme.colorScheme.onSurface.withValues(alpha: 0.5),
+                            theme.colorScheme.onSurface.withOpacity(0.5),
                       ),
                     ),
                   ],
@@ -89,7 +89,7 @@ class NotificationsScreen extends ConsumerWidget {
                 padding: const EdgeInsets.symmetric(vertical: 8),
                 separatorBuilder: (context, index) => Divider(
                   height: 1,
-                  color: theme.dividerColor.withValues(alpha: 0.1),
+                  color: theme.dividerColor.withOpacity(0.1),
                   indent: 80,
                 ),
                 itemBuilder: (context, index) {
@@ -173,7 +173,7 @@ class NotificationsScreen extends ConsumerWidget {
       child: Container(
         color: isSeen
             ? Colors.transparent
-            : theme.colorScheme.primary.withValues(alpha: 0.05),
+            : theme.colorScheme.primary.withOpacity(0.05),
         child: ListTile(
           onTap: () {
             ref
@@ -196,7 +196,7 @@ class NotificationsScreen extends ConsumerWidget {
           leading: Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: iconColor.withValues(alpha: 0.1),
+              color: iconColor.withOpacity(0.1),
               shape: BoxShape.circle,
             ),
             child: Icon(icon, color: iconColor, size: 24),
@@ -216,7 +216,7 @@ class NotificationsScreen extends ConsumerWidget {
               Text(
                 subtitle,
                 style: TextStyle(
-                  color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
+                  color: theme.colorScheme.onSurface.withOpacity(0.6),
                   fontSize: 12,
                   fontWeight: FontWeight.w500,
                 ),
@@ -225,7 +225,7 @@ class NotificationsScreen extends ConsumerWidget {
               Text(
                 _formatTime(createdAt),
                 style: TextStyle(
-                  color: theme.colorScheme.onSurface.withValues(alpha: 0.4),
+                  color: theme.colorScheme.onSurface.withOpacity(0.4),
                   fontSize: 10,
                   fontWeight: FontWeight.w600,
                 ),

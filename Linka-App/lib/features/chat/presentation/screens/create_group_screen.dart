@@ -181,7 +181,7 @@ class _CreateGroupScreenState extends ConsumerState<CreateGroupScreen>
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
       decoration: BoxDecoration(
         border: Border(
-            bottom: BorderSide(color: accent.withValues(alpha: 0.12), width: 1)),
+            bottom: BorderSide(color: accent.withOpacity(0.12), width: 1)),
       ),
       child: Row(
         children: [
@@ -238,7 +238,7 @@ class _CreateGroupScreenState extends ConsumerState<CreateGroupScreen>
             children: [
               CircleAvatar(
                 radius: 54,
-                backgroundColor: accent.withValues(alpha: 0.12),
+                backgroundColor: accent.withOpacity(0.12),
                 backgroundImage:
                     _groupImage != null ? FileImage(_groupImage!) : null,
                 child: _groupImage == null
@@ -282,8 +282,8 @@ class _CreateGroupScreenState extends ConsumerState<CreateGroupScreen>
       style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
       decoration: InputDecoration(
         labelText: label,
-        labelStyle: TextStyle(color: accent.withValues(alpha: 0.7), fontSize: 13),
-        prefixIcon: Icon(icon, color: accent.withValues(alpha: 0.7), size: 20),
+        labelStyle: TextStyle(color: accent.withOpacity(0.7), fontSize: 13),
+        prefixIcon: Icon(icon, color: accent.withOpacity(0.7), size: 20),
         filled: true,
         fillColor: isDark ? const Color(0xFF1E293B) : const Color(0xFFF1F5F9),
         border: OutlineInputBorder(
@@ -292,7 +292,7 @@ class _CreateGroupScreenState extends ConsumerState<CreateGroupScreen>
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
-          borderSide: BorderSide(color: accent.withValues(alpha: 0.1), width: 1),
+          borderSide: BorderSide(color: accent.withOpacity(0.1), width: 1),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
@@ -313,7 +313,7 @@ class _CreateGroupScreenState extends ConsumerState<CreateGroupScreen>
             Container(
               padding: const EdgeInsets.all(6),
               decoration: BoxDecoration(
-                color: accent.withValues(alpha: 0.12),
+                color: accent.withOpacity(0.12),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Icon(Icons.person_add_rounded, color: accent, size: 18),
@@ -354,7 +354,7 @@ class _CreateGroupScreenState extends ConsumerState<CreateGroupScreen>
       decoration: BoxDecoration(
         color: isDark ? const Color(0xFF1E293B) : const Color(0xFFF1F5F9),
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: accent.withValues(alpha: 0.15), width: 1),
+        border: Border.all(color: accent.withOpacity(0.15), width: 1),
       ),
       child: TextField(
         controller: _phoneController,
@@ -364,7 +364,7 @@ class _CreateGroupScreenState extends ConsumerState<CreateGroupScreen>
           hintText: 'Search by phone number...',
           hintStyle: const TextStyle(fontSize: 13),
           prefixIcon:
-              Icon(Icons.search_rounded, color: accent.withValues(alpha: 0.6)),
+              Icon(Icons.search_rounded, color: accent.withOpacity(0.6)),
           border: InputBorder.none,
           contentPadding: const EdgeInsets.symmetric(vertical: 12),
         ),
@@ -378,10 +378,10 @@ class _CreateGroupScreenState extends ConsumerState<CreateGroupScreen>
       decoration: BoxDecoration(
         color: isDark ? const Color(0xFF1E293B) : Colors.white,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: accent.withValues(alpha: 0.2), width: 1),
+        border: Border.all(color: accent.withOpacity(0.2), width: 1),
         boxShadow: [
           BoxShadow(
-            color: accent.withValues(alpha: 0.08),
+            color: accent.withOpacity(0.08),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),
@@ -391,7 +391,7 @@ class _CreateGroupScreenState extends ConsumerState<CreateGroupScreen>
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
         leading: CircleAvatar(
           radius: 22,
-          backgroundColor: accent.withValues(alpha: 0.1),
+          backgroundColor: accent.withOpacity(0.1),
           backgroundImage: _foundUser!['profile_image'] != null
               ? NetworkImage(_foundUser!['profile_image'])
               : null,
@@ -434,16 +434,16 @@ class _CreateGroupScreenState extends ConsumerState<CreateGroupScreen>
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
       decoration: BoxDecoration(
-        color: accent.withValues(alpha: 0.1),
+        color: accent.withOpacity(0.1),
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: accent.withValues(alpha: 0.2), width: 1),
+        border: Border.all(color: accent.withOpacity(0.2), width: 1),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           CircleAvatar(
             radius: 12,
-            backgroundColor: accent.withValues(alpha: 0.2),
+            backgroundColor: accent.withOpacity(0.2),
             backgroundImage: user['profile_image'] != null
                 ? NetworkImage(user['profile_image'])
                 : null,
@@ -482,7 +482,7 @@ class _CreateGroupScreenState extends ConsumerState<CreateGroupScreen>
             ),
             boxShadow: [
               BoxShadow(
-                color: accent.withValues(alpha: 0.35),
+                color: accent.withOpacity(0.35),
                 blurRadius: 16,
                 offset: const Offset(0, 6),
               ),

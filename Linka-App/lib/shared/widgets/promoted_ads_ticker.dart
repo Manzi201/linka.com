@@ -223,9 +223,9 @@ class _PromotedAdsTickerState extends State<PromotedAdsTicker>
           decoration: BoxDecoration(
             color: isDark ? const Color(0xFF1E293B) : const Color(0xFFF1F5F9),
             borderRadius: BorderRadius.circular(16),
-            boxShadow: [],
+            boxShadow: const [],
             border: Border.all(
-              color: const Color(0xFFFF008A).withValues(alpha: 0.3),
+              color: const Color(0xFFFF008A).withOpacity(0.3),
               width: 1.5,
             ),
           ),
@@ -239,7 +239,7 @@ class _PromotedAdsTickerState extends State<PromotedAdsTicker>
                   child: Icon(
                     Icons.campaign_rounded,
                     size: 80,
-                    color: const Color(0xFFFF008A).withValues(alpha: 0.05),
+                    color: const Color(0xFFFF008A).withOpacity(0.05),
                   ),
                 ),
                 Padding(
@@ -250,7 +250,7 @@ class _PromotedAdsTickerState extends State<PromotedAdsTicker>
                         width: 44,
                         height: 44,
                         decoration: BoxDecoration(
-                          color: const Color(0xFFFF008A).withValues(alpha: 0.1),
+                          color: const Color(0xFFFF008A).withOpacity(0.1),
                           borderRadius: BorderRadius.circular(10),
                         ),
                         child: ClipRRect(
@@ -297,7 +297,7 @@ class _PromotedAdsTickerState extends State<PromotedAdsTicker>
                                       horizontal: 4, vertical: 1),
                                   decoration: BoxDecoration(
                                     color: const Color(0xFFFF008A)
-                                        .withValues(alpha: 0.1),
+                                        .withOpacity(0.1),
                                     borderRadius: BorderRadius.circular(4),
                                   ),
                                   child: const Text(
@@ -333,7 +333,7 @@ class _PromotedAdsTickerState extends State<PromotedAdsTicker>
                         constraints: const BoxConstraints(),
                         style: IconButton.styleFrom(
                           foregroundColor: theme.colorScheme.onSurface
-                              .withValues(alpha: 0.3),
+                              .withOpacity(0.3),
                         ),
                       ),
                     ],

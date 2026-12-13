@@ -292,4 +292,30 @@ class PaymentService {
         return PaymentStatus.pending;
     }
   }
+
+  // ─── Validation helper used by tests ──────────────────────────────────────
+
+  /// Validates phone + amount + provider without hitting the network.
+  /// Returns true only when:
+  ///  - phone is 10 digits (Rwanda local format: 07xxxxxxxx)
+  ///  - amount > 0
+  ///  - provider prefix matches the given provider name
+  static Future<bool> processMobileMoneyPayment({
+    required String phoneNumber,
+    required double amount,
+    required String provider,
+  }) async {
+    // Amount must be positive
+    if (amount <= 0) return false;
+
+    // Phone must be exactly 10 digits
+    final digits = phoneNumber.replaceAll(RegExp(r'\D'), '');
+    if (digits.length != 10) return false;
+
+    // Validate provider prefix match
+    final detectedProvider = detectProvider(phoneNumber);
+    if (detectedProvider == null) return false;
+
+    return detectedProvider.toUpperCase() == provider.toUpperCase();
+  }
 }

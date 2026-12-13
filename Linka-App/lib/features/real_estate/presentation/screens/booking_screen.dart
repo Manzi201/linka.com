@@ -148,7 +148,7 @@ class _BookingScreenState extends ConsumerState<BookingScreen> {
                     style: TextStyle(
                         fontSize: 12,
                         color: theme.colorScheme.onSurface
-                            .withValues(alpha: 0.6))),
+                            .withOpacity(0.6))),
                 const SizedBox(height: 24),
                 _buildLabel('Phone Number', theme),
                 _buildTextField(
@@ -174,7 +174,7 @@ class _BookingScreenState extends ConsumerState<BookingScreen> {
                   Container(
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
-                      color: Colors.green.withValues(alpha: 0.1),
+                      color: Colors.green.withOpacity(0.1),
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: const Row(
@@ -229,10 +229,10 @@ class _BookingScreenState extends ConsumerState<BookingScreen> {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: theme.colorScheme.onSurface.withValues(alpha: 0.05),
+        color: theme.colorScheme.onSurface.withOpacity(0.05),
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
-            color: theme.colorScheme.onSurface.withValues(alpha: 0.1)),
+            color: theme.colorScheme.onSurface.withOpacity(0.1)),
       ),
       child: Row(
         children: [

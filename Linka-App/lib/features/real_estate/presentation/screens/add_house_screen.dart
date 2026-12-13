@@ -303,7 +303,7 @@ class _AddHouseScreenState extends ConsumerState<AddHouseScreen> {
                   const SizedBox(height: 16),
                   Text('Preparing your listing...', 
                     style: TextStyle(
-                      color: theme.colorScheme.onSurface.withValues(alpha: 0.5),
+                      color: theme.colorScheme.onSurface.withOpacity(0.5),
                       fontWeight: FontWeight.w600,
                       fontSize: 13,
                     )
@@ -366,7 +366,7 @@ class _AddHouseScreenState extends ConsumerState<AddHouseScreen> {
             Container(
               padding: const EdgeInsets.all(24),
               decoration: BoxDecoration(
-                color: theme.colorScheme.errorContainer.withValues(alpha: 0.1),
+                color: theme.colorScheme.errorContainer.withOpacity(0.1),
                 shape: BoxShape.circle,
               ),
               child: Icon(
@@ -392,7 +392,7 @@ class _AddHouseScreenState extends ConsumerState<AddHouseScreen> {
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 14,
-                color: theme.colorScheme.onSurface.withValues(alpha: 0.7),
+                color: theme.colorScheme.onSurface.withOpacity(0.7),
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -446,7 +446,7 @@ class _AddHouseScreenState extends ConsumerState<AddHouseScreen> {
         Text(
           'Fill in the main details below to list your property on Linka Real Estate.',
           style: TextStyle(
-              color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
+              color: theme.colorScheme.onSurface.withOpacity(0.6),
               fontSize: 12,
               fontWeight: FontWeight.w600),
         ),
@@ -568,7 +568,7 @@ class _AddHouseScreenState extends ConsumerState<AddHouseScreen> {
         Text(
           'Add a full description of features and amenities.',
           style: TextStyle(
-              color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
+              color: theme.colorScheme.onSurface.withOpacity(0.6),
               fontSize: 12,
               fontWeight: FontWeight.w600),
         ),
@@ -640,7 +640,7 @@ class _AddHouseScreenState extends ConsumerState<AddHouseScreen> {
                       width: 1.5),
                 ),
                 child: Icon(Icons.add_a_photo_rounded,
-                    color: theme.colorScheme.onSurface.withValues(alpha: 0.4)),
+                    color: theme.colorScheme.onSurface.withOpacity(0.4)),
               ),
             );
           }
@@ -697,11 +697,11 @@ class _AddHouseScreenState extends ConsumerState<AddHouseScreen> {
         duration: const Duration(milliseconds: 300),
         height: 6,
         decoration: BoxDecoration(
-          color: active ? color : theme.colorScheme.onSurface.withValues(alpha: 0.1),
+          color: active ? color : theme.colorScheme.onSurface.withOpacity(0.1),
           borderRadius: BorderRadius.circular(3),
           boxShadow: active ? [
             BoxShadow(
-              color: color.withValues(alpha: 0.3),
+              color: color.withOpacity(0.3),
               blurRadius: 8,
               offset: const Offset(0, 2),
             )
@@ -717,7 +717,7 @@ class _AddHouseScreenState extends ConsumerState<AddHouseScreen> {
       decoration: BoxDecoration(
         color: theme.scaffoldBackgroundColor,
         border: Border(
-          top: BorderSide(color: theme.colorScheme.onSurface.withValues(alpha: 0.05))
+          top: BorderSide(color: theme.colorScheme.onSurface.withOpacity(0.05))
         ),
       ),
       child: SafeArea(
@@ -734,7 +734,7 @@ class _AddHouseScreenState extends ConsumerState<AddHouseScreen> {
                     shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(16)),
                     side: BorderSide(
-                        color: theme.colorScheme.onSurface.withValues(alpha: 0.1)),
+                        color: theme.colorScheme.onSurface.withOpacity(0.1)),
                   ),
                   child: Text('Back',
                       style: TextStyle(
@@ -757,7 +757,7 @@ class _AddHouseScreenState extends ConsumerState<AddHouseScreen> {
                   boxShadow: [
                     BoxShadow(
                       color: (_currentStep == 0 ? const Color(0xFF007AFF) : const Color(0xFFFF7A00))
-                          .withValues(alpha: 0.3),
+                          .withOpacity(0.3),
                       blurRadius: 12,
                       offset: const Offset(0, 6),
                     ),
@@ -819,7 +819,7 @@ class _AddHouseScreenState extends ConsumerState<AddHouseScreen> {
             value: value,
             onChanged: onChanged,
             activeThumbColor: const Color(0xFFFF7A00),
-            activeTrackColor: const Color(0xFFFF7A00).withValues(alpha: 0.5),
+            activeTrackColor: const Color(0xFFFF7A00).withOpacity(0.5),
           ),
         ],
       ),
@@ -863,11 +863,11 @@ class _AddHouseScreenState extends ConsumerState<AddHouseScreen> {
       decoration: InputDecoration(
         hintText: hintText,
         hintStyle: TextStyle(
-            color: theme.colorScheme.onSurface.withValues(alpha: 0.3),
+            color: theme.colorScheme.onSurface.withOpacity(0.3),
             fontSize: 12,
             fontWeight: FontWeight.w500),
         prefixIcon: Icon(icon,
-            color: theme.colorScheme.onSurface.withValues(alpha: 0.4),
+            color: theme.colorScheme.onSurface.withOpacity(0.4),
             size: 20),
         filled: true,
         fillColor: isDark ? const Color(0xFF1E293B) : const Color(0xFFF8FAFC),
@@ -923,7 +923,7 @@ class _AddHouseScreenState extends ConsumerState<AddHouseScreen> {
                   size: 20,
                   color: isSelected
                       ? Colors.white
-                      : theme.colorScheme.onSurface.withValues(alpha: 0.5)),
+                      : theme.colorScheme.onSurface.withOpacity(0.5)),
               const SizedBox(height: 4),
               Text(
                 method,
@@ -932,7 +932,7 @@ class _AddHouseScreenState extends ConsumerState<AddHouseScreen> {
                   fontWeight: FontWeight.w900,
                   color: isSelected
                       ? Colors.white
-                      : theme.colorScheme.onSurface.withValues(alpha: 0.7),
+                      : theme.colorScheme.onSurface.withOpacity(0.7),
                 ),
               ),
             ],
@@ -989,7 +989,7 @@ class _AddHouseScreenState extends ConsumerState<AddHouseScreen> {
       return Container(
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
-          color: Colors.blue.withValues(alpha: 0.1),
+          color: Colors.blue.withOpacity(0.1),
           borderRadius: BorderRadius.circular(12),
         ),
         child: const Row(
@@ -1023,7 +1023,7 @@ class _AddHouseScreenState extends ConsumerState<AddHouseScreen> {
           style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
       style: TextButton.styleFrom(
         foregroundColor: Colors.orange,
-        backgroundColor: Colors.orange.withValues(alpha: 0.1),
+        backgroundColor: Colors.orange.withOpacity(0.1),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       ),

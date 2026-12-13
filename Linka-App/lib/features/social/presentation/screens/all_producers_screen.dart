@@ -106,7 +106,7 @@ class _AllProducersScreenState extends State<AllProducersScreen> {
                 decoration: InputDecoration(
                   hintText: 'Search by name or phone number...',
                   hintStyle: TextStyle(
-                      color: theme.colorScheme.onSurface.withValues(alpha: 0.4),
+                      color: theme.colorScheme.onSurface.withOpacity(0.4),
                       fontSize: 13,
                       fontWeight: FontWeight.w500),
                   prefixIcon:
@@ -126,7 +126,7 @@ class _AllProducersScreenState extends State<AllProducersScreen> {
                         child: Text('No users found',
                             style: TextStyle(
                                 color: theme.colorScheme.onSurface
-                                    .withValues(alpha: 0.5))))
+                                    .withOpacity(0.5))))
                     : LayoutBuilder(
                         builder: (context, constraints) {
                           final crossAxisCount =
@@ -165,7 +165,7 @@ class _AllProducersScreenState extends State<AllProducersScreen> {
                                     boxShadow: [
                                       BoxShadow(
                                         color: Colors.black
-                                            .withValues(alpha: 0.03),
+                                            .withOpacity(0.03),
                                         blurRadius: 10,
                                         offset: const Offset(0, 4),
                                       )

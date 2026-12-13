@@ -147,7 +147,7 @@ class _ProductDetailsScreenState extends ConsumerState<ProductDetailsScreen> {
         leading: Container(
           margin: const EdgeInsets.only(left: 12),
           decoration: BoxDecoration(
-            color: Colors.black.withValues(alpha: 0.3),
+            color: Colors.black.withOpacity(0.3),
             shape: BoxShape.circle,
           ),
           child: IconButton(
@@ -162,7 +162,7 @@ class _ProductDetailsScreenState extends ConsumerState<ProductDetailsScreen> {
             Container(
               margin: const EdgeInsets.only(right: 8),
               decoration: BoxDecoration(
-                color: Colors.black.withValues(alpha: 0.3),
+                color: Colors.black.withOpacity(0.3),
                 shape: BoxShape.circle,
               ),
               child: Consumer(
@@ -182,7 +182,7 @@ class _ProductDetailsScreenState extends ConsumerState<ProductDetailsScreen> {
               return Container(
                 margin: const EdgeInsets.only(right: 8),
                 decoration: BoxDecoration(
-                  color: Colors.black.withValues(alpha: 0.3),
+                  color: Colors.black.withOpacity(0.3),
                   shape: BoxShape.circle,
                 ),
                 child: Stack(
@@ -229,7 +229,7 @@ class _ProductDetailsScreenState extends ConsumerState<ProductDetailsScreen> {
           Container(
             margin: const EdgeInsets.only(right: 12),
             decoration: BoxDecoration(
-              color: Colors.black.withValues(alpha: 0.3),
+              color: Colors.black.withOpacity(0.3),
               shape: BoxShape.circle,
             ),
             child: IconButton(
@@ -372,13 +372,13 @@ class _ProductDetailsScreenState extends ConsumerState<ProductDetailsScreen> {
                           fit: BoxFit.cover,
                           placeholder: (context, url) => Container(
                             color: theme.colorScheme.onSurface
-                                .withValues(alpha: 0.05),
+                                .withOpacity(0.05),
                             child: const Center(
                                 child: CircularProgressIndicator()),
                           ),
                           errorWidget: (context, url, error) => Container(
                             color: theme.colorScheme.onSurface
-                                .withValues(alpha: 0.05),
+                                .withOpacity(0.05),
                             child: const Icon(Icons.error_outline),
                           ),
                         ),
@@ -408,11 +408,11 @@ class _ProductDetailsScreenState extends ConsumerState<ProductDetailsScreen> {
                     borderRadius: BorderRadius.circular(4),
                     color: isSelected
                         ? Colors.white
-                        : Colors.white.withValues(alpha: 0.5),
+                        : Colors.white.withOpacity(0.5),
                     boxShadow: [
                       if (isSelected)
                         BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.2),
+                          color: Colors.black.withOpacity(0.2),
                           blurRadius: 4,
                           offset: const Offset(0, 2),
                         )
@@ -467,7 +467,7 @@ class _ProductDetailsScreenState extends ConsumerState<ProductDetailsScreen> {
                     padding:
                         const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                     decoration: BoxDecoration(
-                      color: theme.colorScheme.primary.withValues(alpha: 0.1),
+                      color: theme.colorScheme.primary.withOpacity(0.1),
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Text(
@@ -514,7 +514,7 @@ class _ProductDetailsScreenState extends ConsumerState<ProductDetailsScreen> {
                       fontSize: 14,
                       fontWeight: FontWeight.w700,
                       decoration: TextDecoration.lineThrough,
-                      color: theme.colorScheme.onSurface.withValues(alpha: 0.4),
+                      color: theme.colorScheme.onSurface.withOpacity(0.4),
                     ),
                   ),
                 Text(
@@ -524,7 +524,7 @@ class _ProductDetailsScreenState extends ConsumerState<ProductDetailsScreen> {
                   style: TextStyle(
                     fontSize: 10,
                     fontWeight: FontWeight.w700,
-                    color: theme.colorScheme.onSurface.withValues(alpha: 0.4),
+                    color: theme.colorScheme.onSurface.withOpacity(0.4),
                   ),
                 ),
               ],
@@ -536,14 +536,14 @@ class _ProductDetailsScreenState extends ConsumerState<ProductDetailsScreen> {
           children: [
             Icon(Icons.location_on_rounded,
                 size: 16,
-                color: theme.colorScheme.primary.withValues(alpha: 0.6)),
+                color: theme.colorScheme.primary.withOpacity(0.6)),
             const SizedBox(width: 4),
             Text(
               product.location ?? 'Kigali, Rwanda',
               style: TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.w600,
-                color: theme.colorScheme.onSurface.withValues(alpha: 0.5),
+                color: theme.colorScheme.onSurface.withOpacity(0.5),
               ),
             ),
             const Spacer(),
@@ -558,7 +558,7 @@ class _ProductDetailsScreenState extends ConsumerState<ProductDetailsScreen> {
                         : Icons.favorite_border_rounded,
                     color: _isLiked
                         ? const Color(0xFFFF008A)
-                        : theme.colorScheme.onSurface.withValues(alpha: 0.6),
+                        : theme.colorScheme.onSurface.withOpacity(0.6),
                     size: 18,
                   ),
                   onPressed: _toggleLike,
@@ -569,7 +569,7 @@ class _ProductDetailsScreenState extends ConsumerState<ProductDetailsScreen> {
                   style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w800,
-                    color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
+                    color: theme.colorScheme.onSurface.withOpacity(0.6),
                   ),
                 ),
               ],
@@ -598,7 +598,7 @@ class _ProductDetailsScreenState extends ConsumerState<ProductDetailsScreen> {
             const Spacer(),
             Icon(Icons.info_outline_rounded,
                 size: 18,
-                color: theme.colorScheme.onSurface.withValues(alpha: 0.3)),
+                color: theme.colorScheme.onSurface.withOpacity(0.3)),
           ],
         ),
         const SizedBox(height: 12),
@@ -607,11 +607,11 @@ class _ProductDetailsScreenState extends ConsumerState<ProductDetailsScreen> {
           padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(
             color: isDark
-                ? const Color(0xFF1E293B).withValues(alpha: 0.5)
+                ? const Color(0xFF1E293B).withOpacity(0.5)
                 : Colors.white,
             borderRadius: BorderRadius.circular(24),
             border: Border.all(
-                color: theme.colorScheme.onSurface.withValues(alpha: 0.05)),
+                color: theme.colorScheme.onSurface.withOpacity(0.05)),
           ),
           child: Text(
             product.description,
@@ -619,7 +619,7 @@ class _ProductDetailsScreenState extends ConsumerState<ProductDetailsScreen> {
               fontSize: 15,
               height: 1.6,
               fontWeight: FontWeight.w500,
-              color: theme.colorScheme.onSurface.withValues(alpha: 0.7),
+              color: theme.colorScheme.onSurface.withOpacity(0.7),
             ),
           ),
         ),
@@ -645,11 +645,11 @@ class _ProductDetailsScreenState extends ConsumerState<ProductDetailsScreen> {
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
             color: isDark
-                ? const Color(0xFF1E293B).withValues(alpha: 0.5)
+                ? const Color(0xFF1E293B).withOpacity(0.5)
                 : Colors.white,
             borderRadius: BorderRadius.circular(24),
             border: Border.all(
-                color: theme.colorScheme.onSurface.withValues(alpha: 0.05)),
+                color: theme.colorScheme.onSurface.withOpacity(0.05)),
           ),
           child: Row(
             children: [
@@ -658,7 +658,7 @@ class _ProductDetailsScreenState extends ConsumerState<ProductDetailsScreen> {
                 height: 60,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(18),
-                  color: theme.colorScheme.primary.withValues(alpha: 0.1),
+                  color: theme.colorScheme.primary.withOpacity(0.1),
                 ),
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(18),
@@ -699,7 +699,7 @@ class _ProductDetailsScreenState extends ConsumerState<ProductDetailsScreen> {
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
                         color:
-                            theme.colorScheme.onSurface.withValues(alpha: 0.4),
+                            theme.colorScheme.onSurface.withOpacity(0.4),
                       ),
                     ),
                     const SizedBox(height: 8),
@@ -715,7 +715,7 @@ class _ProductDetailsScreenState extends ConsumerState<ProductDetailsScreen> {
                               fontSize: 11,
                               fontWeight: FontWeight.w800,
                               color: theme.colorScheme.onSurface
-                                  .withValues(alpha: 0.6),
+                                  .withOpacity(0.6),
                             ),
                             overflow: TextOverflow.ellipsis,
                           ),
@@ -740,10 +740,10 @@ class _ProductDetailsScreenState extends ConsumerState<ProductDetailsScreen> {
                           padding: const EdgeInsets.symmetric(
                               horizontal: 10, vertical: 6),
                           decoration: BoxDecoration(
-                            color: Colors.green.withValues(alpha: 0.1),
+                            color: Colors.green.withOpacity(0.1),
                             borderRadius: BorderRadius.circular(12),
                             border: Border.all(
-                                color: Colors.green.withValues(alpha: 0.2)),
+                                color: Colors.green.withOpacity(0.2)),
                           ),
                           child: Row(
                             mainAxisSize: MainAxisSize.min,
@@ -771,10 +771,10 @@ class _ProductDetailsScreenState extends ConsumerState<ProductDetailsScreen> {
                           padding: const EdgeInsets.symmetric(
                               horizontal: 10, vertical: 6),
                           decoration: BoxDecoration(
-                            color: const Color(0xFF25D366).withValues(alpha: 0.12),
+                            color: const Color(0xFF25D366).withOpacity(0.12),
                             borderRadius: BorderRadius.circular(12),
                             border: Border.all(
-                                color: const Color(0xFF25D366).withValues(alpha: 0.3)),
+                                color: const Color(0xFF25D366).withOpacity(0.3)),
                           ),
                           child: const Row(
                             mainAxisSize: MainAxisSize.min,
@@ -803,10 +803,10 @@ class _ProductDetailsScreenState extends ConsumerState<ProductDetailsScreen> {
                           padding: const EdgeInsets.symmetric(
                               horizontal: 10, vertical: 6),
                           decoration: BoxDecoration(
-                            color: const Color(0xFF25D366).withValues(alpha: 0.12),
+                            color: const Color(0xFF25D366).withOpacity(0.12),
                             borderRadius: BorderRadius.circular(12),
                             border: Border.all(
-                                color: const Color(0xFF25D366).withValues(alpha: 0.3)),
+                                color: const Color(0xFF25D366).withOpacity(0.3)),
                           ),
                           child: const Row(
                             mainAxisSize: MainAxisSize.min,
@@ -852,8 +852,8 @@ class _ProductDetailsScreenState extends ConsumerState<ProductDetailsScreen> {
       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
       decoration: BoxDecoration(
         color: isDark
-            ? Colors.black.withValues(alpha: 0.2)
-            : Colors.white.withValues(alpha: 0.2),
+            ? Colors.black.withOpacity(0.2)
+            : Colors.white.withOpacity(0.2),
       ),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(0),
@@ -861,8 +861,8 @@ class _ProductDetailsScreenState extends ConsumerState<ProductDetailsScreen> {
           filter: ImageFilter.blur(sigmaX: 15, sigmaY: 15),
           child: Container(
             color: isDark
-                ? Colors.black.withValues(alpha: 0.4)
-                : Colors.white.withValues(alpha: 0.4),
+                ? Colors.black.withOpacity(0.4)
+                : Colors.white.withOpacity(0.4),
             child: Row(
               children: [
                 Expanded(
@@ -915,12 +915,12 @@ class _ProductDetailsScreenState extends ConsumerState<ProductDetailsScreen> {
                 )
               : null,
           color: !isGradient
-              ? (color ?? theme.colorScheme.onSurface.withValues(alpha: 0.10))
+              ? (color ?? theme.colorScheme.onSurface.withOpacity(0.10))
               : null,
           boxShadow: isGradient
               ? [
                   BoxShadow(
-                    color: const Color(0xFFFF008A).withValues(alpha: 0.3),
+                    color: const Color(0xFFFF008A).withOpacity(0.3),
                     blurRadius: 12,
                     offset: const Offset(0, 4),
                   ),
@@ -928,7 +928,7 @@ class _ProductDetailsScreenState extends ConsumerState<ProductDetailsScreen> {
               : color != null
                   ? [
                       BoxShadow(
-                        color: color.withValues(alpha: 0.3),
+                        color: color.withOpacity(0.3),
                         blurRadius: 10,
                         offset: const Offset(0, 4),
                       )
@@ -979,11 +979,11 @@ class _ProductDetailsScreenState extends ConsumerState<ProductDetailsScreen> {
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
           decoration: BoxDecoration(
             color: isDark
-                ? const Color(0xFF1E293B).withValues(alpha: 0.5)
+                ? const Color(0xFF1E293B).withOpacity(0.5)
                 : Colors.white,
             borderRadius: BorderRadius.circular(20),
             border: Border.all(
-                color: theme.colorScheme.onSurface.withValues(alpha: 0.05)),
+                color: theme.colorScheme.onSurface.withOpacity(0.05)),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -1046,7 +1046,7 @@ class _ProductDetailsScreenState extends ConsumerState<ProductDetailsScreen> {
       child: Container(
         padding: const EdgeInsets.all(8),
         decoration: BoxDecoration(
-          color: theme.colorScheme.primary.withValues(alpha: 0.1),
+          color: theme.colorScheme.primary.withOpacity(0.1),
           borderRadius: BorderRadius.circular(12),
         ),
         child: Icon(icon, size: 20, color: theme.colorScheme.primary),
@@ -1085,13 +1085,13 @@ class _ProductDetailsScreenState extends ConsumerState<ProductDetailsScreen> {
                   border: Border.all(
                     color: isSelected
                         ? theme.colorScheme.primary
-                        : theme.colorScheme.onSurface.withValues(alpha: 0.1),
+                        : theme.colorScheme.onSurface.withOpacity(0.1),
                     width: 1.5,
                   ),
                   boxShadow: isSelected
                       ? [
                           BoxShadow(
-                            color: theme.colorScheme.primary.withValues(alpha: 0.3),
+                            color: theme.colorScheme.primary.withOpacity(0.3),
                             blurRadius: 8,
                             offset: const Offset(0, 4),
                           )
@@ -1145,7 +1145,7 @@ class _ProductDetailsScreenState extends ConsumerState<ProductDetailsScreen> {
                     border: Border.all(
                       color: isSelected
                           ? theme.colorScheme.primary
-                          : theme.colorScheme.onSurface.withValues(alpha: 0.1),
+                          : theme.colorScheme.onSurface.withOpacity(0.1),
                       width: 1.5,
                     ),
                   ),
@@ -1155,7 +1155,7 @@ class _ProductDetailsScreenState extends ConsumerState<ProductDetailsScreen> {
                       Icon(
                         option == 'Delivery' ? Icons.local_shipping_rounded : Icons.store_rounded,
                         size: 16,
-                        color: isSelected ? Colors.white : theme.colorScheme.onSurface.withValues(alpha: 0.5),
+                        color: isSelected ? Colors.white : theme.colorScheme.onSurface.withOpacity(0.5),
                       ),
                       const SizedBox(width: 8),
                       Text(

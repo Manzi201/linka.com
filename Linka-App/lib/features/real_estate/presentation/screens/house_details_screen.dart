@@ -134,7 +134,7 @@ class _HouseDetailsScreenState extends ConsumerState<HouseDetailsScreen> {
         leading: Container(
           margin: const EdgeInsets.only(left: 12),
           decoration: BoxDecoration(
-            color: Colors.black.withValues(alpha: 0.3),
+            color: Colors.black.withOpacity(0.3),
             shape: BoxShape.circle,
           ),
           child: IconButton(
@@ -148,7 +148,7 @@ class _HouseDetailsScreenState extends ConsumerState<HouseDetailsScreen> {
             Container(
               margin: const EdgeInsets.only(right: 8),
               decoration: BoxDecoration(
-                color: Colors.black.withValues(alpha: 0.3),
+                color: Colors.black.withOpacity(0.3),
                 shape: BoxShape.circle,
               ),
               child: IconButton(
@@ -161,7 +161,7 @@ class _HouseDetailsScreenState extends ConsumerState<HouseDetailsScreen> {
           Container(
             margin: const EdgeInsets.only(right: 12),
             decoration: BoxDecoration(
-              color: Colors.black.withValues(alpha: 0.3),
+              color: Colors.black.withOpacity(0.3),
               shape: BoxShape.circle,
             ),
             child: IconButton(
@@ -291,13 +291,13 @@ class _HouseDetailsScreenState extends ConsumerState<HouseDetailsScreen> {
                           fit: BoxFit.cover,
                           placeholder: (context, url) => Container(
                             color: theme.colorScheme.onSurface
-                                .withValues(alpha: 0.05),
+                                .withOpacity(0.05),
                             child: const Center(
                                 child: CircularProgressIndicator()),
                           ),
                           errorWidget: (context, url, error) => Container(
                             color: theme.colorScheme.onSurface
-                                .withValues(alpha: 0.05),
+                                .withOpacity(0.05),
                             child: const Icon(Icons.error_outline),
                           ),
                         ),
@@ -327,11 +327,11 @@ class _HouseDetailsScreenState extends ConsumerState<HouseDetailsScreen> {
                     borderRadius: BorderRadius.circular(4),
                     color: isSelected
                         ? Colors.white
-                        : Colors.white.withValues(alpha: 0.5),
+                        : Colors.white.withOpacity(0.5),
                     boxShadow: [
                       if (isSelected)
                         BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.2),
+                          color: Colors.black.withOpacity(0.2),
                           blurRadius: 4,
                           offset: const Offset(0, 2),
                         )
@@ -361,7 +361,7 @@ class _HouseDetailsScreenState extends ConsumerState<HouseDetailsScreen> {
                     padding:
                         const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                     decoration: BoxDecoration(
-                      color: theme.colorScheme.primary.withValues(alpha: 0.1),
+                      color: theme.colorScheme.primary.withOpacity(0.1),
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Text(
@@ -408,7 +408,7 @@ class _HouseDetailsScreenState extends ConsumerState<HouseDetailsScreen> {
                   style: TextStyle(
                     fontSize: 10,
                     fontWeight: FontWeight.w700,
-                    color: theme.colorScheme.onSurface.withValues(alpha: 0.4),
+                    color: theme.colorScheme.onSurface.withOpacity(0.4),
                   ),
                 ),
               ],
@@ -420,14 +420,14 @@ class _HouseDetailsScreenState extends ConsumerState<HouseDetailsScreen> {
           children: [
             Icon(Icons.location_on_rounded,
                 size: 16,
-                color: theme.colorScheme.primary.withValues(alpha: 0.6)),
+                color: theme.colorScheme.primary.withOpacity(0.6)),
             const SizedBox(width: 4),
             Text(
               house.location,
               style: TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.w600,
-                color: theme.colorScheme.onSurface.withValues(alpha: 0.5),
+                color: theme.colorScheme.onSurface.withOpacity(0.5),
               ),
             ),
             const Spacer(),
@@ -441,7 +441,7 @@ class _HouseDetailsScreenState extends ConsumerState<HouseDetailsScreen> {
                   style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w800,
-                    color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
+                    color: theme.colorScheme.onSurface.withOpacity(0.6),
                   ),
                 ),
               ],
@@ -475,11 +475,11 @@ class _HouseDetailsScreenState extends ConsumerState<HouseDetailsScreen> {
         padding: const EdgeInsets.symmetric(vertical: 12),
         decoration: BoxDecoration(
           color: isDark
-              ? const Color(0xFF1E293B).withValues(alpha: 0.5)
+              ? const Color(0xFF1E293B).withOpacity(0.5)
               : Colors.white,
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
-              color: theme.colorScheme.onSurface.withValues(alpha: 0.05)),
+              color: theme.colorScheme.onSurface.withOpacity(0.05)),
         ),
         child: Column(
           children: [
@@ -492,7 +492,7 @@ class _HouseDetailsScreenState extends ConsumerState<HouseDetailsScreen> {
                 style: TextStyle(
                     fontSize: 9,
                     fontWeight: FontWeight.w600,
-                    color: theme.colorScheme.onSurface.withValues(alpha: 0.4))),
+                    color: theme.colorScheme.onSurface.withOpacity(0.4))),
           ],
         ),
       ),
@@ -518,11 +518,11 @@ class _HouseDetailsScreenState extends ConsumerState<HouseDetailsScreen> {
           padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(
             color: isDark
-                ? const Color(0xFF1E293B).withValues(alpha: 0.5)
+                ? const Color(0xFF1E293B).withOpacity(0.5)
                 : Colors.white,
             borderRadius: BorderRadius.circular(24),
             border: Border.all(
-                color: theme.colorScheme.onSurface.withValues(alpha: 0.05)),
+                color: theme.colorScheme.onSurface.withOpacity(0.05)),
           ),
           child: Text(
             house.description,
@@ -530,7 +530,7 @@ class _HouseDetailsScreenState extends ConsumerState<HouseDetailsScreen> {
               fontSize: 15,
               height: 1.6,
               fontWeight: FontWeight.w500,
-              color: theme.colorScheme.onSurface.withValues(alpha: 0.7),
+              color: theme.colorScheme.onSurface.withOpacity(0.7),
             ),
           ),
         ),
@@ -556,11 +556,11 @@ class _HouseDetailsScreenState extends ConsumerState<HouseDetailsScreen> {
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
             color: isDark
-                ? const Color(0xFF1E293B).withValues(alpha: 0.5)
+                ? const Color(0xFF1E293B).withOpacity(0.5)
                 : Colors.white,
             borderRadius: BorderRadius.circular(24),
             border: Border.all(
-                color: theme.colorScheme.onSurface.withValues(alpha: 0.05)),
+                color: theme.colorScheme.onSurface.withOpacity(0.05)),
           ),
           child: Row(
             children: [
@@ -569,7 +569,7 @@ class _HouseDetailsScreenState extends ConsumerState<HouseDetailsScreen> {
                 height: 52,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(16),
-                  color: theme.colorScheme.primary.withValues(alpha: 0.1),
+                  color: theme.colorScheme.primary.withOpacity(0.1),
                 ),
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(16),
@@ -613,7 +613,7 @@ class _HouseDetailsScreenState extends ConsumerState<HouseDetailsScreen> {
                         fontSize: 11,
                         fontWeight: FontWeight.w600,
                         color:
-                            theme.colorScheme.onSurface.withValues(alpha: 0.4),
+                            theme.colorScheme.onSurface.withOpacity(0.4),
                       ),
                     ),
                     const SizedBox(height: 6),
@@ -629,7 +629,7 @@ class _HouseDetailsScreenState extends ConsumerState<HouseDetailsScreen> {
                               fontSize: 10,
                               fontWeight: FontWeight.w800,
                               color: theme.colorScheme.onSurface
-                                  .withValues(alpha: 0.6),
+                                  .withOpacity(0.6),
                             ),
                             overflow: TextOverflow.ellipsis,
                           ),
@@ -645,7 +645,7 @@ class _HouseDetailsScreenState extends ConsumerState<HouseDetailsScreen> {
                 children: [
                   if (_ownerProfile?['phone'] != null)
                     Material(
-                      color: theme.colorScheme.primary.withValues(alpha: 0.1),
+                      color: theme.colorScheme.primary.withOpacity(0.1),
                       borderRadius: BorderRadius.circular(12),
                       child: InkWell(
                         borderRadius: BorderRadius.circular(12),
@@ -662,7 +662,7 @@ class _HouseDetailsScreenState extends ConsumerState<HouseDetailsScreen> {
                     ),
                   const SizedBox(width: 8),
                   Material(
-                    color: theme.colorScheme.primary.withValues(alpha: 0.1),
+                    color: theme.colorScheme.primary.withOpacity(0.1),
                     borderRadius: BorderRadius.circular(12),
                     child: InkWell(
                       borderRadius: BorderRadius.circular(12),
@@ -702,8 +702,8 @@ class _HouseDetailsScreenState extends ConsumerState<HouseDetailsScreen> {
       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
       decoration: BoxDecoration(
         color: isDark
-            ? Colors.black.withValues(alpha: 0.2)
-            : Colors.white.withValues(alpha: 0.2),
+            ? Colors.black.withOpacity(0.2)
+            : Colors.white.withOpacity(0.2),
       ),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(0),
@@ -711,8 +711,8 @@ class _HouseDetailsScreenState extends ConsumerState<HouseDetailsScreen> {
           filter: ImageFilter.blur(sigmaX: 15, sigmaY: 15),
           child: Container(
             color: isDark
-                ? Colors.black.withValues(alpha: 0.4)
-                : Colors.white.withValues(alpha: 0.4),
+                ? Colors.black.withOpacity(0.4)
+                : Colors.white.withOpacity(0.4),
             child: Row(
               children: [
                 Expanded(
@@ -782,12 +782,12 @@ class _HouseDetailsScreenState extends ConsumerState<HouseDetailsScreen> {
                 )
               : null,
           color: !isGradient
-              ? theme.colorScheme.onSurface.withValues(alpha: 0.05)
+              ? theme.colorScheme.onSurface.withOpacity(0.05)
               : null,
           boxShadow: isGradient
               ? [
                   BoxShadow(
-                    color: const Color(0xFFFF008A).withValues(alpha: 0.3),
+                    color: const Color(0xFFFF008A).withOpacity(0.3),
                     blurRadius: 12,
                     offset: const Offset(0, 4),
                   ),

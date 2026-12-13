@@ -257,7 +257,7 @@ class _StoryViewerScreenState extends ConsumerState<StoryViewerScreen>
                       child: Container(
                         padding: const EdgeInsets.all(8),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFFF0050).withValues(alpha: 0.8),
+                          color: const Color(0xFFFF0050).withOpacity(0.8),
                           shape: BoxShape.circle,
                         ),
                         child: const Icon(Icons.music_note_rounded,
@@ -314,7 +314,7 @@ class _StoryViewerScreenState extends ConsumerState<StoryViewerScreen>
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
                   colors: [
-                    Colors.black.withValues(alpha: 0.6),
+                    Colors.black.withOpacity(0.6),
                     Colors.transparent,
                   ],
                 ),
@@ -339,7 +339,7 @@ class _StoryViewerScreenState extends ConsumerState<StoryViewerScreen>
                           margin: const EdgeInsets.symmetric(horizontal: 2),
                           height: 2.5,
                           decoration: BoxDecoration(
-                            color: Colors.white.withValues(alpha: 0.3),
+                            color: Colors.white.withOpacity(0.3),
                             borderRadius: BorderRadius.circular(2),
                           ),
                           child: index < _currentStoryIndexInGroup
@@ -437,7 +437,7 @@ class _StoryViewerScreenState extends ConsumerState<StoryViewerScreen>
                               Text(
                                 _getTimeSince(currentStory.createdAt),
                                 style: TextStyle(
-                                  color: Colors.white.withValues(alpha: 0.9),
+                                  color: Colors.white.withOpacity(0.9),
                                   fontSize: 13,
                                   shadows: const [
                                     Shadow(
@@ -509,7 +509,7 @@ class _StoryViewerScreenState extends ConsumerState<StoryViewerScreen>
                     begin: Alignment.bottomCenter,
                     end: Alignment.topCenter,
                     colors: [
-                      Colors.black.withValues(alpha: 0.8),
+                      Colors.black.withOpacity(0.8),
                       Colors.transparent,
                     ],
                   ),
@@ -520,10 +520,10 @@ class _StoryViewerScreenState extends ConsumerState<StoryViewerScreen>
                       child: Container(
                         height: 50,
                         decoration: BoxDecoration(
-                          color: const Color(0xFF262626).withValues(alpha: 0.8),
+                          color: const Color(0xFF262626).withOpacity(0.8),
                           borderRadius: BorderRadius.circular(25),
                           border: Border.all(
-                            color: Colors.white.withValues(alpha: 0.3),
+                            color: Colors.white.withOpacity(0.3),
                             width: 0.5,
                           ),
                         ),
@@ -538,7 +538,7 @@ class _StoryViewerScreenState extends ConsumerState<StoryViewerScreen>
                                 decoration: InputDecoration(
                                   hintText: 'Reply',
                                   hintStyle: TextStyle(
-                                    color: Colors.white.withValues(alpha: 0.9),
+                                    color: Colors.white.withOpacity(0.9),
                                     fontSize: 15,
                                     fontWeight: FontWeight.w400,
                                   ),

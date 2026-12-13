@@ -45,7 +45,7 @@ class DataSettingsScreen extends ConsumerWidget {
         borderRadius: BorderRadius.circular(24),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.05),
+            color: Colors.black.withOpacity(0.05),
             blurRadius: 20,
             offset: const Offset(0, 10),
           ),
@@ -80,7 +80,7 @@ class DataSettingsScreen extends ConsumerWidget {
             child: LinearProgressIndicator(
               value: percent,
               minHeight: 12,
-              backgroundColor: theme.colorScheme.onSurface.withValues(alpha: 0.05),
+              backgroundColor: theme.colorScheme.onSurface.withOpacity(0.05),
               valueColor: AlwaysStoppedAnimation<Color>(
                 percent > 0.9 ? Colors.red : theme.colorScheme.primary
               ),
@@ -145,7 +145,7 @@ class DataSettingsScreen extends ConsumerWidget {
       padding: const EdgeInsets.only(bottom: 12),
       child: Row(
         children: [
-          Icon(icon, size: 18, color: theme.colorScheme.primary.withValues(alpha: 0.7)),
+          Icon(icon, size: 18, color: theme.colorScheme.primary.withOpacity(0.7)),
           const SizedBox(width: 12),
           Text(text, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13)),
         ],

@@ -2159,3 +2159,69 @@
   background: #fff !important;
   transform: scale(1.2);
 }
+
+/* -- Product card slide arrows -- */
+.card-slide-prev,
+.card-slide-next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(0,0,0,.45);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity .2s;
+  z-index: 3;
+  line-height: 1;
+  backdrop-filter: blur(4px);
+}
+.card-slide-prev { left: 6px; }
+.card-slide-next { right: 6px; }
+.product-card:hover .card-slide-prev,
+.product-card:hover .card-slide-next { opacity: 1; }
+
+/* -- Post image carousel (Facebook-style) -- */
+.post-carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.92);
+  border: none; cursor: pointer;
+  font-size: 22px; font-weight: 900;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,.18);
+  color: #0f172a;
+  transition: background .15s, transform .15s;
+  z-index: 3;
+}
+.post-carousel-btn:hover { background: #fff; transform: translateY(-50%) scale(1.08); }
+.post-carousel-prev { left: 8px; }
+.post-carousel-next { right: 8px; }
+.post-carousel-dots {
+  position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 5px; pointer-events: none;
+}
+.post-carousel-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: rgba(255,255,255,.55);
+  transition: background .2s, transform .2s;
+}
+.post-carousel-dot.active { background: #fff; transform: scale(1.3); }
+.post-carousel-counter {
+  position: absolute; top: 8px; right: 10px;
+  background: rgba(0,0,0,.45); color: #fff;
+  font-size: 11px; font-weight: 800;
+  padding: 3px 8px; border-radius: 999px;
+  backdrop-filter: blur(4px);
+}

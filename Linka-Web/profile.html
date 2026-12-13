@@ -20,146 +20,103 @@
 <body>
   <nav class="navbar" id="navbar"></nav>
 
-  <main class="page-root">
-    <div style="max-width:960px;margin:0 auto;padding:24px 16px 48px;">
-
-      <!-- ÃƒÆ’Ã‚Â¢"ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÆ’Ã‚Â¢"ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ Profile card ÃƒÆ’Ã‚Â¢"ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÆ’Ã‚Â¢"ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ -->
-      <div class="card" style="overflow:visible;padding:0;margin-bottom:24px;">
-
-        <!-- Banner -->
-        <div class="profile-banner" id="profile-banner" style="position:relative;">
-          <label title="Change banner"
-            style="position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff;">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
-              <circle cx="12" cy="13" r="4" />
-            </svg>
+  <main class="page-root" style="padding-bottom:40px;">
+    <!-- Cover photo + profile header — full width like Facebook -->
+    <div style="background:var(--surface);border-bottom:1px solid var(--border);">
+      <!-- Cover -->
+      <div id="profile-banner" class="profile-banner" style="position:relative;cursor:pointer;">
+        <input type="file" id="banner-upload-hidden" accept="image/*" style="display:none;">
+        <div style="position:absolute;bottom:12px;right:16px;">
+          <label onclick="document.getElementById('banner-upload-hidden').click()" style="display:inline-flex;align-items:center;gap:6px;padding:7px 14px;background:rgba(255,255,255,.92);border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;color:#050505;box-shadow:0 1px 4px rgba(0,0,0,.12);">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            Edit cover
           </label>
+        </div>
+      </div>
+
+      <!-- Avatar + name row -->
+      <div style="max-width:860px;margin:0 auto;padding:0 16px;">
+        <div style="display:flex;align-items:flex-end;gap:16px;margin-top:-54px;flex-wrap:wrap;padding-bottom:16px;">
           <!-- Avatar -->
-          <div class="profile-avatar-wrap">
-            <img id="profile-img" class="avatar avatar-xl" src="" alt="" style="cursor:pointer;"
-              onclick="document.getElementById('avatar-upload').click()" title="Change photo">
+          <div style="position:relative;flex-shrink:0;">
+            <img id="profile-img" src="" alt="" style="width:168px;height:168px;border-radius:50%;border:4px solid var(--surface);object-fit:cover;background:var(--surface-2);display:block;cursor:pointer;" onclick="document.getElementById('avatar-upload').click()" title="Change photo">
             <input type="file" id="avatar-upload" accept="image/*" style="display:none;" onchange="uploadAvatar(this)">
-            <label for="avatar-upload"
-              style="position:absolute;bottom:-4px;right:-4px;width:26px;height:26px;border-radius:50%;background:var(--linka-pink);display:flex;align-items:center;justify-content:center;cursor:pointer;border:2px solid var(--surface);">
-              <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none"
-                stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
-                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
-              </svg>
+            <label for="avatar-upload" style="position:absolute;bottom:8px;right:8px;width:34px;height:34px;border-radius:50%;background:var(--surface-2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
             </label>
           </div>
-        </div>
-
-        <!-- Name + actions -->
-        <div class="profile-info-row">
-          <div>
-            <div class="profile-name" id="p-fullname">Loading...</div>
-            <div class="profile-username" id="p-username" style="margin-top:2px;"></div>
-            <div style="margin-top:8px;font-size:14px;color:var(--text-secondary);max-width:400px;line-height:1.5;"
-              id="p-bio"></div>
-            <div id="p-meta" style="display:flex;gap:16px;margin-top:10px;flex-wrap:wrap;"></div>
-          </div>
-          <div style="display:flex;gap:8px;flex-shrink:0;">
-            <button class="btn btn-secondary" onclick="openEditModal()">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
-                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
-              </svg>
-              Edit Profile
-            </button>
-            <button class="btn" style="background:#EF4444;color:#fff;" onclick="signOut()">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
-                <polyline points="16 17 21 12 16 7" />
-                <line x1="21" y1="12" x2="9" y2="12" />
-              </svg>
-              Sign Out
-            </button>
+          <!-- Name + stats + actions -->
+          <div style="flex:1;min-width:200px;padding-bottom:4px;">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+              <div>
+                <div class="profile-name" id="p-fullname" style="font-size:clamp(20px,4vw,28px);margin-bottom:2px;">Loading...</div>
+                <div id="p-username" style="font-size:14px;color:var(--text-secondary);"></div>
+                <div style="display:flex;gap:16px;margin-top:8px;flex-wrap:wrap;">
+                  <span style="font-size:14px;font-weight:700;"><strong id="p-posts" style="color:var(--text-primary);">&mdash;</strong> <span style="color:var(--text-secondary);">Posts</span></span>
+                  <span style="font-size:14px;font-weight:700;"><strong id="p-followers" style="color:var(--text-primary);">&mdash;</strong> <span style="color:var(--text-secondary);">Followers</span></span>
+                  <span style="font-size:14px;font-weight:700;"><strong id="p-following" style="color:var(--text-primary);">&mdash;</strong> <span style="color:var(--text-secondary);">Following</span></span>
+                  <span style="font-size:14px;font-weight:700;cursor:pointer;" onclick="switchTab('products',document.querySelector('[data-tab=products]'))"><strong id="p-products" style="color:var(--text-primary);">&mdash;</strong> <span style="color:var(--text-secondary);">Products</span></span>
+                </div>
+              </div>
+              <div style="display:flex;gap:8px;flex-shrink:0;margin-top:8px;">
+                <button class="btn btn-primary" onclick="openEditModal()" style="border-radius:8px;">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                  Edit Profile
+                </button>
+                <button class="btn btn-secondary" onclick="signOut()" style="border-radius:8px;">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                  Sign Out
+                </button>
+              </div>
+            </div>
+            <div id="p-bio" style="font-size:14px;color:var(--text-secondary);margin-top:8px;line-height:1.5;max-width:480px;"></div>
+            <div id="p-meta" style="display:flex;gap:12px;margin-top:6px;flex-wrap:wrap;"></div>
           </div>
         </div>
 
-        <!-- Stats row -->
-        <div class="profile-stats-row" id="profile-stats-row">
-          <div class="stat-item">
-            <div class="stat-num" id="p-posts">&mdash;</div>
-            <div class="stat-label">Posts</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-num" id="p-followers">&mdash;</div>
-            <div class="stat-label">Followers</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-num" id="p-following">&mdash;</div>
-            <div class="stat-label">Following</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-num" id="p-products">&mdash;</div>
-            <div class="stat-label">Products</div>
+        <!-- Sticky tab bar -->
+        <div style="border-top:1px solid var(--border);">
+          <div class="profile-tabs" id="profile-tabs" style="padding:0;">
+            <div class="profile-tab active" data-tab="posts" onclick="switchTab('posts',this)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+              Posts
+            </div>
+            <div class="profile-tab" data-tab="products" onclick="switchTab('products',this)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+              Products
+            </div>
+            <div class="profile-tab" data-tab="orders" onclick="switchTab('orders',this)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 11c0 2.21-3.582 4-8 4-4.418 0-8-1.79-8-4"/><path d="M0 7c0 2.21 3.582 4 8 4s8-1.79 8-4-3.582-4-8-4-8 1.79-8 4z" transform="translate(0 4)"/></svg>
+              Orders
+            </div>
+            <div class="profile-tab" id="tab-seller" data-tab="seller" onclick="switchTab('seller',this)" style="display:none;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              Seller
+            </div>
+            <div class="profile-tab" data-tab="settings" onclick="switchTab('settings',this)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              Settings
+            </div>
           </div>
         </div>
       </div>
+    </div>
 
-      <!-- ÃƒÆ’Ã‚Â¢"ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÆ’Ã‚Â¢"ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ Tabs ÃƒÆ’Ã‚Â¢"ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÆ’Ã‚Â¢"ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ -->
-      <div class="card" style="padding:0;">
-        <div class="profile-tabs" id="profile-tabs">
-          <div class="profile-tab active" data-tab="posts" onclick="switchTab('posts',this)">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="3" width="7" height="7" />
-              <rect x="14" y="3" width="7" height="7" />
-              <rect x="14" y="14" width="7" height="7" />
-              <rect x="3" y="14" width="7" height="7" />
-            </svg>
-            Posts
-          </div>
-          <div class="profile-tab" data-tab="products" onclick="switchTab('products',this)">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
-              <line x1="3" y1="6" x2="21" y2="6" />
-              <path d="M16 10a4 4 0 0 1-8 0" />
-            </svg>
-            My Products
-          </div>
-          <div class="profile-tab" data-tab="orders" onclick="switchTab('orders',this)">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="16.5" y1="9.4" x2="7.5" y2="4.21" />
-              <path
-                d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
-              <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
-              <line x1="12" y1="22.08" x2="12" y2="12" />
-            </svg>
-            My Orders
-          </div>
-          <div class="profile-tab" id="tab-seller" data-tab="seller" onclick="switchTab('seller',this)" style="display:none;">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
-            </svg>
-            Seller
-          </div>
-          <div class="profile-tab" data-tab="settings" onclick="switchTab('settings',this)">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="3" />
-              <path
-                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
-            </svg>
-            Settings
-          </div>
+    <!-- Two-column content: left sidebar (About) + right (tab content) -->
+    <div style="max-width:860px;margin:0 auto;padding:16px;display:grid;grid-template-columns:360px 1fr;gap:16px;align-items:start;" id="profile-two-col">
+      <!-- Left col: About (sticky) -->
+      <aside style="position:sticky;top:calc(var(--nav-h)+16px);display:flex;flex-direction:column;gap:12px;">
+        <div class="card" style="padding:16px;">
+          <h3 style="font-size:15px;font-weight:900;margin-bottom:12px;">About</h3>
+          <div id="p-about-bio" style="font-size:14px;color:var(--text-secondary);line-height:1.5;"></div>
+          <div id="p-about-meta" style="margin-top:10px;display:flex;flex-direction:column;gap:8px;"></div>
         </div>
-        <div id="tab-content" style="padding:24px;">
-          <div class="loading-center">
-            <div class="spinner"></div>
-          </div>
-        </div>
+      </aside>
+
+      <!-- Right col: tab content scrolls -->
+      <div id="tab-content">
+        <div class="loading-center"><div class="spinner"></div></div>
       </div>
-
     </div>
   </main>
 
@@ -378,11 +335,23 @@
       document.getElementById('p-followers').textContent = p?.followers_count ?? 0;
       document.getElementById('p-following').textContent = p?.following_count ?? 0;
 
-      // Meta chips
+      // Meta chips (inline under name)
       const meta = [];
       if (p?.location) meta.push(`<span style="display:inline-flex;align-items:center;gap:4px;font-size:13px;color:var(--text-secondary);font-weight:600;">${MapPin}${esc(p.location)}</span>`);
       if (p?.phone) meta.push(`<span style="display:inline-flex;align-items:center;gap:4px;font-size:13px;color:var(--text-secondary);font-weight:600;">${Phone}${esc(p.phone)}</span>`);
       document.getElementById('p-meta').innerHTML = meta.join('');
+
+      // Populate About sidebar
+      const aboutBio = document.getElementById('p-about-bio');
+      if (aboutBio) aboutBio.textContent = p?.bio ?? '';
+      const aboutMeta = document.getElementById('p-about-meta');
+      if (aboutMeta) {
+        const rows = [];
+        if (p?.location) rows.push(`<div style="display:flex;align-items:center;gap:8px;font-size:14px;color:var(--text-secondary);">${MapPin}<span>${esc(p.location)}</span></div>`);
+        if (p?.phone) rows.push(`<div style="display:flex;align-items:center;gap:8px;font-size:14px;color:var(--text-secondary);">${Phone}<span>${esc(p.phone)}</span></div>`);
+        rows.push(`<div style="display:flex;align-items:center;gap:8px;font-size:14px;color:var(--text-secondary);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>Joined ${new Date(p?.created_at || Date.now()).toLocaleDateString('en-US',{month:'long',year:'numeric'})}</span></div>`);
+        aboutMeta.innerHTML = rows.join('');
+      }
 
       if (p?.accent_color) {
         document.getElementById('profile-banner').style.background = `linear-gradient(135deg, ${p.accent_color}, #334155)`;

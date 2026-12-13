@@ -38,10 +38,22 @@
         </div>
         <!-- Type filter chips -->
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;">
-          <button class="re-chip active" data-type="" onclick="setReType('',this)">All</button>
-          <button class="re-chip" data-type="For Rent" onclick="setReType('For Rent',this)">&#127968; For Rent</button>
-          <button class="re-chip" data-type="For Sale" onclick="setReType('For Sale',this)">&#127979; For Sale</button>
-          <button class="re-chip" data-type="Land" onclick="setReType('Land',this)">&#127795; Land</button>
+          <button class="re-chip active" data-type="" onclick="setReType('',this)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            All
+          </button>
+          <button class="re-chip" data-type="For Rent" onclick="setReType('For Rent',this)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            For Rent
+          </button>
+          <button class="re-chip" data-type="For Sale" onclick="setReType('For Sale',this)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+            For Sale
+          </button>
+          <button class="re-chip" data-type="Land" onclick="setReType('Land',this)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l4-8 4 4 3-6 4 10"/><path d="M3 21h18"/></svg>
+            Land
+          </button>
         </div>
       </div>
 

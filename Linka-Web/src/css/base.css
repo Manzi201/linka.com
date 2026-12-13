@@ -247,12 +247,12 @@ ol {
   border: 1px solid var(--border);
   border-radius: var(--r-lg);
   box-shadow: var(--shadow-sm);
-  transition: box-shadow var(--mid), border-color var(--mid);
+  transition: box-shadow var(--mid);
   overflow: hidden;
 }
 
 .card:hover {
-  box-shadow: 0 0 0 2px rgba(255, 0, 138, 0.15), 0 8px 32px rgba(0, 0, 0, 0.12);
+  box-shadow: var(--shadow-md);
 }
 
 /* Badge */
@@ -336,25 +336,15 @@ ol {
 }
 
 .skeleton {
-  background: linear-gradient(
-    90deg,
-    var(--surface-2) 25%,
-    var(--border) 50%,
-    var(--surface-2) 75%
-  );
-  background-size: 800px 100%;
-  animation: shimmer 2s infinite linear;
+  background: var(--surface-2);
   border-radius: var(--r-sm);
 }
 
-/* Fade-in animation */
+/* Fade-in animation — subtle, no vertical movement */
 @keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-
-  to {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
     opacity: 1;
     transform: translateY(0);
   }

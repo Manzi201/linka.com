@@ -2126,6 +2126,9 @@
 
 /* -- Real Estate type chips -- */
 .re-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   padding: 7px 16px;
   border-radius: 999px;
   font-size: 13px;
@@ -2137,12 +2140,14 @@
   transition: all .15s;
   font-family: inherit;
 }
+.re-chip svg { flex-shrink: 0; }
 .re-chip:hover { border-color: var(--linka-pink); color: var(--linka-pink); }
 .re-chip.active {
   background: var(--linka-pink);
   border-color: var(--linka-pink);
   color: #fff;
 }
+.re-chip.active svg { stroke: #fff; }
 
 /* -- Product card image slideshow -- */
 .product-img-wrap img {
@@ -2224,4 +2229,23 @@
   font-size: 11px; font-weight: 800;
   padding: 3px 8px; border-radius: 999px;
   backdrop-filter: blur(4px);
+}
+
+/* -- Profile Facebook layout responsive -- */
+@media (max-width: 768px) {
+  #profile-two-col {
+    grid-template-columns: 1fr !important;
+  }
+  #profile-two-col > aside {
+    position: static !important;
+  }
+}
+@media (max-width: 480px) {
+  #profile-img {
+    width: 100px !important;
+    height: 100px !important;
+  }
+  .profile-banner {
+    height: 140px !important;
+  }
 }

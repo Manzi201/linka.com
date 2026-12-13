@@ -843,7 +843,7 @@
     <div style="flex:1;min-width:0;">
       <div style="font-size:13px;font-weight:800;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"
            onclick="window._openUserProfile && window._openUserProfile('${esc(p.id)}')">${esc(p.full_name ?? p.username)}
-        ${p.is_verified ? '<span style="color:#007AFF;font-size:11px;" title="Verified">âœ“</span>' : ''}
+        
       </div>
       <div style="font-size:11px;color:var(--text-muted);">@${esc(p.username)} &middot; ${p.followers_count ?? 0} followers</div>
     </div>

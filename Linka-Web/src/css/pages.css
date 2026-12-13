@@ -2084,3 +2084,8 @@
 
 /* ── Mobile category dropdown select ──────── */
 /* (rules are now in the marketplace sidebar block above) */
+/* -- Footer hidden on mobile (bottom nav replaces it) -- */
+@media (max-width: 768px) {
+  .site-footer { display: none !important; }
+}
+

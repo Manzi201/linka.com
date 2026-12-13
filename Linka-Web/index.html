@@ -462,7 +462,7 @@
       }
     }
 
-    // --”€â”€ Stories â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // --
     const SEEN_KEY = 'linka_seen_stories';
     function getSeenStories() {
       try { return new Set(JSON.parse(localStorage.getItem(SEEN_KEY) ?? '[]')); } catch { return new Set(); }
@@ -629,7 +629,7 @@
       postOffset += data.length;
       data.forEach(post => container.insertAdjacentHTML('beforeend', renderPost(post)));
       if (noMorePosts && postOffset > 0) document.getElementById('posts-load-more').innerHTML =
-        `<p style="color:var(--text-muted);font-size:13px;padding:8px;">You've seen it all ðŸŽ‰</p>`;
+        `<p style="color:var(--text-muted);font-size:13px;padding:8px;">You've seen it all 🎉</p>`;
     }
 
     function renderPost(post) {

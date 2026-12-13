@@ -197,7 +197,7 @@
         return;
       }
       (data ?? []).forEach(h => { houses.push(h); grid.insertAdjacentHTML('beforeend', renderCard(h)); });
-      if (done) document.getElementById('houses-end').innerHTML = '<p style="color:var(--text-muted);font-size:13px;">All properties loaded Ã¢Å“"</p>';
+      if (done) document.getElementById('houses-end').innerHTML = '<p style="color:var(--text-muted);font-size:13px;">All properties loaded &#10003;</p>';
     }
 
     function renderCard(h) {
@@ -254,7 +254,7 @@
     window.contactViaWA = (id) => {
       const h = houses.find(x => x.id === id);
       if (!h?.seller_phone) { toast('No WhatsApp number', 'error'); return; }
-      const msg = `Ã°Å¸'â€¹ Muraho!\n\nI'm interested in your property on Linka:\n\nÃ°Å¸ÂËœÃ¯Â¸Â *${h.title}*\nÃ°Å¸'Â° ${Number(h.price).toLocaleString()} RWF\nÃ°Å¸"Â ${h.location}\n\nIs it still available?`;
+      const msg = `Muraho!\n\nI'm interested in your property on Linka:\n\n*${h.title}*\nPrice: ${Number(h.price).toLocaleString()} RWF\nLocation: ${h.location}\n\nIs it still available?`;
       window.open(whatsappLink(h.seller_phone, msg), '_blank');
     };
 
@@ -298,7 +298,7 @@
       });
       btn.textContent = 'List Property'; btn.disabled = false;
       if (error) { toast(error.message, 'error'); return; }
-      toast('Property listed! Ã°Å¸ÂËœÃ¯Â¸Â', 'success');
+      toast('Property listed!', 'success');
       closeModal('modal-list');
       reset(); load();
     };

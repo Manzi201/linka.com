@@ -99,7 +99,7 @@
 
     function previewOf(msg) {
       if (msg?.media_url) return '📎 Attachment';
-      if (looksEncrypted(msg?.text)) return 'Ã°Å¸"'';
+      if (looksEncrypted(msg?.text)) return '🔒';
       const t = msg?.text ?? '';
       return esc(t.length > 60 ? t.slice(0, 60) + '...' : t);
     }
@@ -378,7 +378,7 @@
         if (displayText) div.innerHTML += `<div style="margin-top:4px;font-size:14px;">${linkify(esc(displayText))}</div>`;
       } else if (displayText === null) {
         // Encrypted -- show lock emoji only
-        div.innerHTML = `<span style="opacity:.55;font-size:16px;">Ã°Å¸"'</span>`;
+        div.innerHTML = `<span style="opacity:.55;font-size:16px;">🔒</span>`;
       } else {
         div.innerHTML = `<span style="white-space:pre-wrap;word-break:break-word;">${linkify(esc(displayText))}</span>`;
       }

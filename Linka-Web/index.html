@@ -561,7 +561,7 @@
       loadStories(); // refresh rings
     };
 
-    // --”€â”€ Posts â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // --
     async function loadPosts() {
       if (loadingPosts || noMorePosts) return;
       loadingPosts = true;
@@ -762,7 +762,7 @@
       }
     };
 
-    // --”€â”€ Create post â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // --
     window.openCreatePost = () => {
       if (!currentUser) { sessionStorage.setItem('linka_next', location.href); window.location.href = 'login.html'; return; }
       document.getElementById('modal-create-post').classList.add('open');
@@ -922,7 +922,7 @@
   </div>`).join('');
     }
 
-    // --”€â”€ Sponsored ads (home) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // --
     async function loadHomeAds() {
       const slot = document.getElementById('home-ads');
       if (!slot) return;
@@ -967,7 +967,7 @@
   </div>`).join('');
     }
 
-    // --”€â”€ Promoted ads â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // --”
     async function loadPromotedAds() {
       try {
         const today = new Date().toISOString().slice(0, 10);
@@ -1003,7 +1003,7 @@
       }
     }
 
-    // --”€â”€ Ads ticker â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // -
     async function loadAdsTicker() {
       try {
         const today = new Date().toISOString().slice(0, 10);
@@ -1027,7 +1027,7 @@
       } catch (e) { console.warn('ads ticker:', e); }
     }
 
-    // --”€â”€ Footer â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // 
     function renderFooter() {
       const el = document.getElementById('site-footer');
       if (!el) return;

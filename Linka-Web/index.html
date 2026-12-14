@@ -53,29 +53,47 @@
 
           <div id="feed-hero" style="display:none;" aria-hidden="true">
             <div
-              style="background:var(--gradient-primary);border-radius:24px;padding:28px 20px;margin-bottom:20px;position:relative;overflow:hidden;">
+              style="background:var(--gradient-primary);border-radius:24px;padding:28px 20px;margin-bottom:20px;position:relative;overflow:hidden;min-height:160px;">
+              <!-- decorative circles -->
               <div
                 style="position:absolute;top:-40px;right:-40px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.1);pointer-events:none;">
               </div>
               <div
                 style="position:absolute;bottom:-50px;left:-20px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.08);pointer-events:none;">
               </div>
-              <div style="position:relative;z-index:1;">
+              <!-- right-side illustration -->
+              <div
+                style="position:absolute;right:0;bottom:0;top:0;width:45%;max-width:260px;overflow:hidden;pointer-events:none;border-radius:0 24px 24px 0;">
+                <img src="https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=400&q=80" alt=""
+                  style="width:100%;height:100%;object-fit:cover;object-position:top center;opacity:.85;border-radius:0 24px 24px 0;"
+                  onerror="this.parentElement.style.display='none'">
+                <div
+                  style="position:absolute;inset:0;background:linear-gradient(to right,var(--linka-pink) 0%,transparent 60%);">
+                </div>
+              </div>
+              <div style="position:relative;z-index:1;max-width:60%;">
                 <div
                   style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:rgba(255,255,255,.7);margin-bottom:8px;">
                   Welcome to Linka</div>
                 <h2
-                  style="font-size:clamp(1.1rem,5vw,2rem);font-weight:900;color:#fff;letter-spacing:-1px;line-height:1.2;margin-bottom:10px;word-break:break-word;">
+                  style="font-size:clamp(1.1rem,4vw,1.9rem);font-weight:900;color:#fff;letter-spacing:-1px;line-height:1.2;margin-bottom:10px;word-break:break-word;">
                   Rwanda's Super App<br>for Buying, Selling &amp; Connecting</h2>
-                <p style="font-size:14px;color:rgba(255,255,255,.8);margin-bottom:20px;line-height:1.6;max-width:100%;">
-                  Discover products, find your dream home, chat with sellers, and join a growing community.</p>
+                <p
+                  style="font-size:13px;color:rgba(255,255,255,.85);margin-bottom:20px;line-height:1.6;max-width:100%;">
+                  Discover products, find your dream home, chat with sellers.</p>
                 <div style="display:flex;gap:10px;flex-wrap:wrap;">
                   <a href="login.html?tab=signup" class="btn"
-                    style="background:#fff;color:var(--linka-pink);font-weight:900;border-radius:999px;">Get Started
-                    Free</a>
+                    style="background:#fff;color:var(--linka-pink);font-weight:900;border-radius:999px;font-size:13px;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+                      <line x1="3" y1="6" x2="21" y2="6" />
+                      <path d="M16 10a4 4 0 0 1-8 0" />
+                    </svg>
+                    Get Started Free</a>
                   <a href="marketplace.html" class="btn"
-                    style="background:rgba(255,255,255,.18);color:#fff;border:1.5px solid rgba(255,255,255,.3);border-radius:999px;backdrop-filter:blur(10px);">Browse
-                    Products</a>
+                    style="background:rgba(255,255,255,.18);color:#fff;border:1.5px solid rgba(255,255,255,.3);border-radius:999px;backdrop-filter:blur(10px);font-size:13px;">Browse
+                    Products &#8594;</a>
                 </div>
               </div>
             </div>
@@ -125,8 +143,20 @@
             </div>
           </div>
 
-          <div id="ads-ticker"
-            style="display:none;overflow:hidden;border-radius:14px;background:var(--surface);border:1px solid var(--border);margin-bottom:16px;">
+          <!-- Promoted products auto-rotating banner (is_featured only) -->
+          <div id="promo-banner"
+            style="display:none;position:relative;border-radius:16px;overflow:hidden;margin-bottom:16px;background:var(--surface);border:1px solid var(--border);cursor:pointer;">
+            <!-- slides container -->
+            <div id="promo-slides" style="display:flex;transition:transform .5s ease;will-change:transform;"></div>
+            <!-- dots -->
+            <div id="promo-dots"
+              style="position:absolute;bottom:8px;left:50%;transform:translateX(-50%);display:flex;gap:5px;pointer-events:none;">
+            </div>
+            <!-- prev/next -->
+            <button id="promo-prev" onclick="promoStep(-1)"
+              style="position:absolute;left:8px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.85);border:none;cursor:pointer;font-size:18px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.12);">&#8249;</button>
+            <button id="promo-next" onclick="promoStep(1)"
+              style="position:absolute;right:8px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.85);border:none;cursor:pointer;font-size:18px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.12);">&#8250;</button>
           </div>
 
           <div id="posts-feed">
@@ -1042,29 +1072,68 @@
       }
     }
 
-    // -
+    // -- Promoted products auto-banner (is_featured=true, cycles every 20s) --
+    let _promoIdx = 0, _promoTotal = 0, _promoTimer = null, _promoProducts = [];
+
     async function loadAdsTicker() {
       try {
-        const today = new Date().toISOString().slice(0, 10);
-        const { data } = await supabase.from('ads')
-          .select('id,title,image_url,target_url')
-          .eq('is_active', true).lte('start_date', today).gte('end_date', today).limit(6);
-        const ticker = document.getElementById('ads-ticker');
-        if (!ticker || !data?.length) return;
-        const items = [...data, ...data].map(ad => `
-          <a href="${esc(ad.target_url ?? '#')}" target="_blank" rel="noopener"
-             style="display:inline-flex;align-items:center;gap:8px;padding:0 20px;white-space:nowrap;text-decoration:none;color:var(--text-primary);">
-            <img src="${esc(ad.image_url ?? '')}" style="width:28px;height:28px;border-radius:6px;object-fit:cover;flex-shrink:0;" onerror="this.style.display='none'">
-            <span style="font-size:13px;font-weight:700;">${esc(ad.title ?? '')}</span>
-            <span style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--text-muted);padding:2px 7px;border-radius:999px;background:var(--surface-2);">Ad</span>
-          </a>`).join('<span style="color:var(--border);padding:0 4px;">&bull;</span>');
-        ticker.innerHTML = `
-          <div style="display:flex;align-items:center;height:48px;animation:tickerScroll ${Math.max(15, data.length * 6)}s linear infinite;width:max-content;" id="ticker-inner">
-            ${items}
+        const { data } = await supabase.from('products')
+          .select('id,name,images,price,seller_id')
+          .eq('is_featured', true)
+          .order('created_at', { ascending: false })
+          .limit(8);
+        if (!data?.length) return;
+        const ids = [...new Set(data.map(p => p.seller_id).filter(Boolean))];
+        const { data: sels } = await supabase.from('profiles')
+          .select('id,username,full_name,profile_image').in('id', ids);
+        const sm = Object.fromEntries((sels ?? []).map(s => [s.id, s]));
+        _promoProducts = data.map(p => ({ ...p, seller: sm[p.seller_id] ?? {} }));
+        _promoTotal = _promoProducts.length;
+        const banner = document.getElementById('promo-banner');
+        const slides = document.getElementById('promo-slides');
+        const dots = document.getElementById('promo-dots');
+        if (!banner || !slides || !dots) return;
+        slides.style.width = `${_promoTotal * 100}%`;
+        slides.innerHTML = _promoProducts.map(p => {
+          const img = p.images?.[0] ?? '';
+          const seller = p.seller;
+          const sellerName = esc(seller.full_name ?? seller.username ?? 'Seller');
+          const sellerImg = avatarUrl(seller.profile_image, seller.username);
+          return `<div style="width:${100/_promoTotal}%;flex-shrink:0;position:relative;cursor:pointer;" onclick="location.href='marketplace.html'">
+            <img src="${esc(img)}" alt="${esc(p.name)}" style="width:100%;height:200px;object-fit:cover;display:block;" onerror="this.src=''">
+            <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.72) 0%,transparent 55%);pointer-events:none;"></div>
+            <div style="position:absolute;bottom:0;left:0;right:0;padding:14px 16px;">
+              <div style="display:flex;align-items:center;gap:7px;margin-bottom:4px;">
+                <img src="${sellerImg}" style="width:22px;height:22px;border-radius:50%;border:1.5px solid #fff;object-fit:cover;flex-shrink:0;" onerror="this.style.display='none'">
+                <span style="font-size:11px;font-weight:700;color:rgba(255,255,255,.85);">${sellerName}</span>
+                <span style="font-size:9px;font-weight:900;background:var(--gradient-primary);color:#fff;padding:2px 7px;border-radius:999px;">Featured</span>
+              </div>
+              <div style="font-size:15px;font-weight:900;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(p.name)}</div>
+              <div style="font-size:14px;font-weight:900;color:#FFD700;margin-top:2px;">${Number(p.price).toLocaleString()} RWF</div>
+            </div>
           </div>`;
-        ticker.style.display = 'block';
-      } catch (e) { console.warn('ads ticker:', e); }
+        }).join('');
+        dots.innerHTML = _promoProducts.map((_,i) =>
+          `<div class="promo-dot${i===0?' dot-active':''}" style="width:7px;height:7px;border-radius:50%;background:${i===0?'#fff':'rgba(255,255,255,.45)'};transition:background .2s;flex-shrink:0;"></div>`
+        ).join('');
+        banner.style.display = 'block';
+        _promoIdx = 0;
+        clearInterval(_promoTimer);
+        _promoTimer = setInterval(() => promoStep(1), 20000);
+      } catch(e) { console.warn('promo banner:', e); }
     }
+
+    window.promoStep = (dir) => {
+      if (!_promoTotal) return;
+      _promoIdx = (_promoIdx + dir + _promoTotal) % _promoTotal;
+      const slides = document.getElementById('promo-slides');
+      if (slides) slides.style.transform = `translateX(-${_promoIdx*(100/_promoTotal)}%)`;
+      document.querySelectorAll('.promo-dot').forEach((d,i) => {
+        d.style.background = i===_promoIdx ? '#fff' : 'rgba(255,255,255,.45)';
+      });
+      clearInterval(_promoTimer);
+      _promoTimer = setInterval(() => promoStep(1), 20000);
+    };
 
     // 
     function renderFooter() {

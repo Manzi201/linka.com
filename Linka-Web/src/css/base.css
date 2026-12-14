@@ -385,7 +385,19 @@ transform: translateY(0);
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
   gap: 20px;
   align-items: start;
-  /* cards show full height, don't stretch */
+}
+
+@media (max-width: 480px) {
+  .grid-auto {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 340px) {
+  .grid-auto {
+    grid-template-columns: 1fr !important;
+  }
 }
 
 @media (max-width: 1024px) {

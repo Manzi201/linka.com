@@ -65,7 +65,7 @@
                   style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:rgba(255,255,255,.7);margin-bottom:8px;">
                   Welcome to Linka</div>
                 <h2
-                  style="font-size:clamp(1.3rem,5vw,2rem);font-weight:900;color:#fff;letter-spacing:-1px;line-height:1.2;margin-bottom:10px;">
+                  style="font-size:clamp(1.1rem,5vw,2rem);font-weight:900;color:#fff;letter-spacing:-1px;line-height:1.2;margin-bottom:10px;word-break:break-word;">
                   Rwanda's Super App<br>for Buying, Selling &amp; Connecting</h2>
                 <p style="font-size:14px;color:rgba(255,255,255,.8);margin-bottom:20px;line-height:1.6;max-width:100%;">
                   Discover products, find your dream home, chat with sellers, and join a growing community.</p>
@@ -298,7 +298,7 @@
     loadSidebarAds().catch(e => console.warn('sidebar ads', e));
 
     // Listen on the feed section (the actual scrolling element)
-    document.querySelector('.feed-layout > section')?.addEventListener('scroll', function() {
+    document.querySelector('.feed-layout > section')?.addEventListener('scroll', function () {
       if (this.scrollTop + this.clientHeight >= this.scrollHeight - 300) {
         if (!loadingPosts && !noMorePosts) loadPosts();
       }
@@ -386,18 +386,18 @@
 
       // Facebook-style nav links with icons
       const navLinks = [
-        { href: 'index.html',       icon: Home,          label: 'Home',        active: true },
-        { href: 'marketplace.html', icon: ShoppingBag,   label: 'Marketplace' },
-        { href: 'realestate.html',  icon: Building2,     label: 'Real Estate' },
-        { href: 'services.html',    icon: Briefcase,     label: 'Services' },
-        { href: 'chat.html',        icon: MessageCircle, label: 'Messages' },
-        { href: 'profile.html',     icon: User,          label: 'Profile' },
+        { href: 'index.html', icon: Home, label: 'Home', active: true },
+        { href: 'marketplace.html', icon: ShoppingBag, label: 'Marketplace' },
+        { href: 'realestate.html', icon: Building2, label: 'Real Estate' },
+        { href: 'services.html', icon: Briefcase, label: 'Services' },
+        { href: 'chat.html', icon: MessageCircle, label: 'Messages' },
+        { href: 'profile.html', icon: User, label: 'Profile' },
       ];
 
       document.getElementById('sidebar-nav').innerHTML = `
   <div style="display:flex;flex-direction:column;gap:2px;">
     ${navLinks.map(n => `
-    <a href="${n.href}" style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;font-size:14px;font-weight:${n.active?'800':'600'};color:${n.active?'var(--linka-pink)':'var(--text-secondary)'};background:${n.active?'rgba(255,0,138,.07)':'transparent'};transition:background .15s,color .15s;text-decoration:none;" onmouseover="if(!this.dataset.a)this.style.background='var(--surface-2)'" onmouseout="if(!this.dataset.a)this.style.background='transparent'" ${n.active?'data-a="1"':''}>
+    <a href="${n.href}" style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;font-size:14px;font-weight:${n.active ? '800' : '600'};color:${n.active ? 'var(--linka-pink)' : 'var(--text-secondary)'};background:${n.active ? 'rgba(255,0,138,.07)' : 'transparent'};transition:background .15s,color .15s;text-decoration:none;" onmouseover="if(!this.dataset.a)this.style.background='var(--surface-2)'" onmouseout="if(!this.dataset.a)this.style.background='transparent'" ${n.active ? 'data-a="1"' : ''}>
       ${n.icon}
       <span>${n.label}</span>
     </a>`).join('')}
@@ -683,7 +683,7 @@
     <button class="post-carousel-btn post-carousel-prev" onclick="postCarouselStep('${postCarouselId}',-1)">&#8249;</button>
     <button class="post-carousel-btn post-carousel-next" onclick="postCarouselStep('${postCarouselId}',1)">&#8250;</button>
     <div class="post-carousel-dots">
-      ${media.map((_,i) => `<div class="post-carousel-dot${i===0?' active':''}"></div>`).join('')}
+      ${media.map((_, i) => `<div class="post-carousel-dot${i === 0 ? ' active' : ''}"></div>`).join('')}
     </div>
     <div class="post-carousel-counter">${media.length > 1 ? `1 / ${media.length}` : ''}</div>
   </div>`;
@@ -752,7 +752,7 @@
       if (!el) return;
       const img = el.querySelector('.post-carousel-img');
       if (img) { img.style.opacity = '0'; setTimeout(() => { img.src = c.imgs[c.idx]; img.style.opacity = '1'; }, 120); }
-      el.querySelectorAll('.post-carousel-dot').forEach((d,i) => d.classList.toggle('active', i === c.idx));
+      el.querySelectorAll('.post-carousel-dot').forEach((d, i) => d.classList.toggle('active', i === c.idx));
       const counter = el.querySelector('.post-carousel-counter');
       if (counter) counter.textContent = `${c.idx + 1} / ${c.imgs.length}`;
     };

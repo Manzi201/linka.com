@@ -113,6 +113,7 @@ ol {
   margin: 0 auto;
   padding: 0 24px;
   box-sizing: border-box;
+  overflow-x: hidden;
 }
 
 .section {
@@ -342,12 +343,18 @@ ol {
 
 /* Fade-in animation — subtle, no vertical movement */
 @keyframes fadeUp {
-  from { opacity: 0; }
-  to   { opacity: 1; }
-}
-    opacity: 1;
-    transform: translateY(0);
+  from {
+    opacity: 0;
   }
+
+  to {
+    opacity: 1;
+  }
+}
+
+opacity: 1;
+transform: translateY(0);
+}
 }
 
 .fade-up {
@@ -377,6 +384,8 @@ ol {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
   gap: 20px;
+  align-items: start;
+  /* cards show full height, don't stretch */
 }
 
 @media (max-width: 1024px) {

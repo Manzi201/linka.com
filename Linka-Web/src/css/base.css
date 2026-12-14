@@ -382,15 +382,15 @@ transform: translateY(0);
 
 .grid-auto {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 16px;
   align-items: start;
 }
 
-@media (max-width: 480px) {
+@media (max-width: 600px) {
   .grid-auto {
     grid-template-columns: repeat(2, 1fr) !important;
-    gap: 12px;
+    gap: 10px;
   }
 }
 

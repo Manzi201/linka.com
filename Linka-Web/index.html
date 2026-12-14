@@ -146,12 +146,12 @@
 
           <!-- Promoted products auto-rotating banner (is_featured only) -->
           <div id="promo-banner"
-            style="display:none;position:relative;border-radius:16px;overflow:hidden;margin-bottom:16px;background:#111;cursor:pointer;aspect-ratio:16/7;min-height:160px;">
-            <!-- slides wrapper — full width, no internal flex trick -->
-            <div id="promo-slides" style="position:absolute;inset:0;"></div>
+            style="display:none;position:relative;border-radius:16px;overflow:hidden;margin-bottom:16px;background:#111;cursor:pointer;">
+            <!-- slides wrapper -->
+            <div id="promo-slides" style="position:relative;width:100%;"></div>
             <!-- dots -->
             <div id="promo-dots"
-              style="position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:4;">
+              style="position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:4;pointer-events:none;">
             </div>
             <!-- prev/next -->
             <button id="promo-prev" onclick="promoStep(-1)"
@@ -480,9 +480,8 @@
     // --â��â�a¬Ò¢â��â�a¬ Feed hero + create-post card Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬
     function renderFeedHero() {
       const hero = document.getElementById('feed-hero');
-      // Show hero ONLY for confirmed guests (auth resolved and no user)
-      // If currentUser is null after auth timeout, still hide hero to avoid flash
-      if (hero) hero.style.display = (currentUser === null && authResolved) ? 'block' : 'none';
+      // Always hide the hero card — not needed
+      if (hero) hero.style.display = 'none';
       renderCreatePostCard();
     }
 
@@ -503,16 +502,8 @@
         const ma = document.getElementById('post-modal-avatar');
         if (ma) ma.src = avatarUrl(currentProfile.profile_image, currentProfile.username);
       } else {
-        // Guest: show sign-in prompt styled same as logged-in composer
-        card.style.display = 'block';
-        card.innerHTML = `
-  <div style="display:flex;align-items:center;gap:12px;">
-    <div style="width:40px;height:40px;border-radius:50%;background:var(--gradient-primary);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-    </div>
-    <div class="input" style="cursor:pointer;color:var(--text-muted);flex:1;min-width:0;" onclick="location.href='login.html'">What's on your mind?</div>
-    <a href="login.html" class="btn btn-primary btn-sm" style="flex-shrink:0;">Sign In</a>
-  </div>`;
+        // Guest: hide the create post card entirely
+        card.style.display = 'none';
       }
     }
 
@@ -1096,7 +1087,7 @@
         const dots   = document.getElementById('promo-dots');
         if (!banner || !slides || !dots) return;
 
-        // Build slides — each is absolute, full-cover, fades in/out
+        // Each slide: image fills width with fixed responsive height, text overlaid at bottom
         slides.innerHTML = _promoProducts.map((p, i) => {
           const img        = p.images?.[0] ?? '';
           const seller     = p.seller;
@@ -1104,27 +1095,27 @@
           const sellerImg  = avatarUrl(seller.profile_image, seller.username);
           return `
           <div class="promo-slide" data-idx="${i}"
-            style="position:absolute;inset:0;opacity:${i===0?1:0};transition:opacity .6s ease;z-index:${i===0?2:1};cursor:pointer;"
+            style="display:${i===0?'block':'none'};position:relative;width:100%;cursor:pointer;line-height:0;"
             onclick="location.href='marketplace.html'">
             <img src="${esc(img)}" alt="${esc(p.name)}"
-              style="width:100%;height:100%;object-fit:cover;display:block;border-radius:16px;"
+              style="width:100%;height:clamp(160px,45vw,260px);object-fit:cover;display:block;border-radius:16px;"
               onerror="this.parentElement.style.background='#1e293b';this.style.display='none'">
-            <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.78) 0%,rgba(0,0,0,.18) 50%,transparent 100%);border-radius:16px;pointer-events:none;"></div>
-            <div style="position:absolute;bottom:0;left:0;right:0;padding:16px 50px 16px 16px;">
-              <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px;">
-                <img src="${sellerImg}" style="width:24px;height:24px;border-radius:50%;border:2px solid #fff;object-fit:cover;flex-shrink:0;" onerror="this.style.display='none'">
-                <span style="font-size:12px;font-weight:700;color:rgba(255,255,255,.9);">${sellerName}</span>
-                <span style="font-size:10px;font-weight:900;background:linear-gradient(135deg,#FF6B6B,#FF8E53);color:#fff;padding:2px 8px;border-radius:999px;">Featured</span>
+            <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.82) 0%,rgba(0,0,0,.2) 50%,transparent 100%);border-radius:16px;pointer-events:none;"></div>
+            <div style="position:absolute;bottom:0;left:0;right:0;padding:clamp(10px,3vw,16px) 48px clamp(10px,3vw,16px) clamp(10px,3vw,16px);line-height:1.3;">
+              <div style="display:flex;align-items:center;gap:7px;margin-bottom:5px;flex-wrap:wrap;">
+                <img src="${sellerImg}" style="width:22px;height:22px;border-radius:50%;border:2px solid #fff;object-fit:cover;flex-shrink:0;" onerror="this.style.display='none'">
+                <span style="font-size:clamp(10px,2.5vw,12px);font-weight:700;color:rgba(255,255,255,.9);">${sellerName}</span>
+                <span style="font-size:clamp(9px,2vw,11px);font-weight:900;background:linear-gradient(135deg,#FF6B6B,#FF8E53);color:#fff;padding:2px 8px;border-radius:999px;white-space:nowrap;">Featured</span>
               </div>
-              <div style="font-size:17px;font-weight:900;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(p.name)}</div>
-              <div style="font-size:15px;font-weight:900;color:#FFD700;margin-top:3px;">${Number(p.price).toLocaleString()} RWF</div>
+              <div style="font-size:clamp(13px,4vw,18px);font-weight:900;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(p.name)}</div>
+              <div style="font-size:clamp(12px,3.5vw,15px);font-weight:900;color:#FFD700;margin-top:3px;">${Number(p.price).toLocaleString()} RWF</div>
             </div>
           </div>`;
         }).join('');
 
         dots.innerHTML = _promoProducts.map((_, i) =>
           `<div class="promo-dot" data-idx="${i}"
-            style="width:${i===0?'20px':'7px'};height:7px;border-radius:999px;background:${i===0?'#fff':'rgba(255,255,255,.5)'};transition:all .3s;cursor:pointer;"
+            style="width:${i===0?'20px':'7px'};height:7px;border-radius:999px;background:${i===0?'#fff':'rgba(255,255,255,.5)'};transition:all .3s;cursor:pointer;pointer-events:all;"
             onclick="event.stopPropagation();promoGoto(${i})"></div>`
         ).join('');
 
@@ -1137,13 +1128,10 @@
 
     window.promoGoto = (idx) => {
       if (!_promoTotal) return;
-      const slides = document.querySelectorAll('.promo-slide');
-      const dots   = document.querySelectorAll('.promo-dot');
-      slides.forEach((s, i) => {
-        s.style.opacity  = i === idx ? '1' : '0';
-        s.style.zIndex   = i === idx ? '2' : '1';
+      document.querySelectorAll('.promo-slide').forEach((s, i) => {
+        s.style.display = i === idx ? 'block' : 'none';
       });
-      dots.forEach((d, i) => {
+      document.querySelectorAll('.promo-dot').forEach((d, i) => {
         d.style.width      = i === idx ? '20px' : '7px';
         d.style.background = i === idx ? '#fff' : 'rgba(255,255,255,.5)';
       });
@@ -1152,8 +1140,7 @@
 
     window.promoStep = (dir) => {
       if (!_promoTotal) return;
-      const next = (_promoIdx + dir + _promoTotal) % _promoTotal;
-      promoGoto(next);
+      promoGoto((_promoIdx + dir + _promoTotal) % _promoTotal);
       clearInterval(_promoTimer);
       _promoTimer = setInterval(() => promoStep(1), 20000);
     };

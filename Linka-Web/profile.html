@@ -560,7 +560,7 @@
     <img src="${esc(o.products?.images?.[0] ?? '')}" style="width:60px;height:60px;border-radius:12px;object-fit:cover;flex-shrink:0;" onerror="this.style.background='var(--surface-2)'">
     <div style="flex:1;min-width:0;">
       <div style="font-weight:800;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(o.products?.name ?? 'Product')}</div>
-      <div style="font-size:13px;color:var(--linka-pink);font-weight:900;margin-top:2px;">${Number(o.products?.price ?? 0).toLocaleString()} RWF Ò�� �"Ò⬠â����-- ${o.quantity ?? 1}</div>
+      <div style="font-size:13px;color:var(--linka-pink);font-weight:900;margin-top:2px;">${Number(o.products?.price ?? 0).toLocaleString()} RWF &times; ${o.quantity ?? 1}</div>
       <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">${timeAgo(o.created_at)}</div>
     </div>
     <div>${badge}</div>

@@ -144,18 +144,18 @@
 
           <!-- Promoted products auto-rotating banner (is_featured only) -->
           <div id="promo-banner"
-            style="display:none;position:relative;border-radius:16px;overflow:hidden;margin-bottom:16px;background:var(--surface);border:1px solid var(--border);cursor:pointer;">
-            <!-- slides container -->
-            <div id="promo-slides" style="display:flex;transition:transform .5s ease;will-change:transform;"></div>
+            style="display:none;position:relative;border-radius:16px;overflow:hidden;margin-bottom:16px;background:#111;cursor:pointer;aspect-ratio:16/7;min-height:160px;">
+            <!-- slides wrapper — full width, no internal flex trick -->
+            <div id="promo-slides" style="position:absolute;inset:0;"></div>
             <!-- dots -->
             <div id="promo-dots"
-              style="position:absolute;bottom:8px;left:50%;transform:translateX(-50%);display:flex;gap:5px;pointer-events:none;">
+              style="position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:4;">
             </div>
             <!-- prev/next -->
             <button id="promo-prev" onclick="promoStep(-1)"
-              style="position:absolute;left:8px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.85);border:none;cursor:pointer;font-size:18px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.12);">&#8249;</button>
+              style="position:absolute;left:10px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.88);border:none;cursor:pointer;font-size:20px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.18);z-index:4;line-height:1;">&#8249;</button>
             <button id="promo-next" onclick="promoStep(1)"
-              style="position:absolute;right:8px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.85);border:none;cursor:pointer;font-size:18px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.12);">&#8250;</button>
+              style="position:absolute;right:10px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.88);border:none;cursor:pointer;font-size:20px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.18);z-index:4;line-height:1;">&#8250;</button>
           </div>
 
           <div id="posts-feed">
@@ -1088,33 +1088,44 @@
         const sm = Object.fromEntries((sels ?? []).map(s => [s.id, s]));
         _promoProducts = data.map(p => ({ ...p, seller: sm[p.seller_id] ?? {} }));
         _promoTotal = _promoProducts.length;
+
         const banner = document.getElementById('promo-banner');
         const slides = document.getElementById('promo-slides');
-        const dots = document.getElementById('promo-dots');
+        const dots   = document.getElementById('promo-dots');
         if (!banner || !slides || !dots) return;
-        slides.style.width = `${_promoTotal * 100}%`;
-        slides.innerHTML = _promoProducts.map(p => {
-          const img = p.images?.[0] ?? '';
-          const seller = p.seller;
+
+        // Build slides — each is absolute, full-cover, fades in/out
+        slides.innerHTML = _promoProducts.map((p, i) => {
+          const img        = p.images?.[0] ?? '';
+          const seller     = p.seller;
           const sellerName = esc(seller.full_name ?? seller.username ?? 'Seller');
-          const sellerImg = avatarUrl(seller.profile_image, seller.username);
-          return `<div style="width:${100/_promoTotal}%;flex-shrink:0;position:relative;cursor:pointer;" onclick="location.href='marketplace.html'">
-            <img src="${esc(img)}" alt="${esc(p.name)}" style="width:100%;height:200px;object-fit:cover;display:block;" onerror="this.src=''">
-            <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.72) 0%,transparent 55%);pointer-events:none;"></div>
-            <div style="position:absolute;bottom:0;left:0;right:0;padding:14px 16px;">
-              <div style="display:flex;align-items:center;gap:7px;margin-bottom:4px;">
-                <img src="${sellerImg}" style="width:22px;height:22px;border-radius:50%;border:1.5px solid #fff;object-fit:cover;flex-shrink:0;" onerror="this.style.display='none'">
-                <span style="font-size:11px;font-weight:700;color:rgba(255,255,255,.85);">${sellerName}</span>
-                <span style="font-size:9px;font-weight:900;background:var(--gradient-primary);color:#fff;padding:2px 7px;border-radius:999px;">Featured</span>
+          const sellerImg  = avatarUrl(seller.profile_image, seller.username);
+          return `
+          <div class="promo-slide" data-idx="${i}"
+            style="position:absolute;inset:0;opacity:${i===0?1:0};transition:opacity .6s ease;z-index:${i===0?2:1};cursor:pointer;"
+            onclick="location.href='marketplace.html'">
+            <img src="${esc(img)}" alt="${esc(p.name)}"
+              style="width:100%;height:100%;object-fit:cover;display:block;border-radius:16px;"
+              onerror="this.parentElement.style.background='#1e293b';this.style.display='none'">
+            <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.78) 0%,rgba(0,0,0,.18) 50%,transparent 100%);border-radius:16px;pointer-events:none;"></div>
+            <div style="position:absolute;bottom:0;left:0;right:0;padding:16px 50px 16px 16px;">
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px;">
+                <img src="${sellerImg}" style="width:24px;height:24px;border-radius:50%;border:2px solid #fff;object-fit:cover;flex-shrink:0;" onerror="this.style.display='none'">
+                <span style="font-size:12px;font-weight:700;color:rgba(255,255,255,.9);">${sellerName}</span>
+                <span style="font-size:10px;font-weight:900;background:linear-gradient(135deg,#FF6B6B,#FF8E53);color:#fff;padding:2px 8px;border-radius:999px;">Featured</span>
               </div>
-              <div style="font-size:15px;font-weight:900;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(p.name)}</div>
-              <div style="font-size:14px;font-weight:900;color:#FFD700;margin-top:2px;">${Number(p.price).toLocaleString()} RWF</div>
+              <div style="font-size:17px;font-weight:900;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(p.name)}</div>
+              <div style="font-size:15px;font-weight:900;color:#FFD700;margin-top:3px;">${Number(p.price).toLocaleString()} RWF</div>
             </div>
           </div>`;
         }).join('');
-        dots.innerHTML = _promoProducts.map((_,i) =>
-          `<div class="promo-dot${i===0?' dot-active':''}" style="width:7px;height:7px;border-radius:50%;background:${i===0?'#fff':'rgba(255,255,255,.45)'};transition:background .2s;flex-shrink:0;"></div>`
+
+        dots.innerHTML = _promoProducts.map((_, i) =>
+          `<div class="promo-dot" data-idx="${i}"
+            style="width:${i===0?'20px':'7px'};height:7px;border-radius:999px;background:${i===0?'#fff':'rgba(255,255,255,.5)'};transition:all .3s;cursor:pointer;"
+            onclick="event.stopPropagation();promoGoto(${i})"></div>`
         ).join('');
+
         banner.style.display = 'block';
         _promoIdx = 0;
         clearInterval(_promoTimer);
@@ -1122,14 +1133,25 @@
       } catch(e) { console.warn('promo banner:', e); }
     }
 
+    window.promoGoto = (idx) => {
+      if (!_promoTotal) return;
+      const slides = document.querySelectorAll('.promo-slide');
+      const dots   = document.querySelectorAll('.promo-dot');
+      slides.forEach((s, i) => {
+        s.style.opacity  = i === idx ? '1' : '0';
+        s.style.zIndex   = i === idx ? '2' : '1';
+      });
+      dots.forEach((d, i) => {
+        d.style.width      = i === idx ? '20px' : '7px';
+        d.style.background = i === idx ? '#fff' : 'rgba(255,255,255,.5)';
+      });
+      _promoIdx = idx;
+    };
+
     window.promoStep = (dir) => {
       if (!_promoTotal) return;
-      _promoIdx = (_promoIdx + dir + _promoTotal) % _promoTotal;
-      const slides = document.getElementById('promo-slides');
-      if (slides) slides.style.transform = `translateX(-${_promoIdx*(100/_promoTotal)}%)`;
-      document.querySelectorAll('.promo-dot').forEach((d,i) => {
-        d.style.background = i===_promoIdx ? '#fff' : 'rgba(255,255,255,.45)';
-      });
+      const next = (_promoIdx + dir + _promoTotal) % _promoTotal;
+      promoGoto(next);
       clearInterval(_promoTimer);
       _promoTimer = setInterval(() => promoStep(1), 20000);
     };

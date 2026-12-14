@@ -365,12 +365,18 @@
       }
     }
 
-    // Show seller tab if seller/admin, else show apply card in settings
+    // Show seller tab if seller/admin; for regular users relabel Products tab to "Sell"
     function initSellerTab() {
       const role = profile?.role;
       if (role === 'seller' || role === 'admin') {
         const tab = document.getElementById('tab-seller');
         if (tab) tab.style.display = '';
+      } else {
+        // Relabel the Products tab to make it clear it's the sell/apply entry point
+        const productsTab = document.querySelector('[data-tab="products"]');
+        if (productsTab) {
+          productsTab.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> Sell`;
+        }
       }
     }
     initSellerTab();
@@ -515,8 +521,38 @@
 
     // --Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬ Products tab Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬
     async function loadProducts(container) {
-      const { data, count } = await supabase.from('products').select('*', { count: 'exact' })
+      // Non-sellers see a "Become a Seller" prompt instead
+      if (profile?.role !== 'seller' && profile?.role !== 'admin') {
+        container.innerHTML = `
+          <div style="max-width:480px;margin:32px auto;text-align:center;padding:0 16px;">
+            <div style="font-size:56px;margin-bottom:16px;">&#127881;</div>
+            <h2 style="font-size:20px;font-weight:900;margin-bottom:8px;color:var(--text-primary);">Start Selling on Linka</h2>
+            <p style="font-size:14px;color:var(--text-muted);line-height:1.6;margin-bottom:24px;">Join thousands of sellers reaching customers across Rwanda. Apply today and get a free 15-day trial.</p>
+
+            <!-- Pricing cards -->
+            <div style="display:flex;gap:12px;margin-bottom:24px;text-align:left;">
+              <div style="flex:1;background:var(--surface);border:2px solid var(--linka-pink);border-radius:14px;padding:14px;">
+                <div style="font-size:11px;font-weight:800;color:var(--linka-pink);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;">Trial</div>
+                <div style="font-size:22px;font-weight:900;color:var(--text-primary);">Free</div>
+                <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">15 days</div>
+              </div>
+              <div style="flex:1;background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:14px;">
+                <div style="font-size:11px;font-weight:800;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;">Standard</div>
+                <div style="font-size:22px;font-weight:900;color:var(--text-primary);">10,000 <span style="font-size:13px;font-weight:600;">RWF</span></div>
+                <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">setup + 5,000/mo</div>
+              </div>
+            </div>
+
+            <button class="btn btn-primary" style="width:100%;justify-content:center;padding:14px;font-size:15px;font-weight:800;border-radius:14px;" onclick="openSellerApply()">
+              Apply to Become a Seller
+            </button>
+            <p style="font-size:12px;color:var(--text-muted);margin-top:10px;">Admin reviews applications within 24 hours.</p>
+          </div>`;
+        return;
+      }
+      const { data, count, error } = await supabase.from('products').select('*', { count: 'exact' })
         .eq('seller_id', user.id).order('created_at', { ascending: false });
+      if (error) throw new Error(error.message);
       document.getElementById('p-products').textContent = count ?? 0;
       if (!data?.length) {
         container.innerHTML = `<div class="empty-state">${ShoppingBag}<h3>No products listed</h3><a href="marketplace.html" class="btn btn-primary btn-sm" style="margin-top:8px;">List a Product</a></div>`;

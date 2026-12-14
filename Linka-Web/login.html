@@ -1,657 +1,293 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
-
+<html lang="en">
 <head>
-  <!-- Block Netlify Identity widget -->
-  <meta name="netlify-identity-widget" content="false">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Linka- Sign In</title>
+  <title>Sign In &mdash; Linka</title>
   <link rel="icon" href="assets/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
-    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    :root {
-      --pink: #FF008A;
-      --orange: #FF7A00;
-      --grad: linear-gradient(135deg, #FF7A00, #FF008A);
-      --r: 20px;
-    }
-
-    html,
-    body {
-      height: 100%;
-    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'Inter', sans-serif;
       background: #0a0f1e;
+      color: #fff;
+      min-height: 100dvh;
       display: flex;
-      min-height: 100vh;
     }
 
-    /*  */
+    /* ── LEFT: Kigali visual ── */
     .visual {
-      flex: 0 0 48%;
+      flex: 1;
       position: relative;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding: 48px 44px;
+      display: none;
       overflow: hidden;
-      min-height: 100vh;
     }
+    @media (min-width: 768px) { .visual { display: flex; } }
 
     .visual-bg {
-      position: absolute;
-      inset: 0;
+      position: absolute; inset: 0;
       background: url('assets/auth_bg.jpg') center center / cover no-repeat;
-      filter: brightness(.65);
-      z-index: 0;
     }
-
-    /* dark gradient bottom overlay so text pops */
-    .visual::after {
+    .visual-bg::after {
       content: '';
-      position: absolute;
-      inset: 0;
+      position: absolute; inset: 0;
       background: linear-gradient(180deg,
-          rgba(10, 15, 30, .08) 0%,
-          rgba(10, 15, 30, .55) 45%,
-          rgba(10, 15, 30, .92) 100%);
-      z-index: 1;
+        rgba(10,15,30,.35) 0%,
+        rgba(10,15,30,.55) 50%,
+        rgba(10,15,30,.85) 100%
+      );
     }
-
     .visual-content {
-      position: relative;
-      z-index: 2;
-      color: #fff;
-    }
-
-    /* location chip */
-    .location-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(255, 255, 255, .13);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, .22);
-      border-radius: 999px;
-      padding: 7px 16px;
-      font-size: 13px;
-      font-weight: 700;
-      color: rgba(255, 255, 255, .95);
-      margin-bottom: 22px;
-    }
-
-    .brand {
-      font-size: clamp(52px, 6vw, 72px);
-      font-weight: 900;
-      letter-spacing: -3px;
-      background: var(--grad);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      line-height: 1;
-      margin-bottom: 10px;
-    }
-
-    .tagline {
-      font-size: clamp(14px, 1.4vw, 17px);
-      color: rgba(255, 255, 255, .65);
-      font-weight: 500;
-      margin-bottom: 36px;
-      line-height: 1.4;
-    }
-
-    .features {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .feat {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      color: rgba(255, 255, 255, .92);
-      font-size: clamp(13px, 1.2vw, 15px);
-      font-weight: 600;
-      line-height: 1.3;
-    }
-
-    .feat-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, .12);
-      backdrop-filter: blur(10px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      border: 1px solid rgba(255, 255, 255, .18);
-    }
-
-    /* */
-    .form-panel {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 32px 24px;
-      background: rgba(10, 15, 30, .97);
-      border-left: 1px solid rgba(255, 255, 255, .06);
-      position: relative;
-      overflow-y: auto;
-    }
-
-    /* ambient glow */
-    .form-panel::before {
-      content: '';
-      position: absolute;
-      top: -100px;
-      right: -100px;
-      width: 300px;
-      height: 300px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 0, 138, .2), transparent 70%);
-      pointer-events: none;
-    }
-
-    .form-panel::after {
-      content: '';
-      position: absolute;
-      bottom: -80px;
-      left: -80px;
-      width: 240px;
-      height: 240px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 122, 0, .12), transparent 70%);
-      pointer-events: none;
-    }
-
-    .form-box {
+      position: relative; z-index: 1;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 48px;
       width: 100%;
-      max-width: 400px;
-      position: relative;
-      z-index: 1;
     }
+    .location-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255,255,255,.13);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 12px; font-weight: 700; color: rgba(255,255,255,.9);
+      margin-bottom: 20px; width: fit-content;
+    }
+    .brand { font-size: 52px; font-weight: 900; letter-spacing: -1.5px; line-height: 1; }
+    .tagline { font-size: 16px; color: rgba(255,255,255,.65); margin: 10px 0 32px; font-weight: 500; }
+    .features { display: flex; flex-direction: column; gap: 12px; }
+    .feat {
+      display: flex; align-items: center; gap: 12px;
+      background: rgba(255,255,255,.08);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 14px; padding: 12px 16px;
+      font-size: 14px; font-weight: 600; color: rgba(255,255,255,.88);
+    }
+    .feat-icon {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: var(--grad);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    :root { --grad: linear-gradient(135deg,#FF6B6B,#FF8E53); }
 
-    /* logo top */
+    /* ── RIGHT: Form panel ── */
+    .form-panel {
+      width: 100%; max-width: 440px;
+      display: flex; align-items: center; justify-content: center;
+      padding: 24px 20px;
+      background: #0a0f1e;
+    }
+    @media (min-width: 768px) {
+      .form-panel { background: #0d1225; border-left: 1px solid rgba(255,255,255,.07); }
+    }
+    .form-box { width: 100%; max-width: 380px; }
+
     .logo-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
+      display: flex; align-items: center; gap: 10px;
       margin-bottom: 32px;
     }
-
-    .logo-row img {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-    }
-
-    .logo-row span {
-      font-size: 22px;
-      font-weight: 900;
-      background: var(--grad);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
+    .logo-row img { width: 36px; height: 36px; border-radius: 10px; object-fit: cover; }
+    .logo-row span { font-size: 22px; font-weight: 900; letter-spacing: -0.5px; }
 
     /* Tab switcher */
-
-    .form-title {
-      font-size: 26px;
-      font-weight: 900;
+    .tab-row {
+      display: flex; gap: 4px;
+      background: rgba(255,255,255,.07);
+      border-radius: 12px; padding: 4px;
+      margin-bottom: 28px;
+    }
+    .tab-btn {
+      flex: 1; padding: 10px; border: none; border-radius: 9px;
+      background: transparent; color: rgba(255,255,255,.45);
+      font-size: 14px; font-weight: 700; cursor: pointer;
+      transition: all .2s;
+    }
+    .tab-btn.active {
+      background: rgba(255,255,255,.12);
       color: #fff;
-      letter-spacing: -.5px;
-      margin-bottom: 6px;
+      box-shadow: 0 1px 6px rgba(0,0,0,.3);
     }
 
-    .form-sub {
-      font-size: 14px;
-      color: rgba(255, 255, 255, .4);
-      margin-bottom: 24px;
-      font-weight: 500;
-    }
-
-    .form {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .field-label {
-      display: block;
-      font-size: 11px;
-      font-weight: 800;
-      color: rgba(255, 255, 255, .45);
-      margin-bottom: 6px;
-      letter-spacing: .5px;
-      text-transform: uppercase;
-    }
-
-    .field-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 6px;
-    }
-
-    .field-row .field-label {
-      margin-bottom: 0;
-    }
-
-    .forgot-link {
-      font-size: 12px;
-      font-weight: 700;
-      background: var(--grad);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      text-decoration: none;
-    }
-
-    .input-wrap {
-      position: relative;
-    }
-
-    .pw-toggle {
-      position: absolute;
-      right: 14px;
-      top: 50%;
-      transform: translateY(-50%);
-      background: none;
-      border: none;
-      cursor: pointer;
-      opacity: .4;
-      color: rgba(255,255,255,.8);
-      display: flex;
-      align-items: center;
-      padding: 0;
-      transition: opacity .15s;
-    }
-    .pw-toggle:hover { opacity: .85; }
-
-    .input-icon {
-      position: absolute;
-      left: 14px;
-      top: 50%;
-      transform: translateY(-50%);
-      pointer-events: none;
-      opacity: .45;
-      display: flex;
-      align-items: center;
-    }
-
-    .field-input {
-      width: 100%;
-      padding: 14px 44px 14px 42px;
-      background: rgba(255, 255, 255, .07);
-      border: 1.5px solid rgba(255, 255, 255, .1);
-      border-radius: var(--r);
-      color: #fff;
-      font-size: 15px;
-      font-weight: 600;
-      font-family: inherit;
-      transition: border-color .2s, background .2s, box-shadow .2s;
-      outline: none;
-    }
-
-    .field-input::placeholder {
-      color: rgba(255, 255, 255, .22);
-      font-weight: 500;
-    }
-
-    .field-input:focus {
-      border-color: var(--pink);
-      background: rgba(255, 0, 138, .06);
-      box-shadow: 0 0 0 3px rgba(255, 0, 138, .13);
-    }
-
-    .submit-btn {
-      width: 100%;
-      padding: 16px;
-      border-radius: var(--r);
-      border: none;
-      background: var(--grad);
-      color: #fff;
-      font-size: 16px;
-      font-weight: 900;
-      font-family: inherit;
-      cursor: pointer;
-      box-shadow: 0 8px 24px rgba(255, 0, 138, .3);
-      transition: transform .15s, box-shadow .15s, opacity .15s;
-      margin-top: 4px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .submit-btn:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 12px 32px rgba(255, 0, 138, .4);
-    }
-
-    .submit-btn:active {
-      transform: translateY(0);
-    }
-
-    .submit-btn:disabled {
-      opacity: .6;
-      cursor: not-allowed;
-      transform: none;
-    }
+    .form-title { font-size: 24px; font-weight: 900; letter-spacing: -.5px; margin-bottom: 6px; }
+    .form-sub { font-size: 13px; color: rgba(255,255,255,.45); margin-bottom: 24px; }
 
     .error-msg {
-      background: rgba(239, 68, 68, .12);
-      border: 1px solid rgba(239, 68, 68, .3);
-      border-radius: 12px;
-      padding: 10px 14px;
-      font-size: 13px;
-      color: #FCA5A5;
-      font-weight: 600;
-      display: none;
-      margin-bottom: 4px;
+      display: none; background: rgba(239,68,68,.12);
+      border: 1px solid rgba(239,68,68,.3);
+      color: #FCA5A5; border-radius: 10px;
+      padding: 10px 14px; font-size: 13px; font-weight: 600; margin-bottom: 16px;
     }
+    .error-msg.show { display: block; }
 
-    .error-msg.show {
-      display: block;
+    .form { display: flex; flex-direction: column; gap: 14px; }
+
+    .field-label {
+      display: block; font-size: 12px; font-weight: 700;
+      color: rgba(255,255,255,.55); margin-bottom: 6px;
+      text-transform: uppercase; letter-spacing: .4px;
     }
+    .input-wrap { position: relative; display: flex; align-items: center; }
+    .input-icon {
+      position: absolute; left: 14px;
+      color: rgba(255,255,255,.35); pointer-events: none;
+      display: flex; align-items: center;
+    }
+    .field-input {
+      width: 100%; background: rgba(255,255,255,.07);
+      border: 1.5px solid rgba(255,255,255,.1);
+      border-radius: 12px; padding: 13px 14px 13px 42px;
+      color: #fff; font-size: 15px; font-family: inherit;
+      transition: border-color .2s, background .2s;
+      outline: none;
+    }
+    .field-input::placeholder { color: rgba(255,255,255,.25); }
+    .field-input:focus {
+      border-color: rgba(255,107,107,.6);
+      background: rgba(255,255,255,.09);
+    }
+    .pw-toggle {
+      position: absolute; right: 12px;
+      background: none; border: none; cursor: pointer;
+      color: rgba(255,255,255,.35); padding: 4px;
+      display: flex; align-items: center;
+      transition: opacity .2s;
+    }
+    .pw-toggle:hover { color: rgba(255,255,255,.7); }
+
+    .forgot-link {
+      text-align: right; margin-top: -6px;
+    }
+    .forgot-link a {
+      font-size: 12px; color: rgba(255,107,107,.8); font-weight: 600;
+      text-decoration: none; cursor: pointer;
+    }
+    .forgot-link a:hover { color: #FF6B6B; }
+
+    .submit-btn {
+      width: 100%; padding: 14px; border: none; border-radius: 14px;
+      background: linear-gradient(135deg,#FF6B6B,#FF8E53);
+      color: #fff; font-size: 15px; font-weight: 800;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+      box-shadow: 0 4px 20px rgba(255,107,107,.35);
+      transition: transform .15s, box-shadow .15s;
+      font-family: inherit;
+    }
+    .submit-btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 6px 24px rgba(255,107,107,.45); }
+    .submit-btn:disabled { opacity: .6; cursor: not-allowed; transform: none; }
 
     .switch-row {
-      text-align: center;
-      font-size: 13px;
-      color: rgba(255, 255, 255, .4);
-      margin-top: 20px;
-      font-weight: 600;
+      text-align: center; font-size: 13px;
+      color: rgba(255,255,255,.4); margin-top: 16px;
     }
-
-    .switch-row a {
-      background: var(--grad);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      font-weight: 800;
-      cursor: pointer;
-      text-decoration: none;
-    }
+    .switch-row a { color: #FF8E53; font-weight: 700; cursor: pointer; text-decoration: none; }
+    .switch-row a:hover { text-decoration: underline; }
 
     /* Step dots */
     .step-dots {
-      display: flex;
-      align-items: center;
-      gap: 0;
-      margin-bottom: 28px;
+      display: flex; align-items: center; justify-content: center;
+      gap: 0; margin-bottom: 28px;
     }
-
     .step-dot {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, .12);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 11px;
-      font-weight: 900;
-      color: rgba(255, 255, 255, .4);
-      flex-shrink: 0;
-      transition: background .3s, color .3s;
+      width: 32px; height: 32px; border-radius: 50%;
+      background: rgba(255,255,255,.1); border: 2px solid rgba(255,255,255,.15);
+      color: rgba(255,255,255,.4); font-size: 13px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      transition: all .3s;
     }
-
     .step-dot.active {
-      background: var(--grad);
-      color: #fff;
+      background: linear-gradient(135deg,#FF6B6B,#FF8E53);
+      border-color: transparent; color: #fff;
     }
-
     .step-dot.done {
-      background: #10B981;
-      color: #fff;
+      background: rgba(16,185,129,.15); border-color: #10B981; color: #10B981;
     }
-
     .step-line {
-      flex: 1;
-      height: 2px;
-      background: rgba(255, 255, 255, .12);
-      transition: background .3s;
+      flex: 1; height: 2px; max-width: 48px;
+      background: rgba(255,255,255,.1); transition: background .3s;
     }
-
-    .step-line.done {
-      background: #10B981;
-    }
+    .step-line.done { background: #10B981; }
 
     /* Spinner */
     .spinner {
-      width: 36px;
-      height: 36px;
-      border: 3px solid rgba(255, 255, 255, .15);
-      border-top-color: var(--pink);
-      border-radius: 50%;
+      width: 28px; height: 28px; border-radius: 50%;
+      border: 3px solid rgba(255,255,255,.15);
+      border-top-color: #FF6B6B;
       animation: spin .7s linear infinite;
     }
-
-    @keyframes spin {
-      to {
-        transform: rotate(360deg);
-      }
-    }
+    @keyframes spin { to { transform: rotate(360deg); } }
 
     /* Toast */
     #toast-container {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      z-index: 9999;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      z-index: 9999; pointer-events: none;
     }
-
     .toast {
-      padding: 14px 18px;
-      border-radius: 14px;
-      background: rgba(30, 41, 59, .95);
-      border: 1px solid rgba(255, 255, 255, .1);
-      backdrop-filter: blur(16px);
-      box-shadow: 0 8px 32px rgba(0, 0, 0, .4);
-      font-size: 14px;
-      font-weight: 700;
-      color: #fff;
-      min-width: 220px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      animation: slideUp .25s ease both;
+      padding: 10px 20px; border-radius: 999px;
+      font-size: 13px; font-weight: 700; color: #fff;
+      box-shadow: 0 4px 16px rgba(0,0,0,.35);
+      animation: fadeUp .3s ease;
+    }
+    .toast.success { background: #10B981; }
+    .toast.error   { background: #EF4444; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
     }
 
-    @keyframes slideUp {
-      from {
-        opacity: 0;
-        transform: translateY(10px);
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    /* Hide Netlify badge */
-    [data-netlify-deploy-id],
-    .netlify-identity-menu-btn,
-    #netlify-identity-widget,
-    [class*="netlify-"],
-    [id*="netlify-"] {
-      display: none !important;
-    }
-
-    /* Tablet Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò��¢Ò¢â��š�¬Ò�a� make visual narrower */
-    @media (max-width: 1024px) {
+    /* Mobile: overlay form on background */
+    @media (max-width: 767px) {
+      body { flex-direction: column; }
       .visual {
-        flex: 0 0 44%;
-        padding: 36px 32px;
+        display: flex; position: fixed; inset: 0; z-index: 0;
+        pointer-events: none;
       }
-    }
-
-    /* Mobile Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò��¢Ò¢â��š�¬Ò�a� form overlays the background image */
-    @media (max-width: 768px) {
-      body {
-        flex-direction: column;
-        overflow-y: auto;
-        min-height: 100vh;
-        position: relative;
-      }
-
-      /* Background fills the whole screen */
-      .visual {
-        position: fixed;
-        inset: 0;
-        flex: none;
-        min-height: 100vh;
-        padding: 36px 24px 40px;
-        justify-content: flex-end;
-        z-index: 0;
-      }
-
-      .visual-bg {
-        filter: brightness(.45);
-      }
-
-      /* Show brand/features at the top of the screen */
-      .visual-content {
-        position: absolute;
-        top: 48px;
-        left: 24px;
-        right: 24px;
-        bottom: auto;
-      }
-
-      .brand {
-        font-size: 44px;
-        letter-spacing: -2px;
-      }
-
-      .tagline {
-        font-size: 14px;
-        margin-bottom: 24px;
-      }
-
-      .features {
-        gap: 12px;
-      }
-
-      .feat {
-        font-size: 14px;
-      }
-
-      .feat-icon {
-        width: 40px;
-        height: 40px;
-        border-radius: 12px;
-      }
-
-      /* Form panel scrolls over the background */
       .form-panel {
-        position: relative;
-        z-index: 10;
-        flex: none;
-        width: 100%;
-        margin-top: auto;
-        border-left: none;
-        border-top: 1px solid rgba(255, 255, 255, .1);
-        padding: 28px 20px 72px;
-        min-height: auto;
-        background: rgba(10, 15, 30, .88);
-        backdrop-filter: blur(20px);
-        -webkit-backdrop-filter: blur(20px);
-      }
-    }
-
-    @media (max-width: 480px) {
-      .visual-content {
-        top: 36px;
-        left: 20px;
-        right: 20px;
-      }
-
-      .brand {
-        font-size: 38px;
-      }
-
-      .location-chip {
-        font-size: 12px;
-        padding: 6px 12px;
-        margin-bottom: 14px;
-      }
-
-      .form-box {
+        position: relative; z-index: 1;
+        min-height: 100dvh;
+        background: rgba(10,15,30,.82);
+        backdrop-filter: blur(16px);
         max-width: 100%;
-      }
-
-      .form-panel {
-        padding: 24px 16px 80px;
+        align-items: flex-start;
+        padding-top: 48px;
       }
     }
 
-    @media (max-width: 360px) {
-      .brand {
-        font-size: 32px;
-      }
-
-      .feat-icon {
-        width: 36px;
-        height: 36px;
-      }
-
-      .feat {
-        font-size: 13px;
-        gap: 10px;
-      }
+    @media (max-width: 400px) {
+      .form-title { font-size: 20px; }
+      .tab-btn { font-size: 13px; }
     }
   </style>
 </head>
 
 <body>
 
-  <!-- ��a�¢Ò��¢Ò¢â��š�¬Ò�a�¢Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�¢Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�¢Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�¢Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�¢Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�¢Ò�â�-->
+  <!-- LEFT: Kigali visual -->
   <div class="visual">
     <div class="visual-bg"></div>
     <div class="visual-content">
-
       <div class="location-chip">
         <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none"
           stroke="rgba(255,255,255,.9)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-          <circle cx="12" cy="10" r="3" />
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+          <circle cx="12" cy="10" r="3"/>
         </svg>
         Kigali, Rwanda
       </div>
-
       <div class="brand">Linka</div>
       <p class="tagline">The Super App for Rwanda &amp; Beyond</p>
-
       <div class="features">
         <div class="feat">
           <div class="feat-icon">
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
               stroke="rgba(255,255,255,.88)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
-              <line x1="3" y1="6" x2="21" y2="6" />
-              <path d="M16 10a4 4 0 0 1-8 0" />
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <path d="M16 10a4 4 0 0 1-8 0"/>
             </svg>
           </div>
           <span>Marketplace &amp; Real Estate</span>
@@ -660,7 +296,7 @@
           <div class="feat-icon">
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
               stroke="rgba(255,255,255,.88)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
             </svg>
           </div>
           <span>Real-time Chat &amp; Calls</span>
@@ -669,18 +305,17 @@
           <div class="feat-icon">
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
               stroke="rgba(255,255,255,.88)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="23 7 16 12 23 17 23 7" />
-              <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
+              <polygon points="23 7 16 12 23 17 23 7"/>
+              <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
             </svg>
           </div>
           <span>Social Feed &amp; Short Videos</span>
         </div>
       </div>
-
     </div>
   </div>
 
-  <!-- Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�¢Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�¢Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�¢Ò�â��šÒ�a� RIGHT Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò��¢Ò¢â��š�¬Ò�a� Auth form Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�¢Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�¢Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�¢Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�¢Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�¢Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�¢Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�¢Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�¢Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�¢Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�¢Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�¢Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�¢Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�¢Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�¢Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�¢Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�¢Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�¢Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�¢Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�¢Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�¢Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�¢Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�¢Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�¢Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�¢Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�¢Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�¢Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�¢Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�¢Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�¢Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�¢Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�¢Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�¢Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�¢Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�¢Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�¢Ò�â��šÒ�a� -->
+  <!-- RIGHT: Auth form -->
   <div class="form-panel">
     <div class="form-box">
 
@@ -689,62 +324,67 @@
         <span>Linka</span>
       </div>
 
-      <!-- Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬ LOGIN Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬ -->
+      <!-- Tab switcher -->
+      <div class="tab-row">
+        <button class="tab-btn active" id="tab-login" onclick="switchTab('login')">Sign In</button>
+        <button class="tab-btn" id="tab-signup" onclick="switchTab('signup')">Create Account</button>
+      </div>
+
+      <!-- LOGIN -->
       <div id="form-login">
         <h1 class="form-title">Welcome back</h1>
         <p class="form-sub">Sign in to your Linka account</p>
-
         <div class="error-msg" id="login-error"></div>
-
         <form class="form" onsubmit="handleLogin(event)">
           <div>
-            <label class="field-label">Email</label>
+            <label class="field-label">Email Address</label>
             <div class="input-wrap">
               <span class="input-icon">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
                   stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                  <polyline points="22,6 12,13 2,6" />
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                  <polyline points="22,6 12,13 2,6"/>
                 </svg>
               </span>
-              <input class="field-input" type="email" id="l-email" placeholder="you@example.com" required
-                autocomplete="email">
+              <input class="field-input" type="email" id="l-email" placeholder="you@example.com"
+                required autocomplete="email">
             </div>
           </div>
           <div>
-            <div class="field-row">
-              <label class="field-label">Password</label>
-              <a href="forgot.html" class="forgot-link">Forgot password?</a>
-            </div>
+            <label class="field-label">Password</label>
             <div class="input-wrap">
               <span class="input-icon">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
                   stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
-                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
                 </svg>
               </span>
-              <input class="field-input" type="password" id="l-pass" placeholder="Enter your password" required
-                autocomplete="current-password">
+              <input class="field-input" type="password" id="l-pass" placeholder="Your password"
+                required autocomplete="current-password">
               <button type="button" class="pw-toggle" onclick="togglePw('l-pass',this)" title="Show password">
-                <svg id="eye-l-pass" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+                </svg>
               </button>
             </div>
+          </div>
+          <div class="forgot-link">
+            <a href="forgot.html">Forgot password?</a>
           </div>
           <button type="submit" class="submit-btn" id="login-btn">
             <span>Sign In</span>
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
               stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="5" y1="12" x2="19" y2="12" />
-              <polyline points="12 5 19 12 12 19" />
+              <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
             </svg>
           </button>
         </form>
-
         <p class="switch-row">Don't have an account? <a onclick="switchTab('signup')">Create one</a></p>
       </div>
 
-      <!-- Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬ SIGNUP Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò��¢Ò¢â��š�¬Ò�a� Multi-step Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬ -->
+      <!-- SIGNUP: multi-step -->
       <div id="form-signup" style="display:none;">
 
         <!-- Step indicator -->
@@ -769,12 +409,12 @@
                 <span class="input-icon">
                   <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                    <polyline points="22,6 12,13 2,6" />
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                    <polyline points="22,6 12,13 2,6"/>
                   </svg>
                 </span>
-                <input class="field-input" type="email" id="s-email" placeholder="you@example.com" required
-                  autocomplete="email">
+                <input class="field-input" type="email" id="s-email" placeholder="you@example.com"
+                  required autocomplete="email">
               </div>
             </div>
             <div>
@@ -783,14 +423,17 @@
                 <span class="input-icon">
                   <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
-                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
                   </svg>
                 </span>
-                <input class="field-input" type="password" id="s-pass" placeholder="Min 6 characters" required
-                  minlength="6" autocomplete="new-password">
+                <input class="field-input" type="password" id="s-pass" placeholder="Min 6 characters"
+                  required minlength="6" autocomplete="new-password">
                 <button type="button" class="pw-toggle" onclick="togglePw('s-pass',this)" title="Show password">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+                  </svg>
                 </button>
               </div>
             </div>
@@ -800,14 +443,17 @@
                 <span class="input-icon">
                   <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
-                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
                   </svg>
                 </span>
-                <input class="field-input" type="password" id="s-pass2" placeholder="Repeat password" required
-                  minlength="6" autocomplete="new-password">
+                <input class="field-input" type="password" id="s-pass2" placeholder="Repeat password"
+                  required minlength="6" autocomplete="new-password">
                 <button type="button" class="pw-toggle" onclick="togglePw('s-pass2',this)" title="Show password">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+                  </svg>
                 </button>
               </div>
             </div>
@@ -825,8 +471,9 @@
               <label class="field-label">Username</label>
               <div class="input-wrap">
                 <span class="input-icon" style="font-size:13px;font-weight:900;opacity:.5;padding-left:2px;">@</span>
-                <input class="field-input" type="text" id="s-user" placeholder="yourname" required
-                  autocomplete="username" oninput="this.value=this.value.toLowerCase().replace(/[^a-z0-9_.]/g,'')">
+                <input class="field-input" type="text" id="s-user" placeholder="yourname"
+                  required autocomplete="username"
+                  oninput="this.value=this.value.toLowerCase().replace(/[^a-z0-9_.]/g,'')">
               </div>
             </div>
             <div>
@@ -835,22 +482,20 @@
                 <span class="input-icon">
                   <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-                    <circle cx="12" cy="7" r="4" />
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
                   </svg>
                 </span>
                 <input class="field-input" type="text" id="s-name" placeholder="Your full name" autocomplete="name">
               </div>
             </div>
             <div>
-              <label class="field-label">Phone <span
-                  style="opacity:.45;font-weight:500;text-transform:none;">(optional)</span></label>
+              <label class="field-label">Phone <span style="opacity:.45;font-weight:500;text-transform:none;">(optional)</span></label>
               <div class="input-wrap">
                 <span class="input-icon">
                   <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path
-                      d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.5 2.2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.29 6.29l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.5 2.2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.29 6.29l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
                   </svg>
                 </span>
                 <input class="field-input" type="tel" id="s-phone" placeholder="078..." autocomplete="tel">
@@ -867,33 +512,28 @@
         <!-- Step 3: Creating / done -->
         <div id="signup-step-3" style="display:none;text-align:center;padding:16px 0;">
           <div id="step3-creating">
-            <div
-              style="width:68px;height:68px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;">
+            <div style="width:68px;height:68px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;">
               <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
                 stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-                <circle cx="12" cy="7" r="4" />
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
               </svg>
             </div>
             <h1 class="form-title" style="text-align:center;">Creating your account...</h1>
             <div class="spinner" style="margin:24px auto;"></div>
           </div>
           <div id="step3-done" style="display:none;">
-            <div
-              style="width:68px;height:68px;border-radius:50%;background:linear-gradient(135deg,#10B981,#059669);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;">
+            <div style="width:68px;height:68px;border-radius:50%;background:linear-gradient(135deg,#10B981,#059669);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;">
               <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
                 stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
-                <polyline points="22 4 12 14.01 9 11.01" />
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                <polyline points="22 4 12 14.01 9 11.01"/>
               </svg>
             </div>
-            <h1 class="form-title" style="text-align:center;">Welcome to Linka! 🎉</h1>
+            <h1 class="form-title" style="text-align:center;">Welcome to Linka! &#127881;</h1>
             <p class="form-sub" style="text-align:center;">Check your email to confirm your account, then sign in.</p>
-            <div
-              style="margin:20px 0;padding:16px;background:rgba(255,255,255,.06);border-radius:16px;border:1px solid rgba(255,255,255,.1);">
-              <div
-                style="font-size:11px;color:rgba(255,255,255,.4);margin-bottom:6px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;">
-                Email sent to</div>
+            <div style="margin:20px 0;padding:16px;background:rgba(255,255,255,.06);border-radius:16px;border:1px solid rgba(255,255,255,.1);">
+              <div style="font-size:11px;color:rgba(255,255,255,.4);margin-bottom:6px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;">Email sent to</div>
               <div id="step3-email" style="font-weight:800;font-size:15px;color:#fff;"></div>
             </div>
             <button class="submit-btn" onclick="switchTab('login')">Go to Sign In &rarr;</button>
@@ -902,8 +542,7 @@
 
       </div>
 
-      <p
-        style="font-size:11px;color:rgba(255,255,255,.18);text-align:center;margin-top:28px;line-height:1.6;font-weight:500;">
+      <p style="font-size:11px;color:rgba(255,255,255,.18);text-align:center;margin-top:28px;line-height:1.6;font-weight:500;">
         By continuing you agree to Linka's Terms &amp; Privacy Policy.<br>
         &copy; 2026 Linka App Ltd. &middot; Rwanda
       </p>
@@ -921,7 +560,7 @@
       'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhzcHZsZGVhbGtjbXh4bXNvbWlsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ5MzY4OTgsImV4cCI6MjA5MDUxMjg5OH0.SJO2QyY8AEsCRG2Lt1IRMB6F-TOcXLyOVI1pHs1N9ZM'
     );
 
-    // If already logged in, redirect to index
+    // If already logged in, redirect
     const { data: { session } } = await supabase.auth.getSession();
     if (session) {
       const next = sessionStorage.getItem('linka_next');
@@ -929,8 +568,21 @@
       window.location.replace(next || 'index.html');
     }
 
-    // --�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬ Tab switch Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬
-    // -- Toggle password visibility --
+    // ── Tab switch ──────────────────────────────────────────
+    window.switchTab = (tab) => {
+      const isLogin = tab === 'login';
+      document.getElementById('form-login').style.display  = isLogin ? 'block' : 'none';
+      document.getElementById('form-signup').style.display = isLogin ? 'none'  : 'block';
+      document.getElementById('tab-login').classList.toggle('active',  isLogin);
+      document.getElementById('tab-signup').classList.toggle('active', !isLogin);
+      if (!isLogin) goSignupStep(1);
+    };
+
+    if (new URLSearchParams(location.search).get('tab') === 'signup') {
+      window.switchTab('signup');
+    }
+
+    // ── Show/hide password ───────────────────────────────────
     window.togglePw = (inputId, btn) => {
       const inp = document.getElementById(inputId);
       const show = inp.type === 'password';
@@ -941,20 +593,7 @@
         : '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>';
     };
 
-    window.switchTab = (tab) => {
-      const isLogin = tab === 'login';
-      document.getElementById('form-login').style.display = isLogin ? 'block' : 'none';
-      document.getElementById('form-signup').style.display = isLogin ? 'none' : 'block';
-      document.getElementById('tab-login').classList.toggle('active', isLogin);
-      document.getElementById('tab-signup').classList.toggle('active', !isLogin);
-      if (!isLogin) goSignupStep(1);
-    };
-
-    if (new URLSearchParams(location.search).get('tab') === 'signup') {
-      window.switchTab('signup');
-    }
-
-    // --�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬ Helpers Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬
+    // ── Helpers ──────────────────────────────────────────────
     function showError(id, msg) {
       const el = document.getElementById(id);
       el.textContent = msg;
@@ -964,7 +603,7 @@
       document.getElementById(id).classList.remove('show');
     }
 
-    // --�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬ Login Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò�a�Ò��¢Ò¢â�a¬�&¡Ò�a�¬
+    // ── Login ────────────────────────────────────────────────
     window.handleLogin = async (e) => {
       e.preventDefault();
       clearError('login-error');
@@ -982,23 +621,21 @@
         btn.innerHTML = '<span>Sign In</span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
         btn.disabled = false;
       } else {
-        btn.innerHTML = '" &#10003; Signed in';
+        btn.innerHTML = '&#10003; Signed in';
         const next = sessionStorage.getItem('linka_next');
         sessionStorage.removeItem('linka_next');
         setTimeout(() => { window.location.replace(next || 'index.html'); }, 500);
       }
     };
 
-    // --¬
+    // ── Signup step navigation ───────────────────────────────
     let _signupEmail = '', _signupPass = '';
 
     window.goSignupStep = (n) => {
       [1, 2, 3].forEach(i => {
         document.getElementById('signup-step-' + i).style.display = i === n ? 'block' : 'none';
         const dot = document.getElementById('dot-' + i);
-        if (dot) {
-          dot.className = 'step-dot' + (i < n ? ' done' : i === n ? ' active' : '');
-        }
+        if (dot) dot.className = 'step-dot' + (i < n ? ' done' : i === n ? ' active' : '');
         const line = document.getElementById('line-' + i);
         if (line) line.className = 'step-line' + (i <= n ? ' done' : '');
       });
@@ -1007,12 +644,12 @@
     window.signupStep1 = async (e) => {
       e.preventDefault();
       clearError('signup-error');
-      const pass = document.getElementById('s-pass').value;
+      const pass  = document.getElementById('s-pass').value;
       const pass2 = document.getElementById('s-pass2').value;
-      if (pass !== pass2) { showError('signup-error', 'Passwords do not match'); return; }
-      if (pass.length < 6) { showError('signup-error', 'Password must be at least 6 characters'); return; }
+      if (pass !== pass2)   { showError('signup-error', 'Passwords do not match'); return; }
+      if (pass.length < 6)  { showError('signup-error', 'Password must be at least 6 characters'); return; }
       _signupEmail = document.getElementById('s-email').value.trim();
-      _signupPass = pass;
+      _signupPass  = pass;
       goSignupStep(2);
     };
 
@@ -1021,8 +658,8 @@
       clearError('signup-error');
       const username = document.getElementById('s-user').value.trim();
       const fullName = document.getElementById('s-name').value.trim();
-      const phone = document.getElementById('s-phone').value.trim();
-      if (!username) { showError('signup-error', 'Username is required'); return; }
+      const phone    = document.getElementById('s-phone').value.trim();
+      if (!username)         { showError('signup-error', 'Username is required'); return; }
       if (username.length < 3) { showError('signup-error', 'Username must be at least 3 characters'); return; }
 
       goSignupStep(3);
@@ -1053,26 +690,17 @@
       document.getElementById('step3-done').style.display = 'block';
     };
   </script>
+
   <!-- Remove Netlify badge -->
   <script>
     (function() {
       function removeNetlify() {
-        document.querySelectorAll('a[href*="netlify.com"],div[id*="netlify"],div[class*="netlify"],[data-netlify]').forEach(function(el){el.remove();});
+        document.querySelectorAll('a[href*="netlify.com"],div[id*="netlify"],div[class*="netlify"],[data-netlify]').forEach(function(el){ el.remove(); });
       }
       removeNetlify();
-      var ob = new MutationObserver(removeNetlify);
-      ob.observe(document.documentElement, { childList: true, subtree: true });
+      new MutationObserver(removeNetlify).observe(document.documentElement, { childList: true, subtree: true });
     })();
   </script>
-  <!-- WhatsApp Contact FAB -->
-  <a href="https://wa.me/250781776348?text=Hello%20Linka!%20I%20need%20help." target="_blank" rel="noopener"
-    id="wa-fab"
-    style="position:fixed;bottom:80px;right:20px;z-index:800;background:#25D366;color:#fff;display:flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:800;box-shadow:0 4px 20px rgba(37,211,102,.4);text-decoration:none;transition:transform .2s,box-shadow .2s;"
-    onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 28px rgba(37,211,102,.55)'"
-    onmouseout="this.style.transform='';this.style.boxShadow='0 4px 20px rgba(37,211,102,.4)'">
-    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.374 0 0 5.373 0 12c0 2.117.549 4.107 1.504 5.838L0 24l6.335-1.652A11.95 11.95 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.787 9.787 0 0 1-5.032-1.388l-.361-.214-3.741.975.998-3.648-.235-.374A9.77 9.77 0 0 1 2.182 12C2.182 6.57 6.569 2.182 12 2.182S21.818 6.57 21.818 12c0 5.431-4.387 9.818-9.818 9.818z"/></svg>
-    Contact Us
-  </a>
-</body>
 
+</body>
 </html>

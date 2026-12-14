@@ -339,7 +339,8 @@
       }
 
       if (p?.accent_color) {
-        document.getElementById('profile-banner').style.background = `linear-gradient(135deg, ${p.accent_color}, #334155)`;
+        const banner = document.getElementById('profile-banner');
+        if (banner) banner.style.background = `linear-gradient(135deg, ${p.accent_color}, #334155)`;
       }
     }
 
@@ -353,11 +354,15 @@
     async function loadTab(tab) {
       const content = document.getElementById('tab-content');
       content.innerHTML = '<div class="loading-center"><div class="spinner"></div></div>';
-      if (tab === 'posts') await loadPosts(content);
-      if (tab === 'products') await loadProducts(content);
-      if (tab === 'orders') await loadOrders(content);
-      if (tab === 'seller') await loadSellerDashboard(content);
-      if (tab === 'settings') renderSettings(content);
+      try {
+        if (tab === 'posts') await loadPosts(content);
+        if (tab === 'products') await loadProducts(content);
+        if (tab === 'orders') await loadOrders(content);
+        if (tab === 'seller') await loadSellerDashboard(content);
+        if (tab === 'settings') renderSettings(content);
+      } catch(err) {
+        content.innerHTML = `<div class="empty-state"><h3>Something went wrong</h3><p style="color:var(--text-muted);font-size:13px;">${err.message ?? 'Could not load content'}</p><button class="btn btn-primary btn-sm" style="margin-top:12px;" onclick="loadTab('${tab}')">Retry</button></div>`;
+      }
     }
 
     // Show seller tab if seller/admin, else show apply card in settings
@@ -492,8 +497,9 @@
       else toast('Promotion request sent to admin!', 'success');
     };
     async function loadPosts(container) {
-      const { data, count } = await supabase.from('posts').select('*', { count: 'exact' })
+      const { data, count, error } = await supabase.from('posts').select('*', { count: 'exact' })
         .eq('user_id', user.id).order('created_at', { ascending: false });
+      if (error) throw new Error(error.message);
       document.getElementById('p-posts').textContent = count ?? 0;
       if (!data?.length) {
         container.innerHTML = `<div class="empty-state">${Grid}<h3>No posts yet</h3><p>Share something from the feed!</p></div>`;

@@ -6,7 +6,7 @@
   <meta name="netlify-identity-widget" content="false">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Real Estate --Ã‚Â Linka</title>
+  <title>Real Estate--Linka</title>
   <link rel="icon" href="assets/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
@@ -20,10 +20,9 @@
 <body>
   <nav class="navbar" id="navbar"></nav>
 
-  <main class="page-root" style="height:calc(100vh - var(--nav-h));overflow:hidden;">
-    <div class="container" style="height:100%;">
+  <main class="page-root">
+    <div class="container">
       <div class="marketplace-layout">
-
         <!-- Left sidebar: type filter -->
         <aside class="marketplace-left-col">
           <div class="card" style="padding:14px;">
@@ -238,7 +237,7 @@
       const metaItems = [
         h.bedrooms ? `${Bed} ${h.bedrooms} beds` : '',
         h.bathrooms ? `${Bath} ${h.bathrooms} baths` : '',
-        h.area ? `${Maximize2} ${h.area}mÃ‚Â²` : '',
+        h.area ? `${Maximize2} ${h.area}m²` : '',
       ].filter(Boolean);
       return `
   <div class="card house-card fade-up" onclick="openHouse('${h.id}')">
@@ -272,7 +271,7 @@
     <div style="display:flex;gap:20px;flex-wrap:wrap;">
       ${h.bedrooms ? `<span style="font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:4px;">${Bed} ${h.bedrooms} Bedrooms</span>` : ''}
       ${h.bathrooms ? `<span style="font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:4px;">${Bath} ${h.bathrooms} Bathrooms</span>` : ''}
-      ${h.area ? `<span style="font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:4px;">${Maximize2} ${h.area} mÃ‚Â²</span>` : ''}
+      ${h.area ? `<span style="font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:4px;">${Maximize2} ${h.area} m²</span>` : ''}
     </div>
     <p style="color:var(--text-secondary);font-size:14px;line-height:1.6;">${esc(h.description ?? 'No description.')}</p>
     <div style="display:inline-flex;align-items:center;gap:4px;">${MapPin} ${esc(h.location)}</div>

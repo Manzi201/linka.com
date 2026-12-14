@@ -245,9 +245,9 @@
               </select>
             </div>
 
-            <!-- Quantity stepper -->
+            <!-- Quantity stepper with dynamic unit label -->
             <div>
-              <label class="form-label">Stock Quantity *</label>
+              <label class="form-label">Stock Quantity * <span id="s-unit-label" style="font-weight:600;color:var(--text-muted);text-transform:none;letter-spacing:0;"></span></label>
               <div
                 style="display: flex; align-items: center; gap: 0; border: 1.5px solid var(--border); border-radius: var(--r-md); overflow: hidden; width: fit-content"
               >
@@ -1466,6 +1466,28 @@
         const inp = document.getElementById("s-stock");
         inp.value = Math.max(1, (Number(inp.value) || 1) + d);
       };
+
+      // Category → quantity unit mapping
+      const CAT_UNITS = {
+        'Food': 'kg / items', 'Groceries': 'kg / packs', 'Beverages': 'bottles / liters',
+        'Fashion': 'pieces', 'Men Fashion': 'pieces', 'Women Fashion': 'pieces',
+        'Kids Fashion': 'pieces', 'Shoes': 'pairs', 'Bags & Accessories': 'pieces',
+        'Jewelry & Watches': 'pieces', 'Electronics': 'units', 'Phones & Tablets': 'units',
+        'Computers & Laptops': 'units', 'TV & Audio': 'units', 'Cameras': 'units',
+        'Gaming': 'units', 'Home & Garden': 'pieces', 'Furniture': 'pieces',
+        'Kitchen & Dining': 'sets / pieces', 'Bedding & Bath': 'sets / pieces',
+        'Appliances': 'units', 'Beauty': 'bottles / pieces', 'Health & Wellness': 'boxes / pieces',
+        'Perfumes': 'bottles', 'Sports': 'pieces', 'Fitness Equipment': 'units',
+        'Vehicles': 'units', 'Cars': 'units', 'Motorcycles': 'units', 'Spare Parts': 'pieces',
+        'Services': 'sessions / hours', 'Education': 'sessions', 'Events': 'tickets',
+        'Books & Stationery': 'copies / pieces', 'Toys & Games': 'pieces',
+        'Baby Products': 'pieces', 'Agriculture': 'kg / bags', 'Art & Crafts': 'pieces',
+      };
+      document.getElementById('s-cat').addEventListener('change', function() {
+        const unit = CAT_UNITS[this.value];
+        const label = document.getElementById('s-unit-label');
+        if (label) label.textContent = unit ? `(${unit})` : '';
+      });
 
       // Multi-image preview with remove
       let _sellUrls = [];

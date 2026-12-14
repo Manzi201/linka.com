@@ -21,28 +21,17 @@
   <nav class="navbar" id="navbar"></nav>
 
   <main class="page-root" style="padding-bottom:40px;">
-    <!-- Cover photo + profile header � full width like Facebook -->
+    <!-- Profile header � full width like Facebook -->
     <div style="background:var(--surface);border-bottom:1px solid var(--border);">
-      <!-- Cover -->
-      <div id="profile-banner" class="profile-banner" style="position:relative;cursor:pointer;">
-        <input type="file" id="banner-upload-hidden" accept="image/*" style="display:none;">
-        <div style="position:absolute;bottom:12px;right:16px;">
-          <label onclick="document.getElementById('banner-upload-hidden').click()" style="display:inline-flex;align-items:center;gap:6px;padding:7px 14px;background:rgba(255,255,255,.92);border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;color:#050505;box-shadow:0 1px 4px rgba(0,0,0,.12);">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-            Edit cover
-          </label>
-        </div>
-      </div>
-
-      <!-- Avatar + name row -->
+      <!-- Profile header (no cover photo) -->
       <div style="max-width:860px;margin:0 auto;padding:0 16px;">
-        <div style="display:flex;align-items:flex-end;gap:16px;margin-top:-54px;flex-wrap:wrap;padding-bottom:16px;">
+        <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:20px 0 16px;">
           <!-- Avatar -->
           <div style="position:relative;flex-shrink:0;">
-            <img id="profile-img" src="" alt="" style="width:168px;height:168px;border-radius:50%;border:4px solid var(--surface);object-fit:cover;background:var(--surface-2);display:block;cursor:pointer;" onclick="document.getElementById('avatar-upload').click()" title="Change photo">
+            <img id="profile-img" src="" alt="" style="width:90px;height:90px;border-radius:50%;border:3px solid var(--border);object-fit:cover;background:var(--surface-2);display:block;cursor:pointer;" onclick="document.getElementById('avatar-upload').click()" title="Change photo">
             <input type="file" id="avatar-upload" accept="image/*" style="display:none;" onchange="uploadAvatar(this)">
-            <label for="avatar-upload" style="position:absolute;bottom:8px;right:8px;width:34px;height:34px;border-radius:50%;background:var(--surface-2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            <label for="avatar-upload" style="position:absolute;bottom:2px;right:2px;width:26px;height:26px;border-radius:50%;background:var(--surface-2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
             </label>
           </div>
           <!-- Name + stats + actions -->

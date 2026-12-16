@@ -465,11 +465,12 @@
         } else if (subStatus === 'active') {
           subBanner = btBadge + `<div style="padding:10px 14px;background:rgba(16,185,129,.08);border:1.5px solid rgba(16,185,129,.2);border-radius:12px;margin-bottom:16px;font-size:13px;font-weight:700;color:#10B981;">&#10003; Verified Seller — Active Subscription</div>`;
         }
-        supabase.from('orders')
-          .select('*, products(name,images,price), buyer:profiles!orders_buyer_id_fkey(username,profile_image)')
-          .eq('seller_id', user.id)
-          .order('created_at', { ascending: false })
-          .limit(50),
+        const [ordersRes, productsRes] = await Promise.all([
+          supabase.from('orders')
+            .select('*, products(name,images,price), buyer:profiles!orders_buyer_id_fkey(username,profile_image)')
+            .eq('seller_id', user.id)
+            .order('created_at', { ascending: false })
+            .limit(50),
           supabase.from('products')
             .select('id,name,price,images,stock_quantity,views,is_featured,created_at')
             .eq('seller_id', user.id)

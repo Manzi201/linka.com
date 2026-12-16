@@ -926,6 +926,12 @@
   cursor: pointer;
   border-radius: 20px;
   overflow: hidden;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.house-card:hover {
+  box-shadow: 0 6px 28px rgba(0, 0, 0, .14);
+  transform: translateY(-2px);
 }
 
 .house-img-wrap {
@@ -935,14 +941,14 @@
 
 .house-img-wrap img {
   width: 100%;
-  height: 220px;
+  height: 280px;
   object-fit: cover;
   display: block;
   transition: transform var(--slow);
 }
 
 .house-card:hover .house-img-wrap img {
-  transform: scale(1.03);
+  transform: scale(1.04);
 }
 
 .house-price-overlay {
@@ -2903,6 +2909,65 @@
 
 /* ── Share modal slide-up animation ─── */
 @keyframes slideUp {
-  from { transform: translateY(100%); opacity: 0; }
-  to   { transform: translateY(0);    opacity: 1; }
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* ── Real Estate grid — wider cards ──────────── */
+#houses-grid.grid-auto {
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+/* Price overlay — larger text */
+.house-price-overlay span:first-child {
+  font-size: 1.3rem !important;
+}
+
+/* More padding in house info */
+.house-info {
+  padding: 18px;
+}
+
+.house-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  line-height: 1.35;
+  margin-bottom: 6px;
+}
+
+.house-price {
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--linka-pink);
+  margin-bottom: 6px;
+}
+
+@media (max-width: 768px) {
+  #houses-grid.grid-auto {
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 14px;
+  }
+
+  .house-img-wrap img {
+    height: 220px;
+  }
+}
+
+@media (max-width: 480px) {
+  #houses-grid.grid-auto {
+    grid-template-columns: 1fr;
+  }
+
+  .house-img-wrap img {
+    height: 200px;
+  }
 }

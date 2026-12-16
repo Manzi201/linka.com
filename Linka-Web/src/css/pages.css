@@ -233,15 +233,15 @@
     overflow: hidden;
   }
 
-  .feed-left-col > .feed-col-inner,
-  .feed-right-col > .feed-col-inner {
+  .feed-left-col>.feed-col-inner,
+  .feed-right-col>.feed-col-inner {
     height: calc(100vh - var(--nav-h) - 32px);
     overflow-y: auto;
     scrollbar-width: thin;
     padding-bottom: 24px;
   }
 
-  .feed-layout > section {
+  .feed-layout>section {
     height: calc(100vh - var(--nav-h) - 16px);
     overflow-y: auto;
     overflow-x: hidden;
@@ -286,11 +286,11 @@
   transform: scale(1.08);
 }
 
-.story-item > div:first-child {
+.story-item>div:first-child {
   transition: transform 0.2s var(--ease-spring);
 }
 
-.story-item:hover > div:first-child {
+.story-item:hover>div:first-child {
   transform: scale(1.08);
 }
 
@@ -485,7 +485,7 @@
     overflow: hidden;
   }
 
-  .marketplace-left-col > .card {
+  .marketplace-left-col>.card {
     height: calc(100vh - var(--nav-h) - 24px);
     overflow-y: auto;
     scrollbar-width: thin;
@@ -500,9 +500,9 @@
     min-width: 0;
   }
 
-  .marketplace-main > .grid-auto,
-  .marketplace-main > #products-grid,
-  .marketplace-main > #services-grid {
+  .marketplace-main>.grid-auto,
+  .marketplace-main>#products-grid,
+  .marketplace-main>#services-grid {
     flex: 1;
     overflow-y: auto;
     overflow-x: hidden;
@@ -510,8 +510,8 @@
     scrollbar-width: thin;
   }
 
-  .marketplace-main > #products-end,
-  .marketplace-main > #services-end {
+  .marketplace-main>#products-end,
+  .marketplace-main>#services-end {
     flex-shrink: 0;
   }
 }
@@ -545,9 +545,9 @@
     overflow: visible;
   }
 
-  .marketplace-main > .grid-auto,
-  .marketplace-main > #products-grid,
-  .marketplace-main > #services-grid {
+  .marketplace-main>.grid-auto,
+  .marketplace-main>#products-grid,
+  .marketplace-main>#services-grid {
     overflow: visible;
     padding: 16px 0 80px;
   }
@@ -1274,7 +1274,7 @@
   flex: 1;
 }
 
-.stat-item + .stat-item {
+.stat-item+.stat-item {
   border-left: 1px solid var(--border);
   padding-left: 32px;
 }
@@ -1453,7 +1453,7 @@
     display: none;
   }
 
-  .feed-layout > section {
+  .feed-layout>section {
     height: auto;
     overflow: visible;
     overflow-x: hidden;
@@ -1463,7 +1463,7 @@
   }
 
   /* Hero banner full-width on mobile */
-  #feed-hero > div:first-child {
+  #feed-hero>div:first-child {
     border-radius: 0 !important;
     margin-left: -16px !important;
     margin-right: -16px !important;
@@ -1636,13 +1636,13 @@
     align-items: flex-start;
   }
 
-  .profile-info-row > div:last-child {
+  .profile-info-row>div:last-child {
     width: 100%;
     display: flex;
     gap: 8px;
   }
 
-  .profile-info-row > div:last-child .btn {
+  .profile-info-row>div:last-child .btn {
     flex: 1;
     justify-content: center;
   }
@@ -1655,7 +1655,7 @@
     padding: 12px 16px;
   }
 
-  .stat-item + .stat-item {
+  .stat-item+.stat-item {
     padding-left: 16px;
   }
 }
@@ -1957,7 +1957,7 @@
   }
 
   /* Hero banner */
-  #feed-hero > div:first-child {
+  #feed-hero>div:first-child {
     border-radius: 16px !important;
     padding: 24px 20px !important;
   }
@@ -2049,7 +2049,7 @@
     font-size: 17px;
   }
 
-  .stat-item + .stat-item {
+  .stat-item+.stat-item {
     padding-left: 10px;
   }
 
@@ -2378,7 +2378,7 @@
     grid-template-columns: 1fr !important;
   }
 
-  #profile-two-col > aside {
+  #profile-two-col>aside {
     position: static !important;
   }
 }
@@ -2540,7 +2540,7 @@
   background: rgba(255, 255, 255, 0.92);
   color: var(--text-primary);
   backdrop-filter: blur(4px);
-  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
 }
 
 [data-theme="dark"] .svc-card-cat-badge {
@@ -2654,7 +2654,8 @@
   }
 
   .svc-card-desc {
-    display: none; /* hide description on small screens to keep card compact */
+    display: none;
+    /* hide description on small screens to keep card compact */
   }
 }
 
@@ -2665,7 +2666,8 @@
   }
 
   .svc-card-desc {
-    display: block; /* show description when full width */
+    display: block;
+    /* show description when full width */
     -webkit-line-clamp: 2;
   }
 
@@ -2673,4 +2675,41 @@
   .svc-card-img-placeholder {
     aspect-ratio: 16 / 9;
   }
+}
+
+/* ── WhatsApp Order Button — services ───────── */
+.svc-wa-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 14px 20px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 800;
+  font-family: inherit;
+  letter-spacing: 0.2px;
+  background: #25D366;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 18px rgba(37, 211, 102, 0.45);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+  margin-top: 4px;
+}
+
+.svc-wa-btn:hover {
+  background: #1ebe5d;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(37, 211, 102, 0.55);
+}
+
+.svc-wa-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 10px rgba(37, 211, 102, 0.35);
+}
+
+.svc-wa-btn svg {
+  flex-shrink: 0;
 }

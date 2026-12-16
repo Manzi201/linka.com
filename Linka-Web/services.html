@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en" data-theme="light">
 
 <head>
@@ -148,20 +148,20 @@
 
   <script>
     (function () {
-      function rn() {document.querySelectorAll('a[href*="netlify.com"]').forEach(function (el) {if (getComputedStyle(el).position === 'fixed') el.remove();});}
-      rn(); new MutationObserver(rn).observe(document.documentElement, {childList: true, subtree: true});
+      function rn() { document.querySelectorAll('a[href*="netlify.com"]').forEach(function (el) { if (getComputedStyle(el).position === 'fixed') el.remove(); }); }
+      rn(); new MutationObserver(rn).observe(document.documentElement, { childList: true, subtree: true });
     })();
   </script>
 
   <script type="module">
-    import {supabase, getProfile, signOut} from './src/js/supabase.js';
-    import {toast, avatarUrl, esc, initTheme, toggleTheme, getOptionalUser, debounce, timeAgo} from './src/js/utils.js';
+    import { supabase, getProfile, signOut } from './src/js/supabase.js';
+    import { toast, avatarUrl, esc, initTheme, toggleTheme, getOptionalUser, debounce, timeAgo } from './src/js/utils.js';
     import {
       Home, ShoppingBag, Building2, MessageCircle, User, Sun, Moon, LogOut, MapPin, Briefcase,
       Heart, Settings, Package, Star
     } from './src/js/icons.js';
-    import {initNotifications, initNotificationsBell} from './src/js/notifications.js';
-    import {renderMobileNav} from './src/js/mobile-nav.js';
+    import { initNotifications, initNotificationsBell } from './src/js/notifications.js';
+    import { renderMobileNav } from './src/js/mobile-nav.js';
 
     initTheme();
     let user = null, profile = null;
@@ -173,17 +173,17 @@
 
     // Category definitions with SVG icons
     const CATS = [
-      {label: 'All', icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>`, value: ''},
-      {label: 'Cleaning', icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 3 1.5 1.5"/><path d="M9 9l2.5 2.5"/><path d="m15 15 2.5 2.5"/><path d="m21 21-1.5-1.5"/><path d="M21 3 3 21"/></svg>`},
-      {label: 'Plumbing', icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>`},
-      {label: 'Electrical', icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`},
-      {label: 'Tutoring', icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>`},
-      {label: 'Tailoring', icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>`},
-      {label: 'Photography', icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>`},
-      {label: 'Transport', icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>`},
-      {label: 'Beauty', icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`},
-      {label: 'IT & Tech', icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>`},
-      {label: 'Other', icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`},
+      { label: 'All', icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>`, value: '' },
+      { label: 'Cleaning', icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 3 1.5 1.5"/><path d="M9 9l2.5 2.5"/><path d="m15 15 2.5 2.5"/><path d="m21 21-1.5-1.5"/><path d="M21 3 3 21"/></svg>` },
+      { label: 'Plumbing', icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>` },
+      { label: 'Electrical', icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>` },
+      { label: 'Tutoring', icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>` },
+      { label: 'Tailoring', icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>` },
+      { label: 'Photography', icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>` },
+      { label: 'Transport', icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>` },
+      { label: 'Beauty', icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>` },
+      { label: 'IT & Tech', icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>` },
+      { label: 'Other', icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>` },
     ];
 
     // Render sidebar and mobile chips / dropdown
@@ -249,7 +249,7 @@
       }
     }
 
-    window.onCatSelect = val => {activeCategory = val; renderCatSidebar(); reset(); loadServices();};
+    window.onCatSelect = val => { activeCategory = val; renderCatSidebar(); reset(); loadServices(); };
 
     window.addEventListener('resize', renderMobileChips);
 
@@ -263,7 +263,7 @@
     getOptionalUser(supabase).then(async u => {
       user = u;
       if (u) {
-        try {profile = await getProfile(u.id);} catch { }
+        try { profile = await getProfile(u.id); } catch { }
         initNotifications(supabase, u.id).catch(() => { });
       } else {
         initNotificationsBell();
@@ -301,11 +301,11 @@
     <a href="services.html" class="nav-link active">${Briefcase} Services</a>
   </div>`;
     }
-    window._tt = () => {const t = toggleTheme(); const b = document.querySelector('.theme-toggle'); if (b) b.innerHTML = t === 'dark' ? Sun : Moon;};
+    window._tt = () => { const t = toggleTheme(); const b = document.querySelector('.theme-toggle'); if (b) b.innerHTML = t === 'dark' ? Sun : Moon; };
     window._so = signOut;
-    window._hb = () => {document.getElementById('hamburger').classList.toggle('open'); document.getElementById('nav-drawer').classList.toggle('open');};
+    window._hb = () => { document.getElementById('hamburger').classList.toggle('open'); document.getElementById('nav-drawer').classList.toggle('open'); };
 
-    window.onSearch = debounce(q => {searchQuery = q.trim().toLowerCase(); reset(); loadServices();}, 400);
+    window.onSearch = debounce(q => { searchQuery = q.trim().toLowerCase(); reset(); loadServices(); }, 400);
 
     function reset() {
       services = []; page = 0; loading = false; done = false;
@@ -321,11 +321,11 @@
         let q = supabase.from('services')
           .select('*, seller:profiles!services_seller_id_fkey(id,username,full_name,profile_image,is_verified)')
           .eq('is_active', true)
-          .order('created_at', {ascending: false})
+          .order('created_at', { ascending: false })
           .range(page * PER, page * PER + PER - 1);
         if (activeCategory) q = q.eq('category', activeCategory);
         if (searchQuery) q = q.ilike('title', `%${searchQuery}%`);
-        const {data, error} = await q;
+        const { data, error } = await q;
         if (error) throw error;
         const rows = data ?? [];
         page++;
@@ -339,7 +339,7 @@
           </div>`;
           return;
         }
-        rows.forEach(s => {services.push(s); grid.insertAdjacentHTML('beforeend', serviceCard(s));});
+        rows.forEach(s => { services.push(s); grid.insertAdjacentHTML('beforeend', serviceCard(s)); });
         if (done && page > 1) document.getElementById('services-end').innerHTML = '<p style="color:var(--text-muted);font-size:13px;">All services loaded &#10003;</p>';
       } catch (e) {
         console.error('loadServices:', e);
@@ -347,7 +347,7 @@
           ${Briefcase}<h3>Could not load services</h3>
           <p style="font-size:13px;color:var(--text-muted);">The services table may not be set up yet. Run the migration in Supabase.</p>
         </div>`;
-      } finally {loading = false;}
+      } finally { loading = false; }
     }
 
     function getCatIcon(cat) {
@@ -404,14 +404,17 @@ ${s.location ? `<div style="font-size:13px;margin-bottom:12px;display:flex;align
     <div style="font-size:12px;color:var(--text-muted);">@${esc(seller.username ?? '')}</div>
   </div>
 </div>
-${s.phone ? `<button class="btn" style="background:#25D366;color:#fff;width:100%;justify-content:center;" onclick="contactService('${s.id}')">${MessageCircle} Contact via WhatsApp</button>` : ''}`;
+${s.phone ? `<button class="svc-wa-btn" onclick="contactService('${s.id}')"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.374 0 0 5.373 0 12c0 2.117.549 4.107 1.504 5.838L0 24l6.335-1.652A11.95 11.95 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.787 9.787 0 0 1-5.032-1.388l-.361-.214-3.741.975.998-3.648-.235-.374A9.77 9.77 0 0 1 2.182 12C2.182 6.57 6.569 2.182 12 2.182S21.818 6.57 21.818 12c0 5.431-4.387 9.818-9.818 9.818z"/></svg> Order via WhatsApp</button>` : ''}`;
       document.getElementById('modal-svc').classList.add('open');
     };
 
     window.contactService = id => {
       const s = services.find(x => x.id === id);
-      if (!s?.phone) {toast('No WhatsApp number', 'error'); return;}
-      const msg = `Hello! I found your service on Linka:\n\n*${s.title}*\n${s.price ? 'From ' + Number(s.price).toLocaleString() + ' RWF' : ''}\n\nIs it available?`;
+      if (!s?.phone) { toast('No WhatsApp number', 'error'); return; }
+      const imageNote = s.image_url ? `\n🖼️ View service photo: ${s.image_url}` : '';
+      const priceNote = s.price ? `💰 Price: From ${Number(s.price).toLocaleString()} RWF` : '💰 Price: On request';
+      const locationNote = s.location ? `📍 Location: ${s.location}` : '';
+      const msg = `Hello! 👋 I found your service on *Linka* and I'm interested:\n\n🛠️ *${s.title}*\n${priceNote}\n${locationNote}${imageNote}\n\nIs this service still available? I'd like to know more.`;
       window.open(`https://wa.me/${s.phone.replace(/\D/g, '').replace(/^0/, '250')}?text=${encodeURIComponent(msg)}`, '_blank');
     };
 
@@ -438,10 +441,10 @@ ${s.phone ? `<button class="btn" style="background:#25D366;color:#fff;width:100%
       const imgFile = document.getElementById('sv-image').files[0];
       if (imgFile) {
         const path = `services/${Date.now()}_${imgFile.name}`;
-        const {error: upErr} = await supabase.storage.from('ads').upload(path, imgFile);
+        const { error: upErr } = await supabase.storage.from('ads').upload(path, imgFile);
         if (!upErr) imageUrl = supabase.storage.from('ads').getPublicUrl(path).data.publicUrl;
       }
-      const {error} = await supabase.from('services').insert({
+      const { error } = await supabase.from('services').insert({
         seller_id: user.id,
         title: document.getElementById('sv-title').value,
         category: document.getElementById('sv-cat').value,
@@ -453,7 +456,7 @@ ${s.phone ? `<button class="btn" style="background:#25D366;color:#fff;width:100%
         is_active: true,
       });
       btn.textContent = 'Publish Service'; btn.disabled = false;
-      if (error) {toast(error.message, 'error'); return;}
+      if (error) { toast(error.message, 'error'); return; }
       toast('Service published!', 'success');
       closeModal('modal-list-svc');
       reset(); loadServices();
@@ -470,7 +473,7 @@ ${s.phone ? `<button class="btn" style="background:#25D366;color:#fff;width:100%
       </div></div>`;
     }
 
-    document.getElementById('services-grid')?.addEventListener('scroll', function () {if (this.scrollTop + this.clientHeight >= this.scrollHeight - 300 && !loading && !done) loadServices();});
+    document.getElementById('services-grid')?.addEventListener('scroll', function () { if (this.scrollTop + this.clientHeight >= this.scrollHeight - 300 && !loading && !done) loadServices(); });
   </script>
   <!-- WhatsApp Contact FAB -->
   <a href="https://wa.me/250781776348?text=Hello%20Linka!%20I%20need%20help." target="_blank" rel="noopener" id="wa-fab"

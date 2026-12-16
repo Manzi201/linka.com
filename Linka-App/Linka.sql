@@ -2029,7 +2029,7 @@ BEGIN
 END $$;
 
 -- ============================================================
--- WEB APP MIGRATIONS � Added by Linka Web (2026)
+-- WEB APP MIGRATIONS � Added by Linka Web (2026)
 -- New tables: services, seller_applications (updated),
 -- promotion_requests, admin_settings, product views
 -- Safe to re-run.
@@ -2068,7 +2068,7 @@ CREATE POLICY "Sellers manage own services" ON public.services FOR ALL TO authen
 DROP POLICY IF EXISTS "Admins manage all services" ON public.services;
 CREATE POLICY "Admins manage all services" ON public.services FOR ALL USING (public.is_admin());
 
--- -- Seller applications � new columns --------------------------------
+-- -- Seller applications � new columns --------------------------------
 ALTER TABLE public.seller_applications ADD COLUMN IF NOT EXISTS business_type TEXT;
 ALTER TABLE public.seller_applications ADD COLUMN IF NOT EXISTS business_location TEXT;
 ALTER TABLE public.seller_applications ADD COLUMN IF NOT EXISTS start_option TEXT DEFAULT 'trial' CHECK (start_option IN ('trial', 'paid'));
@@ -2119,7 +2119,7 @@ CREATE POLICY "Sellers submit requests" ON public.promotion_requests FOR INSERT 
 DROP POLICY IF EXISTS "Admins manage promotion requests" ON public.promotion_requests;
 CREATE POLICY "Admins manage promotion requests" ON public.promotion_requests FOR ALL USING (public.is_admin());
 
--- -- Web orders � additional columns ----------------------------------
+-- -- Web orders � additional columns ----------------------------------
 ALTER TABLE public.orders ADD COLUMN IF NOT EXISTS buyer_name TEXT;
 ALTER TABLE public.orders ADD COLUMN IF NOT EXISTS delivery_option TEXT;
 ALTER TABLE public.orders ADD COLUMN IF NOT EXISTS total_price DECIMAL;
@@ -2166,4 +2166,150 @@ BEGIN
 EXCEPTION WHEN OTHERS THEN END $$;
 
 -- Refresh PostgREST cache
+NOTIFY pgrst, 'reload schema';
+
+-- ============================================================
+-- MIGRATION 004 — Hotel Management + seller_applications fix
+-- Added: 2026-12-16
+-- Safe to re-run on existing Supabase projects.
+-- ============================================================
+
+-- ── Fix: seller_applications — ensure ALL columns exist ─────────────
+-- Guards against partial migration state where only some migrations ran.
+ALTER TABLE public.seller_applications ADD COLUMN IF NOT EXISTS description        TEXT;
+ALTER TABLE public.seller_applications ADD COLUMN IF NOT EXISTS business_name      TEXT;
+ALTER TABLE public.seller_applications ADD COLUMN IF NOT EXISTS business_type      TEXT;
+ALTER TABLE public.seller_applications ADD COLUMN IF NOT EXISTS phone              TEXT;
+ALTER TABLE public.seller_applications ADD COLUMN IF NOT EXISTS location           TEXT;
+ALTER TABLE public.seller_applications ADD COLUMN IF NOT EXISTS admin_note         TEXT;
+ALTER TABLE public.seller_applications ADD COLUMN IF NOT EXISTS start_option       TEXT DEFAULT 'trial';
+ALTER TABLE public.seller_applications ADD COLUMN IF NOT EXISTS trial_ends_at      TIMESTAMPTZ;
+ALTER TABLE public.seller_applications ADD COLUMN IF NOT EXISTS subscription_status TEXT DEFAULT 'inactive';
+
+-- Allow users to update (re-submit) their own application
+DO $$ BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_policies
+    WHERE tablename = 'seller_applications' AND policyname = 'Users can update own application'
+  ) THEN
+    CREATE POLICY "Users can update own application" ON public.seller_applications
+      FOR UPDATE TO authenticated USING (auth.uid() = user_id);
+  END IF;
+END $$;
+
+-- ── Extend services table for Hotel Management ───────────────────────
+ALTER TABLE public.services ADD COLUMN IF NOT EXISTS latitude   DECIMAL;
+ALTER TABLE public.services ADD COLUMN IF NOT EXISTS longitude  DECIMAL;
+ALTER TABLE public.services ADD COLUMN IF NOT EXISTS room_type  TEXT;
+ALTER TABLE public.services ADD COLUMN IF NOT EXISTS price_unit TEXT DEFAULT 'service';
+-- price_unit = 'per_night' for Hotel Management, 'service' for all others
+
+-- ── Hotel bookings table ─────────────────────────────────────────────
+CREATE TABLE IF NOT EXISTS public.hotel_bookings (
+  id           UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  service_id   UUID REFERENCES public.services(id) ON DELETE CASCADE NOT NULL,
+  seller_id    UUID REFERENCES public.profiles(id) ON DELETE SET NULL,
+  buyer_id     UUID REFERENCES public.profiles(id) ON DELETE SET NULL,
+  buyer_name   TEXT NOT NULL,
+  buyer_phone  TEXT NOT NULL,
+  check_in     DATE NOT NULL,
+  check_out    DATE NOT NULL,
+  nights       INTEGER GENERATED ALWAYS AS (check_out - check_in) STORED,
+  total_price  DECIMAL,
+  status       TEXT DEFAULT 'pending' CHECK (status IN ('pending','confirmed','cancelled')),
+  notes        TEXT,
+  created_at   TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_hotel_bookings_service ON public.hotel_bookings(service_id);
+CREATE INDEX IF NOT EXISTS idx_hotel_bookings_seller  ON public.hotel_bookings(seller_id);
+CREATE INDEX IF NOT EXISTS idx_hotel_bookings_buyer   ON public.hotel_bookings(buyer_id);
+
+ALTER TABLE public.hotel_bookings ENABLE ROW LEVEL SECURITY;
+
+-- Sellers see bookings for their rooms
+DROP POLICY IF EXISTS "Sellers see own hotel bookings" ON public.hotel_bookings;
+CREATE POLICY "Sellers see own hotel bookings" ON public.hotel_bookings
+  FOR SELECT USING (auth.uid() = seller_id);
+
+-- Buyers see their own bookings
+DROP POLICY IF EXISTS "Buyers see own hotel bookings" ON public.hotel_bookings;
+CREATE POLICY "Buyers see own hotel bookings" ON public.hotel_bookings
+  FOR SELECT USING (auth.uid() = buyer_id);
+
+-- Anyone (including unauthenticated) can submit a booking request
+DROP POLICY IF EXISTS "Anyone can submit hotel booking" ON public.hotel_bookings;
+CREATE POLICY "Anyone can submit hotel booking" ON public.hotel_bookings
+  FOR INSERT WITH CHECK (true);
+
+-- Sellers can confirm/cancel bookings for their rooms
+DROP POLICY IF EXISTS "Sellers update hotel booking status" ON public.hotel_bookings;
+CREATE POLICY "Sellers update hotel booking status" ON public.hotel_bookings
+  FOR UPDATE TO authenticated USING (auth.uid() = seller_id);
+
+-- Admins manage everything
+DROP POLICY IF EXISTS "Admins manage all hotel bookings" ON public.hotel_bookings;
+CREATE POLICY "Admins manage all hotel bookings" ON public.hotel_bookings
+  FOR ALL USING (public.is_admin());
+
+-- ── Trigger: notify seller of new hotel booking ─────────────────────
+CREATE OR REPLACE FUNCTION public.handle_new_hotel_booking()
+RETURNS TRIGGER AS $$
+DECLARE
+  buyer_name TEXT;
+BEGIN
+  buyer_name := NEW.buyer_name;
+  IF NEW.seller_id IS NOT NULL THEN
+    INSERT INTO public.notifications (user_id, actor_id, type, title, subtitle, reference_id)
+    VALUES (
+      NEW.seller_id,
+      COALESCE(NEW.buyer_id, NEW.seller_id),
+      'booking_status',
+      'New Hotel Booking',
+      COALESCE(buyer_name, 'Someone') || ' booked your room for ' || NEW.check_in || ' – ' || NEW.check_out,
+      NEW.id::TEXT
+    );
+  END IF;
+  RETURN NEW;
+END;
+$$ LANGUAGE plpgsql SECURITY DEFINER;
+
+DROP TRIGGER IF EXISTS on_hotel_booking_created ON public.hotel_bookings;
+CREATE TRIGGER on_hotel_booking_created
+  AFTER INSERT ON public.hotel_bookings
+  FOR EACH ROW EXECUTE FUNCTION public.handle_new_hotel_booking();
+
+-- ── Trigger: notify buyer when booking status changes ───────────────
+CREATE OR REPLACE FUNCTION public.handle_hotel_booking_status_change()
+RETURNS TRIGGER AS $$
+BEGIN
+  IF OLD.status <> NEW.status AND NEW.buyer_id IS NOT NULL THEN
+    INSERT INTO public.notifications (user_id, actor_id, type, title, subtitle, reference_id)
+    VALUES (
+      NEW.buyer_id,
+      COALESCE(NEW.seller_id, NEW.buyer_id),
+      'booking_status',
+      'Booking ' || INITCAP(NEW.status),
+      'Your hotel booking for ' || NEW.check_in || ' has been ' || NEW.status,
+      NEW.id::TEXT
+    );
+  END IF;
+  RETURN NEW;
+END;
+$$ LANGUAGE plpgsql SECURITY DEFINER;
+
+DROP TRIGGER IF EXISTS on_hotel_booking_status_changed ON public.hotel_bookings;
+CREATE TRIGGER on_hotel_booking_status_changed
+  AFTER UPDATE ON public.hotel_bookings
+  FOR EACH ROW EXECUTE FUNCTION public.handle_hotel_booking_status_change();
+
+-- ── Realtime for hotel_bookings ──────────────────────────────────────
+DO $$
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_publication_tables WHERE pubname='supabase_realtime' AND tablename='hotel_bookings') THEN
+    ALTER PUBLICATION supabase_realtime ADD TABLE public.hotel_bookings;
+  END IF;
+EXCEPTION WHEN OTHERS THEN END $$;
+
+-- Refresh PostgREST schema cache
 NOTIFY pgrst, 'reload schema';

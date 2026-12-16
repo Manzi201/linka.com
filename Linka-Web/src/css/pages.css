@@ -2815,3 +2815,88 @@
   white-space: nowrap;
   margin-top: 2px;
 }
+
+/* ════════════════════════════════════════════
+   POST — inline links & link preview card
+   ════════════════════════════════════════════ */
+
+/* Inline link inside post caption */
+.post-inline-link {
+  color: var(--linka-pink);
+  font-weight: 700;
+  text-decoration: none;
+  word-break: break-all;
+  border-bottom: 1.5px solid rgba(255, 0, 138, 0.3);
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.post-inline-link:hover {
+  color: #c8006a;
+  border-bottom-color: #c8006a;
+}
+
+/* Link preview card below the caption */
+.post-link-preview {
+  display: flex;
+  text-decoration: none;
+  margin: 0 16px 10px;
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--surface-2);
+  transition: border-color 0.18s, box-shadow 0.18s, transform 0.18s;
+  cursor: pointer;
+}
+
+.post-link-preview:hover {
+  border-color: var(--linka-pink);
+  box-shadow: 0 4px 18px rgba(255, 0, 138, 0.14);
+  transform: translateY(-1px);
+}
+
+.post-link-preview-inner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  width: 100%;
+}
+
+.post-link-icon {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(255, 0, 138, 0.1);
+  color: var(--linka-pink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.post-link-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.post-link-url {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--linka-pink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.post-link-cta {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+/* In the Create Post modal — the preview shown while typing */
+#post-link-preview-live {
+  border-color: rgba(255, 0, 138, 0.35);
+  background: rgba(255, 0, 138, 0.04);
+}

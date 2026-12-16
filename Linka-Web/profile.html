@@ -512,10 +512,11 @@
         return;
       }
       container.innerHTML = `<div style="columns:3;gap:8px;column-gap:8px;">${data.map(p => `
-  <div style="break-inside:avoid;margin-bottom:8px;border-radius:12px;overflow:hidden;background:var(--surface-2);">
+  <div style="break-inside:avoid;margin-bottom:8px;border-radius:12px;overflow:hidden;background:var(--surface-2);position:relative;">
     ${p.media_urls?.[0]
           ? `<img src="${esc(p.media_urls[0])}" style="width:100%;display:block;border-radius:12px;" loading="lazy" onerror="this.style.background='var(--surface-2)'">`
           : `<div style="padding:14px;font-size:13px;color:var(--text-secondary);min-height:80px;line-height:1.5;">${esc(p.content?.slice(0, 120) ?? '')}</div>`}
+    <button onclick="deletePost('${p.id}')" title="Delete post" style="position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;background:rgba(239,68,68,.85);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;backdrop-filter:blur(4px);">&#215;</button>
   </div>`).join('')}</div>`;
     }
 
@@ -558,7 +559,9 @@
         container.innerHTML = `<div class="empty-state">${ShoppingBag}<h3>No products listed</h3><a href="marketplace.html" class="btn btn-primary btn-sm" style="margin-top:8px;">List a Product</a></div>`;
         return;
       }
-      container.innerHTML = `<div class="grid-auto">${data.map(p => `
+      // ── Products grid ──
+      let html = `<div style="font-weight:900;font-size:15px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;">${ShoppingBag} My Products <a href="marketplace.html" class="btn btn-primary btn-sm">+ Add</a></div>`;
+      html += `<div class="grid-auto" style="margin-bottom:24px;">${data.map(p => `
   <div class="card product-card">
     <div class="product-img-wrap">
       <img src="${esc(p.images?.[0] ?? '')}" style="width:100%;aspect-ratio:1/1;object-fit:cover;" loading="lazy" onerror="this.style.background='var(--surface-2)'">
@@ -567,15 +570,61 @@
       <div class="product-name">${esc(p.name)}</div>
       <div class="product-price">${Number(p.price).toLocaleString()} RWF</div>
       <div style="display:flex;gap:6px;margin-top:10px;">
-        <button class="btn btn-secondary btn-sm" style="flex:1;justify-content:center;" onclick="deleteProduct('${p.id}')">
+        <button class="btn btn-secondary btn-sm" style="flex:1;justify-content:center;" onclick="editProduct(${JSON.stringify(p).split('"').join('&quot;')})">
+          ${Pencil} Edit
+        </button>
+        <button class="btn btn-sm" style="flex:1;justify-content:center;background:#EF444415;color:#EF4444;border:1px solid #EF444430;" onclick="deleteProduct('${p.id}')">
           ${Trash2} Delete
         </button>
-        ${p.seller_phone ? `<button class="product-whatsapp-btn btn-sm" style="flex:1;" onclick="event.stopPropagation()">
-          ${MessageCircle} WA
-        </button>` : ''}
       </div>
     </div>
   </div>`).join('')}</div>`;
+
+      // ── Services ──
+      const { data: svcs } = await supabase.from('services').select('*').eq('seller_id', user.id).eq('is_active', true).order('created_at', { ascending: false });
+      if (svcs?.length) {
+        html += `<div style="font-weight:900;font-size:15px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;">${Briefcase} My Services <a href="services.html" class="btn btn-primary btn-sm">+ Add</a></div>`;
+        html += `<div style="display:flex;flex-direction:column;gap:8px;margin-bottom:24px;">${svcs.map(s => `
+  <div style="display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--surface-2);border-radius:12px;">
+    ${s.image_url ? `<img src="${esc(s.image_url)}" style="width:48px;height:48px;border-radius:8px;object-fit:cover;flex-shrink:0;">` : `<div style="width:48px;height:48px;border-radius:8px;background:var(--border);flex-shrink:0;display:flex;align-items:center;justify-content:center;">${Briefcase}</div>`}
+    <div style="flex:1;min-width:0;">
+      <div style="font-weight:800;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(s.title)}</div>
+      <div style="font-size:11px;color:var(--text-muted);">${esc(s.category ?? '')}${s.price ? ' · ' + Number(s.price).toLocaleString() + ' RWF' : ''}</div>
+    </div>
+    <div style="display:flex;gap:6px;flex-shrink:0;">
+      <button class="btn btn-secondary btn-sm" style="font-size:11px;padding:4px 8px;" onclick="editServiceItem('${s.id}')">
+        ${Pencil} Edit
+      </button>
+      <button class="btn btn-sm" style="font-size:11px;padding:4px 8px;background:#EF444415;color:#EF4444;border:1px solid #EF444430;" onclick="deleteService('${s.id}')">
+        ${Trash2}
+      </button>
+    </div>
+  </div>`).join('')}</div>`;
+      }
+
+      // ── Real Estate ──
+      const { data: houses } = await supabase.from('houses').select('*').eq('owner_id', user.id).order('created_at', { ascending: false });
+      if (houses?.length) {
+        html += `<div style="font-weight:900;font-size:15px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;">${Building2} My Properties <a href="realestate.html" class="btn btn-primary btn-sm">+ Add</a></div>`;
+        html += `<div style="display:flex;flex-direction:column;gap:8px;">${houses.map(h => `
+  <div style="display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--surface-2);border-radius:12px;">
+    ${h.images?.[0] ? `<img src="${esc(h.images[0])}" style="width:48px;height:48px;border-radius:8px;object-fit:cover;flex-shrink:0;">` : `<div style="width:48px;height:48px;border-radius:8px;background:var(--border);flex-shrink:0;display:flex;align-items:center;justify-content:center;">${Building2}</div>`}
+    <div style="flex:1;min-width:0;">
+      <div style="font-weight:800;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(h.title)}</div>
+      <div style="font-size:11px;color:var(--text-muted);">${esc(h.category ?? '')} · ${Number(h.price).toLocaleString()} RWF</div>
+    </div>
+    <div style="display:flex;gap:6px;flex-shrink:0;">
+      <button class="btn btn-secondary btn-sm" style="font-size:11px;padding:4px 8px;" onclick="editHouseItem('${h.id}')">
+        ${Pencil} Edit
+      </button>
+      <button class="btn btn-sm" style="font-size:11px;padding:4px 8px;background:#EF444415;color:#EF4444;border:1px solid #EF444430;" onclick="deleteHouse('${h.id}')">
+        ${Trash2}
+      </button>
+    </div>
+  </div>`).join('')}</div>`;
+      }
+
+      container.innerHTML = html;
     }
 
     // --Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬ Orders tab Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬
@@ -704,15 +753,25 @@
       e.preventDefault();
       const btn = document.getElementById('save-btn');
       btn.textContent = 'Saving...'; btn.disabled = true;
+      // Coerce empty phone to null to avoid unique constraint violation
+      const phoneVal = document.getElementById('e-phone').value.trim() || null;
       const { data, error } = await supabase.from('profiles').update({
         full_name: document.getElementById('e-fullname').value,
         username: document.getElementById('e-username').value,
         bio: document.getElementById('e-bio').value,
-        phone: document.getElementById('e-phone').value,
+        phone: phoneVal,
         location: document.getElementById('e-location').value,
       }).eq('id', user.id).select().single();
       btn.innerHTML = 'Save Changes'; btn.disabled = false;
-      if (error) { toast(error.message, 'error'); return; }
+      if (error) {
+        // Surface a friendlier message for the unique-phone conflict
+        if (error.code === '23505' && error.message.includes('phone')) {
+          toast('That phone number is already used by another account.', 'error');
+        } else {
+          toast(error.message, 'error');
+        }
+        return;
+      }
       profile = data;
       renderProfile();
       toast('Profile updated!', 'success');
@@ -768,6 +827,44 @@
       await supabase.from('products').delete().eq('id', id);
       toast('Product deleted', 'success');
       loadTab('products');
+    };
+
+    // ── Inline edit helpers (open the listing page with edit intent) ──
+    window.editProduct = (p) => {
+      // Store product data in sessionStorage then open marketplace to edit
+      sessionStorage.setItem('linka_edit_product', JSON.stringify(p));
+      location.href = 'marketplace.html?edit=' + p.id;
+    };
+
+    window.deleteService = async (id) => {
+      if (!confirm('Delete this service?')) return;
+      await supabase.from('services').update({ is_active: false }).eq('id', id);
+      toast('Service removed', 'success');
+      loadTab('products');
+    };
+
+    window.editServiceItem = id => {
+      sessionStorage.setItem('linka_edit_service', id);
+      location.href = 'services.html?edit=' + id;
+    };
+
+    window.deleteHouse = async (id) => {
+      if (!confirm('Delete this property?')) return;
+      await supabase.from('houses').delete().eq('id', id);
+      toast('Property deleted', 'success');
+      loadTab('products');
+    };
+
+    window.editHouseItem = id => {
+      sessionStorage.setItem('linka_edit_house', id);
+      location.href = 'realestate.html?edit=' + id;
+    };
+
+    window.deletePost = async (id) => {
+      if (!confirm('Delete this post?')) return;
+      await supabase.from('posts').delete().eq('id', id);
+      toast('Post deleted', 'success');
+      loadTab('posts');
     };
 
     function renderFooter() {

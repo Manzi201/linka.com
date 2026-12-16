@@ -391,7 +391,7 @@
     <a href="index.html"       class="nav-link active">${Home} Home</a>
     <a href="marketplace.html" class="nav-link">${ShoppingBag} Marketplace</a>
     <a href="realestate.html"  class="nav-link">${Building2} Real Estate</a>
-      <a href="services.html" class="nav-link">${Briefcase} Services</a>
+    <a href="chat.html"        class="nav-link">${MessageCircle} Messages</a>
   </div>`;
     }
     window._tt = () => { const t = toggleTheme(); const b = document.querySelector('.theme-toggle'); if (b) b.innerHTML = t === 'dark' ? Sun : Moon; };
@@ -436,18 +436,26 @@
         { href: 'index.html', icon: Home, label: 'Home', active: true },
         { href: 'marketplace.html', icon: ShoppingBag, label: 'Marketplace' },
         { href: 'realestate.html', icon: Building2, label: 'Real Estate' },
-        { href: 'services.html', icon: Briefcase, label: 'Services' },
         { href: 'chat.html', icon: MessageCircle, label: 'Messages' },
         { href: 'profile.html', icon: User, label: 'Profile' },
+        { href: '#notifications', icon: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>`, label: 'Notifications', notif: true },
       ];
 
       document.getElementById('sidebar-nav').innerHTML = `
   <div style="display:flex;flex-direction:column;gap:2px;">
-    ${navLinks.map(n => `
+    ${navLinks.map(n => {
+        if (n.notif) return `
+    <button onclick="document.getElementById('notif-bell')?.querySelector('button')?.click()" style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;font-size:14px;font-weight:600;color:var(--text-secondary);background:transparent;border:none;cursor:pointer;font-family:inherit;text-align:left;width:100%;transition:background .15s,color .15s;" onmouseover="this.style.background='var(--surface-2)'" onmouseout="this.style.background='transparent'">
+      ${n.icon}
+      <span>${n.label}</span>
+      <span id="sidebar-notif-count" style="margin-left:auto;display:none;min-width:18px;height:18px;border-radius:999px;background:var(--linka-pink);color:#fff;font-size:10px;font-weight:900;align-items:center;justify-content:center;padding:0 5px;"></span>
+    </button>`;
+        return `
     <a href="${n.href}" style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;font-size:14px;font-weight:${n.active ? '800' : '600'};color:${n.active ? 'var(--linka-pink)' : 'var(--text-secondary)'};background:${n.active ? 'rgba(255,0,138,.07)' : 'transparent'};transition:background .15s,color .15s;text-decoration:none;" onmouseover="if(!this.dataset.a)this.style.background='var(--surface-2)'" onmouseout="if(!this.dataset.a)this.style.background='transparent'" ${n.active ? 'data-a="1"' : ''}>
       ${n.icon}
       <span>${n.label}</span>
-    </a>`).join('')}
+    </a>`;
+      }).join('')}
   </div>
   ${isSeller ? `
   <div style="height:1px;background:var(--border);margin:12px 0 8px;"></div>

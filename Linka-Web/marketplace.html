@@ -1025,7 +1025,8 @@
     ${soldOut ? '<div class="sold-out-badge">Sold Out</div>' : ""}
     ${!soldOut && lowStock ? `<div class="low-stock-badge">Only ${stock} left</div>` : ""}
     ${p.old_price ? '<div style="position:absolute;top:10px;left:10px;"><span class="badge badge-pink">SALE</span></div>' : ""}
-    ${isOwn ? `<button class="product-like-btn" title="Delete" style="background:rgba(239,68,68,.9);" onclick="event.stopPropagation();deleteProduct('${p.id}')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></button>` : ""}
+    ${isOwn ? `<button class="product-like-btn" title="Delete" style="background:rgba(239,68,68,.9);" onclick="event.stopPropagation();deleteProduct('${p.id}')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></button>
+<button class="product-like-btn" title="Edit" style="background:rgba(99,102,241,.9);right:44px;" onclick="event.stopPropagation();openEditProductModal('${p.id}')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>` : ""}
   </div>
   <div class="product-info">
     <div class="product-name">${esc(p.name)}</div>
@@ -1507,6 +1508,57 @@
           toast("Listing deleted", "success");
         } catch (err) {
           toast("Could not delete: " + err.message, "error");
+        }
+      };
+
+      // ── Edit product ─────────────────────────────────────────────
+      window.openEditProductModal = async (id) => {
+        const p = products.find(x => x.id === id);
+        if (!p) return;
+        // Re-use the sell modal but pre-fill it and switch to update mode
+        openProductModal_guard();
+        await new Promise(r => setTimeout(r, 80)); // wait for modal fields to render
+        const setVal = (elId, val) => { const el = document.getElementById(elId); if (el) el.value = val ?? ''; };
+        setVal('s-name', p.name);
+        setVal('s-price', p.price);
+        setVal('s-old-price', p.old_price ?? '');
+        setVal('s-category', p.category ?? '');
+        setVal('s-desc', p.description ?? '');
+        setVal('s-phone', p.seller_phone ?? '');
+        setVal('s-location', p.location ?? '');
+        setVal('s-qty', p.stock_quantity ?? 1);
+        // Switch the submit button to Update mode
+        const submitBtn = document.getElementById('submit-product-btn') ?? document.querySelector('#product-form button[type=submit]');
+        if (submitBtn) {
+          submitBtn.textContent = 'Update Product';
+          submitBtn.dataset.editId = id;
+        }
+        const form = document.getElementById('product-form') ?? document.querySelector('form[onsubmit*="handleSell"]');
+        if (form) {
+          form._editId = id;
+          form.onsubmit = async (e) => {
+            e.preventDefault();
+            submitBtn.textContent = 'Saving...'; submitBtn.disabled = true;
+            const updates = {
+              name: document.getElementById('s-name')?.value,
+              price: Number(document.getElementById('s-price')?.value) || p.price,
+              old_price: Number(document.getElementById('s-old-price')?.value) || null,
+              category: document.getElementById('s-category')?.value,
+              description: document.getElementById('s-desc')?.value,
+              seller_phone: document.getElementById('s-phone')?.value || null,
+              location: document.getElementById('s-location')?.value || null,
+              stock_quantity: Number(document.getElementById('s-qty')?.value) || 1,
+            };
+            const { error } = await supabase.from('products').update(updates).eq('id', id).eq('seller_id', user.id);
+            submitBtn.textContent = 'Update Product'; submitBtn.disabled = false;
+            if (error) { toast(error.message, 'error'); return; }
+            toast('Product updated! ✅', 'success');
+            closeModal('modal-product');
+            // Reset form to create mode
+            form.onsubmit = null; form._editId = null;
+            submitBtn.textContent = 'List Product'; delete submitBtn.dataset.editId;
+            reset(); loadProducts();
+          };
         }
       };
 

@@ -230,8 +230,9 @@
             </div>
           </div>
           <div>
-            <label class="form-label">Photo (optional)</label>
-            <input type="file" class="input" id="sv-image" accept="image/*">
+            <label class="form-label">Photos (up to 5, optional)</label>
+            <input type="file" class="input" id="sv-image" accept="image/*" multiple>
+            <div id="sv-img-preview" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;"></div>
           </div>
           <button type="submit" class="btn btn-primary" style="width:100%;" id="svc-btn">Publish Service</button>
         </form>
@@ -481,6 +482,7 @@
     function serviceCard(s) {
       const seller = s.seller ?? {};
       const isHotel = s.category === 'Hotel Management';
+      const isOwner = user && s.seller_id === user.id;
       const priceLabel = isHotel
         ? (s.price ? `${Number(s.price).toLocaleString()} RWF/night` : 'Price on request')
         : (s.price ? `From ${Number(s.price).toLocaleString()} RWF` : 'Price on request');
@@ -491,6 +493,7 @@
     ${s.image_url ? `<img src="${esc(s.image_url)}" alt="${esc(s.title)}">` : `<div class="svc-card-img-placeholder">${getCatIcon(s.category)}</div>`}
     <span class="svc-card-cat-badge">${getCatIcon(s.category)} ${esc(s.category ?? 'Service')}</span>
     ${isHotel && s.room_type ? `<span class="svc-card-room-badge">${esc(s.room_type)}</span>` : ''}
+    ${isOwner ? `<button class="product-like-btn" title="Delete service" style="background:rgba(239,68,68,.9);" onclick="event.stopPropagation();deleteSvc('${s.id}')"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg></button>` : ''}
   </div>
   <div class="svc-card-body">
     <div class="svc-card-title">${esc(s.title)}</div>
@@ -662,6 +665,16 @@ ${s.phone ? (isHotel ? `
       setTimeout(() => window.open(`https://wa.me/${s?.phone?.replace(/\D/g, '').replace(/^0/, '250')}?text=${encodeURIComponent(msg)}`, '_blank'), 300);
     };
 
+    // ── Multi-image preview in form ──────────────────────────────────
+    document.getElementById('sv-image').addEventListener('change', function() {
+      const preview = document.getElementById('sv-img-preview');
+      preview.innerHTML = '';
+      Array.from(this.files).slice(0, 5).forEach(f => {
+        const url = URL.createObjectURL(f);
+        preview.insertAdjacentHTML('beforeend', `<img src="${url}" style="width:64px;height:64px;object-fit:cover;border-radius:8px;border:1.5px solid var(--border);">`);
+      });
+    });
+
     // ── Open "Offer a Service" modal ─────────────────────────────────
     window.openListServiceModal = () => {
       if (!user) { sessionStorage.setItem('linka_next', location.href); location.href = 'login.html'; return; }
@@ -681,12 +694,14 @@ ${s.phone ? (isHotel ? `
       const isHotel = cat === 'Hotel Management';
 
       let imageUrl = null;
-      const imgFile = document.getElementById('sv-image').files[0];
-      if (imgFile) {
+      const imgFiles = Array.from(document.getElementById('sv-image').files).slice(0, 5);
+      const uploadedUrls = [];
+      for (const imgFile of imgFiles) {
         const path = `services/${Date.now()}_${imgFile.name}`;
         const { error: upErr } = await supabase.storage.from('ads').upload(path, imgFile);
-        if (!upErr) imageUrl = supabase.storage.from('ads').getPublicUrl(path).data.publicUrl;
+        if (!upErr) uploadedUrls.push(supabase.storage.from('ads').getPublicUrl(path).data.publicUrl);
       }
+      imageUrl = uploadedUrls[0] ?? null; // first image as primary
 
       const priceVal = isHotel
         ? (Number(document.getElementById('sv-price-night').value) || null)
@@ -718,7 +733,21 @@ ${s.phone ? (isHotel ? `
       reset(); loadServices();
     };
 
-    window.closeModal = id => document.getElementById(id)?.classList.remove('open');
+    window.deleteSvc = async id => {
+      if (!confirm('Remove this service?')) return;
+      const { error } = await supabase.from('services').update({ is_active: false }).eq('id', id).eq('seller_id', user.id);
+      if (error) { toast(error.message, 'error'); return; }
+      toast('Service removed', 'success');
+      reset(); loadServices();
+    };
+
+    window.closeModal = id => {
+      document.getElementById(id)?.classList.remove('open');
+      if (id === 'modal-list-svc') {
+        const p = document.getElementById('sv-img-preview'); if (p) p.innerHTML = '';
+        const inp = document.getElementById('sv-image'); if (inp) inp.value = '';
+      }
+    };
 
     function renderFooter() {
       const el = document.getElementById('site-footer');

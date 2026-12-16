@@ -2713,3 +2713,105 @@
 .svc-wa-btn svg {
   flex-shrink: 0;
 }
+
+/* ════════════════════════════════════════════
+   HOTEL MANAGEMENT — location box & badges
+   ════════════════════════════════════════════ */
+
+/* Location info box inside the detail modal */
+.svc-location-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  background: var(--surface-2);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  margin-bottom: 14px;
+}
+
+.svc-loc-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.svc-loc-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  font-family: inherit;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  transition: all 0.18s ease;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.svc-loc-btn-maps {
+  background: rgba(66, 133, 244, .1);
+  color: #4285f4;
+  border-color: rgba(66, 133, 244, .25);
+}
+
+.svc-loc-btn-maps:hover {
+  background: #4285f4;
+  color: #fff;
+  border-color: #4285f4;
+}
+
+.svc-loc-btn-nav {
+  background: rgba(52, 168, 83, .1);
+  color: #34a853;
+  border-color: rgba(52, 168, 83, .25);
+}
+
+.svc-loc-btn-nav:hover {
+  background: #34a853;
+  color: #fff;
+  border-color: #34a853;
+}
+
+.svc-loc-btn-copy {
+  background: var(--surface);
+  color: var(--text-secondary);
+  border-color: var(--border);
+}
+
+.svc-loc-btn-copy:hover {
+  background: var(--surface-2);
+  color: var(--text-primary);
+}
+
+/* Room type badge on card image */
+.svc-card-room-badge {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  background: rgba(99, 102, 241, .88);
+  color: #fff;
+  backdrop-filter: blur(4px);
+  letter-spacing: 0.3px;
+}
+
+/* Location line on card */
+.svc-card-loc {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-top: 2px;
+}

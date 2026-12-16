@@ -2313,3 +2313,60 @@ EXCEPTION WHEN OTHERS THEN END $$;
 
 -- Refresh PostgREST schema cache
 NOTIFY pgrst, 'reload schema';
+
+-- ============================================================
+-- MIGRATION 005 — Seller business_type on profiles
+-- Copies business_type from seller_applications → profiles
+-- so it is available in a single profiles select.
+-- ============================================================
+
+-- Add column to profiles
+ALTER TABLE public.profiles
+  ADD COLUMN IF NOT EXISTS business_type TEXT;
+
+-- Back-fill from approved seller applications
+UPDATE public.profiles p
+SET business_type = sa.business_type
+FROM public.seller_applications sa
+WHERE sa.user_id = p.id
+  AND sa.status = 'approved'
+  AND sa.business_type IS NOT NULL;
+
+-- Keep it in sync when admin approves an application:
+CREATE OR REPLACE FUNCTION public.sync_business_type_on_approval()
+RETURNS TRIGGER AS $$
+BEGIN
+  IF NEW.status = 'approved' AND OLD.status <> 'approved' THEN
+    UPDATE public.profiles
+    SET business_type = NEW.business_type
+    WHERE id = NEW.user_id;
+  END IF;
+  RETURN NEW;
+END;
+$$ LANGUAGE plpgsql SECURITY DEFINER;
+
+DROP TRIGGER IF EXISTS on_seller_app_approved ON public.seller_applications;
+CREATE TRIGGER on_seller_app_approved
+  AFTER UPDATE ON public.seller_applications
+  FOR EACH ROW EXECUTE FUNCTION public.sync_business_type_on_approval();
+
+-- Also set it immediately when a new application is submitted (for admins who approve instantly)
+CREATE OR REPLACE FUNCTION public.cache_business_type_on_apply()
+RETURNS TRIGGER AS $$
+BEGIN
+  -- Update profiles with the latest business_type from any application
+  UPDATE public.profiles
+  SET business_type = NEW.business_type
+  WHERE id = NEW.user_id
+    AND (business_type IS NULL OR role <> 'seller');
+  RETURN NEW;
+END;
+$$ LANGUAGE plpgsql SECURITY DEFINER;
+
+DROP TRIGGER IF EXISTS on_seller_app_insert ON public.seller_applications;
+CREATE TRIGGER on_seller_app_insert
+  AFTER INSERT ON public.seller_applications
+  FOR EACH ROW EXECUTE FUNCTION public.cache_business_type_on_apply();
+
+-- Refresh PostgREST schema cache
+NOTIFY pgrst, 'reload schema';

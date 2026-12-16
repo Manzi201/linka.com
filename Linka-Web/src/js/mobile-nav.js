@@ -1,7 +1,7 @@
 // ═══════════════════════════════════════════════════════
 // Linka — Mobile Bottom Navigation Bar
-// activePage: 'feed' | 'marketplace' | 'realestate' | 'chat' | 'profile'
-// Order: Home · Market · Housing · Messages · Profile
+// activePage: 'feed' | 'marketplace' | 'realestate' | 'services' | 'profile'
+// Order: Home · Market · Housing · Services · Profile
 // ═══════════════════════════════════════════════════════
 
 const _tabs = [
@@ -24,10 +24,10 @@ const _tabs = [
     icon:  `<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/></svg>`,
   },
   {
-    id:    'chat',
-    href:  'chat.html',
-    label: 'Messages',
-    icon:  `<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`,
+    id:    'services',
+    href:  'services.html',
+    label: 'Services',
+    icon:  `<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>`,
   },
   {
     id:    'profile',
@@ -58,5 +58,5 @@ export function renderMobileNav(activePage, unreadCount = 0) {
 }
 
 export function updateMobileNavBadge(count) {
-  // No longer used for chat — kept for backward compat
+  // kept for backward compat
 }

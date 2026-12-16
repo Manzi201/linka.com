@@ -5,7 +5,7 @@
   <meta name="netlify-identity-widget" content="false">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Marketplace -- Linka</title>
+    <title>Marketplace</title>
     <link rel="icon" href="assets/logo.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link
@@ -528,6 +528,7 @@
         signOut,
         supabase,
       } from "./src/js/supabase.js";
+      import { canSell, getAllowedCategories, getSellerBadgeLabel } from "./src/js/seller-perms.js";
       import {
         avatarUrl,
         debounce,
@@ -1618,6 +1619,20 @@ window.openProductModal = () => {
         if (profile?.seller_subscription_status === 'expired' || profile?.seller_subscription_status === 'suspended') {
           alert('Your seller account has expired.\n\nPlease contact admin to renew your subscription (5,000 RWF/month) to continue listing products.');
           return;
+        }
+        // Check business-type permission to sell in marketplace
+        if (!canSell(profile, 'marketplace')) {
+          const bt = profile.business_type ?? 'your business type';
+          toast(`${bt} sellers cannot list products in the Marketplace. ${bt === 'Real Estate' ? 'Use the Real Estate page.' : bt === 'Hotel Management' || bt === 'Services' ? 'Use the Services page.' : 'Contact support.'}`, 'error');
+          return;
+        }
+        // Filter category dropdown to allowed categories
+        const allMktCats = ['Fashion','Men Fashion','Women Fashion','Kids Fashion','Shoes','Bags & Accessories','Jewelry & Watches','Electronics','Phones & Tablets','Computers & Laptops','TV & Audio','Cameras','Gaming','Home & Garden','Furniture','Kitchen & Dining','Bedding & Bath','Home Decor','Appliances','Beauty','Health & Wellness','Perfumes','Food','Groceries','Beverages','Sports','Fitness Equipment','Outdoor & Camping','Vehicles','Cars','Motorcycles','Spare Parts','Services','Education','Events','Books & Stationery','Toys & Games','Baby Products','Agriculture','Art & Crafts','Other'];
+        const allowed = getAllowedCategories(profile, 'marketplace', allMktCats);
+        const catSel = document.getElementById('s-cat');
+        if (catSel && profile.role !== 'admin') {
+          catSel.innerHTML = `<option value="">Select a category</option>` +
+            allowed.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
         }
         // reset preview
         document.getElementById("s-img-preview").innerHTML = "";

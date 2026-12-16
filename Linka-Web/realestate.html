@@ -6,7 +6,7 @@
   <meta name="netlify-identity-widget" content="false">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Real Estate--Linka</title>
+  <title>Real Estate</title>
   <link rel="icon" href="assets/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
@@ -304,6 +304,12 @@
       if (profile?.role !== 'seller' && profile?.role !== 'admin') {
         sessionStorage.setItem('linka_apply_trigger', '1');
         location.href = 'profile.html#apply';
+        return;
+      }
+      // Only Real Estate business type (and admin) can list properties
+      if (profile?.role !== 'admin' && profile?.business_type !== 'Real Estate') {
+        const bt = profile?.business_type ?? 'your business type';
+        toast(`${bt} sellers cannot list Real Estate. Only "Real Estate" business type is allowed here.`, 'error');
         return;
       }
       // Pre-select category from active chip

@@ -5,7 +5,7 @@
   <meta name="netlify-identity-widget" content="false">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Services — Linka</title>
+  <title>Services</title>
   <link rel="icon" href="assets/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
@@ -253,6 +253,7 @@
     import { Home, ShoppingBag, Building2, MessageCircle, User, Sun, Moon, LogOut, MapPin, Briefcase, Heart, Settings, Package, Star } from './src/js/icons.js';
     import { initNotifications, initNotificationsBell } from './src/js/notifications.js';
     import { renderMobileNav } from './src/js/mobile-nav.js';
+    import { canSell, getAllowedCategories, getSellerBadgeLabel } from './src/js/seller-perms.js';
 
     initTheme();
     let user = null, profile = null;
@@ -681,6 +682,19 @@ ${s.phone ? (isHotel ? `
       if (profile?.role !== 'seller' && profile?.role !== 'admin') {
         sessionStorage.setItem('linka_apply_trigger', '1');
         location.href = 'profile.html#apply'; return;
+      }
+      // Check if this seller type can offer any service
+      if (!canSell(profile, 'services')) {
+        toast(`Your business type (${profile.business_type}) is not allowed to offer services. Please contact support.`, 'error');
+        return;
+      }
+      // Filter category dropdown to only allowed categories
+      const allSvcCats = ['Cleaning','Plumbing','Electrical','Tutoring','Tailoring','Photography','Transport','Beauty','IT & Tech','Hotel Management','Other'];
+      const allowed = getAllowedCategories(profile, 'services', allSvcCats);
+      const catSel = document.getElementById('sv-cat');
+      if (catSel) {
+        catSel.innerHTML = `<option value="">Select</option>` +
+          allowed.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
       }
       requestAnimationFrame(() => document.getElementById('modal-list-svc').classList.add('open'));
     };

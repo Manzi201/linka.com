@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en" data-theme="light">
 
 <head>
@@ -393,14 +393,15 @@
 
         // Show subscription banner
         let subBanner = '';
+        const bt = profile?.business_type;
+        const btBadge = bt ? `<div style="display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;background:rgba(99,102,241,.1);color:#6366f1;font-size:12px;font-weight:800;margin-bottom:12px;">&#127981; `+esc(bt)+` Seller</div>` : '';
         if (subStatus === 'trial' && daysLeft !== null) {
           subBanner = isTrialExpired
             ? `<div style="padding:14px;background:rgba(239,68,68,.1);border:1.5px solid rgba(239,68,68,.3);border-radius:14px;margin-bottom:16px;"><strong style="color:#EF4444;">&#9888; Trial Expired</strong><p style="font-size:13px;color:var(--text-secondary);margin-top:4px;">Your 15-day free trial has ended. Contact admin to pay 10,000 RWF setup + 5,000 RWF/month to continue.</p></div>`
             : `<div style="padding:14px;background:rgba(245,158,11,.08);border:1.5px solid rgba(245,158,11,.3);border-radius:14px;margin-bottom:16px;"><strong style="color:#F59E0B;">&#8987; Free Trial: ${daysLeft} day${daysLeft!==1?'s':''} left</strong><p style="font-size:13px;color:var(--text-secondary);margin-top:4px;">After trial ends, pay 10,000 RWF setup + 5,000 RWF/month to continue. Promotions not available during trial.</p></div>`;
         } else if (subStatus === 'active') {
-          subBanner = `<div style="padding:10px 14px;background:rgba(16,185,129,.08);border:1.5px solid rgba(16,185,129,.2);border-radius:12px;margin-bottom:16px;font-size:13px;font-weight:700;color:#10B981;">&#10003; Verified Seller — Active Subscription</div>`;
+          subBanner = btBadge + `<div style="padding:10px 14px;background:rgba(16,185,129,.08);border:1.5px solid rgba(16,185,129,.2);border-radius:12px;margin-bottom:16px;font-size:13px;font-weight:700;color:#10B981;">&#10003; Verified Seller — Active Subscription</div>`;
         }
-        const [ordersRes, productsRes] = await Promise.all([
           supabase.from('orders')
             .select('*, products(name,images,price), buyer:profiles!orders_buyer_id_fkey(username,profile_image)')
             .eq('seller_id', user.id)

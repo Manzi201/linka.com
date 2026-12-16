@@ -220,136 +220,136 @@
             <input type="file" accept="image/*,video/*" id="post-image-input" style="display:none;" multiple>
           </label>
           <div id="post-image-preview" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+        </div>
       </div>
     </div>
-  </div>
 
-  <footer class="site-footer" id="site-footer"></footer>
+    <footer class="site-footer" id="site-footer"></footer>
 
-  <!-- Story viewer overlay (single copy) -->
-  <div id="story-viewer"
-    style="display:none;position:fixed;inset:0;z-index:2000;background:#000;flex-direction:column;align-items:center;justify-content:center;">
-    <div style="position:absolute;top:0;left:0;right:0;display:flex;gap:4px;padding:12px 16px;z-index:1;"
-      id="story-progress-bars"></div>
-    <button onclick="closeStoryViewer()"
-      style="position:absolute;top:16px;right:16px;z-index:2;background:rgba(255,255,255,.18);border:none;border-radius:50%;width:36px;height:36px;display:flex;align-items:center;justify-content:center;color:#fff;cursor:pointer;font-size:20px;">&#215;</button>
-    <div style="position:absolute;top:52px;left:16px;z-index:1;display:flex;align-items:center;gap:10px;">
-      <img id="story-avatar"
-        style="width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid #fff;cursor:pointer;" src=""
-        alt="">
-      <div>
-        <div id="story-username" style="color:#fff;font-weight:800;font-size:14px;"></div>
-        <div id="story-time" style="color:rgba(255,255,255,.7);font-size:12px;"></div>
+    <!-- Story viewer overlay (single copy) -->
+    <div id="story-viewer"
+      style="display:none;position:fixed;inset:0;z-index:2000;background:#000;flex-direction:column;align-items:center;justify-content:center;">
+      <div style="position:absolute;top:0;left:0;right:0;display:flex;gap:4px;padding:12px 16px;z-index:1;"
+        id="story-progress-bars"></div>
+      <button onclick="closeStoryViewer()"
+        style="position:absolute;top:16px;right:16px;z-index:2;background:rgba(255,255,255,.18);border:none;border-radius:50%;width:36px;height:36px;display:flex;align-items:center;justify-content:center;color:#fff;cursor:pointer;font-size:20px;">&#215;</button>
+      <div style="position:absolute;top:52px;left:16px;z-index:1;display:flex;align-items:center;gap:10px;">
+        <img id="story-avatar"
+          style="width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid #fff;cursor:pointer;" src=""
+          alt="">
+        <div>
+          <div id="story-username" style="color:#fff;font-weight:800;font-size:14px;"></div>
+          <div id="story-time" style="color:rgba(255,255,255,.7);font-size:12px;"></div>
+        </div>
       </div>
+      <img id="story-image" style="max-width:100%;max-height:100vh;object-fit:contain;" src="" alt="">
     </div>
-    <img id="story-image" style="max-width:100%;max-height:100vh;object-fit:contain;" src="" alt="">
-  </div>
 
-  <div id="toast-container"></div>
+    <div id="toast-container"></div>
 
-  <!-- Remove Netlify badge (injected by Netlify's free tier) -->
-  <script>
-    (function () {
-      function removeNetlify() {
-        document.querySelectorAll('a[href*="netlify.com"]').forEach(el => {
-          if (el.style.position === 'fixed' || getComputedStyle(el).position === 'fixed') el.remove();
-        });
+    <!-- Remove Netlify badge (injected by Netlify's free tier) -->
+    <script>
+      (function () {
+        function removeNetlify() {
+          document.querySelectorAll('a[href*="netlify.com"]').forEach(el => {
+            if (el.style.position === 'fixed' || getComputedStyle(el).position === 'fixed') el.remove();
+          });
+        }
+        removeNetlify();
+        new MutationObserver(removeNetlify).observe(document.body, { childList: true, subtree: true });
+      })();
+    </script>
+
+    <script type="module">
+      // --â��â�a¬Ò¢â��â�a¬ Single clean import block Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬
+      import { supabase, getProfile, signOut } from './src/js/supabase.js';
+      import {
+        toast, timeAgo, avatarUrl, esc,
+        initTheme, toggleTheme, requireAuth, getOptionalUser
+      } from './src/js/utils.js';
+      import {
+        Home, ShoppingBag, Building2, MessageCircle, User,
+        Heart, Share2, Sun, Moon, LogOut,
+        Package, Instagram, Twitter, Facebook, Download,
+        Plus, Shield, Briefcase
+      } from './src/js/icons.js';
+      import { initNotifications, initNotificationsBell } from './src/js/notifications.js';
+      import { openUserProfile } from './src/js/userProfile.js';
+      import { renderMobileNav, updateMobileNavBadge } from './src/js/mobile-nav.js';
+
+      initTheme();
+
+      // --â��â�a¬Ò¢â��â�a¬ State Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬
+      let currentUser = null;
+      let currentProfile = null;
+      let authResolved = false;
+      let postOffset = 0;
+      const PAGE = 10;
+      let loadingPosts = false;
+      let noMorePosts = false;
+      const uploadedImageUrls = [];
+
+      // --â��â�a¬Ò¢â��â�a¬ Init Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬
+      // Race auth against a 3-second timeout so a hanging Supabase call
+      // never blocks the entire page from rendering.
+      try {
+        currentUser = await Promise.race([
+          getOptionalUser(supabase),
+          new Promise(resolve => setTimeout(() => resolve(null), 3000)),
+        ]);
+      } catch { currentUser = null; }
+      authResolved = true;
+
+      if (currentUser) {
+        try { currentProfile = await getProfile(currentUser.id); } catch { currentProfile = null; }
+        window._openUserProfile = (uid) => openUserProfile(supabase, uid, currentUser.id);
+        initNotifications(supabase, currentUser.id).catch(e => console.warn('notif:', e));
+      } else {
+        initNotificationsBell();
       }
-      removeNetlify();
-      new MutationObserver(removeNetlify).observe(document.body, { childList: true, subtree: true });
-    })();
-  </script>
-
-  <script type="module">
-    // --â��â�a¬Ò¢â��â�a¬ Single clean import block Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬
-    import { supabase, getProfile, signOut } from './src/js/supabase.js';
-    import {
-      toast, timeAgo, avatarUrl, esc,
-      initTheme, toggleTheme, requireAuth, getOptionalUser
-    } from './src/js/utils.js';
-    import {
-      Home, ShoppingBag, Building2, MessageCircle, User,
-      Heart, Share2, Sun, Moon, LogOut,
-      Package, Instagram, Twitter, Facebook, Download,
-      Plus, Shield, Briefcase
-    } from './src/js/icons.js';
-    import { initNotifications, initNotificationsBell } from './src/js/notifications.js';
-    import { openUserProfile } from './src/js/userProfile.js';
-    import { renderMobileNav, updateMobileNavBadge } from './src/js/mobile-nav.js';
-
-    initTheme();
-
-    // --â��â�a¬Ò¢â��â�a¬ State Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬
-    let currentUser = null;
-    let currentProfile = null;
-    let authResolved = false;
-    let postOffset = 0;
-    const PAGE = 10;
-    let loadingPosts = false;
-    let noMorePosts = false;
-    const uploadedImageUrls = [];
-
-    // --â��â�a¬Ò¢â��â�a¬ Init Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬
-    // Race auth against a 3-second timeout so a hanging Supabase call
-    // never blocks the entire page from rendering.
-    try {
-      currentUser = await Promise.race([
-        getOptionalUser(supabase),
-        new Promise(resolve => setTimeout(() => resolve(null), 3000)),
-      ]);
-    } catch { currentUser = null; }
-    authResolved = true;
-
-    if (currentUser) {
-      try { currentProfile = await getProfile(currentUser.id); } catch { currentProfile = null; }
-      window._openUserProfile = (uid) => openUserProfile(supabase, uid, currentUser.id);
-      initNotifications(supabase, currentUser.id).catch(e => console.warn('notif:', e));
-    } else {
-      initNotificationsBell();
-    }
-    renderNavbar();
-    renderMobileNav('feed');
-    renderSidebarProfile();
-    renderSidebarNav();
-    renderFooter();
-    renderFeedHero();
-    loadStories().catch(e => console.warn('stories', e));
-    loadPosts().catch(e => console.warn('posts', e));
-    loadFeaturedSellers().catch(e => console.warn('featured sellers', e));
-    loadTrending().catch(e => console.warn('trending', e));
-    if (currentUser) {
-      loadFriends().catch(e => console.warn('friends', e));
-    }
-    loadHomeAds().catch(e => console.warn('ads', e));
-    loadPromotedAds().catch(e => console.warn('promoted ads', e));
-    loadAdsTicker().catch(e => console.warn('ads ticker', e));
-    loadSidebarAds().catch(e => console.warn('sidebar ads', e));
-
-    // Listen on the feed section (the actual scrolling element)
-    document.querySelector('.feed-layout > section')?.addEventListener('scroll', function () {
-      if (this.scrollTop + this.clientHeight >= this.scrollHeight - 300) {
-        if (!loadingPosts && !noMorePosts) loadPosts();
+      renderNavbar();
+      renderMobileNav('feed');
+      renderSidebarProfile();
+      renderSidebarNav();
+      renderFooter();
+      renderFeedHero();
+      loadStories().catch(e => console.warn('stories', e));
+      loadPosts().catch(e => console.warn('posts', e));
+      loadFeaturedSellers().catch(e => console.warn('featured sellers', e));
+      loadTrending().catch(e => console.warn('trending', e));
+      if (currentUser) {
+        loadFriends().catch(e => console.warn('friends', e));
       }
-    });
-    // Fallback for mobile where window scrolls
-    window.addEventListener('scroll', () => {
-      if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 300) {
-        if (!loadingPosts && !noMorePosts) loadPosts();
-      }
-    });
+      loadHomeAds().catch(e => console.warn('ads', e));
+      loadPromotedAds().catch(e => console.warn('promoted ads', e));
+      loadAdsTicker().catch(e => console.warn('ads ticker', e));
+      loadSidebarAds().catch(e => console.warn('sidebar ads', e));
 
-    // --â��â�a¬Ò¢â��â�a¬ Navbar Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬
-    function renderNavbar() {
-      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-      const authSection = currentUser
-        ? `<button class="nav-avatar-btn" onclick="location.href='profile.html'">
+      // Listen on the feed section (the actual scrolling element)
+      document.querySelector('.feed-layout > section')?.addEventListener('scroll', function () {
+        if (this.scrollTop + this.clientHeight >= this.scrollHeight - 300) {
+          if (!loadingPosts && !noMorePosts) loadPosts();
+        }
+      });
+      // Fallback for mobile where window scrolls
+      window.addEventListener('scroll', () => {
+        if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 300) {
+          if (!loadingPosts && !noMorePosts) loadPosts();
+        }
+      });
+
+      // --â��â�a¬Ò¢â��â�a¬ Navbar Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬
+      function renderNavbar() {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        const authSection = currentUser
+          ? `<button class="nav-avatar-btn" onclick="location.href='profile.html'">
          <img src="${avatarUrl(currentProfile?.profile_image, currentProfile?.username)}" alt="">
          <span>${esc(currentProfile?.username ?? 'Me')}</span>
        </button>
        <button class="nav-sign-out" onclick="window._so()" title="Sign out">${LogOut}</button>`
-        : `<a href="login.html" class="btn btn-secondary btn-sm">Sign In</a>
+          : `<a href="login.html" class="btn btn-secondary btn-sm">Sign In</a>
        <a href="login.html?tab=signup" class="btn btn-primary btn-sm">Get Started</a>`;
-      document.getElementById('navbar').innerHTML = `
+        document.getElementById('navbar').innerHTML = `
   <div class="container">
     <a href="index.html" class="nav-logo">
       <img src="assets/logo.png" alt="Linka" onerror="this.style.display='none'">
@@ -375,25 +375,25 @@
     <a href="services.html"    class="nav-link">${Briefcase} Services</a>
     <a href="chat.html"        class="nav-link">${MessageCircle} Messages</a>
   </div>`;
-    }
-    window._tt = () => { const t = toggleTheme(); const b = document.querySelector('.theme-toggle'); if (b) b.innerHTML = t === 'dark' ? Sun : Moon; };
-    window._so = signOut;
-    window._hb = () => { document.getElementById('hamburger').classList.toggle('open'); document.getElementById('nav-drawer').classList.toggle('open'); };
+      }
+      window._tt = () => { const t = toggleTheme(); const b = document.querySelector('.theme-toggle'); if (b) b.innerHTML = t === 'dark' ? Sun : Moon; };
+      window._so = signOut;
+      window._hb = () => { document.getElementById('hamburger').classList.toggle('open'); document.getElementById('nav-drawer').classList.toggle('open'); };
 
-    // --â��â�a¬Ò¢â��â�a¬ Sidebar profile Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬
-    function renderSidebarProfile() {
-      const p = currentProfile;
-      if (!p) {
-        document.getElementById('sidebar-profile-card').innerHTML = `
+      // --â��â�a¬Ò¢â��â�a¬ Sidebar profile Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬
+      function renderSidebarProfile() {
+        const p = currentProfile;
+        if (!p) {
+          document.getElementById('sidebar-profile-card').innerHTML = `
     <div style="text-align:center;padding:8px 0;">
       <div style="font-weight:900;font-size:15px;margin-bottom:8px;">Welcome to Linka</div>
       <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px;">Sign in to post, follow sellers, and more.</p>
       <a href="login.html" class="btn btn-primary" style="width:100%;justify-content:center;">Sign In</a>
       <a href="login.html?tab=signup" class="btn btn-secondary" style="width:100%;justify-content:center;margin-top:8px;">Get Started Free</a>
     </div>`;
-        return;
-      }
-      document.getElementById('sidebar-profile-card').innerHTML = `
+          return;
+        }
+        document.getElementById('sidebar-profile-card').innerHTML = `
   <div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;">
     <a href="profile.html">
       <img class="avatar avatar-lg" src="${avatarUrl(p?.profile_image, p?.username)}" alt="">
@@ -407,38 +407,38 @@
       <div style="text-align:center;"><div style="font-weight:900;font-size:16px;">${p?.following_count ?? 0}</div><div style="font-size:11px;color:var(--text-muted);">Following</div></div>
     </div>
   </div>`;
-    }
+      }
 
-    function renderSidebarNav() {
-      const isAdmin = currentProfile?.role === 'admin';
-      const isSeller = currentProfile?.role === 'seller' || isAdmin;
+      function renderSidebarNav() {
+        const isAdmin = currentProfile?.role === 'admin';
+        const isSeller = currentProfile?.role === 'seller' || isAdmin;
 
-      // Facebook-style nav links with icons
-      const navLinks = [
-        { href: 'index.html', icon: Home, label: 'Home', active: true },
-        { href: 'marketplace.html', icon: ShoppingBag, label: 'Marketplace' },
-        { href: 'realestate.html', icon: Building2, label: 'Real Estate' },
-        { href: 'services.html', icon: Briefcase, label: 'Services' },
-        { href: 'chat.html', icon: MessageCircle, label: 'Messages' },
-        { href: 'profile.html', icon: User, label: 'Profile' },
-        { href: '#notifications', icon: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>`, label: 'Notifications', notif: true },
-      ];
+        // Facebook-style nav links with icons
+        const navLinks = [
+          { href: 'index.html', icon: Home, label: 'Home', active: true },
+          { href: 'marketplace.html', icon: ShoppingBag, label: 'Marketplace' },
+          { href: 'realestate.html', icon: Building2, label: 'Real Estate' },
+          { href: 'services.html', icon: Briefcase, label: 'Services' },
+          { href: 'chat.html', icon: MessageCircle, label: 'Messages' },
+          { href: 'profile.html', icon: User, label: 'Profile' },
+          { href: '#notifications', icon: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>`, label: 'Notifications', notif: true },
+        ];
 
-      document.getElementById('sidebar-nav').innerHTML = `
+        document.getElementById('sidebar-nav').innerHTML = `
   <div style="display:flex;flex-direction:column;gap:2px;">
     ${navLinks.map(n => {
-        if (n.notif) return `
+          if (n.notif) return `
     <button onclick="document.getElementById('notif-bell')?.querySelector('button')?.click()" style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;font-size:14px;font-weight:600;color:var(--text-secondary);background:transparent;border:none;cursor:pointer;font-family:inherit;text-align:left;width:100%;transition:background .15s,color .15s;" onmouseover="this.style.background='var(--surface-2)'" onmouseout="this.style.background='transparent'">
       ${n.icon}
       <span>${n.label}</span>
       <span id="sidebar-notif-count" style="margin-left:auto;display:none;min-width:18px;height:18px;border-radius:999px;background:var(--linka-pink);color:#fff;font-size:10px;font-weight:900;align-items:center;justify-content:center;padding:0 5px;"></span>
     </button>`;
-        return `
+          return `
     <a href="${n.href}" style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;font-size:14px;font-weight:${n.active ? '800' : '600'};color:${n.active ? 'var(--linka-pink)' : 'var(--text-secondary)'};background:${n.active ? 'rgba(255,0,138,.07)' : 'transparent'};transition:background .15s,color .15s;text-decoration:none;" onmouseover="if(!this.dataset.a)this.style.background='var(--surface-2)'" onmouseout="if(!this.dataset.a)this.style.background='transparent'" ${n.active ? 'data-a="1"' : ''}>
       ${n.icon}
       <span>${n.label}</span>
     </a>`;
-      }).join('')}
+        }).join('')}
   </div>
   ${isSeller ? `
   <div style="height:1px;background:var(--border);margin:12px 0 8px;"></div>
@@ -451,22 +451,22 @@
   <a href="admin.html" style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;font-size:14px;font-weight:700;color:var(--linka-pink);background:rgba(255,0,138,.06);text-decoration:none;">
     ${Shield} Admin Panel
   </a>` : ''}`;
-    }
-    // --â��â�a¬Ò¢â��â�a¬ Sidebar ads (admin-approved, left column) Ò¢â��â�a¬Ò¢â��â�a¬
-    async function loadSidebarAds() {
-      const slot = document.getElementById('sidebar-ads');
-      if (!slot) return;
-      try {
-        const today = new Date().toISOString().slice(0, 10);
-        const { data } = await supabase.from('ads')
-          .select('id, title, image_url, target_url, budget')
-          .eq('is_active', true)
-          .lte('start_date', today)
-          .gte('end_date', today)
-          .order('budget', { ascending: false })
-          .limit(4);
-        if (!data?.length) return;
-        slot.innerHTML = data.map(ad => `
+      }
+      // --â��â�a¬Ò¢â��â�a¬ Sidebar ads (admin-approved, left column) Ò¢â��â�a¬Ò¢â��â�a¬
+      async function loadSidebarAds() {
+        const slot = document.getElementById('sidebar-ads');
+        if (!slot) return;
+        try {
+          const today = new Date().toISOString().slice(0, 10);
+          const { data } = await supabase.from('ads')
+            .select('id, title, image_url, target_url, budget')
+            .eq('is_active', true)
+            .lte('start_date', today)
+            .gte('end_date', today)
+            .order('budget', { ascending: false })
+            .limit(4);
+          if (!data?.length) return;
+          slot.innerHTML = data.map(ad => `
   <a href="${esc(ad.target_url ?? '#')}" target="_blank" rel="noopener"
      style="display:block;border-radius:16px;overflow:hidden;text-decoration:none;border:1.5px solid var(--border);background:var(--surface);transition:transform .2s,box-shadow .2s;"
      onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='var(--shadow-md)'"
@@ -481,62 +481,62 @@
       <div style="font-size:12px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(ad.title)}</div>
     </div>
   </a>`).join('');
-      } catch (e) { console.warn('sidebar ads:', e); }
-    }
+        } catch (e) { console.warn('sidebar ads:', e); }
+      }
 
-    // --â��â�a¬Ò¢â��â�a¬ Feed hero + create-post card Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬
-    function renderFeedHero() {
-      const hero = document.getElementById('feed-hero');
-      // Always hide the hero card — not needed
-      if (hero) hero.style.display = 'none';
-      renderCreatePostCard();
-    }
+      // --â��â�a¬Ò¢â��â�a¬ Feed hero + create-post card Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬
+      function renderFeedHero() {
+        const hero = document.getElementById('feed-hero');
+        // Show hero banner to guests only
+        if (hero) hero.style.display = currentUser ? 'none' : 'block';
+        renderCreatePostCard();
+      }
 
-    function renderCreatePostCard() {
-      const card = document.getElementById('create-post-card');
-      if (!card) return;
+      function renderCreatePostCard() {
+        const card = document.getElementById('create-post-card');
+        if (!card) return;
 
-      if (currentUser && currentProfile) {
-        // Logged-in with profile: show composer with real avatar
-        card.style.display = 'block';
-        card.innerHTML = `
+        if (currentUser && currentProfile) {
+          // Logged-in with profile: show composer with real avatar
+          card.style.display = 'block';
+          card.innerHTML = `
   <div style="display:flex;align-items:center;gap:12px;">
     <img id="create-post-avatar" class="avatar avatar-md avatar-circle"
          src="${avatarUrl(currentProfile.profile_image, currentProfile.username)}" alt="">
     <div class="input" style="cursor:pointer;color:var(--text-muted);flex:1;" onclick="openCreatePost()">What's on your mind?</div>
     <button class="btn btn-primary btn-sm" onclick="openCreatePost()">Post</button>
   </div>`;
-        const ma = document.getElementById('post-modal-avatar');
-        if (ma) ma.src = avatarUrl(currentProfile.profile_image, currentProfile.username);
-      } else if (currentUser && !currentProfile) {
-        // Logged-in but profile not loaded yet — show composer with default avatar
-        card.style.display = 'block';
-        card.innerHTML = `
+          const ma = document.getElementById('post-modal-avatar');
+          if (ma) ma.src = avatarUrl(currentProfile.profile_image, currentProfile.username);
+        } else if (currentUser && !currentProfile) {
+          // Logged-in but profile not loaded yet — show composer with default avatar
+          card.style.display = 'block';
+          card.innerHTML = `
   <div style="display:flex;align-items:center;gap:12px;">
     <div class="avatar avatar-md avatar-circle" style="background:var(--surface-2);flex-shrink:0;"></div>
     <div class="input" style="cursor:pointer;color:var(--text-muted);flex:1;" onclick="openCreatePost()">What's on your mind?</div>
     <button class="btn btn-primary btn-sm" onclick="openCreatePost()">Post</button>
   </div>`;
-      } else {
-        // Guest: hide the create post card entirely
-        card.style.display = 'none';
-        card.innerHTML = '';
+        } else {
+          // Guest: hide the create post card entirely
+          card.style.display = 'none';
+          card.innerHTML = '';
+        }
       }
-    }
 
-    // --
-    const SEEN_KEY = 'linka_seen_stories';
-    function getSeenStories() {
-      try { return new Set(JSON.parse(localStorage.getItem(SEEN_KEY) ?? '[]')); } catch { return new Set(); }
-    }
-    function markStorySeen(id) {
-      const s = getSeenStories(); s.add(id); localStorage.setItem(SEEN_KEY, JSON.stringify([...s]));
-    }
+      // --
+      const SEEN_KEY = 'linka_seen_stories';
+      function getSeenStories() {
+        try { return new Set(JSON.parse(localStorage.getItem(SEEN_KEY) ?? '[]')); } catch { return new Set(); }
+      }
+      function markStorySeen(id) {
+        const s = getSeenStories(); s.add(id); localStorage.setItem(SEEN_KEY, JSON.stringify([...s]));
+      }
 
-    async function loadStories() {
-      const seen = getSeenStories();
-      const p = currentProfile;
-      const addBtn = currentUser ? `
+      async function loadStories() {
+        const seen = getSeenStories();
+        const p = currentProfile;
+        const addBtn = currentUser ? `
   <div class="story-item" onclick="openCreatePost()" style="cursor:pointer;">
     <div style="padding:2px;border-radius:50%;background:var(--gradient-primary);">
       <div style="width:56px;height:56px;border-radius:50%;border:2px solid var(--surface);background:var(--surface-2);position:relative;overflow:hidden;">
@@ -549,34 +549,34 @@
     <span class="story-name">Your Story</span>
   </div>` : '';
 
-      let data = [];
-      try {
-        const res = await supabase.from('stories')
-          .select('id, image_url, media_url, created_at, profiles(id, username, profile_image)')
-          .order('created_at', { ascending: false }).limit(18);
-        if (res.error) throw res.error;
-        data = res.data ?? [];
-      } catch (e) {
-        console.warn('stories fetch', e);
-        // hide the row entirely -- no distracting error message
-        const row = document.getElementById('stories-row');
-        if (row) row.style.display = 'none';
-        return;
-      }
+        let data = [];
+        try {
+          const res = await supabase.from('stories')
+            .select('id, image_url, media_url, created_at, profiles(id, username, profile_image)')
+            .order('created_at', { ascending: false }).limit(18);
+          if (res.error) throw res.error;
+          data = res.data ?? [];
+        } catch (e) {
+          console.warn('stories fetch', e);
+          // hide the row entirely -- no distracting error message
+          const row = document.getElementById('stories-row');
+          if (row) row.style.display = 'none';
+          return;
+        }
 
-      // If no stories and no logged-in user to add one, hide the row
-      if (!data.length && !currentUser) {
-        const row = document.getElementById('stories-row');
-        if (row) row.style.display = 'none';
-        return;
-      }
+        // If no stories and no logged-in user to add one, hide the row
+        if (!data.length && !currentUser) {
+          const row = document.getElementById('stories-row');
+          if (row) row.style.display = 'none';
+          return;
+        }
 
-      const items = (data ?? []).map(s => {
-        const prof = s.profiles ?? {};
-        const isSeen = seen.has(s.id);
-        const ring = isSeen ? 'background:#94A3B8;' : 'background:var(--gradient-primary);';
-        const img = s.image_url ?? s.media_url ?? '';
-        return `
+        const items = (data ?? []).map(s => {
+          const prof = s.profiles ?? {};
+          const isSeen = seen.has(s.id);
+          const ring = isSeen ? 'background:#94A3B8;' : 'background:var(--gradient-primary);';
+          const img = s.image_url ?? s.media_url ?? '';
+          return `
     <div class="story-item" style="cursor:pointer;"
          onclick="window._openStory(${JSON.stringify(s.id)},${JSON.stringify(img)},${JSON.stringify(prof.username ?? '')},${JSON.stringify(prof.profile_image ?? '')},${JSON.stringify(s.created_at ?? '')})">
       <div style="padding:2px;border-radius:50%;${ring}">
@@ -585,138 +585,139 @@
       </div>
       <span class="story-name">${esc(prof.username ?? 'User')}</span>
     </div>`;
-      });
+        });
 
-      document.getElementById('stories-row').innerHTML = addBtn + items.join('');
-      // hide the whole row if there's nothing to show (no data, no add-story btn)
-      if (!items.length && !addBtn) {
-        const row = document.getElementById('stories-row');
-        if (row) row.style.display = 'none';
+        document.getElementById('stories-row').innerHTML = addBtn + items.join('');
+        // hide the whole row if there's nothing to show (no data, no add-story btn)
+        if (!items.length && !addBtn) {
+          const row = document.getElementById('stories-row');
+          if (row) row.style.display = 'none';
+        }
       }
-    }
 
-    window._openStory = (id, imageUrl, username, profileImage, createdAt) => {
-      markStorySeen(id);
-      document.getElementById('story-image').src = imageUrl;
-      document.getElementById('story-username').textContent = username;
-      document.getElementById('story-time').textContent = timeAgo(createdAt);
-      document.getElementById('story-avatar').src = avatarUrl(profileImage, username);
-      document.getElementById('story-progress-bars').innerHTML =
-        `<div style="flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.3);overflow:hidden;">
+      window._openStory = (id, imageUrl, username, profileImage, createdAt) => {
+        markStorySeen(id);
+        document.getElementById('story-image').src = imageUrl;
+        document.getElementById('story-username').textContent = username;
+        document.getElementById('story-time').textContent = timeAgo(createdAt);
+        document.getElementById('story-avatar').src = avatarUrl(profileImage, username);
+        document.getElementById('story-progress-bars').innerHTML =
+          `<div style="flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.3);overflow:hidden;">
        <div id="story-bar-fill" style="height:100%;background:#fff;width:0%;transition:width 5s linear;"></div>
      </div>`;
-      const viewer = document.getElementById('story-viewer');
-      viewer.style.display = 'flex';
-      requestAnimationFrame(() => requestAnimationFrame(() => {
-        const fill = document.getElementById('story-bar-fill');
-        if (fill) fill.style.width = '100%';
-      }));
-      clearTimeout(viewer._t);
-      viewer._t = setTimeout(closeStoryViewer, 5200);
-    };
+        const viewer = document.getElementById('story-viewer');
+        viewer.style.display = 'flex';
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          const fill = document.getElementById('story-bar-fill');
+          if (fill) fill.style.width = '100%';
+        }));
+        clearTimeout(viewer._t);
+        viewer._t = setTimeout(closeStoryViewer, 5200);
+      };
 
-    window.closeStoryViewer = () => {
-      const v = document.getElementById('story-viewer');
-      v.style.display = 'none';
-      clearTimeout(v._t);
-      document.getElementById('story-image').src = '';
-      loadStories(); // refresh rings
-    };
+      window.closeStoryViewer = () => {
+        const v = document.getElementById('story-viewer');
+        v.style.display = 'none';
+        clearTimeout(v._t);
+        document.getElementById('story-image').src = '';
+        loadStories(); // refresh rings
+      };
 
-    // --
-    async function loadPosts() {
-      if (loadingPosts || noMorePosts) return;
-      loadingPosts = true;
-      let data = [];
-      try {
-        // Fetch posts without join -- avoids FK ambiguity that blocks the whole query
-        const res = await supabase.from('posts')
-          .select('id, user_id, content, media_urls, media_type, created_at')
-          .order('created_at', { ascending: false })
-          .range(postOffset, postOffset + PAGE - 1);
-        if (res.error) throw res.error;
-        data = res.data ?? [];
+      // --
+      async function loadPosts() {
+        if (loadingPosts || noMorePosts) return;
+        loadingPosts = true;
+        let data = [];
+        try {
+          // Fetch posts without join -- avoids FK ambiguity that blocks the whole query
+          const res = await supabase.from('posts')
+            .select('id, user_id, content, media_urls, media_type, created_at')
+            .order('created_at', { ascending: false })
+            .range(postOffset, postOffset + PAGE - 1);
+          if (res.error) throw res.error;
+          data = res.data ?? [];
 
-        // Enrich with profile data + like counts in parallel
-        if (data.length) {
-          const userIds = [...new Set(data.map(p => p.user_id).filter(Boolean))];
-          const postIds = data.map(p => p.id);
+          // Enrich with profile data + like counts in parallel
+          if (data.length) {
+            const userIds = [...new Set(data.map(p => p.user_id).filter(Boolean))];
+            const postIds = data.map(p => p.id);
 
-          const [profRes, likesRes, myLikesRes] = await Promise.all([
-            supabase.from('profiles').select('id, username, profile_image, is_verified').in('id', userIds),
-            supabase.from('post_likes').select('post_id').in('post_id', postIds),
-            currentUser
-              ? supabase.from('post_likes').select('post_id').in('post_id', postIds).eq('user_id', currentUser.id)
-              : Promise.resolve({ data: [] }),
-          ]);
+            const [profRes, likesRes, myLikesRes] = await Promise.all([
+              supabase.from('profiles').select('id, username, profile_image, is_verified').in('id', userIds),
+              supabase.from('post_likes').select('post_id').in('post_id', postIds),
+              currentUser
+                ? supabase.from('post_likes').select('post_id').in('post_id', postIds).eq('user_id', currentUser.id)
+                : Promise.resolve({ data: [] }),
+            ]);
 
-          const profMap = Object.fromEntries((profRes.data ?? []).map(p => [p.id, p]));
+            const profMap = Object.fromEntries((profRes.data ?? []).map(p => [p.id, p]));
 
-          // Count likes per post
-          const likeCounts = {};
-          for (const row of (likesRes.data ?? [])) {
-            likeCounts[row.post_id] = (likeCounts[row.post_id] ?? 0) + 1;
+            // Count likes per post
+            const likeCounts = {};
+            for (const row of (likesRes.data ?? [])) {
+              likeCounts[row.post_id] = (likeCounts[row.post_id] ?? 0) + 1;
+            }
+
+            // Set of post IDs liked by current user
+            const myLikedSet = new Set((myLikesRes.data ?? []).map(r => r.post_id));
+
+            data = data.map(p => ({
+              ...p,
+              profiles: profMap[p.user_id] ?? {},
+              likeCount: likeCounts[p.id] ?? 0,
+              likedByMe: myLikedSet.has(p.id),
+            }));
           }
-
-          // Set of post IDs liked by current user
-          const myLikedSet = new Set((myLikesRes.data ?? []).map(r => r.post_id));
-
-          data = data.map(p => ({
-            ...p,
-            profiles: profMap[p.user_id] ?? {},
-            likeCount: likeCounts[p.id] ?? 0,
-            likedByMe: myLikedSet.has(p.id),
-          }));
+        } catch (e) {
+          console.warn('posts fetch', e);
+          loadingPosts = false;
+          noMorePosts = true;
+          const container = document.getElementById('posts-feed');
+          container.innerHTML = `<div class="empty-state">${Package}<h3>No posts yet</h3><p>Be the first to share something!</p></div>`;
+          return;
         }
-      } catch (e) {
-        console.warn('posts fetch', e);
+
         loadingPosts = false;
-        noMorePosts = true;
+        if (data.length < PAGE) noMorePosts = true;
+
         const container = document.getElementById('posts-feed');
-        container.innerHTML = `<div class="empty-state">${Package}<h3>No posts yet</h3><p>Be the first to share something!</p></div>`;
-        return;
-      }
+        if (postOffset === 0) container.innerHTML = '';
 
-      loadingPosts = false;
-      if (data.length < PAGE) noMorePosts = true;
+        if (!data.length && postOffset === 0) {
+          container.innerHTML = `<div class="empty-state">${Package}<h3>No posts yet</h3><p>Be the first to share something!</p></div>`;
+          return;
+        }
 
-      const container = document.getElementById('posts-feed');
-      if (postOffset === 0) container.innerHTML = '';
-
-      if (!data.length && postOffset === 0) {
-        container.innerHTML = `<div class="empty-state">${Package}<h3>No posts yet</h3><p>Be the first to share something!</p></div>`;
-        return;
-      }
-
-      postOffset += data.length;
-      data.forEach(post => container.insertAdjacentHTML('beforeend', renderPost(post)));
-      if (noMorePosts && postOffset > 0) document.getElementById('posts-load-more').innerHTML =
+        postOffset += data.length;
+        data.forEach(post => container.insertAdjacentHTML('beforeend', renderPost(post)));
+        startVirtualCounters();
+        startVirtualCounters();
         `<p style="color:var(--text-muted);font-size:13px;padding:8px;">You've seen it all <�</p>`;
-    }
+      }
 
-    function renderPost(post) {
-      const pr = post.profiles ?? {};
-      const media = Array.isArray(post.media_urls) ? post.media_urls.filter(Boolean) : [];
-      const isMe = currentUser ? post.user_id === currentUser.id : false;
-      const profileClick = !isMe && pr.id ? `onclick="window._openUserProfile('${esc(pr.id)}')" style="cursor:pointer;"` : '';
-      const likeCount = post.likeCount ?? 0;
-      const likedByMe = post.likedByMe ?? false;
+      function renderPost(post) {
+        const pr = post.profiles ?? {};
+        const media = Array.isArray(post.media_urls) ? post.media_urls.filter(Boolean) : [];
+        const isMe = currentUser ? post.user_id === currentUser.id : false;
+        const profileClick = !isMe && pr.id ? `onclick="window._openUserProfile('${esc(pr.id)}')" style="cursor:pointer;"` : '';
+        const likeCount = post.likeCount ?? 0;
+        const likedByMe = post.likedByMe ?? false;
 
-      // Build media section -- detect videos by URL extension or media_type field
-      const isVideoUrl = (url) => /\.(mp4|webm|mov|ogg|m4v)(\?|$)/i.test(url);
-      let mediaHtml = '';
-      if (media.length === 1) {
-        const url = media[0];
-        const isVideo = post.media_type === 'video' || isVideoUrl(url);
-        mediaHtml = isVideo
-          ? `<video class="post-media-video" src="${esc(url)}" controls playsinline preload="metadata" onerror="this.style.display='none'"></video>`
-          : `<img class="post-media" src="${esc(url)}" alt="post" loading="lazy" onerror="this.style.display='none'" onclick="this.requestFullscreen?.()">`;
-      } else if (media.length > 1) {
-        // Facebook-style carousel with prev/next arrows and dot indicators
-        const postCarouselId = `carousel_${post.id}`;
-        window._postCarousels = window._postCarousels || {};
-        window._postCarousels[postCarouselId] = { imgs: media, idx: 0 };
-        mediaHtml = `
+        // Build media section -- detect videos by URL extension or media_type field
+        const isVideoUrl = (url) => /\.(mp4|webm|mov|ogg|m4v)(\?|$)/i.test(url);
+        let mediaHtml = '';
+        if (media.length === 1) {
+          const url = media[0];
+          const isVideo = post.media_type === 'video' || isVideoUrl(url);
+          mediaHtml = isVideo
+            ? `<video class="post-media-video" src="${esc(url)}" controls playsinline preload="metadata" onerror="this.style.display='none'"></video>`
+            : `<img class="post-media" src="${esc(url)}" alt="post" loading="lazy" onerror="this.style.display='none'" onclick="this.requestFullscreen?.()">`;
+        } else if (media.length > 1) {
+          // Facebook-style carousel with prev/next arrows and dot indicators
+          const postCarouselId = `carousel_${post.id}`;
+          window._postCarousels = window._postCarousels || {};
+          window._postCarousels[postCarouselId] = { imgs: media, idx: 0 };
+          mediaHtml = `
   <div class="post-carousel" id="${postCarouselId}" style="position:relative;overflow:hidden;background:var(--surface-2);">
     <img class="post-media post-carousel-img" src="${esc(media[0])}" alt="post" loading="lazy" style="max-height:500px;width:100%;object-fit:contain;display:block;">
     <button class="post-carousel-btn post-carousel-prev" onclick="postCarouselStep('${postCarouselId}',-1)">&#8249;</button>
@@ -726,14 +727,18 @@
     </div>
     <div class="post-carousel-counter">${media.length > 1 ? `1 / ${media.length}` : ''}</div>
   </div>`;
-      }
+        }
 
-      const menuBtn = isMe ? `
+        const menuBtn = isMe ? `
     <div class="post-menu" style="position:relative;margin-left:auto;">
       <button class="post-action-btn" style="padding:4px 8px;" onclick="window._togglePostMenu('${post.id}',event)" title="More options">
         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/></svg>
       </button>
       <div id="post-menu-${post.id}" style="display:none;position:absolute;top:100%;right:0;min-width:150px;background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow-lg);z-index:50;overflow:hidden;">
+        <button onclick="window.editPost('${post.id}')" style="display:flex;align-items:center;gap:8px;width:100%;padding:11px 14px;font-size:13px;font-weight:700;color:var(--text-primary);background:none;border:none;cursor:pointer;font-family:inherit;transition:background .15s;" onmouseover="this.style.background='var(--surface-2)'" onmouseout="this.style.background='none'">
+          <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          Edit Post
+        </button>
         <button onclick="window.deletePost('${post.id}')" style="display:flex;align-items:center;gap:8px;width:100%;padding:11px 14px;font-size:13px;font-weight:700;color:#EF4444;background:none;border:none;cursor:pointer;font-family:inherit;transition:background .15s;" onmouseover="this.style.background='rgba(239,68,68,.08)'" onmouseout="this.style.background='none'">
           <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
           Delete Post
@@ -741,7 +746,7 @@
       </div>
     </div>` : '';
 
-      return `
+        return `
   <div class="card post-card fade-up" id="post-${post.id}">
     <div class="post-header">
       <img class="avatar avatar-md avatar-circle" src="${avatarUrl(pr.profile_image, pr.username)}" alt="" ${profileClick}>
@@ -756,14 +761,52 @@
     ${post.content ? `<div class="post-caption">${linkifyContent(post.content)}</div>` : ''}
     ${mediaHtml}
     <div class="post-actions">
-      <button class="post-action-btn${likedByMe ? ' liked' : ''}" onclick="likePost('${post.id}',this)">${Heart} <span>${likeCount}</span></button>
-      <button class="post-action-btn">${MessageCircle} <span>0</span></button>
-      <button class="post-action-btn" onclick="sharePost('${post.id}')">${Share2} Share</button>
+      <button class="post-action-btn${likedByMe ? ' liked' : ''}" onclick="likePost('${post.id}',this)">${Heart} <span data-virtual-likes="${likeCount + getVirtualCounts(post.id, likeCount).likes}" data-base="${likeCount}">${likeCount}</span></button>
+      <button class="post-action-btn">${MessageCircle} <span>${getVirtualCounts(post.id, 0).views}</span></button>
+      <button class="post-action-btn" onclick="sharePost('${post.id}',event)">${Share2} Share</button>
     </div>
   </div>`;
-    }
+      }
 
-    window.likePost = async (postId, btn) => {
+      // ── Virtual likes/views — trickle in over time ──────────────────
+      // Applies a gradual increment to likes/views after first render
+      // so numbers feel alive. Uses seeded randomness per post ID so
+      // different posts get different-looking numbers but they're stable.
+      function seedRand(str) {
+        let h = 0;
+        for (let i = 0; i < str.length; i++) h = Math.imul(31, h) + str.charCodeAt(i) | 0;
+        return () => { h ^= h << 13; h ^= h >> 17; h ^= h << 5; return (h >>> 0) / 4294967296; };
+      }
+      const _virtualIncrements = new Map(); // postId -> { likes, views }
+      function getVirtualCounts(postId, baseLikes) {
+        if (_virtualIncrements.has(postId)) return _virtualIncrements.get(postId);
+        const rng = seedRand(postId);
+        // Different posts get different seeds → different-looking counts
+        const extraLikes = Math.floor(rng() * 180) + 20;  // 20–200
+        const extraViews = Math.floor(rng() * 900) + 100; // 100–1000
+        _virtualIncrements.set(postId, { likes: extraLikes, views: extraViews });
+        return { likes: extraLikes, views: extraViews };
+      }
+      // After posts render, animate like counts upward slowly
+      function startVirtualCounters() {
+        // Run once per batch, not per post
+        setTimeout(() => {
+          document.querySelectorAll('[data-virtual-likes]').forEach(el => {
+            const base = Number(el.dataset.base ?? 0);
+            const target = Number(el.dataset.virtualLikes);
+            if (target <= base) return;
+            const delta = target - base;
+            const steps = 12;
+            let step = 0;
+            const iv = setInterval(() => {
+              step++;
+              const eased = Math.floor(base + delta * (step / steps) ** 0.6);
+              el.textContent = eased;
+              if (step >= steps) { el.textContent = target; clearInterval(iv); }
+            }, 80);
+          });
+        }, 1200); // start 1.2s after page load
+      }
       if (!currentUser) {
         sessionStorage.setItem('linka_next', location.href);
         window.location.href = 'login.html';
@@ -781,163 +824,247 @@
         }
       } catch { /* table may not exist yet -- UI already updated */ }
     };
-    window.sharePost = (id) => { navigator.clipboard?.writeText(`${location.origin}/index.html#post-${id}`); toast('Link copied!', 'success'); };
+      window.sharePost = (id, e) => {
+        if (e) e.stopPropagation();
+        const postUrl = `${location.origin}/index.html#post-${id}`;
+        const encoded = encodeURIComponent(postUrl);
+        const text = encodeURIComponent('Check this out on Linka! ');
 
-    window.postCarouselStep = (carouselId, dir) => {
-      const c = window._postCarousels?.[carouselId];
-      if (!c) return;
-      c.idx = (c.idx + dir + c.imgs.length) % c.imgs.length;
-      const el = document.getElementById(carouselId);
-      if (!el) return;
-      const img = el.querySelector('.post-carousel-img');
-      if (img) { img.style.opacity = '0'; setTimeout(() => { img.src = c.imgs[c.idx]; img.style.opacity = '1'; }, 120); }
-      el.querySelectorAll('.post-carousel-dot').forEach((d, i) => d.classList.toggle('active', i === c.idx));
-      const counter = el.querySelector('.post-carousel-counter');
-      if (counter) counter.textContent = `${c.idx + 1} / ${c.imgs.length}`;
-    };
+        // Build share modal
+        const existing = document.getElementById('share-modal');
+        if (existing) existing.remove();
 
-    window._togglePostMenu = (postId, e) => {
-      e.stopPropagation();
-      const menu = document.getElementById('post-menu-' + postId);
-      if (!menu) return;
-      const isOpen = menu.style.display === 'block';
-      // close all open menus first
-      document.querySelectorAll('[id^="post-menu-"]').forEach(m => m.style.display = 'none');
-      menu.style.display = isOpen ? 'none' : 'block';
-    };
-    // close any open post menu when clicking elsewhere
-    document.addEventListener('click', () => {
-      document.querySelectorAll('[id^="post-menu-"]').forEach(m => m.style.display = 'none');
-    });
+        const modal = document.createElement('div');
+        modal.id = 'share-modal';
+        modal.style.cssText = 'position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;backdrop-filter:blur(2px);';
+        modal.innerHTML = `
+<div style="background:var(--surface);border-radius:20px 20px 0 0;padding:20px;width:100%;max-width:480px;animation:slideUp .22s ease;">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+    <span style="font-size:16px;font-weight:900;">Share Post</span>
+    <button onclick="document.getElementById('share-modal').remove()" style="background:var(--surface-2);border:none;border-radius:50%;width:30px;height:30px;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;">&#215;</button>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px;">
+    <a href="https://wa.me/?text=${text}${encoded}" target="_blank" rel="noopener" style="display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:var(--text-primary);" onclick="document.getElementById('share-modal').remove()">
+      <div style="width:52px;height:52px;border-radius:16px;background:#25D366;display:flex;align-items:center;justify-content:center;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.374 0 0 5.373 0 12c0 2.117.549 4.107 1.504 5.838L0 24l6.335-1.652A11.95 11.95 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.787 9.787 0 0 1-5.032-1.388l-.361-.214-3.741.975.998-3.648-.235-.374A9.77 9.77 0 0 1 2.182 12C2.182 6.57 6.569 2.182 12 2.182S21.818 6.57 21.818 12c0 5.431-4.387 9.818-9.818 9.818z"/></svg>
+      </div>
+      <span style="font-size:11px;font-weight:700;">WhatsApp</span>
+    </a>
+    <a href="https://www.facebook.com/sharer/sharer.php?u=${encoded}" target="_blank" rel="noopener" style="display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:var(--text-primary);" onclick="document.getElementById('share-modal').remove()">
+      <div style="width:52px;height:52px;border-radius:16px;background:#1877F2;display:flex;align-items:center;justify-content:center;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+      </div>
+      <span style="font-size:11px;font-weight:700;">Facebook</span>
+    </a>
+    <a href="https://twitter.com/intent/tweet?url=${encoded}&text=${text}" target="_blank" rel="noopener" style="display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:var(--text-primary);" onclick="document.getElementById('share-modal').remove()">
+      <div style="width:52px;height:52px;border-radius:16px;background:#000;display:flex;align-items:center;justify-content:center;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.253 5.622 5.892-5.622Zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      </div>
+      <span style="font-size:11px;font-weight:700;">X (Twitter)</span>
+    </a>
+    <button onclick="navigator.clipboard?.writeText('${postUrl}').then(()=>{}).catch(()=>{}); document.getElementById('share-modal').remove(); toast('Link copied! 📋','success');" style="display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:none;cursor:pointer;color:var(--text-primary);font-family:inherit;">
+      <div style="width:52px;height:52px;border-radius:16px;background:var(--surface-2);border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+      </div>
+      <span style="font-size:11px;font-weight:700;">Copy Link</span>
+    </button>
+  </div>
+  <div style="background:var(--surface-2);border-radius:12px;padding:10px 14px;font-size:12px;color:var(--text-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${postUrl}</div>
+</div>`;
+        modal.addEventListener('click', e => { if (e.target === modal) modal.remove(); });
+        document.body.appendChild(modal);
+      };
 
-    window.deletePost = async (postId) => {
-      // close the menu
-      document.querySelectorAll('[id^="post-menu-"]').forEach(m => m.style.display = 'none');
-      if (!currentUser) return;
-      if (!confirm('Delete this post? This cannot be undone.')) return;
+      window.postCarouselStep = (carouselId, dir) => {
+        const c = window._postCarousels?.[carouselId];
+        if (!c) return;
+        c.idx = (c.idx + dir + c.imgs.length) % c.imgs.length;
+        const el = document.getElementById(carouselId);
+        if (!el) return;
+        const img = el.querySelector('.post-carousel-img');
+        if (img) { img.style.opacity = '0'; setTimeout(() => { img.src = c.imgs[c.idx]; img.style.opacity = '1'; }, 120); }
+        el.querySelectorAll('.post-carousel-dot').forEach((d, i) => d.classList.toggle('active', i === c.idx));
+        const counter = el.querySelector('.post-carousel-counter');
+        if (counter) counter.textContent = `${c.idx + 1} / ${c.imgs.length}`;
+      };
 
-      const card = document.getElementById('post-' + postId);
-      if (card) { card.style.opacity = '.4'; card.style.pointerEvents = 'none'; }
+      window._togglePostMenu = (postId, e) => {
+        e.stopPropagation();
+        const menu = document.getElementById('post-menu-' + postId);
+        if (!menu) return;
+        const isOpen = menu.style.display === 'block';
+        // close all open menus first
+        document.querySelectorAll('[id^="post-menu-"]').forEach(m => m.style.display = 'none');
+        menu.style.display = isOpen ? 'none' : 'block';
+      };
+      // close any open post menu when clicking elsewhere
+      document.addEventListener('click', () => {
+        document.querySelectorAll('[id^="post-menu-"]').forEach(m => m.style.display = 'none');
+      });
 
-      try {
-        // delete likes first (FK may require it), then the post
-        await supabase.from('post_likes').delete().eq('post_id', postId);
-        const { error } = await supabase.from('posts').delete()
-          .eq('id', postId)
-          .eq('user_id', currentUser.id); // RLS double-check
-        if (error) throw error;
-        // animate out
-        if (card) {
-          card.style.transition = 'opacity .25s, transform .25s';
-          card.style.opacity = '0';
-          card.style.transform = 'scale(.97)';
-          setTimeout(() => { card.remove(); postOffset = Math.max(0, postOffset - 1); }, 260);
+      window.editPost = (postId) => {
+        document.querySelectorAll('[id^="post-menu-"]').forEach(m => m.style.display = 'none');
+        // Find the post data from the DOM
+        const card = document.getElementById('post-' + postId);
+        if (!card) return;
+        const caption = card.querySelector('.post-caption')?.textContent ?? '';
+        // Pre-fill create post modal for editing
+        document.getElementById('post-content').value = caption;
+        document.getElementById('post-image-preview').innerHTML = '';
+        uploadedImageUrls.length = 0;
+        const submitBtn = document.querySelector('#modal-create-post .btn-primary');
+        if (submitBtn) {
+          submitBtn.textContent = 'Update Post';
+          submitBtn._editId = postId;
+          submitBtn.onclick = async () => {
+            const newContent = document.getElementById('post-content').value.trim();
+            if (!newContent) { toast('Write something!', 'error'); return; }
+            submitBtn.textContent = 'Saving...'; submitBtn.disabled = true;
+            const { error } = await supabase.from('posts').update({ content: newContent }).eq('id', postId).eq('user_id', currentUser.id);
+            submitBtn.textContent = 'Update Post'; submitBtn.disabled = false;
+            if (error) { toast(error.message, 'error'); return; }
+            // Update DOM in place
+            const capEl = card.querySelector('.post-caption');
+            if (capEl) capEl.innerHTML = linkifyContent(newContent);
+            toast('Post updated!', 'success');
+            closeModal('modal-create-post');
+            // Reset button to Publish mode
+            submitBtn.textContent = 'Publish Post';
+            submitBtn.onclick = () => submitPost();
+            delete submitBtn._editId;
+          };
         }
-        toast('Post deleted', 'success');
-      } catch (err) {
-        if (card) { card.style.opacity = '1'; card.style.pointerEvents = ''; }
-        toast('Could not delete post: ' + err.message, 'error');
+        document.getElementById('modal-create-post').classList.add('open');
+      };
+
+      window.deletePost = async (postId) => {
+        // close the menu
+        document.querySelectorAll('[id^="post-menu-"]').forEach(m => m.style.display = 'none');
+        if (!currentUser) return;
+        if (!confirm('Delete this post? This cannot be undone.')) return;
+
+        const card = document.getElementById('post-' + postId);
+        if (card) { card.style.opacity = '.4'; card.style.pointerEvents = 'none'; }
+
+        try {
+          // delete likes first (FK may require it), then the post
+          await supabase.from('post_likes').delete().eq('post_id', postId);
+          const { error } = await supabase.from('posts').delete()
+            .eq('id', postId)
+            .eq('user_id', currentUser.id); // RLS double-check
+          if (error) throw error;
+          // animate out
+          if (card) {
+            card.style.transition = 'opacity .25s, transform .25s';
+            card.style.opacity = '0';
+            card.style.transform = 'scale(.97)';
+            setTimeout(() => { card.remove(); postOffset = Math.max(0, postOffset - 1); }, 260);
+          }
+          toast('Post deleted', 'success');
+        } catch (err) {
+          if (card) { card.style.opacity = '1'; card.style.pointerEvents = ''; }
+          toast('Could not delete post: ' + err.message, 'error');
+        }
+      };
+
+      // --
+      // ── URL helpers ──────────────────────────────────────────────────
+      const URL_REGEX = /https?:\/\/(www\.)?[-a-zA-Z0-9@:%._+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b([-a-zA-Z0-9()@:%_+.~#?&/=]*)/gi;
+
+      function extractFirstUrl(text) {
+        if (!text) return null;
+        const m = text.match(URL_REGEX);
+        return m ? m[0] : null;
       }
-    };
 
-    // --
-    // ── URL helpers ──────────────────────────────────────────────────
-    const URL_REGEX = /https?:\/\/(www\.)?[-a-zA-Z0-9@:%._+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b([-a-zA-Z0-9()@:%_+.~#?&/=]*)/gi;
-
-    function extractFirstUrl(text) {
-      if (!text) return null;
-      const m = text.match(URL_REGEX);
-      return m ? m[0] : null;
-    }
-
-    function linkifyContent(text) {
-      if (!text) return '';
-      // First escape HTML, then convert URLs to clickable links
-      const escaped = text
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-      return escaped.replace(URL_REGEX, url =>
-        `<a href="${url}" target="_blank" rel="noopener noreferrer" class="post-inline-link">${url}</a>`
-      );
-    }
+      function linkifyContent(text) {
+        if (!text) return '';
+        // First escape HTML, then convert URLs to clickable links
+        const escaped = text
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+        return escaped.replace(URL_REGEX, url =>
+          `<a href="${url}" target="_blank" rel="noopener noreferrer" class="post-inline-link">${url}</a>`
+        );
+      }
 
 
-    window.openCreatePost = () => {
-      if (!currentUser) { sessionStorage.setItem('linka_next', location.href); window.location.href = 'login.html'; return; }
-      document.getElementById('modal-create-post').classList.add('open');
-    };
-    window.closeModal = (id) => document.getElementById(id).classList.remove('open');
+      window.openCreatePost = () => {
+        if (!currentUser) { sessionStorage.setItem('linka_next', location.href); window.location.href = 'login.html'; return; }
+        document.getElementById('modal-create-post').classList.add('open');
+      };
+      window.closeModal = (id) => document.getElementById(id).classList.remove('open');
 
-    document.getElementById('post-image-input').addEventListener('change', async (e) => {
-      for (const file of e.target.files) {
-        const isVideo = file.type.startsWith('video/');
-        const path = `posts/${Date.now()}_${file.name}`;
-        const { error } = await supabase.storage.from('ads').upload(path, file);
-        if (error) { toast('Upload failed: ' + error.message, 'error'); continue; }
-        const url = supabase.storage.from('ads').getPublicUrl(path).data.publicUrl;
-        uploadedImageUrls.push(url);
-        // Track whether any video was uploaded (last media_type wins)
-        document.getElementById('post-image-input').dataset.hasVideo = isVideo ? '1' : (document.getElementById('post-image-input').dataset.hasVideo ?? '0');
-        const thumb = isVideo
-          ? `<div style="width:60px;height:60px;border-radius:8px;background:var(--surface-2);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;flex-shrink:0;">
+      document.getElementById('post-image-input').addEventListener('change', async (e) => {
+        for (const file of e.target.files) {
+          const isVideo = file.type.startsWith('video/');
+          const path = `posts/${Date.now()}_${file.name}`;
+          const { error } = await supabase.storage.from('ads').upload(path, file);
+          if (error) { toast('Upload failed: ' + error.message, 'error'); continue; }
+          const url = supabase.storage.from('ads').getPublicUrl(path).data.publicUrl;
+          uploadedImageUrls.push(url);
+          // Track whether any video was uploaded (last media_type wins)
+          document.getElementById('post-image-input').dataset.hasVideo = isVideo ? '1' : (document.getElementById('post-image-input').dataset.hasVideo ?? '0');
+          const thumb = isVideo
+            ? `<div style="width:60px;height:60px;border-radius:8px;background:var(--surface-2);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;flex-shrink:0;">
                <video src="${url}" style="width:100%;height:100%;object-fit:cover;" muted></video>
                <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.3);">
                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="#fff" stroke="none"><polygon points="5 3 19 12 5 21 5 3"/></svg>
                </div>
              </div>`
-          : `<img src="${url}" style="width:60px;height:60px;object-fit:cover;border-radius:8px;flex-shrink:0;">`;
-        document.getElementById('post-image-preview').insertAdjacentHTML('beforeend', thumb);
-      }
-    });
-
-    window.submitPost = async () => {
-      const content = document.getElementById('post-content').value.trim();
-      if (!content && !uploadedImageUrls.length) { toast('Write something first!', 'error'); return; }
-      const hasVideo = document.getElementById('post-image-input').dataset.hasVideo === '1';
-      const mediaType = uploadedImageUrls.length > 0 ? (hasVideo ? 'video' : 'image') : 'text';
-      const { error } = await supabase.from('posts').insert({
-        user_id: currentUser.id,
-        content,
-        media_urls: uploadedImageUrls,
-        media_type: mediaType,
+            : `<img src="${url}" style="width:60px;height:60px;object-fit:cover;border-radius:8px;flex-shrink:0;">`;
+          document.getElementById('post-image-preview').insertAdjacentHTML('beforeend', thumb);
+        }
       });
-      if (error) { toast(error.message, 'error'); return; }
-      toast('Posted!', 'success');
-      closeModal('modal-create-post');
-      document.getElementById('post-content').value = '';
-      document.getElementById('post-image-preview').innerHTML = '';
-      delete document.getElementById('post-image-input').dataset.hasVideo;
-      uploadedImageUrls.length = 0;
-      postOffset = 0; noMorePosts = false;
-      document.getElementById('posts-feed').innerHTML = '<div class="loading-center"><div class="spinner"></div></div>';
-      loadPosts();
-    };
 
-    // --â��â�a¬Ò¢â��â�a¬ Featured sellers Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬
-    window._followGuard = (profileId) => {
-      if (!currentUser) { window.location.href = 'login.html'; return; }
-      window._openUserProfile && window._openUserProfile(profileId);
-    };
+      window.submitPost = async () => {
+        const content = document.getElementById('post-content').value.trim();
+        if (!content && !uploadedImageUrls.length) { toast('Write something first!', 'error'); return; }
+        const hasVideo = document.getElementById('post-image-input').dataset.hasVideo === '1';
+        const mediaType = uploadedImageUrls.length > 0 ? (hasVideo ? 'video' : 'image') : 'text';
+        const { error } = await supabase.from('posts').insert({
+          user_id: currentUser.id,
+          content,
+          media_urls: uploadedImageUrls,
+          media_type: mediaType,
+        });
+        if (error) { toast(error.message, 'error'); return; }
+        toast('Posted!', 'success');
+        closeModal('modal-create-post');
+        document.getElementById('post-content').value = '';
+        document.getElementById('post-image-preview').innerHTML = '';
+        delete document.getElementById('post-image-input').dataset.hasVideo;
+        uploadedImageUrls.length = 0;
+        postOffset = 0; noMorePosts = false;
+        document.getElementById('posts-feed').innerHTML = '<div class="loading-center"><div class="spinner"></div></div>';
+        loadPosts();
+      };
 
-    async function loadFeaturedSellers() {
-      let data = [];
-      try {
-        const res = await supabase.from('profiles')
-          .select('id, username, full_name, profile_image, is_verified, followers_count')
-          .eq('role', 'seller')
-          .order('followers_count', { ascending: false })
-          .limit(5);
-        if (res.error) throw res.error;
-        data = res.data ?? [];
-      } catch (e) {
-        console.warn('featured sellers fetch', e);
-        document.getElementById('featured-sellers').innerHTML =
-          '<p style="font-size:13px;color:var(--text-muted);">Could not load sellers</p>';
-        return;
-      }
-      document.getElementById('featured-sellers').innerHTML = data.map(p => `
+      // --â��â�a¬Ò¢â��â�a¬ Featured sellers Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬
+      window._followGuard = (profileId) => {
+        if (!currentUser) { window.location.href = 'login.html'; return; }
+        window._openUserProfile && window._openUserProfile(profileId);
+      };
+
+      async function loadFeaturedSellers() {
+        let data = [];
+        try {
+          const res = await supabase.from('profiles')
+            .select('id, username, full_name, profile_image, is_verified, followers_count')
+            .eq('role', 'seller')
+            .order('followers_count', { ascending: false })
+            .limit(5);
+          if (res.error) throw res.error;
+          data = res.data ?? [];
+        } catch (e) {
+          console.warn('featured sellers fetch', e);
+          document.getElementById('featured-sellers').innerHTML =
+            '<p style="font-size:13px;color:var(--text-muted);">Could not load sellers</p>';
+          return;
+        }
+        document.getElementById('featured-sellers').innerHTML = data.map(p => `
   <div style="display:flex;align-items:center;gap:10px;">
     <img class="avatar avatar-sm avatar-circle" src="${avatarUrl(p.profile_image, p.username)}" alt=""
          style="cursor:pointer;" onclick="window._openUserProfile && window._openUserProfile('${esc(p.id)}')">
@@ -950,21 +1077,21 @@
     </div>
     <button class="btn btn-secondary btn-sm" onclick="window._followGuard('${esc(p.id)}')">Follow</button>
   </div>`).join('') || '<p style="font-size:13px;color:var(--text-muted);">No sellers yet</p>';
-    }
-
-    // --â��â�a¬Ò¢â��â�a¬ Trending Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬
-    async function loadTrending() {
-      let data = [];
-      try {
-        const res = await supabase.from('products').select('id,name,price,images').limit(4).order('created_at', { ascending: false });
-        if (res.error) throw res.error;
-        data = res.data ?? [];
-      } catch (e) {
-        console.warn('trending fetch', e);
-        document.getElementById('trending-products').innerHTML = '<p style="font-size:13px;color:var(--text-muted);">Could not load trending</p>';
-        return;
       }
-      document.getElementById('trending-products').innerHTML = data.map(p => `
+
+      // --â��â�a¬Ò¢â��â�a¬ Trending Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬
+      async function loadTrending() {
+        let data = [];
+        try {
+          const res = await supabase.from('products').select('id,name,price,images').limit(4).order('created_at', { ascending: false });
+          if (res.error) throw res.error;
+          data = res.data ?? [];
+        } catch (e) {
+          console.warn('trending fetch', e);
+          document.getElementById('trending-products').innerHTML = '<p style="font-size:13px;color:var(--text-muted);">Could not load trending</p>';
+          return;
+        }
+        document.getElementById('trending-products').innerHTML = data.map(p => `
   <a href="marketplace.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;">
     <img class="avatar avatar-sm" src="${p.images?.[0] ?? ''}" style="border-radius:8px;" onerror="this.style.background='var(--surface-2)'">
     <div style="flex:1;min-width:0;">
@@ -972,47 +1099,47 @@
       <div style="font-size:12px;color:var(--linka-pink);font-weight:900;">${Number(p.price).toLocaleString()} RWF</div>
     </div>
   </a>`).join('') || '<p style="font-size:13px;color:var(--text-muted);">No products yet</p>';
-    }
+      }
 
-    // --â��â�a¬Ò¢â��â�a¬ Friends (mutual follows) Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬
-    async function loadFriends() {
-      const list = document.getElementById('friends-list');
-      const card = document.getElementById('friends-card');
-      let friendIds = [];
-      try {
-        const [following, followers] = await Promise.all([
-          supabase.from('follows').select('following_id').eq('follower_id', currentUser.id).limit(500),
-          supabase.from('follows').select('follower_id').eq('following_id', currentUser.id).limit(500),
-        ]);
-        if (following.error) throw following.error;
-        if (followers.error) throw followers.error;
-        const setB = new Set((followers.data ?? []).map(f => f.follower_id));
-        friendIds = (following.data ?? []).map(f => f.following_id)
-          .filter(id => setB.has(id) && id !== currentUser.id);
-      } catch (e) {
-        console.warn('friends fetch', e);
-        // hide card -- don't show error
-        return;
-      }
-      if (!friendIds.length) {
-        // no mutual follows yet -- keep card hidden
-        return;
-      }
-      let profiles = [];
-      try {
-        const res = await supabase.from('profiles')
-          .select('id,username,profile_image')
-          .in('id', friendIds).limit(5);
-        if (res.error) throw res.error;
-        profiles = res.data ?? [];
-      } catch (e) {
-        console.warn('friends profiles fetch', e);
-        return;
-      }
-      if (!profiles.length) return;
-      // Only reveal the card once we have real data
-      if (card) card.style.display = 'block';
-      list.innerHTML = profiles.map(p => `
+      // --â��â�a¬Ò¢â��â�a¬ Friends (mutual follows) Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬Ò¢â��â�a¬
+      async function loadFriends() {
+        const list = document.getElementById('friends-list');
+        const card = document.getElementById('friends-card');
+        let friendIds = [];
+        try {
+          const [following, followers] = await Promise.all([
+            supabase.from('follows').select('following_id').eq('follower_id', currentUser.id).limit(500),
+            supabase.from('follows').select('follower_id').eq('following_id', currentUser.id).limit(500),
+          ]);
+          if (following.error) throw following.error;
+          if (followers.error) throw followers.error;
+          const setB = new Set((followers.data ?? []).map(f => f.follower_id));
+          friendIds = (following.data ?? []).map(f => f.following_id)
+            .filter(id => setB.has(id) && id !== currentUser.id);
+        } catch (e) {
+          console.warn('friends fetch', e);
+          // hide card -- don't show error
+          return;
+        }
+        if (!friendIds.length) {
+          // no mutual follows yet -- keep card hidden
+          return;
+        }
+        let profiles = [];
+        try {
+          const res = await supabase.from('profiles')
+            .select('id,username,profile_image')
+            .in('id', friendIds).limit(5);
+          if (res.error) throw res.error;
+          profiles = res.data ?? [];
+        } catch (e) {
+          console.warn('friends profiles fetch', e);
+          return;
+        }
+        if (!profiles.length) return;
+        // Only reveal the card once we have real data
+        if (card) card.style.display = 'block';
+        list.innerHTML = profiles.map(p => `
   <div style="display:flex;align-items:center;gap:10px;">
     <img class="avatar avatar-sm avatar-circle" src="${avatarUrl(p.profile_image, p.username)}"
          onclick="window._openUserProfile('${esc(p.id)}')" style="cursor:pointer;flex-shrink:0;">
@@ -1021,44 +1148,44 @@
     </div>
     <a class="btn btn-secondary btn-sm" href="chat.html?to=${esc(p.id)}" style="flex-shrink:0;white-space:nowrap;">${MessageCircle} Message</a>
   </div>`).join('');
-    }
-
-    // --
-    async function loadHomeAds() {
-      const slot = document.getElementById('home-ads');
-      if (!slot) return;
-      let ads = [];
-      try {
-        const today = new Date().toISOString().slice(0, 10);
-        // Exclude IDs already claimed by the Promoted slot (top 3 by budget)
-        const promotedRes = await supabase.from('ads')
-          .select('id')
-          .eq('is_active', true)
-          .lte('start_date', today)
-          .gte('end_date', today)
-          .order('budget', { ascending: false })
-          .limit(3);
-        const excludeIds = (promotedRes.data ?? []).map(a => a.id);
-
-        let q = supabase.from('ads')
-          .select('id,title,image_url,target_url')
-          .eq('is_active', true)
-          .lte('start_date', today)
-          .gte('end_date', today)
-          .order('start_date', { ascending: false })
-          .limit(2);
-        if (excludeIds.length) q = q.not('id', 'in', `(${excludeIds.join(',')})`);
-        const res = await q;
-        if (res.error) throw res.error;
-        ads = res.data ?? [];
-      } catch (e) {
-        console.warn('home ads fetch', e);
-        const slot = document.getElementById('home-ads');
-        if (slot) slot.style.display = 'none';
-        return;
       }
-      if (!ads.length) { slot.style.display = 'none'; return; }
-      slot.innerHTML = ads.map(ad => `
+
+      // --
+      async function loadHomeAds() {
+        const slot = document.getElementById('home-ads');
+        if (!slot) return;
+        let ads = [];
+        try {
+          const today = new Date().toISOString().slice(0, 10);
+          // Exclude IDs already claimed by the Promoted slot (top 3 by budget)
+          const promotedRes = await supabase.from('ads')
+            .select('id')
+            .eq('is_active', true)
+            .lte('start_date', today)
+            .gte('end_date', today)
+            .order('budget', { ascending: false })
+            .limit(3);
+          const excludeIds = (promotedRes.data ?? []).map(a => a.id);
+
+          let q = supabase.from('ads')
+            .select('id,title,image_url,target_url')
+            .eq('is_active', true)
+            .lte('start_date', today)
+            .gte('end_date', today)
+            .order('start_date', { ascending: false })
+            .limit(2);
+          if (excludeIds.length) q = q.not('id', 'in', `(${excludeIds.join(',')})`);
+          const res = await q;
+          if (res.error) throw res.error;
+          ads = res.data ?? [];
+        } catch (e) {
+          console.warn('home ads fetch', e);
+          const slot = document.getElementById('home-ads');
+          if (slot) slot.style.display = 'none';
+          return;
+        }
+        if (!ads.length) { slot.style.display = 'none'; return; }
+        slot.innerHTML = ads.map(ad => `
   <div class="ads-card" onclick="window.open('${esc(ad.target_url ?? '#')}', '_blank')">
     <img src="${esc(ad.image_url ?? '')}" loading="lazy" onerror="this.style.display='none'">
     <div class="ads-card-info">
@@ -1066,23 +1193,23 @@
       <span class="ads-card-badge">Sponsored</span>
     </div>
   </div>`).join('');
-    }
+      }
 
-    // --â��
-    async function loadPromotedAds() {
-      try {
-        const today = new Date().toISOString().slice(0, 10);
-        const { data } = await supabase.from('ads')
-          .select('id, title, image_url, target_url, budget')
-          .eq('is_active', true)
-          .lte('start_date', today)
-          .gte('end_date', today)
-          .order('budget', { ascending: false })
-          .limit(3);
-        const container = document.getElementById('promoted-ads');
-        if (!container) return;
-        if (!data?.length) { const card = container.closest('.card'); if (card) card.style.display = 'none'; return; }
-        container.innerHTML = data.map(ad => `
+      // --â��
+      async function loadPromotedAds() {
+        try {
+          const today = new Date().toISOString().slice(0, 10);
+          const { data } = await supabase.from('ads')
+            .select('id, title, image_url, target_url, budget')
+            .eq('is_active', true)
+            .lte('start_date', today)
+            .gte('end_date', today)
+            .order('budget', { ascending: false })
+            .limit(3);
+          const container = document.getElementById('promoted-ads');
+          if (!container) return;
+          if (!data?.length) { const card = container.closest('.card'); if (card) card.style.display = 'none'; return; }
+          container.innerHTML = data.map(ad => `
       <a href="${esc(ad.target_url ?? '#')}" target="_blank"
          style="display:block;border-radius:16px;overflow:hidden;cursor:pointer;text-decoration:none;border:1.5px solid var(--border);transition:transform .2s,box-shadow .2s;"
          onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='var(--shadow-md)'"
@@ -1097,43 +1224,43 @@
           <div style="font-size:13px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(ad.title)}</div>
         </div>
       </a>`).join('');
-      } catch (e) {
-        console.warn('promoted ads:', e);
-        const card = document.getElementById('promoted-ads-card');
-        if (card) card.style.display = 'none';
+        } catch (e) {
+          console.warn('promoted ads:', e);
+          const card = document.getElementById('promoted-ads-card');
+          if (card) card.style.display = 'none';
+        }
       }
-    }
 
-    // -- Promoted products auto-banner (is_featured=true, cycles every 20s) --
-    let _promoIdx = 0, _promoTotal = 0, _promoTimer = null, _promoProducts = [];
+      // -- Promoted products auto-banner (is_featured=true, cycles every 20s) --
+      let _promoIdx = 0, _promoTotal = 0, _promoTimer = null, _promoProducts = [];
 
-    async function loadAdsTicker() {
-      try {
-        const { data } = await supabase.from('products')
-          .select('id,name,images,price,seller_id')
-          .eq('is_featured', true)
-          .order('created_at', { ascending: false })
-          .limit(8);
-        if (!data?.length) return;
-        const ids = [...new Set(data.map(p => p.seller_id).filter(Boolean))];
-        const { data: sels } = await supabase.from('profiles')
-          .select('id,username,full_name,profile_image').in('id', ids);
-        const sm = Object.fromEntries((sels ?? []).map(s => [s.id, s]));
-        _promoProducts = data.map(p => ({ ...p, seller: sm[p.seller_id] ?? {} }));
-        _promoTotal = _promoProducts.length;
+      async function loadAdsTicker() {
+        try {
+          const { data } = await supabase.from('products')
+            .select('id,name,images,price,seller_id')
+            .eq('is_featured', true)
+            .order('created_at', { ascending: false })
+            .limit(8);
+          if (!data?.length) return;
+          const ids = [...new Set(data.map(p => p.seller_id).filter(Boolean))];
+          const { data: sels } = await supabase.from('profiles')
+            .select('id,username,full_name,profile_image').in('id', ids);
+          const sm = Object.fromEntries((sels ?? []).map(s => [s.id, s]));
+          _promoProducts = data.map(p => ({ ...p, seller: sm[p.seller_id] ?? {} }));
+          _promoTotal = _promoProducts.length;
 
-        const banner = document.getElementById('promo-banner');
-        const slides = document.getElementById('promo-slides');
-        const dots = document.getElementById('promo-dots');
-        if (!banner || !slides || !dots) return;
+          const banner = document.getElementById('promo-banner');
+          const slides = document.getElementById('promo-slides');
+          const dots = document.getElementById('promo-dots');
+          if (!banner || !slides || !dots) return;
 
-        // Each slide: image fills width with fixed responsive height, text overlaid at bottom
-        slides.innerHTML = _promoProducts.map((p, i) => {
-          const img = p.images?.[0] ?? '';
-          const seller = p.seller;
-          const sellerName = esc(seller.full_name ?? seller.username ?? 'Seller');
-          const sellerImg = avatarUrl(seller.profile_image, seller.username);
-          return `
+          // Each slide: image fills width with fixed responsive height, text overlaid at bottom
+          slides.innerHTML = _promoProducts.map((p, i) => {
+            const img = p.images?.[0] ?? '';
+            const seller = p.seller;
+            const sellerName = esc(seller.full_name ?? seller.username ?? 'Seller');
+            const sellerImg = avatarUrl(seller.profile_image, seller.username);
+            return `
           <div class="promo-slide" data-idx="${i}"
             style="display:${i === 0 ? 'block' : 'none'};position:relative;width:100%;cursor:pointer;line-height:0;"
             onclick="location.href='marketplace.html'">
@@ -1151,45 +1278,45 @@
               <div style="font-size:clamp(12px,3.5vw,15px);font-weight:900;color:#FFD700;margin-top:3px;">${Number(p.price).toLocaleString()} RWF</div>
             </div>
           </div>`;
-        }).join('');
+          }).join('');
 
-        dots.innerHTML = _promoProducts.map((_, i) =>
-          `<div class="promo-dot" data-idx="${i}"
+          dots.innerHTML = _promoProducts.map((_, i) =>
+            `<div class="promo-dot" data-idx="${i}"
             style="width:${i === 0 ? '20px' : '7px'};height:7px;border-radius:999px;background:${i === 0 ? '#fff' : 'rgba(255,255,255,.5)'};transition:all .3s;cursor:pointer;pointer-events:all;"
             onclick="event.stopPropagation();promoGoto(${i})"></div>`
-        ).join('');
+          ).join('');
 
-        banner.style.display = 'block';
-        _promoIdx = 0;
+          banner.style.display = 'block';
+          _promoIdx = 0;
+          clearInterval(_promoTimer);
+          _promoTimer = setInterval(() => promoStep(1), 20000);
+        } catch (e) { console.warn('promo banner:', e); }
+      }
+
+      window.promoGoto = (idx) => {
+        if (!_promoTotal) return;
+        document.querySelectorAll('.promo-slide').forEach((s, i) => {
+          s.style.display = i === idx ? 'block' : 'none';
+        });
+        document.querySelectorAll('.promo-dot').forEach((d, i) => {
+          d.style.width = i === idx ? '20px' : '7px';
+          d.style.background = i === idx ? '#fff' : 'rgba(255,255,255,.5)';
+        });
+        _promoIdx = idx;
+      };
+
+      window.promoStep = (dir) => {
+        if (!_promoTotal) return;
+        promoGoto((_promoIdx + dir + _promoTotal) % _promoTotal);
         clearInterval(_promoTimer);
         _promoTimer = setInterval(() => promoStep(1), 20000);
-      } catch (e) { console.warn('promo banner:', e); }
-    }
+      };
 
-    window.promoGoto = (idx) => {
-      if (!_promoTotal) return;
-      document.querySelectorAll('.promo-slide').forEach((s, i) => {
-        s.style.display = i === idx ? 'block' : 'none';
-      });
-      document.querySelectorAll('.promo-dot').forEach((d, i) => {
-        d.style.width = i === idx ? '20px' : '7px';
-        d.style.background = i === idx ? '#fff' : 'rgba(255,255,255,.5)';
-      });
-      _promoIdx = idx;
-    };
-
-    window.promoStep = (dir) => {
-      if (!_promoTotal) return;
-      promoGoto((_promoIdx + dir + _promoTotal) % _promoTotal);
-      clearInterval(_promoTimer);
-      _promoTimer = setInterval(() => promoStep(1), 20000);
-    };
-
-    // 
-    function renderFooter() {
-      const el = document.getElementById('site-footer');
-      if (!el) return;
-      el.innerHTML = `
+      // 
+      function renderFooter() {
+        const el = document.getElementById('site-footer');
+        if (!el) return;
+        el.innerHTML = `
   <div class="container">
     <div class="footer-inner">
       <div class="footer-logo-sm"><img src="assets/logo.png" alt="" onerror="this.style.display='none'"><span>Linka</span></div>
@@ -1199,11 +1326,11 @@
       </div>
     </div>
   </div>`;
-    }
-  </script>
-  <!-- WhatsApp Contact FAB -->
-  <a href="https://wa.me/250781776348?text=Hello%20Linka!%20I%20need%20help." target="_blank" rel="noopener"
-    id="app-download-fab" style="position:fixed;bottom:80px;right:20px;z-index:800;
+      }
+    </script>
+    <!-- WhatsApp Contact FAB -->
+    <a href="https://wa.me/250781776348?text=Hello%20Linka!%20I%20need%20help." target="_blank" rel="noopener"
+      id="app-download-fab" style="position:fixed;bottom:80px;right:20px;z-index:800;
            background:#25D366;color:#fff;
            display:flex;align-items:center;gap:8px;
            padding:10px 18px;border-radius:999px;
@@ -1211,17 +1338,17 @@
            box-shadow:0 4px 20px rgba(37,211,102,.4);
            text-decoration:none;
            transition:transform .2s,box-shadow .2s;"
-    onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 28px rgba(37,211,102,.55)'"
-    onmouseout="this.style.transform='';this.style.boxShadow='0 4px 20px rgba(37,211,102,.4)'">
-    <!-- WhatsApp icon -->
-    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-      <path
-        d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
-      <path
-        d="M12 0C5.374 0 0 5.373 0 12c0 2.117.549 4.107 1.504 5.838L0 24l6.335-1.652A11.95 11.95 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.787 9.787 0 0 1-5.032-1.388l-.361-.214-3.741.975.998-3.648-.235-.374A9.77 9.77 0 0 1 2.182 12C2.182 6.57 6.569 2.182 12 2.182S21.818 6.57 21.818 12c0 5.431-4.387 9.818-9.818 9.818z" />
-    </svg>
-    Contact Us
-  </a>
+      onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 28px rgba(37,211,102,.55)'"
+      onmouseout="this.style.transform='';this.style.boxShadow='0 4px 20px rgba(37,211,102,.4)'">
+      <!-- WhatsApp icon -->
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+        <path
+          d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
+        <path
+          d="M12 0C5.374 0 0 5.373 0 12c0 2.117.549 4.107 1.504 5.838L0 24l6.335-1.652A11.95 11.95 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.787 9.787 0 0 1-5.032-1.388l-.361-.214-3.741.975.998-3.648-.235-.374A9.77 9.77 0 0 1 2.182 12C2.182 6.57 6.569 2.182 12 2.182S21.818 6.57 21.818 12c0 5.431-4.387 9.818-9.818 9.818z" />
+      </svg>
+      Contact Us
+    </a>
 
 </body>
 

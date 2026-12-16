@@ -28,33 +28,55 @@
         <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:20px 0 16px;">
           <!-- Avatar -->
           <div style="position:relative;flex-shrink:0;">
-            <img id="profile-img" src="" alt="" style="width:90px;height:90px;border-radius:50%;border:3px solid var(--border);object-fit:cover;background:var(--surface-2);display:block;cursor:pointer;" onclick="document.getElementById('avatar-upload').click()" title="Change photo">
+            <img id="profile-img" src="" alt=""
+              style="width:90px;height:90px;border-radius:50%;border:3px solid var(--border);object-fit:cover;background:var(--surface-2);display:block;cursor:pointer;"
+              onclick="document.getElementById('avatar-upload').click()" title="Change photo">
             <input type="file" id="avatar-upload" accept="image/*" style="display:none;" onchange="uploadAvatar(this)">
-            <label for="avatar-upload" style="position:absolute;bottom:2px;right:2px;width:26px;height:26px;border-radius:50%;background:var(--surface-2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            <label for="avatar-upload"
+              style="position:absolute;bottom:2px;right:2px;width:26px;height:26px;border-radius:50%;background:var(--surface-2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                <circle cx="12" cy="13" r="4" />
+              </svg>
             </label>
           </div>
           <!-- Name + stats + actions -->
           <div style="flex:1;min-width:200px;padding-bottom:4px;">
             <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:12px;">
               <div>
-                <div class="profile-name" id="p-fullname" style="font-size:clamp(20px,4vw,28px);margin-bottom:2px;">Loading...</div>
+                <div class="profile-name" id="p-fullname" style="font-size:clamp(20px,4vw,28px);margin-bottom:2px;">
+                  Loading...</div>
                 <div id="p-username" style="font-size:14px;color:var(--text-secondary);"></div>
                 <div style="display:flex;gap:16px;margin-top:8px;flex-wrap:wrap;">
-                  <span style="font-size:14px;font-weight:700;"><strong id="p-posts" style="color:var(--text-primary);">&mdash;</strong> <span style="color:var(--text-secondary);">Posts</span></span>
-                  <span style="font-size:14px;font-weight:700;"><strong id="p-followers" style="color:var(--text-primary);">&mdash;</strong> <span style="color:var(--text-secondary);">Followers</span></span>
-                  <span style="font-size:14px;font-weight:700;"><strong id="p-following" style="color:var(--text-primary);">&mdash;</strong> <span style="color:var(--text-secondary);">Following</span></span>
-                  <span style="font-size:14px;font-weight:700;cursor:pointer;" onclick="switchTab('products',document.querySelector('[data-tab=products]'))"><strong id="p-products" style="color:var(--text-primary);">&mdash;</strong> <span style="color:var(--text-secondary);">Products</span></span>
+                  <span style="font-size:14px;font-weight:700;"><strong id="p-posts"
+                      style="color:var(--text-primary);">&mdash;</strong> <span
+                      style="color:var(--text-secondary);">Posts</span></span>
+                  <span style="font-size:14px;font-weight:700;"><strong id="p-followers"
+                      style="color:var(--text-primary);">&mdash;</strong> <span
+                      style="color:var(--text-secondary);">Followers</span></span>
+                  <span style="font-size:14px;font-weight:700;"><strong id="p-following"
+                      style="color:var(--text-primary);">&mdash;</strong> <span
+                      style="color:var(--text-secondary);">Following</span></span>
+                  <span style="font-size:14px;font-weight:700;cursor:pointer;"
+                    onclick="switchTab('products',document.querySelector('[data-tab=products]'))"><strong
+                      id="p-products" style="color:var(--text-primary);">&mdash;</strong> <span
+                      style="color:var(--text-secondary);">Products</span></span>
                 </div>
               </div>
               <div style="display:flex;gap:8px;flex-shrink:0;margin-top:8px;">
                 <button class="btn btn-primary" onclick="openEditModal()" style="border-radius:8px;">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                  </svg>
                   Edit Profile
                 </button>
               </div>
             </div>
-            <div id="p-bio" style="font-size:14px;color:var(--text-secondary);margin-top:8px;line-height:1.5;max-width:480px;"></div>
+            <div id="p-bio"
+              style="font-size:14px;color:var(--text-secondary);margin-top:8px;line-height:1.5;max-width:480px;"></div>
             <div id="p-meta" style="display:flex;gap:12px;margin-top:6px;flex-wrap:wrap;"></div>
           </div>
         </div>
@@ -63,23 +85,48 @@
         <div style="border-top:1px solid var(--border);">
           <div class="profile-tabs" id="profile-tabs" style="padding:0;">
             <div class="profile-tab active" data-tab="posts" onclick="switchTab('posts',this)">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" />
+                <rect x="14" y="3" width="7" height="7" />
+                <rect x="14" y="14" width="7" height="7" />
+                <rect x="3" y="14" width="7" height="7" />
+              </svg>
               Posts
             </div>
             <div class="profile-tab" data-tab="products" onclick="switchTab('products',this)">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <path d="M16 10a4 4 0 0 1-8 0" />
+              </svg>
               Products
             </div>
             <div class="profile-tab" data-tab="orders" onclick="switchTab('orders',this)">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 11c0 2.21-3.582 4-8 4-4.418 0-8-1.79-8-4"/><path d="M0 7c0 2.21 3.582 4 8 4s8-1.79 8-4-3.582-4-8-4-8 1.79-8 4z" transform="translate(0 4)"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 11c0 2.21-3.582 4-8 4-4.418 0-8-1.79-8-4" />
+                <path d="M0 7c0 2.21 3.582 4 8 4s8-1.79 8-4-3.582-4-8-4-8 1.79-8 4z" transform="translate(0 4)" />
+              </svg>
               Orders
             </div>
-            <div class="profile-tab" id="tab-seller" data-tab="seller" onclick="switchTab('seller',this)" style="display:none;">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            <div class="profile-tab" id="tab-seller" data-tab="seller" onclick="switchTab('seller',this)"
+              style="display:none;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="1" x2="12" y2="23" />
+                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+              </svg>
               Seller
             </div>
             <div class="profile-tab" data-tab="settings" onclick="switchTab('settings',this)">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3" />
+                <path
+                  d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+              </svg>
               Settings
             </div>
           </div>
@@ -88,7 +135,9 @@
     </div>
 
     <!-- Two-column content: left sidebar (About) + right (tab content) -->
-    <div style="max-width:860px;margin:0 auto;padding:16px;display:grid;grid-template-columns:360px 1fr;gap:16px;align-items:start;" id="profile-two-col">
+    <div
+      style="max-width:860px;margin:0 auto;padding:16px;display:grid;grid-template-columns:360px 1fr;gap:16px;align-items:start;"
+      id="profile-two-col">
       <!-- Left col: About (sticky) -->
       <aside style="position:sticky;top:calc(var(--nav-h)+16px);display:flex;flex-direction:column;gap:12px;">
         <div class="card" style="padding:16px;">
@@ -100,7 +149,9 @@
 
       <!-- Right col: tab content scrolls -->
       <div id="tab-content">
-        <div class="loading-center"><div class="spinner"></div></div>
+        <div class="loading-center">
+          <div class="spinner"></div>
+        </div>
       </div>
     </div>
   </main>
@@ -167,13 +218,16 @@
       </div>
       <div class="modal-body">
         <!-- Payment info banner -->
-        <div style="padding:14px;background:rgba(99,102,241,.08);border:1.5px solid rgba(99,102,241,.2);border-radius:14px;margin-bottom:16px;">
-          <div style="font-weight:900;font-size:14px;color:#6366f1;margin-bottom:8px;">&#128176; Seller Account Pricing</div>
+        <div
+          style="padding:14px;background:rgba(99,102,241,.08);border:1.5px solid rgba(99,102,241,.2);border-radius:14px;margin-bottom:16px;">
+          <div style="font-weight:900;font-size:14px;color:#6366f1;margin-bottom:8px;">&#128176; Seller Account Pricing
+          </div>
           <div style="font-size:13px;color:var(--text-secondary);line-height:1.7;">
             <div>&#10003; <strong>Setup fee:</strong> 10,000 RWF (one-time)</div>
             <div>&#10003; <strong>Monthly:</strong> 5,000 RWF/month</div>
             <div>&#10003; <strong>Free trial:</strong> 15 days (no charge)</div>
-            <div style="margin-top:8px;font-size:12px;">Payment via MTN MoMo / Airtel Money to admin account shown after approval.</div>
+            <div style="margin-top:8px;font-size:12px;">Payment via MTN MoMo / Airtel Money to admin account shown after
+              approval.</div>
           </div>
         </div>
         <form onsubmit="submitSellerApply(event)" style="display:flex;flex-direction:column;gap:14px;">
@@ -206,22 +260,26 @@
           </div>
           <div>
             <label class="form-label">Tell us about your business</label>
-            <textarea class="input" id="sa-desc" rows="3" placeholder="What do you sell? How long have you been in business?" style="resize:none;"></textarea>
+            <textarea class="input" id="sa-desc" rows="3"
+              placeholder="What do you sell? How long have you been in business?" style="resize:none;"></textarea>
           </div>
           <div style="padding:12px;background:var(--surface-2);border-radius:12px;">
             <label class="form-label" style="margin-bottom:8px;">Start Option *</label>
             <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;margin-bottom:8px;">
-              <input type="radio" name="sa-start" value="trial" checked style="margin-top:3px;accent-color:var(--linka-pink);">
+              <input type="radio" name="sa-start" value="trial" checked
+                style="margin-top:3px;accent-color:var(--linka-pink);">
               <div>
                 <div style="font-weight:800;font-size:13px;">Start with 15-day FREE trial</div>
-                <div style="font-size:12px;color:var(--text-muted);">After 15 days you'll be asked to pay to continue. Trial accounts cannot access promoted listings.</div>
+                <div style="font-size:12px;color:var(--text-muted);">After 15 days you'll be asked to pay to continue.
+                  Trial accounts cannot access promoted listings.</div>
               </div>
             </label>
             <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;">
               <input type="radio" name="sa-start" value="paid" style="margin-top:3px;accent-color:var(--linka-pink);">
               <div>
                 <div style="font-weight:800;font-size:13px;">Start as Verified Seller (Paid)</div>
-                <div style="font-size:12px;color:var(--text-muted);">10,000 RWF setup + 5,000 RWF/month. Full access including promotions and featured placement.</div>
+                <div style="font-size:12px;color:var(--text-muted);">10,000 RWF setup + 5,000 RWF/month. Full access
+                  including promotions and featured placement.</div>
               </div>
             </label>
           </div>
@@ -250,12 +308,17 @@
 
     initTheme();
     const user = await requireAuth(supabase);
-    let profile = await getProfile(user.id);
-
+    let profile = null;
+    try {
+      profile = await getProfile(user.id);
+    } catch (e) {
+      console.warn('getProfile failed:', e);
+    }
+    // Always call renderProfile — even if profile is null it clears "Loading..."
+    renderProfile();
     renderNavbar();
     renderMobileNav('profile');
-    await initNotifications(supabase, user.id);
-    renderProfile();
+    try { await initNotifications(supabase, user.id); } catch { }
     loadTab('posts');
 
     // Auto-open seller apply modal if redirected from marketplace/realestate/services
@@ -310,10 +373,10 @@
 
       // Role badge
       const roleBadges = {
-        admin:  '<span style="display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:800;background:rgba(255,0,138,.12);color:var(--linka-pink);">&#9679; Admin</span>',
+        admin: '<span style="display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:800;background:rgba(255,0,138,.12);color:var(--linka-pink);">&#9679; Admin</span>',
         seller: '<span style="display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:800;background:rgba(99,102,241,.12);color:#6366f1;">&#9679; Seller</span>',
-        buyer:  '<span style="display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:800;background:rgba(16,185,129,.12);color:#10b981;">&#9679; Buyer</span>',
-        user:   '<span style="display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:800;background:rgba(100,116,139,.12);color:var(--text-secondary);">&#9679; Member</span>',
+        buyer: '<span style="display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:800;background:rgba(16,185,129,.12);color:#10b981;">&#9679; Buyer</span>',
+        user: '<span style="display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:800;background:rgba(100,116,139,.12);color:var(--text-secondary);">&#9679; Member</span>',
       };
       document.getElementById('p-username').innerHTML = '@' + esc(p?.username ?? '') + '&nbsp;' + (roleBadges[p?.role] ?? roleBadges.user);
       document.getElementById('p-bio').textContent = p?.bio ?? '';
@@ -334,7 +397,7 @@
         const rows = [];
         if (p?.location) rows.push(`<div style="display:flex;align-items:center;gap:8px;font-size:14px;color:var(--text-secondary);">${MapPin}<span>${esc(p.location)}</span></div>`);
         if (p?.phone) rows.push(`<div style="display:flex;align-items:center;gap:8px;font-size:14px;color:var(--text-secondary);">${Phone}<span>${esc(p.phone)}</span></div>`);
-        rows.push(`<div style="display:flex;align-items:center;gap:8px;font-size:14px;color:var(--text-secondary);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>Joined ${new Date(p?.created_at || Date.now()).toLocaleDateString('en-US',{month:'long',year:'numeric'})}</span></div>`);
+        rows.push(`<div style="display:flex;align-items:center;gap:8px;font-size:14px;color:var(--text-secondary);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>Joined ${new Date(p?.created_at || Date.now()).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}</span></div>`);
         aboutMeta.innerHTML = rows.join('');
       }
 
@@ -360,7 +423,7 @@
         if (tab === 'orders') await loadOrders(content);
         if (tab === 'seller') await loadSellerDashboard(content);
         if (tab === 'settings') renderSettings(content);
-      } catch(err) {
+      } catch (err) {
         content.innerHTML = `<div class="empty-state"><h3>Something went wrong</h3><p style="color:var(--text-muted);font-size:13px;">${err.message ?? 'Could not load content'}</p><button class="btn btn-primary btn-sm" style="margin-top:12px;" onclick="loadTab('${tab}')">Retry</button></div>`;
       }
     }
@@ -394,28 +457,28 @@
         // Show subscription banner
         let subBanner = '';
         const bt = profile?.business_type;
-        const btBadge = bt ? `<div style="display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;background:rgba(99,102,241,.1);color:#6366f1;font-size:12px;font-weight:800;margin-bottom:12px;">&#127981; `+esc(bt)+` Seller</div>` : '';
+        const btBadge = bt ? `<div style="display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;background:rgba(99,102,241,.1);color:#6366f1;font-size:12px;font-weight:800;margin-bottom:12px;">&#127981; ` + esc(bt) + ` Seller</div>` : '';
         if (subStatus === 'trial' && daysLeft !== null) {
           subBanner = isTrialExpired
             ? `<div style="padding:14px;background:rgba(239,68,68,.1);border:1.5px solid rgba(239,68,68,.3);border-radius:14px;margin-bottom:16px;"><strong style="color:#EF4444;">&#9888; Trial Expired</strong><p style="font-size:13px;color:var(--text-secondary);margin-top:4px;">Your 15-day free trial has ended. Contact admin to pay 10,000 RWF setup + 5,000 RWF/month to continue.</p></div>`
-            : `<div style="padding:14px;background:rgba(245,158,11,.08);border:1.5px solid rgba(245,158,11,.3);border-radius:14px;margin-bottom:16px;"><strong style="color:#F59E0B;">&#8987; Free Trial: ${daysLeft} day${daysLeft!==1?'s':''} left</strong><p style="font-size:13px;color:var(--text-secondary);margin-top:4px;">After trial ends, pay 10,000 RWF setup + 5,000 RWF/month to continue. Promotions not available during trial.</p></div>`;
+            : `<div style="padding:14px;background:rgba(245,158,11,.08);border:1.5px solid rgba(245,158,11,.3);border-radius:14px;margin-bottom:16px;"><strong style="color:#F59E0B;">&#8987; Free Trial: ${daysLeft} day${daysLeft !== 1 ? 's' : ''} left</strong><p style="font-size:13px;color:var(--text-secondary);margin-top:4px;">After trial ends, pay 10,000 RWF setup + 5,000 RWF/month to continue. Promotions not available during trial.</p></div>`;
         } else if (subStatus === 'active') {
           subBanner = btBadge + `<div style="padding:10px 14px;background:rgba(16,185,129,.08);border:1.5px solid rgba(16,185,129,.2);border-radius:12px;margin-bottom:16px;font-size:13px;font-weight:700;color:#10B981;">&#10003; Verified Seller — Active Subscription</div>`;
         }
-          supabase.from('orders')
-            .select('*, products(name,images,price), buyer:profiles!orders_buyer_id_fkey(username,profile_image)')
-            .eq('seller_id', user.id)
-            .order('created_at', { ascending: false })
-            .limit(50),
+        supabase.from('orders')
+          .select('*, products(name,images,price), buyer:profiles!orders_buyer_id_fkey(username,profile_image)')
+          .eq('seller_id', user.id)
+          .order('created_at', { ascending: false })
+          .limit(50),
           supabase.from('products')
             .select('id,name,price,images,stock_quantity,views,is_featured,created_at')
             .eq('seller_id', user.id)
             .order('created_at', { ascending: false }),
         ]);
-        const orders  = ordersRes.data  ?? [];
-        const prods   = productsRes.data ?? [];
+        const orders = ordersRes.data ?? [];
+        const prods = productsRes.data ?? [];
 
-        const statusColor = { pending:'#F59E0B', confirmed:'#3B82F6', shipped:'#8B5CF6', delivered:'#10B981', cancelled:'#EF4444' };
+        const statusColor = { pending: '#F59E0B', confirmed: '#3B82F6', shipped: '#8B5CF6', delivered: '#10B981', cancelled: '#EF4444' };
 
         container.innerHTML = `
 <div style="display:flex;flex-direction:column;gap:24px;">
@@ -432,7 +495,7 @@
       <div style="font-size:12px;color:var(--text-muted);font-weight:600;">Products</div>
     </div>
     <div class="card" style="padding:16px;text-align:center;">
-      <div style="font-size:28px;font-weight:900;color:#10B981;">${prods.reduce((s,p)=>s+(p.views||0),0)}</div>
+      <div style="font-size:28px;font-weight:900;color:#10B981;">${prods.reduce((s, p) => s + (p.views || 0), 0)}</div>
       <div style="font-size:12px;color:var(--text-muted);font-weight:600;">Views</div>
     </div>
   </div>
@@ -441,20 +504,20 @@
   <div class="card" style="padding:20px;">
     <h3 style="font-weight:900;font-size:15px;margin-bottom:16px;">Orders Received</h3>
     ${!orders.length ? '<p style="font-size:13px;color:var(--text-muted);">No orders yet</p>' :
-    `<div style="display:flex;flex-direction:column;gap:10px;">${orders.map(o => `
+            `<div style="display:flex;flex-direction:column;gap:10px;">${orders.map(o => `
     <div style="display:flex;align-items:center;gap:12px;padding:12px;background:var(--surface-2);border-radius:12px;">
-      <img src="${esc(o.products?.images?.[0]??'')}" style="width:52px;height:52px;border-radius:10px;object-fit:cover;flex-shrink:0;" onerror="this.style.background='var(--border)'">
+      <img src="${esc(o.products?.images?.[0] ?? '')}" style="width:52px;height:52px;border-radius:10px;object-fit:cover;flex-shrink:0;" onerror="this.style.background='var(--border)'">
       <div style="flex:1;min-width:0;">
-        <div style="font-weight:800;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(o.products?.name??'Product')}</div>
-        <div style="font-size:12px;color:var(--text-muted);">by @${esc(o.buyer?.username??'buyer')} &middot; Qty: ${o.quantity??1}</div>
-        <div style="font-size:12px;font-weight:800;color:var(--linka-pink);">${Number((o.products?.price??0)*(o.quantity??1)).toLocaleString()} RWF</div>
+        <div style="font-weight:800;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(o.products?.name ?? 'Product')}</div>
+        <div style="font-size:12px;color:var(--text-muted);">by @${esc(o.buyer?.username ?? 'buyer')} &middot; Qty: ${o.quantity ?? 1}</div>
+        <div style="font-size:12px;font-weight:800;color:var(--linka-pink);">${Number((o.products?.price ?? 0) * (o.quantity ?? 1)).toLocaleString()} RWF</div>
         ${o.delivery_address ? `<div style="font-size:11px;color:var(--text-muted);">&#128205; ${esc(o.delivery_address)}</div>` : ''}
         ${o.buyer_phone ? `<div style="font-size:11px;color:#10B981;">&#128222; ${esc(o.buyer_phone)}</div>` : ''}
       </div>
       <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;">
-        <span style="padding:3px 8px;border-radius:999px;font-size:10px;font-weight:800;background:${statusColor[o.status]||'#94A3B8'}22;color:${statusColor[o.status]||'#94A3B8'};">${(o.status||'pending').toUpperCase()}</span>
+        <span style="padding:3px 8px;border-radius:999px;font-size:10px;font-weight:800;background:${statusColor[o.status] || '#94A3B8'}22;color:${statusColor[o.status] || '#94A3B8'};">${(o.status || 'pending').toUpperCase()}</span>
         <select style="font-size:11px;padding:3px 6px;border-radius:6px;border:1px solid var(--border);background:var(--surface);cursor:pointer;" onchange="updateOrderStatus('${o.id}',this.value)">
-          ${['pending','confirmed','shipped','delivered','cancelled'].map(s=>`<option value="${s}"${o.status===s?' selected':''}>${s}</option>`).join('')}
+          ${['pending', 'confirmed', 'shipped', 'delivered', 'cancelled'].map(s => `<option value="${s}"${o.status === s ? ' selected' : ''}>${s}</option>`).join('')}
         </select>
       </div>
     </div>`).join('')}</div>`}
@@ -464,23 +527,23 @@
   <div class="card" style="padding:20px;">
     <h3 style="font-weight:900;font-size:15px;margin-bottom:16px;">My Products</h3>
     ${!prods.length ? '<p style="font-size:13px;color:var(--text-muted);">No products listed yet</p>' :
-    `<div style="display:flex;flex-direction:column;gap:8px;">${prods.map(p => `
+            `<div style="display:flex;flex-direction:column;gap:8px;">${prods.map(p => `
     <div style="display:flex;align-items:center;gap:10px;padding:10px;background:var(--surface-2);border-radius:10px;">
-      <img src="${esc(p.images?.[0]??'')}" style="width:48px;height:48px;border-radius:8px;object-fit:contain;background:var(--border);flex-shrink:0;" onerror="this.style.background='var(--border)'">
+      <img src="${esc(p.images?.[0] ?? '')}" style="width:48px;height:48px;border-radius:8px;object-fit:contain;background:var(--border);flex-shrink:0;" onerror="this.style.background='var(--border)'">
       <div style="flex:1;min-width:0;">
         <div style="font-weight:800;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(p.name)}</div>
         <div style="font-size:12px;color:var(--linka-pink);font-weight:800;">${Number(p.price).toLocaleString()} RWF</div>
-        <div style="font-size:11px;color:var(--text-muted);">&#128065; ${p.views||0} views</div>
+        <div style="font-size:11px;color:var(--text-muted);">&#128065; ${p.views || 0} views</div>
       </div>
       <div style="display:flex;gap:6px;flex-shrink:0;">
         ${p.is_featured ? '<span style="font-size:10px;font-weight:800;color:#F59E0B;">&#11088; Featured</span>' :
-          `<button onclick="requestPromotion('${p.id}')" class="btn btn-secondary btn-sm" style="font-size:11px;padding:4px 8px;">Promote</button>`}
+                `<button onclick="requestPromotion('${p.id}')" class="btn btn-secondary btn-sm" style="font-size:11px;padding:4px 8px;">Promote</button>`}
       </div>
     </div>`).join('')}</div>`}
   </div>
 
 </div>`;
-      } catch(e) {
+      } catch (e) {
         container.innerHTML = `<div class="empty-state"><h3>Could not load dashboard</h3><p>${e.message}</p></div>`;
       }
     }
@@ -672,9 +735,9 @@
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
         <div style="font-size:13px;font-weight:600;color:var(--text-secondary);">Role:</div>
         <span style="padding:3px 10px;border-radius:999px;font-size:12px;font-weight:800;
-          background:${role==='admin'?'rgba(255,0,138,.1)':role==='seller'?'rgba(99,102,241,.1)':'rgba(100,116,139,.1)'};
-          color:${role==='admin'?'var(--linka-pink)':role==='seller'?'#6366f1':'var(--text-secondary)'};">
-          ${role.charAt(0).toUpperCase()+role.slice(1)}
+          background:${role === 'admin' ? 'rgba(255,0,138,.1)' : role === 'seller' ? 'rgba(99,102,241,.1)' : 'rgba(100,116,139,.1)'};
+          color:${role === 'admin' ? 'var(--linka-pink)' : role === 'seller' ? '#6366f1' : 'var(--text-secondary)'};">
+          ${role.charAt(0).toUpperCase() + role.slice(1)}
         </span>
       </div>
       <button class="btn btn-secondary" style="width:100%;justify-content:center;" onclick="openEditModal()">
@@ -733,7 +796,7 @@
             } else if (data?.status === 'approved') {
               el.innerHTML = '<div style="padding:10px;background:rgba(16,185,129,.1);border-radius:10px;font-size:13px;color:#10B981;font-weight:700;margin-bottom:12px;">&#10003; Application approved! Admin will update your role shortly.</div>';
             } else if (data?.status === 'rejected') {
-              el.innerHTML = `<div style="padding:10px;background:rgba(239,68,68,.1);border-radius:10px;font-size:13px;color:#EF4444;font-weight:700;margin-bottom:12px;">&#10005; Application rejected. ${data.admin_note ? 'Note: '+data.admin_note : 'You may reapply.'}</div>`;
+              el.innerHTML = `<div style="padding:10px;background:rgba(239,68,68,.1);border-radius:10px;font-size:13px;color:#EF4444;font-weight:700;margin-bottom:12px;">&#10005; Application rejected. ${data.admin_note ? 'Note: ' + data.admin_note : 'You may reapply.'}</div>`;
             }
           });
       }
@@ -890,9 +953,9 @@
   </script>
   <!-- Remove Netlify badge -->
   <script>
-    (function() {
+    (function () {
       function removeNetlify() {
-        document.querySelectorAll('a[href*="netlify.com"],div[id*="netlify"],div[class*="netlify"],[data-netlify]').forEach(function(el){el.remove();});
+        document.querySelectorAll('a[href*="netlify.com"],div[id*="netlify"],div[class*="netlify"],[data-netlify]').forEach(function (el) { el.remove(); });
       }
       removeNetlify();
       var ob = new MutationObserver(removeNetlify);
@@ -900,12 +963,16 @@
     })();
   </script>
   <!-- WhatsApp Contact FAB -->
-  <a href="https://wa.me/250781776348?text=Hello%20Linka!%20I%20need%20help." target="_blank" rel="noopener"
-    id="wa-fab"
+  <a href="https://wa.me/250781776348?text=Hello%20Linka!%20I%20need%20help." target="_blank" rel="noopener" id="wa-fab"
     style="position:fixed;bottom:80px;right:20px;z-index:800;background:#25D366;color:#fff;display:flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:800;box-shadow:0 4px 20px rgba(37,211,102,.4);text-decoration:none;transition:transform .2s,box-shadow .2s;"
     onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 28px rgba(37,211,102,.55)'"
     onmouseout="this.style.transform='';this.style.boxShadow='0 4px 20px rgba(37,211,102,.4)'">
-    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.374 0 0 5.373 0 12c0 2.117.549 4.107 1.504 5.838L0 24l6.335-1.652A11.95 11.95 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.787 9.787 0 0 1-5.032-1.388l-.361-.214-3.741.975.998-3.648-.235-.374A9.77 9.77 0 0 1 2.182 12C2.182 6.57 6.569 2.182 12 2.182S21.818 6.57 21.818 12c0 5.431-4.387 9.818-9.818 9.818z"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+      <path
+        d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
+      <path
+        d="M12 0C5.374 0 0 5.373 0 12c0 2.117.549 4.107 1.504 5.838L0 24l6.335-1.652A11.95 11.95 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.787 9.787 0 0 1-5.032-1.388l-.361-.214-3.741.975.998-3.648-.235-.374A9.77 9.77 0 0 1 2.182 12C2.182 6.57 6.569 2.182 12 2.182S21.818 6.57 21.818 12c0 5.431-4.387 9.818-9.818 9.818z" />
+    </svg>
     Contact Us
   </a>
 </body>

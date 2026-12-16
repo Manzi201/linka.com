@@ -691,9 +691,10 @@
         postOffset += data.length;
         data.forEach(post => container.insertAdjacentHTML('beforeend', renderPost(post)));
         startVirtualCounters();
-        startVirtualCounters();
-        `<p style="color:var(--text-muted);font-size:13px;padding:8px;">You've seen it all <�</p>`;
+        if (noMorePosts && postOffset > 0) document.getElementById('posts-load-more').innerHTML =
+          `<p style="color:var(--text-muted);font-size:13px;padding:8px;">You've seen it all ✓</p>`;
       }
+
 
       function renderPost(post) {
         const pr = post.profiles ?? {};

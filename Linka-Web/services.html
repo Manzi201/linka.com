@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
+
 <head>
   <meta name="netlify-identity-widget" content="false">
   <meta charset="UTF-8">
@@ -7,12 +8,14 @@
   <title>Services -- Linka</title>
   <link rel="icon" href="assets/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="src/css/variables.css">
   <link rel="stylesheet" href="src/css/base.css">
   <link rel="stylesheet" href="src/css/navbar.css">
   <link rel="stylesheet" href="src/css/pages.css">
 </head>
+
 <body>
   <nav class="navbar" id="navbar"></nav>
 
@@ -23,7 +26,9 @@
         <!-- Left sidebar: service categories -->
         <aside class="marketplace-left-col">
           <div class="card" style="padding:14px;">
-            <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.7px;color:var(--text-muted);padding:0 6px 10px;">Categories</div>
+            <div
+              style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.7px;color:var(--text-muted);padding:0 6px 10px;">
+              Categories</div>
             <div id="svc-cat-sidebar"></div>
           </div>
         </aside>
@@ -34,19 +39,33 @@
             <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;">
               <div>
                 <h1 class="marketplace-title">Services</h1>
-                <p style="color:var(--text-secondary);font-size:13px;margin-top:2px;">Professionals offering services in Rwanda</p>
+                <p style="color:var(--text-secondary);font-size:13px;margin-top:2px;">Professionals offering services in
+                  Rwanda</p>
               </div>
-              <button class="btn btn-primary" onclick="openListServiceModal()" style="flex-shrink:0;">+ Offer a Service</button>
+              <button class="btn btn-primary" onclick="openListServiceModal()" style="flex-shrink:0;">+ Offer a
+                Service</button>
             </div>
-            <input class="input" id="svc-search" placeholder="Search services..." style="width:100%;max-width:360px;" oninput="onSearch(this.value)">
-            <!-- Mobile category chips -->
-            <div id="svc-mobile-chips" style="display:none;overflow-x:auto;white-space:nowrap;padding:10px 0 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch;"></div>
+            <input class="input" id="svc-search" placeholder="Search services..." style="width:100%;max-width:360px;"
+              oninput="onSearch(this.value)">
+            <!-- Mobile category chips & dropdown -->
+            <div id="svc-mobile-cats" style="display:none;padding:10px 0 4px;">
+              <!-- Dropdown (shown on very small screens) -->
+              <select id="svc-cat-select" class="input svc-cat-dropdown" onchange="onCatSelect(this.value)"
+                style="display:none;width:100%;font-size:14px;font-weight:700;cursor:pointer;"></select>
+              <!-- Chips row (shown on medium-small screens) -->
+              <div id="svc-mobile-chips"
+                style="overflow-x:auto;white-space:nowrap;scrollbar-width:none;-webkit-overflow-scrolling:touch;"></div>
+            </div>
           </div>
 
-          <div class="grid-auto" id="services-grid" style="flex:1;overflow-y:auto;overflow-x:hidden;padding:16px 4px 80px;min-height:0;">
-            <div class="loading-center" style="grid-column:1/-1;"><div class="spinner"></div></div>
+          <div class="services-grid" id="services-grid"
+            style="flex:1;overflow-y:auto;overflow-x:hidden;padding:16px 4px 80px;min-height:0;">
+            <div class="loading-center" style="grid-column:1/-1;">
+              <div class="spinner"></div>
+            </div>
           </div>
-          <div id="services-end" style="flex-shrink:0;text-align:center;padding:8px;font-size:13px;color:var(--text-muted);"></div>
+          <div id="services-end"
+            style="flex-shrink:0;text-align:center;padding:8px;font-size:13px;color:var(--text-muted);"></div>
         </div>
       </div>
     </div>
@@ -81,9 +100,16 @@
               <label class="form-label">Category *</label>
               <select class="input" id="sv-cat" required>
                 <option value="">Select</option>
-                <option>Cleaning</option><option>Plumbing</option><option>Electrical</option>
-                <option>Tutoring</option><option>Tailoring</option><option>Photography</option>
-                <option>Transport</option><option>Beauty</option><option>IT &amp; Tech</option><option>Other</option>
+                <option>Cleaning</option>
+                <option>Plumbing</option>
+                <option>Electrical</option>
+                <option>Tutoring</option>
+                <option>Tailoring</option>
+                <option>Photography</option>
+                <option>Transport</option>
+                <option>Beauty</option>
+                <option>IT &amp; Tech</option>
+                <option>Other</option>
               </select>
             </div>
             <div>
@@ -93,7 +119,9 @@
           </div>
           <div>
             <label class="form-label">Description *</label>
-            <textarea class="input" id="sv-desc" rows="3" placeholder="Describe your service, experience, and what you offer..." required style="resize:none;"></textarea>
+            <textarea class="input" id="sv-desc" rows="3"
+              placeholder="Describe your service, experience, and what you offer..." required
+              style="resize:none;"></textarea>
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
             <div>
@@ -119,21 +147,21 @@
   <div id="toast-container"></div>
 
   <script>
-    (function() {
-      function rn() { document.querySelectorAll('a[href*="netlify.com"]').forEach(function(el){ if(getComputedStyle(el).position==='fixed') el.remove(); }); }
-      rn(); new MutationObserver(rn).observe(document.documentElement,{childList:true,subtree:true});
+    (function () {
+      function rn() {document.querySelectorAll('a[href*="netlify.com"]').forEach(function (el) {if (getComputedStyle(el).position === 'fixed') el.remove();});}
+      rn(); new MutationObserver(rn).observe(document.documentElement, {childList: true, subtree: true});
     })();
   </script>
 
   <script type="module">
-    import { supabase, getProfile, signOut } from './src/js/supabase.js';
-    import { toast, avatarUrl, esc, initTheme, toggleTheme, getOptionalUser, debounce, timeAgo } from './src/js/utils.js';
+    import {supabase, getProfile, signOut} from './src/js/supabase.js';
+    import {toast, avatarUrl, esc, initTheme, toggleTheme, getOptionalUser, debounce, timeAgo} from './src/js/utils.js';
     import {
       Home, ShoppingBag, Building2, MessageCircle, User, Sun, Moon, LogOut, MapPin, Briefcase,
       Heart, Settings, Package, Star
     } from './src/js/icons.js';
-    import { initNotifications, initNotificationsBell } from './src/js/notifications.js';
-    import { renderMobileNav } from './src/js/mobile-nav.js';
+    import {initNotifications, initNotificationsBell} from './src/js/notifications.js';
+    import {renderMobileNav} from './src/js/mobile-nav.js';
 
     initTheme();
     let user = null, profile = null;
@@ -145,30 +173,30 @@
 
     // Category definitions with SVG icons
     const CATS = [
-      { label: 'All',          icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>`, value: '' },
-      { label: 'Cleaning',     icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 3 1.5 1.5"/><path d="M9 9l2.5 2.5"/><path d="m15 15 2.5 2.5"/><path d="m21 21-1.5-1.5"/><path d="M21 3 3 21"/></svg>` },
-      { label: 'Plumbing',     icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>` },
-      { label: 'Electrical',   icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>` },
-      { label: 'Tutoring',     icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>` },
-      { label: 'Tailoring',    icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>` },
-      { label: 'Photography',  icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>` },
-      { label: 'Transport',    icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>` },
-      { label: 'Beauty',       icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>` },
-      { label: 'IT & Tech',    icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>` },
-      { label: 'Other',        icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>` },
+      {label: 'All', icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>`, value: ''},
+      {label: 'Cleaning', icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 3 1.5 1.5"/><path d="M9 9l2.5 2.5"/><path d="m15 15 2.5 2.5"/><path d="m21 21-1.5-1.5"/><path d="M21 3 3 21"/></svg>`},
+      {label: 'Plumbing', icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>`},
+      {label: 'Electrical', icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`},
+      {label: 'Tutoring', icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>`},
+      {label: 'Tailoring', icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>`},
+      {label: 'Photography', icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>`},
+      {label: 'Transport', icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>`},
+      {label: 'Beauty', icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`},
+      {label: 'IT & Tech', icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>`},
+      {label: 'Other', icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`},
     ];
 
-    // Render sidebar and mobile chips
+    // Render sidebar and mobile chips / dropdown
     function renderCatSidebar() {
       const sidebar = document.getElementById('svc-cat-sidebar');
       if (sidebar) {
         sidebar.innerHTML = CATS.map(c => {
           const isActive = activeCategory === c.value;
           return `<button type="button"
-            style="display:flex;align-items:center;gap:8px;width:100%;padding:8px 10px;border-radius:10px;font-size:13px;font-weight:${isActive?'800':'600'};color:${isActive?'var(--linka-pink)':'var(--text-secondary)'};background:${isActive?'rgba(255,0,138,.07)':'transparent'};border:none;cursor:pointer;font-family:inherit;text-align:left;transition:background .15s;"
+            style="display:flex;align-items:center;gap:8px;width:100%;padding:8px 10px;border-radius:10px;font-size:13px;font-weight:${isActive ? '800' : '600'};color:${isActive ? 'var(--linka-pink)' : 'var(--text-secondary)'};background:${isActive ? 'rgba(255,0,138,.07)' : 'transparent'};border:none;cursor:pointer;font-family:inherit;text-align:left;transition:background .15s;"
             data-catval="${c.value ?? ''}"
             onmouseover="if(!this.dataset.active)this.style.background='var(--surface-2)'"
-            onmouseout="if(!this.dataset.active)this.style.background='${isActive?'rgba(255,0,138,.07)':'transparent'}'"
+            onmouseout="if(!this.dataset.active)this.style.background='${isActive ? 'rgba(255,0,138,.07)' : 'transparent'}'"
             ${isActive ? 'data-active="1"' : ''}>
             ${c.icon} ${c.label}
           </button>`;
@@ -178,19 +206,36 @@
           if (!btn) return;
           activeCategory = btn.dataset.catval;
           renderCatSidebar();
-          renderMobileChips();
           reset(); loadServices();
         });
       }
+      renderMobileChips();
+    }
 
-      // Mobile chips
+    function renderMobileChips() {
+      const isMobile = window.innerWidth <= 768;
+      const isDropdown = window.innerWidth <= 480;
+
+      const mobileCats = document.getElementById('svc-mobile-cats');
+      if (mobileCats) mobileCats.style.display = isMobile ? 'block' : 'none';
+
+      // Dropdown (≤480px)
+      const select = document.getElementById('svc-cat-select');
+      if (select) {
+        select.style.display = isDropdown ? 'block' : 'none';
+        select.innerHTML = CATS.map(c =>
+          `<option value="${c.value ?? ''}" ${activeCategory === (c.value ?? '') ? 'selected' : ''}>${c.label}</option>`
+        ).join('');
+      }
+
+      // Chips row (481–768px)
       const chips = document.getElementById('svc-mobile-chips');
       if (chips) {
-        chips.style.display = window.innerWidth <= 768 ? 'block' : 'none';
+        chips.style.display = isDropdown ? 'none' : 'block';
         chips.innerHTML = CATS.map(c => {
-          const isActive = activeCategory === c.value;
-          return `<button type="button" data-chipval="${c.value??''}"
-            style="display:inline-flex;align-items:center;gap:5px;padding:6px 12px;margin-right:6px;border-radius:999px;font-size:12px;font-weight:700;border:1.5px solid ${isActive?'var(--linka-pink)':'var(--border)'};background:${isActive?'rgba(255,0,138,.1)':'var(--surface)'};color:${isActive?'var(--linka-pink)':'var(--text-secondary)'};cursor:pointer;font-family:inherit;white-space:nowrap;flex-shrink:0;">
+          const isActive = activeCategory === (c.value ?? '');
+          return `<button type="button" data-chipval="${c.value ?? ''}"
+            style="display:inline-flex;align-items:center;gap:5px;padding:6px 12px;margin-right:6px;border-radius:999px;font-size:12px;font-weight:700;border:1.5px solid ${isActive ? 'var(--linka-pink)' : 'var(--border)'};background:${isActive ? 'rgba(255,0,138,.1)' : 'var(--surface)'};color:${isActive ? 'var(--linka-pink)' : 'var(--text-secondary)'};cursor:pointer;font-family:inherit;white-space:nowrap;flex-shrink:0;">
             ${c.icon} ${c.label}
           </button>`;
         }).join('');
@@ -199,17 +244,14 @@
           if (!btn) return;
           activeCategory = btn.dataset.chipval;
           renderCatSidebar();
-          renderMobileChips();
           reset(); loadServices();
         });
       }
     }
-    function renderMobileChips() { renderCatSidebar(); }
 
-    window.addEventListener('resize', () => {
-      const chips = document.getElementById('svc-mobile-chips');
-      if (chips) chips.style.display = window.innerWidth <= 768 ? 'block' : 'none';
-    });
+    window.onCatSelect = val => {activeCategory = val; renderCatSidebar(); reset(); loadServices();};
+
+    window.addEventListener('resize', renderMobileChips);
 
     // Boot
     renderNavbar();
@@ -221,13 +263,13 @@
     getOptionalUser(supabase).then(async u => {
       user = u;
       if (u) {
-        try { profile = await getProfile(u.id); } catch {}
-        initNotifications(supabase, u.id).catch(() => {});
+        try {profile = await getProfile(u.id);} catch { }
+        initNotifications(supabase, u.id).catch(() => { });
       } else {
         initNotificationsBell();
       }
       renderNavbar();
-    }).catch(() => {});
+    }).catch(() => { });
 
     function renderNavbar() {
       const dark = document.documentElement.getAttribute('data-theme') === 'dark';
@@ -259,11 +301,11 @@
     <a href="services.html" class="nav-link active">${Briefcase} Services</a>
   </div>`;
     }
-    window._tt = () => { const t = toggleTheme(); const b = document.querySelector('.theme-toggle'); if (b) b.innerHTML = t === 'dark' ? Sun : Moon; };
+    window._tt = () => {const t = toggleTheme(); const b = document.querySelector('.theme-toggle'); if (b) b.innerHTML = t === 'dark' ? Sun : Moon;};
     window._so = signOut;
-    window._hb = () => { document.getElementById('hamburger').classList.toggle('open'); document.getElementById('nav-drawer').classList.toggle('open'); };
+    window._hb = () => {document.getElementById('hamburger').classList.toggle('open'); document.getElementById('nav-drawer').classList.toggle('open');};
 
-    window.onSearch = debounce(q => { searchQuery = q.trim().toLowerCase(); reset(); loadServices(); }, 400);
+    window.onSearch = debounce(q => {searchQuery = q.trim().toLowerCase(); reset(); loadServices();}, 400);
 
     function reset() {
       services = []; page = 0; loading = false; done = false;
@@ -279,11 +321,11 @@
         let q = supabase.from('services')
           .select('*, seller:profiles!services_seller_id_fkey(id,username,full_name,profile_image,is_verified)')
           .eq('is_active', true)
-          .order('created_at', { ascending: false })
+          .order('created_at', {ascending: false})
           .range(page * PER, page * PER + PER - 1);
         if (activeCategory) q = q.eq('category', activeCategory);
         if (searchQuery) q = q.ilike('title', `%${searchQuery}%`);
-        const { data, error } = await q;
+        const {data, error} = await q;
         if (error) throw error;
         const rows = data ?? [];
         page++;
@@ -297,43 +339,46 @@
           </div>`;
           return;
         }
-        rows.forEach(s => { services.push(s); grid.insertAdjacentHTML('beforeend', serviceCard(s)); });
+        rows.forEach(s => {services.push(s); grid.insertAdjacentHTML('beforeend', serviceCard(s));});
         if (done && page > 1) document.getElementById('services-end').innerHTML = '<p style="color:var(--text-muted);font-size:13px;">All services loaded &#10003;</p>';
-      } catch(e) {
+      } catch (e) {
         console.error('loadServices:', e);
         if (page === 1) grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;padding:48px 24px;">
           ${Briefcase}<h3>Could not load services</h3>
           <p style="font-size:13px;color:var(--text-muted);">The services table may not be set up yet. Run the migration in Supabase.</p>
         </div>`;
-      } finally { loading = false; }
+      } finally {loading = false;}
     }
 
     function getCatIcon(cat) {
       const c = CATS.find(x => x.label === cat);
-      return c ? c.icon : CATS[CATS.length-1].icon;
+      return c ? c.icon : CATS[CATS.length - 1].icon;
     }
 
     function serviceCard(s) {
       const seller = s.seller ?? {};
       return `
-<div class="card product-card fade-up" style="cursor:pointer;" onclick="openService('${s.id}')">
-  <div class="product-img-wrap" style="background:var(--surface-2);">
+<div class="card svc-card fade-up" onclick="openService('${s.id}')">
+  <div class="svc-card-img">
     ${s.image_url
-      ? `<img src="${esc(s.image_url)}" alt="${esc(s.title)}" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;">`
-      : `<div style="width:100%;aspect-ratio:16/9;background:var(--gradient-primary);display:flex;align-items:center;justify-content:center;opacity:.15;">${getCatIcon(s.category)}</div>`}
+          ? `<img src="${esc(s.image_url)}" alt="${esc(s.title)}">`
+          : `<div class="svc-card-img-placeholder">${getCatIcon(s.category)}</div>`}
+    <span class="svc-card-cat-badge">${getCatIcon(s.category)} ${esc(s.category ?? 'Service')}</span>
   </div>
-  <div class="product-info">
-    <div style="display:flex;align-items:center;gap:6px;margin-bottom:6px;">
-      ${getCatIcon(s.category)}
-      <span class="badge badge-blue" style="font-size:10px;">${esc(s.category ?? 'Service')}</span>
+  <div class="svc-card-body">
+    <div class="svc-card-title">${esc(s.title)}</div>
+    ${s.description ? `<div class="svc-card-desc">${esc(s.description.slice(0, 80))}${s.description.length > 80 ? '…' : ''}</div>` : ''}
+    ${s.price
+          ? `<div class="svc-card-price">From ${Number(s.price).toLocaleString()} RWF</div>`
+          : `<div class="svc-card-price-req">Price on request</div>`}
+    <div class="svc-card-seller">
+      <img class="avatar avatar-circle" src="${avatarUrl(seller.profile_image, seller.username)}" style="width:22px;height:22px;flex-shrink:0;">
+      <span>${esc(seller.full_name ?? seller.username ?? '')}</span>
     </div>
-    <div class="product-name">${esc(s.title)}</div>
-    ${s.price ? `<div class="product-price" style="font-size:14px;">From ${Number(s.price).toLocaleString()} RWF</div>` : '<div style="font-size:13px;font-weight:700;color:var(--text-secondary);">Price on request</div>'}
-    <div style="display:flex;align-items:center;gap:5px;margin-top:6px;">
-      <img class="avatar avatar-circle" src="${avatarUrl(seller.profile_image, seller.username)}" style="width:20px;height:20px;flex-shrink:0;">
-      <span style="font-size:12px;font-weight:600;color:var(--text-secondary);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(seller.full_name ?? seller.username ?? '')}</span>
-    </div>
-    ${s.phone ? `<button class="product-whatsapp-btn" onclick="event.stopPropagation();contactService('${s.id}')" style="margin-top:8px;">${MessageCircle} Contact via WhatsApp</button>` : ''}
+    ${s.phone ? `<button class="product-whatsapp-btn" onclick="event.stopPropagation();contactService('${s.id}')">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.374 0 0 5.373 0 12c0 2.117.549 4.107 1.504 5.838L0 24l6.335-1.652A11.95 11.95 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.787 9.787 0 0 1-5.032-1.388l-.361-.214-3.741.975.998-3.648-.235-.374A9.77 9.77 0 0 1 2.182 12C2.182 6.57 6.569 2.182 12 2.182S21.818 6.57 21.818 12c0 5.431-4.387 9.818-9.818 9.818z"/></svg>
+      Contact via WhatsApp
+    </button>` : ''}
   </div>
 </div>`;
     }
@@ -365,9 +410,9 @@ ${s.phone ? `<button class="btn" style="background:#25D366;color:#fff;width:100%
 
     window.contactService = id => {
       const s = services.find(x => x.id === id);
-      if (!s?.phone) { toast('No WhatsApp number', 'error'); return; }
+      if (!s?.phone) {toast('No WhatsApp number', 'error'); return;}
       const msg = `Hello! I found your service on Linka:\n\n*${s.title}*\n${s.price ? 'From ' + Number(s.price).toLocaleString() + ' RWF' : ''}\n\nIs it available?`;
-      window.open(`https://wa.me/${s.phone.replace(/\D/g,'').replace(/^0/,'250')}?text=${encodeURIComponent(msg)}`, '_blank');
+      window.open(`https://wa.me/${s.phone.replace(/\D/g, '').replace(/^0/, '250')}?text=${encodeURIComponent(msg)}`, '_blank');
     };
 
     window.openListServiceModal = () => {
@@ -393,10 +438,10 @@ ${s.phone ? `<button class="btn" style="background:#25D366;color:#fff;width:100%
       const imgFile = document.getElementById('sv-image').files[0];
       if (imgFile) {
         const path = `services/${Date.now()}_${imgFile.name}`;
-        const { error: upErr } = await supabase.storage.from('ads').upload(path, imgFile);
+        const {error: upErr} = await supabase.storage.from('ads').upload(path, imgFile);
         if (!upErr) imageUrl = supabase.storage.from('ads').getPublicUrl(path).data.publicUrl;
       }
-      const { error } = await supabase.from('services').insert({
+      const {error} = await supabase.from('services').insert({
         seller_id: user.id,
         title: document.getElementById('sv-title').value,
         category: document.getElementById('sv-cat').value,
@@ -408,7 +453,7 @@ ${s.phone ? `<button class="btn" style="background:#25D366;color:#fff;width:100%
         is_active: true,
       });
       btn.textContent = 'Publish Service'; btn.disabled = false;
-      if (error) { toast(error.message, 'error'); return; }
+      if (error) {toast(error.message, 'error'); return;}
       toast('Service published!', 'success');
       closeModal('modal-list-svc');
       reset(); loadServices();
@@ -425,16 +470,21 @@ ${s.phone ? `<button class="btn" style="background:#25D366;color:#fff;width:100%
       </div></div>`;
     }
 
-    document.getElementById('services-grid')?.addEventListener('scroll', function() { if (this.scrollTop + this.clientHeight >= this.scrollHeight - 300 && !loading && !done) loadServices(); });
+    document.getElementById('services-grid')?.addEventListener('scroll', function () {if (this.scrollTop + this.clientHeight >= this.scrollHeight - 300 && !loading && !done) loadServices();});
   </script>
   <!-- WhatsApp Contact FAB -->
-  <a href="https://wa.me/250781776348?text=Hello%20Linka!%20I%20need%20help." target="_blank" rel="noopener"
-    id="wa-fab"
+  <a href="https://wa.me/250781776348?text=Hello%20Linka!%20I%20need%20help." target="_blank" rel="noopener" id="wa-fab"
     style="position:fixed;bottom:80px;right:20px;z-index:800;background:#25D366;color:#fff;display:flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:800;box-shadow:0 4px 20px rgba(37,211,102,.4);text-decoration:none;transition:transform .2s,box-shadow .2s;"
     onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 28px rgba(37,211,102,.55)'"
     onmouseout="this.style.transform='';this.style.boxShadow='0 4px 20px rgba(37,211,102,.4)'">
-    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.374 0 0 5.373 0 12c0 2.117.549 4.107 1.504 5.838L0 24l6.335-1.652A11.95 11.95 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.787 9.787 0 0 1-5.032-1.388l-.361-.214-3.741.975.998-3.648-.235-.374A9.77 9.77 0 0 1 2.182 12C2.182 6.57 6.569 2.182 12 2.182S21.818 6.57 21.818 12c0 5.431-4.387 9.818-9.818 9.818z"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+      <path
+        d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
+      <path
+        d="M12 0C5.374 0 0 5.373 0 12c0 2.117.549 4.107 1.504 5.838L0 24l6.335-1.652A11.95 11.95 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.787 9.787 0 0 1-5.032-1.388l-.361-.214-3.741.975.998-3.648-.235-.374A9.77 9.77 0 0 1 2.182 12C2.182 6.57 6.569 2.182 12 2.182S21.818 6.57 21.818 12c0 5.431-4.387 9.818-9.818 9.818z" />
+    </svg>
     Contact Us
   </a>
 </body>
+
 </html>

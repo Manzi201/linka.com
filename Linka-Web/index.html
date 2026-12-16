@@ -234,23 +234,6 @@
           </label>
           <div id="post-image-preview" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
         </div>
-        <!-- Live link preview (shown when user types a URL) -->
-        <a id="post-link-preview-live" href="#" target="_blank" rel="noopener noreferrer" class="post-link-preview"
-          style="display:none;margin-top:10px;" onclick="event.stopPropagation()">
-          <div class="post-link-preview-inner">
-            <div class="post-link-icon">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
-                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
-              </svg>
-            </div>
-            <div class="post-link-text">
-              <div class="post-link-url plp-url" style="font-size:12px;"></div>
-              <div class="post-link-cta">Will open when tapped ΓåÆ</div>
-            </div>
-          </div>
-        </a>
         <button class="btn btn-primary" style="width:100%;margin-top:16px;" onclick="submitPost()">Publish Post</button>
       </div>
     </div>
@@ -703,7 +686,7 @@
       postOffset += data.length;
       data.forEach(post => container.insertAdjacentHTML('beforeend', renderPost(post)));
       if (noMorePosts && postOffset > 0) document.getElementById('posts-load-more').innerHTML =
-        `<p style="color:var(--text-muted);font-size:13px;padding:8px;">You've seen it all <∩┐╜</p>`;
+        `<p style="color:var(--text-muted);font-size:13px;padding:8px;">&#10003; You've seen it all</p>`;
     }
 
     function renderPost(post) {
@@ -770,15 +753,6 @@
       ${menuBtn}
     </div>
     ${post.content ? `<div class="post-caption">${linkifyContent(post.content)}</div>` : ''}
-    ${extractFirstUrl(post.content) ? `<a href="${esc(extractFirstUrl(post.content))}" target="_blank" rel="noopener noreferrer" class="post-link-preview" onclick="event.stopPropagation()">
-      <div class="post-link-preview-inner">
-        <div class="post-link-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div>
-        <div class="post-link-text">
-          <div class="post-link-url">${esc(extractFirstUrl(post.content))}</div>
-          <div class="post-link-cta">Click to open ΓåÆ</div>
-        </div>
-      </div>
-    </a>` : ''}
     ${mediaHtml}
     <div class="post-actions">
       <button class="post-action-btn${likedByMe ? ' liked' : ''}" onclick="likePost('${post.id}',this)">${Heart} <span>${likeCount}</span></button>

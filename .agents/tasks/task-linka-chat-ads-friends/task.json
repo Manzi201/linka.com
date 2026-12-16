@@ -1,0 +1,7 @@
+{
+  "task_id": "task-linka-chat-ads-friends",
+  "task_description": "Implement working web chat (conversations, last messages, unread badges, realtime, send), home page sponsored ads, and a mutual-follow Friends sidebar with Message buttons for the Linka web app.",
+  "status": "completed",
+  "feature_order": ["FEAT-001", "FEAT-002"],
+  "blocked_reason": null
+}

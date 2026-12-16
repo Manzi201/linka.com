@@ -1,0 +1,9 @@
+{
+  "verdict": "APPROVED",
+  "findings": [
+    "Ticker animation duration hardcoded — loadAdsTicker() always uses 30s regardless of ad count. Derive from data.length (e.g. data.length * 5 + 's').",
+    "APK asset path unverified — assets/linka.apk may not exist; both the hero chip and FAB silently 404 if absent. Verify or gate behind a feature flag.",
+    "Ticker CSS hover-pause targets a dynamic id — #ads-ticker:hover #ticker-inner relies on ticker-inner being present. If the ticker is ever re-rendered, the new HTML must preserve that id or the pause rule breaks."
+  ],
+  "reviewDoc": "e:\\Project\\Linka\\.agents\\tasks\\sidebar-review.md"
+}

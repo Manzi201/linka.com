@@ -1,0 +1,24 @@
+{
+  "project_type": "Static multi-page website (vanilla HTML/CSS/JS ES modules) backed by Supabase. No bundler, no package.json, no test framework.",
+  "language": "JavaScript (ES modules, inline in HTML <script type=\"module\">), CSS",
+  "build_system": "None. Deploy = push to Netlify (linkmarket.netlify.app). Local preview: open the HTML file or `npx serve Linka-Web`. Do NOT touch Linka-App (Flutter) — reference only.",
+  "test_framework": "None. Verification is syntax-checking inline module scripts with node --check and REST smoke tests against Supabase (node has global fetch).",
+  "build_command": "n/a (no build). Syntax check: node --check on extracted .mjs",
+  "test_command": "node -e \"const fs=require('fs');for(const f of ['index.html','chat.html']){const m=fs.readFileSync('Linka-Web/'+f,'utf8').match(/<script type=\\\"module\\\">([\\s\\S]*?)<\\/script>/);fs.writeFileSync('_chk_'+f.split('.')[0]+'.mjs',m[1]);}\" ; node --check _chk_index.mjs && node --check _chk_chat.mjs",
+  "verification_instructions": "1) Run the extract+node --check command above from repo root e:\\Project\\Linka (delete _chk_*.mjs afterwards). 2) REST smoke: node -e \"fetch('https://xspvldealkcmxxmsomil.supabase.co/rest/v1/ads?select=id&is_active=eq.true',{headers:{apikey:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhzcHZsZGVhbGtjbXh4bXNvbWlsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ5MzY4OTgsImV4cCI6MjA5MDUxMjg5OH0.SJO2QyY8AEsCRG2Lt1IRMB6F-TOcXLyOVI1pHs1N9ZM'}}).then(r=>r.json()).then(console.log)\" — returns [] or ad rows. Same pattern for /rest/v1/messages. 3) If a browser is available, open index.html and chat.html and confirm no eternal spinner and no console errors.",
+  "snapshot_or_generated_files": null,
+  "environment_constraints": "Windows/PowerShell. Repo root e:\\Project\\Linka, branch master. Web files under Linka-Web/. Keep .agents/ artifacts OUT of commits (stage only Linka-Web paths). Never modify Linka-App/.",
+  "contribution_requirements": "No AGENTS.md/CONTRIBUTING.md. Follow existing style: inline module scripts per page, icons via src/js/icons.js (no CDN icon libs), CSS vars from src/css/variables.css, all Supabase fetches wrapped in try/catch so failures never block page render (user previously hit stuck-loading pages).",
+  "key_patterns": "Per-page inline <script type=\"module\"> with imports from ./src/js/*.js. Navbar rendered by JS into #navbar. Cards = .card, buttons = .btn .btn-primary/.btn-secondary, avatars = avatarUrl(). esc() for all user data. Ads shown only when is_active=true AND start_date<=today<=end_date (chat.html already implements this single-slot pattern in loadChatAd — reuse it). conversation_id = [uid1,uid2].sort().join('_') per Flutter chat_repository.dart. messages has NO created_at column — always use timestamp. App encrypts text AES; web shows '🔒 Message' for base64-looking text, '📎 Media' when media_url set.",
+  "relevant_files": [
+    "Linka-Web/chat.html (rewrite chat logic)",
+    "Linka-Web/index.html (add home-ads + friends)",
+    "Linka-Web/src/css/pages.css (add .ads-card, .chat-item-badge)",
+    "Linka-Web/src/js/supabase.js (read only — exports supabase/getProfile/signOut)",
+    "Linka-Web/src/js/utils.js (read only — avatarUrl/esc/timeAgo/toast/requireAuth)",
+    "Linka-Web/src/js/icons.js (read only — has MessageCircle, Users, Lock)",
+    "Linka-Web/src/js/notifications.js (read only — initNotifications pattern)",
+    "Linka-App/lib/features/chat/data/chat_repository.dart (reference only — conversation_id + insert shape)"
+  ],
+  "directory_structure": "Linka-Web/: page HTMLs at root (index, chat, marketplace, realestate, profile, admin, login); src/css (variables, base, navbar, pages); src/js (supabase, utils, icons, notifications, userProfile); assets/; netlify.toml. Repo root e:\\Project\\Linka also holds Linka-App (Flutter, untouchable) and .agents/tasks/ (workflow artifacts)."
+}

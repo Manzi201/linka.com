@@ -1,0 +1,33 @@
+{
+  "verdict": "APPROVED",
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "should",
+      "file": "Linka-Web/chat.html",
+      "issue": "After sending a first message from a ?to= deep-link thread, the conversation never appears in the sidebar until reload: sendMsg only refreshes the entry when the partner is already in allConvos (guarded by 'if (c)').",
+      "fix": "Call loadConversations() after a successful insert instead of (or in addition to) the in-memory refresh."
+    },
+    {
+      "id": "F2",
+      "severity": "should",
+      "file": "Linka-Web/chat.html",
+      "issue": "The realtime inbox channel depends on public.messages being in the supabase_realtime publication; nothing in this repo or the Flutter app ever configured realtime for messages, so the subscription may silently never fire (badges would only update on page load).",
+      "fix": "Run ALTER PUBLICATION supabase_realtime ADD TABLE public.messages; and ALTER TABLE public.messages REPLICA IDENTITY FULL; in Supabase, then verify an INSERT triggers the handler."
+    },
+    {
+      "id": "F3",
+      "severity": "should",
+      "file": "data (ads table)",
+      "issue": "The only is_active=true ad expired 2026-09-09, so the Sponsored slots on home and chat legitimately render nothing; the anon key cannot write ads (RLS).",
+      "fix": "Create an in-window ad via an authenticated admin session (app ad flow or dashboard) so the feature is visible to users."
+    },
+    {
+      "id": "F4",
+      "severity": "should",
+      "file": "Linka-Web/index.html",
+      "issue": "esc() escapes & < > \" but not single quotes, and loadHomeAds interpolates target_url inside a single-quoted onclick string, so an ad URL containing ' would break out of the string (admin-authored data, low risk).",
+      "fix": "Also escape ' in the interpolation, or attach the click handler via a data-url attribute and addEventListener."
+    }
+  ]
+}

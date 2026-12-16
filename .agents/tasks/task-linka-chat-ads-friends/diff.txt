@@ -1,0 +1,628 @@
+﻿diff --git a/Linka-Web/chat.html b/Linka-Web/chat.html
+index 8bbbfa0..507bf0f 100644
+--- a/Linka-Web/chat.html
++++ b/Linka-Web/chat.html
+@@ -56,16 +56,21 @@ import { initNotifications }                               from './src/js/notifi
+ initTheme();
+ 
+ const user    = await requireAuth(supabase);
+-const profile = await getProfile(user.id);
++const profile = await getProfile(user.id).catch(e => { console.warn('profile fetch failed:', e); return null; });
+ 
+ let activeConvoId = null;
+-let msgSub        = null;
+ let allConvos     = [];
++let unreadCounts  = {};
+ 
+-renderNavbar();
+-await initNotifications(supabase, user.id);
+-loadConversations();
+-loadChatAd(); // single call
++// ΓöÇΓöÇ Helpers ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
++const conversationId = (a, b) => [a, b].sort().join('_');
++const looksEncrypted = (t) => /^[A-Za-z0-9+\/=\s]{24,}$/.test(String(t || ''));
++
++function previewOf(msg) {
++  if (msg?.media_url) return '≡ƒôÄ Media';
++  if (looksEncrypted(msg?.text)) return '≡ƒöÆ Message';
++  return esc(msg?.text ?? '');
++}
+ 
+ // ΓöÇΓöÇ Navbar ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+ function renderNavbar() {
+@@ -133,69 +138,112 @@ async function loadChatAd() {
+ 
+ // ΓöÇΓöÇ Conversations ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+ async function loadConversations() {
++  const list = document.getElementById('convos-list');
+   try {
+-    const { data } = await supabase
++    // Step 1: my messages, newest first (ordered by timestamp)
++    const { data: msgs, error: msgError } = await supabase
+       .from('messages')
+-      .select('*, sender:profiles!messages_sender_id_fkey(id,username,profile_image), receiver:profiles!messages_receiver_id_fkey(id,username,profile_image)')
++      .select('id,sender_id,receiver_id,conversation_id,text,media_url,is_seen,timestamp')
+       .or(`sender_id.eq.${user.id},receiver_id.eq.${user.id}`)
+-      .order('created_at', { ascending: false });
++      .order('timestamp', { ascending: false })
++      .limit(300);
++    if (msgError) throw msgError;
+ 
+     const seen = new Map();
+-    for (const m of (data ?? [])) {
+-      const other = m.sender_id === user.id ? m.receiver : m.sender;
+-      if (!other) continue;
+-      if (!seen.has(other.id)) seen.set(other.id, { partner: other, lastMsg: m });
+-    }
+-    allConvos = [...seen.values()];
+-    renderConvos(allConvos);
+-  } catch (e) {
+-    // FK alias may not match ΓÇö fallback: fetch messages without join
+-    console.warn('convos join failed, trying fallback:', e);
+-    const { data } = await supabase.from('messages')
+-      .select('*')
+-      .or(`sender_id.eq.${user.id},receiver_id.eq.${user.id}`)
+-      .order('created_at', { ascending: false });
+-    const seen = new Map();
+-    for (const m of (data ?? [])) {
++    const partnerIds = [];
++    for (const m of (msgs ?? [])) {
+       const otherId = m.sender_id === user.id ? m.receiver_id : m.sender_id;
+-      if (!seen.has(otherId)) seen.set(otherId, { partner: { id: otherId, username: otherId.slice(0,8), profile_image: null }, lastMsg: m });
++      if (!seen.has(otherId)) { seen.set(otherId, { id: otherId, lastMsg: m }); partnerIds.push(otherId); }
++    }
++
++    // Step 2: profiles for the partners (own try/catch, graceful fallback)
++    const profilesById = {};
++    if (partnerIds.length) {
++      try {
++        const { data: profs } = await supabase.from('profiles')
++          .select('id,username,profile_image')
++          .in('id', partnerIds);
++        for (const p of (profs ?? [])) profilesById[p.id] = p;
++      } catch (e) { console.warn('profiles fetch failed:', e); }
++    }
++
++    // Step 3: unread counts per sender
++    unreadCounts = {};
++    try {
++      const { data: unread } = await supabase.from('messages')
++        .select('sender_id')
++        .eq('receiver_id', user.id)
++        .eq('is_seen', false)
++        .limit(500);
++      for (const u of (unread ?? [])) unreadCounts[u.sender_id] = (unreadCounts[u.sender_id] ?? 0) + 1;
++    } catch (e) { console.warn('unread fetch failed:', e); }
++
++    allConvos = partnerIds.map(id => ({
++      id,
++      username:    profilesById[id]?.username    ?? id.slice(0, 8),
++      profile_image: profilesById[id]?.profile_image ?? null,
++      lastMsg:      seen.get(id).lastMsg,
++      unread:       unreadCounts[id] ?? 0,
++    }));
++
++    if (!allConvos.length) {
++      list.innerHTML = `<div class="empty-state" style="padding:40px;">
++        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:.3"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
++        <p>No conversations yet</p></div>`;
++      return;
+     }
+-    allConvos = [...seen.values()];
+     renderConvos(allConvos);
++  } catch (e) {
++    console.warn('loadConversations failed:', e);
++    list.innerHTML = `<div class="empty-state" style="padding:40px;">
++      <p>Couldn't load conversations.<br>${esc(e.message ?? '')}</p>
++      <button class="btn btn-secondary btn-sm" onclick="loadConversations()">Retry</button></div>`;
+   }
+ }
++window.loadConversations = loadConversations;
+ 
+ function renderConvos(convos) {
+   const list = document.getElementById('convos-list');
+   if (!convos.length) {
+-    list.innerHTML = `<div class="empty-state" style="padding:40px;">
+-      <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:.3"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+-      <p>No conversations yet</p></div>`;
++    list.innerHTML = `<div class="empty-state" style="padding:40px;"><p>No matching conversations</p></div>`;
+     return;
+   }
+-  list.innerHTML = convos.map(({ partner, lastMsg }) => `
+-  <div class="chat-item ${activeConvoId === partner.id ? 'active' : ''}" id="ci-${partner.id}"
+-       onclick="openConvo('${partner.id}','${esc(partner.username)}','${esc(partner.profile_image ?? '')}')">
+-    <img class="avatar avatar-md avatar-circle" src="${avatarUrl(partner.profile_image, partner.username)}" alt="">
++  list.innerHTML = convos.map(c => `
++  <div class="chat-item ${activeConvoId === c.id ? 'active' : ''}" id="ci-${c.id}"
++       onclick="openConvoById('${esc(c.id)}')">
++    <img class="avatar avatar-md avatar-circle" src="${avatarUrl(c.profile_image, c.username)}" alt="">
+     <div class="chat-item-info">
+-      <div class="chat-item-name">${esc(partner.username)}</div>
+-      <div class="chat-item-preview">${esc(lastMsg.text ?? (lastMsg.media_url ? 'Media' : ''))}</div>
++      <div class="chat-item-name">${esc(c.username)}</div>
++      <div class="chat-item-preview">${previewOf(c.lastMsg)}</div>
+     </div>
+-    <div class="chat-item-time">${timeAgo(lastMsg.created_at)}</div>
++    <div class="chat-item-time">${timeAgo(c.lastMsg.timestamp)}</div>
++    ${c.unread > 0 ? `<div class="chat-item-badge" id="cb-${c.id}">${c.unread > 99 ? '99+' : c.unread}</div>` : ''}
+   </div>`).join('');
+ }
+ 
+ window.filterConvos = (q) => {
+-  renderConvos(allConvos.filter(c => c.partner.username.toLowerCase().includes(q.toLowerCase())));
++  renderConvos(allConvos.filter(c => c.username.toLowerCase().includes(q.toLowerCase())));
+ };
+ 
+ // ΓöÇΓöÇ Open thread ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
++window.openConvoById = (partnerId) => {
++  const c = allConvos.find(x => x.id === partnerId);
++  if (!c) return;
++  window.openConvo(c.id, c.username, c.profile_image ?? '');
++};
++
+ window.openConvo = async (partnerId, partnerName, partnerAvatar) => {
+   activeConvoId = partnerId;
+   document.querySelectorAll('.chat-item').forEach(el => el.classList.remove('active'));
+   document.getElementById(`ci-${partnerId}`)?.classList.add('active');
+   document.getElementById('chat-layout').classList.add('show-thread');
+ 
++  const c = allConvos.find(x => x.id === partnerId);
++  if (c) { c.unread = 0; }
++  const badge = document.getElementById(`cb-${partnerId}`);
++  if (badge) badge.remove();
++  unreadCounts[partnerId] = 0;
++
+   const thread = document.getElementById('chat-thread-col');
+   thread.innerHTML = `
+   <div class="chat-thread-header">
+@@ -206,7 +254,9 @@ window.openConvo = async (partnerId, partnerName, partnerAvatar) => {
+       <div style="font-size:12px;color:var(--text-muted);">Active</div>
+     </div>
+   </div>
+-  <div class="chat-messages" id="messages-container"></div>
++  <div class="chat-messages" id="messages-container">
++    <div class="loading-center"><div class="spinner"></div></div>
++  </div>
+   <div class="chat-input-row">
+     <textarea class="input" id="msg-input" placeholder="Write a messageΓÇª" rows="1"
+       onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMsg()}"
+@@ -216,29 +266,36 @@ window.openConvo = async (partnerId, partnerName, partnerAvatar) => {
+ 
+   if (window.innerWidth <= 768) document.getElementById('back-btn').style.display = 'flex';
+   loadMessages(partnerId);
+-
+-  msgSub?.unsubscribe();
+-  msgSub = supabase.channel(`chat_${user.id}_${partnerId}`)
+-    .on('postgres_changes', {
+-      event: 'INSERT', schema: 'public', table: 'messages',
+-      filter: `receiver_id=eq.${user.id}`,
+-    }, (payload) => {
+-      if (payload.new.sender_id === partnerId) appendMessage(payload.new, false);
+-    }).subscribe();
++  markSeen(partnerId);
+ };
+ 
+ window.backToList = () => document.getElementById('chat-layout').classList.remove('show-thread');
+ 
++async function markSeen(partnerId) {
++  try {
++    await supabase.from('messages')
++      .update({ is_seen: true })
++      .eq('receiver_id', user.id)
++      .eq('sender_id', partnerId)
++      .eq('is_seen', false);
++  } catch (e) { console.warn('mark seen failed:', e); }
++}
++
+ async function loadMessages(partnerId) {
+-  const { data } = await supabase.from('messages').select('*')
+-    .or(`and(sender_id.eq.${user.id},receiver_id.eq.${partnerId}),and(sender_id.eq.${partnerId},receiver_id.eq.${user.id})`)
+-    .order('created_at', { ascending: true }).limit(80);
+   const container = document.getElementById('messages-container');
+   if (!container) return;
+-  container.innerHTML = '';
+-  (data ?? []).forEach(m => appendMessage(m, m.sender_id === user.id));
+-  container.scrollTop = container.scrollHeight;
+-  supabase.from('messages').update({ is_read: true }).eq('receiver_id', user.id).eq('sender_id', partnerId).then(() => {});
++  try {
++    const { data, error } = await supabase.from('messages').select('*')
++      .eq('conversation_id', conversationId(user.id, partnerId))
++      .order('timestamp', { ascending: true }).limit(200);
++    if (error) throw error;
++    container.innerHTML = '';
++    (data ?? []).forEach(m => appendMessage(m, m.sender_id === user.id));
++    container.scrollTop = container.scrollHeight;
++  } catch (e) {
++    console.warn('loadMessages failed:', e);
++    container.innerHTML = `<div class="empty-state" style="padding:32px;"><p>Couldn't load messages.</p></div>`;
++  }
+ }
+ 
+ function appendMessage(msg, isOwn) {
+@@ -247,27 +304,86 @@ function appendMessage(msg, isOwn) {
+   const div = document.createElement('div');
+   div.className = `chat-bubble ${isOwn ? 'bubble-out' : 'bubble-in'}`;
+   if (msg.media_url) {
+-    div.innerHTML = `<img src="${esc(msg.media_url)}" style="max-width:200px;border-radius:12px;display:block;margin-bottom:4px;" onerror="this.style.display='none'"><span>${esc(msg.text ?? '')}</span>`;
++    if (String(msg.media_type ?? '').startsWith('image/')) {
++      div.innerHTML = `<img src="${esc(msg.media_url)}" style="max-width:200px;border-radius:12px;display:block;margin-bottom:4px;" onerror="this.style.display='none'">`;
++    } else {
++      div.innerHTML = `<a href="${esc(msg.media_url)}" target="_blank" style="font-weight:700;">≡ƒôÄ ${esc(msg.file_name ?? 'Media file')}</a>`;
++    }
++    if (msg.text && !looksEncrypted(msg.text)) div.innerHTML += `<span>${esc(msg.text)}</span>`;
+   } else {
+-    div.textContent = msg.text ?? '';
++    div.textContent = looksEncrypted(msg.text) ? '≡ƒöÆ Message' : (msg.text ?? '');
+   }
+-  div.title = new Date(msg.created_at).toLocaleTimeString();
++  div.title = new Date(msg.timestamp).toLocaleTimeString();
+   container.appendChild(div);
+   container.scrollTop = container.scrollHeight;
+ }
+ 
+ window.sendMsg = async () => {
+   const input = document.getElementById('msg-input');
++  if (!input || !activeConvoId) return;
+   const text = input.value.trim();
+-  if (!text || !activeConvoId) return;
++  if (!text) return;
+   input.value = '';
+   input.style.height = 'auto';
+-  const { error } = await supabase.from('messages').insert({
+-    sender_id: user.id, receiver_id: activeConvoId, text, is_read: false,
+-  });
+-  if (error) { toast(error.message, 'error'); return; }
+-  appendMessage({ sender_id: user.id, text, created_at: new Date().toISOString() }, true);
++  const now = new Date().toISOString();
++  try {
++    const { error } = await supabase.from('messages').insert({
++      conversation_id: conversationId(user.id, activeConvoId),
++      sender_id: user.id,
++      receiver_id: activeConvoId,
++      text,
++      is_seen: false,
++      timestamp: now,
++    });
++    if (error) throw error;
++  } catch (e) {
++    console.warn('sendMsg failed:', e);
++    toast(e?.message ?? 'Could not send message', 'error');
++    input.value = text; // restore so the message isn't lost
++    return;
++  }
++  appendMessage({ text, timestamp: now, sender_id: user.id }, true);
++  // refresh the conversation entry (last message + order)
++  const c = allConvos.find(x => x.id === activeConvoId);
++  if (c) {
++    c.lastMsg = { text, timestamp: now };
++    renderConvos(sortedConvos());
++  }
+ };
++
++function sortedConvos() {
++  return [...allConvos].sort((a, b) =>
++    new Date(b.lastMsg?.timestamp ?? 0) - new Date(a.lastMsg?.timestamp ?? 0));
++}
++
++// ΓöÇΓöÇ Realtime: one inbox channel for all incoming messages ΓöÇΓöÇ
++supabase.channel(`chat_inbox_${user.id}`)
++  .on('postgres_changes', {
++    event: 'INSERT', schema: 'public', table: 'messages',
++    filter: `receiver_id=eq.${user.id}`,
++  }, (payload) => {
++    const m = payload.new;
++    if (activeConvoId && m.sender_id === activeConvoId) {
++      appendMessage(m, false);
++      markSeen(m.sender_id);
++    } else {
++      loadConversations();
++    }
++  }).subscribe();
++
++// ΓöÇΓöÇ Init ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
++renderNavbar();
++initNotifications(supabase, user.id).catch(e => console.warn('notif:', e));
++loadChatAd(); // single call
++
++const to = new URLSearchParams(location.search).get('to');
++if (to) {
++  try {
++    const p = await getProfile(to);
++    if (p) openConvo(to, p.username, p.profile_image);
++  } catch (e) { console.warn('deep-link profile failed:', e); }
++}
++loadConversations();
+ </script>
+ </body>
+ </html>
+diff --git a/Linka-Web/index.html b/Linka-Web/index.html
+index eb909b9..41f1202 100644
+--- a/Linka-Web/index.html
++++ b/Linka-Web/index.html
+@@ -30,6 +30,12 @@
+           </div>
+         </div>
+         <div style="margin-top:16px;display:flex;flex-direction:column;gap:4px;" id="sidebar-nav"></div>
++        <div class="card" style="padding:20px;margin-top:16px;">
++          <h3 style="font-size:14px;font-weight:900;margin-bottom:12px;">Friends</h3>
++          <div id="friends-list" style="display:flex;flex-direction:column;gap:12px;">
++            <div class="skeleton" style="height:40px;"></div>
++          </div>
++        </div>
+       </aside>
+ 
+       <!-- Center feed -->
+@@ -63,6 +69,7 @@
+           <h3 style="font-size:14px;font-weight:900;margin-bottom:12px;">Trending Products</h3>
+           <div id="trending-products" style="display:flex;flex-direction:column;gap:10px;"></div>
+         </div>
++        <div id="home-ads"></div>
+       </aside>
+ 
+     </div>
+@@ -147,11 +154,14 @@ try {
+   initNotifications(supabase, currentUser.id).catch(e => console.warn('notif:', e));
+   renderSidebarProfile();
+   renderSidebarNav();
+-  loadStories();
+-  loadPosts();
+-  loadSuggested();
+-  loadTrending();
+   renderFooter();
++
++  loadStories().catch(e => console.warn('stories', e));
++  loadPosts().catch(e => console.warn('posts', e));
++  loadSuggested().catch(e => console.warn('suggested', e));
++  loadTrending().catch(e => console.warn('trending', e));
++  loadFriends().catch(e => console.warn('friends', e));
++  loadHomeAds().catch(e => console.warn('ads', e));
+ } catch (err) {
+   console.error('Init error:', err);
+   if (!window.location.pathname.includes('login')) {
+@@ -259,7 +269,6 @@ function markStorySeen(id) {
+ async function loadStories() {
+   const seen = getSeenStories();
+   const p    = currentProfile;
+-
+   const addBtn = `
+   <div class="story-item" onclick="openCreatePost()" style="cursor:pointer;">
+     <div style="padding:2px;border-radius:50%;background:var(--gradient-primary);">
+@@ -273,9 +282,19 @@ async function loadStories() {
+     <span class="story-name">Your Story</span>
+   </div>`;
+ 
+-  const { data } = await supabase.from('stories')
+-    .select('id, image_url, media_url, created_at, profiles(id, username, profile_image)')
+-    .order('created_at', { ascending: false }).limit(18);
++  let data = [];
++  try {
++    const res = await supabase.from('stories')
++      .select('id, image_url, media_url, created_at, profiles(id, username, profile_image)')
++      .order('created_at', { ascending: false }).limit(18);
++    if (res.error) throw res.error;
++    data = res.data ?? [];
++  } catch (e) {
++    console.warn('stories fetch', e);
++    document.getElementById('stories-row').innerHTML = addBtn +
++      `<span style="font-size:12px;color:var(--text-muted);align-self:center;">Could not load stories</span>`;
++    return;
++  }
+ 
+   const items = (data ?? []).map(s => {
+     const prof   = s.profiles ?? {};
+@@ -328,17 +347,30 @@ window.closeStoryViewer = () => {
+ async function loadPosts() {
+   if (loadingPosts || noMorePosts) return;
+   loadingPosts = true;
+-  const { data } = await supabase.from('posts')
+-    .select('*, profiles(id, username, profile_image, is_verified)')
+-    .order('created_at', { ascending: false })
+-    .range(postOffset, postOffset + PAGE - 1);
+-  if (!data || data.length < PAGE) noMorePosts = true;
+-  postOffset += (data?.length ?? 0);
++  let data = [];
++  try {
++    const res = await supabase.from('posts')
++      .select('*, profiles(id, username, profile_image, is_verified)')
++      .order('created_at', { ascending: false })
++      .range(postOffset, postOffset + PAGE - 1);
++    if (res.error) throw res.error;
++    data = res.data ?? [];
++  } catch (e) {
++    console.warn('posts fetch', e);
++    loadingPosts = false;
++    noMorePosts  = true;
++    const container = document.getElementById('posts-feed');
++    if (postOffset === 0) container.innerHTML =
++      `<div class="empty-state"><h3>Could not load posts</h3><p>Check your connection and refresh.</p></div>`;
++    return;
++  }
++  if (data.length < PAGE) noMorePosts = true;
++  postOffset += data.length;
+   loadingPosts = false;
+ 
+   const container = document.getElementById('posts-feed');
+   if (postOffset <= PAGE && container.querySelector('.spinner')) container.innerHTML = '';
+-  if (!data?.length && postOffset === 0) {
++  if (!data.length && postOffset === 0) {
+     container.innerHTML = `<div class="empty-state">${Package}<h3>No posts yet</h3><p>Be the first to share something!</p></div>`;
+     return;
+   }
+@@ -418,8 +450,17 @@ window.submitPost = async () => {
+ 
+ // ΓöÇΓöÇ Suggested sellers ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+ async function loadSuggested() {
+-  const { data } = await supabase.from('profiles').select('id,username,profile_image,is_verified').eq('role','seller').limit(5);
+-  document.getElementById('suggested-sellers').innerHTML = (data ?? []).map(p => `
++  let data = [];
++  try {
++    const res = await supabase.from('profiles').select('id,username,profile_image,is_verified').eq('role','seller').limit(5);
++    if (res.error) throw res.error;
++    data = res.data ?? [];
++  } catch (e) {
++    console.warn('suggested fetch', e);
++    document.getElementById('suggested-sellers').innerHTML = '<p style="font-size:13px;color:var(--text-muted);">Could not load suggestions</p>';
++    return;
++  }
++  document.getElementById('suggested-sellers').innerHTML = data.map(p => `
+   <div style="display:flex;align-items:center;gap:10px;">
+     <img class="avatar avatar-sm avatar-circle" src="${avatarUrl(p.profile_image, p.username)}" alt=""
+          style="cursor:pointer;" onclick="window._openUserProfile('${esc(p.id)}')">
+@@ -433,8 +474,17 @@ async function loadSuggested() {
+ 
+ // ΓöÇΓöÇ Trending ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+ async function loadTrending() {
+-  const { data } = await supabase.from('products').select('id,name,price,images').limit(4).order('created_at',{ascending:false});
+-  document.getElementById('trending-products').innerHTML = (data ?? []).map(p => `
++  let data = [];
++  try {
++    const res = await supabase.from('products').select('id,name,price,images').limit(4).order('created_at',{ascending:false});
++    if (res.error) throw res.error;
++    data = res.data ?? [];
++  } catch (e) {
++    console.warn('trending fetch', e);
++    document.getElementById('trending-products').innerHTML = '<p style="font-size:13px;color:var(--text-muted);">Could not load trending</p>';
++    return;
++  }
++  document.getElementById('trending-products').innerHTML = data.map(p => `
+   <a href="marketplace.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;">
+     <img class="avatar avatar-sm" src="${p.images?.[0]??''}" style="border-radius:8px;" onerror="this.style.background='var(--surface-2)'">
+     <div style="flex:1;min-width:0;">
+@@ -444,6 +494,85 @@ async function loadTrending() {
+   </a>`).join('') || '<p style="font-size:13px;color:var(--text-muted);">No products yet</p>';
+ }
+ 
++// ΓöÇΓöÇ Friends (mutual follows) ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
++async function loadFriends() {
++  const list = document.getElementById('friends-list');
++  let friendIds = [];
++  try {
++    const [following, followers] = await Promise.all([
++      supabase.from('follows').select('following_id').eq('follower_id', currentUser.id).limit(500),
++      supabase.from('follows').select('follower_id').eq('following_id', currentUser.id).limit(500),
++    ]);
++    if (following.error) throw following.error;
++    if (followers.error) throw followers.error;
++    const setB = new Set((followers.data ?? []).map(f => f.follower_id));
++    friendIds = (following.data ?? []).map(f => f.following_id)
++      .filter(id => setB.has(id) && id !== currentUser.id);
++  } catch (e) {
++    console.warn('friends fetch', e);
++    list.innerHTML = '<p style="font-size:13px;color:var(--text-muted);">Could not load friends</p>';
++    return;
++  }
++  if (!friendIds.length) {
++    list.innerHTML = '<p style="font-size:13px;color:var(--text-muted);">Find people on the Feed to follow</p>';
++    return;
++  }
++  let profiles = [];
++  try {
++    const res = await supabase.from('profiles')
++      .select('id,username,profile_image')
++      .in('id', friendIds).limit(5);
++    if (res.error) throw res.error;
++    profiles = res.data ?? [];
++  } catch (e) {
++    console.warn('friends profiles fetch', e);
++    list.innerHTML = '<p style="font-size:13px;color:var(--text-muted);">Could not load friends</p>';
++    return;
++  }
++  if (!profiles.length) {
++    list.innerHTML = '<p style="font-size:13px;color:var(--text-muted);">Find people on the Feed to follow</p>';
++    return;
++  }
++  list.innerHTML = profiles.map(p => `
++  <div style="display:flex;align-items:center;gap:10px;">
++    <img class="avatar avatar-sm avatar-circle" src="${avatarUrl(p.profile_image, p.username)}"
++         onclick="window._openUserProfile('${esc(p.id)}')" style="cursor:pointer;">
++    <div style="flex:1;min-width:0;">
++      <div style="font-size:13px;font-weight:800;">${esc(p.username)}</div>
++    </div>
++    <a class="btn btn-secondary btn-sm" href="chat.html?to=${esc(p.id)}">${MessageCircle} Message</a>
++  </div>`).join('');
++}
++
++// ΓöÇΓöÇ Sponsored ads (home) ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
++async function loadHomeAds() {
++  const slot = document.getElementById('home-ads');
++  let ads = [];
++  try {
++    const today = new Date().toISOString().slice(0, 10);
++    const res = await supabase.from('ads')
++      .select('id,title,image_url,target_url')
++      .eq('is_active', true)
++      .lte('start_date', today)
++      .gte('end_date', today)
++      .order('start_date', { ascending: false })
++      .limit(2);
++    if (res.error) throw res.error;
++    ads = res.data ?? [];
++  } catch (e) {
++    console.warn('home ads fetch', e);
++    return; // no empty ad card on failure
++  }
++  slot.innerHTML = ads.map(ad => `
++  <div class="ads-card" onclick="window.open('${esc(ad.target_url ?? '#')}', '_blank')">
++    <img src="${esc(ad.image_url ?? '')}" loading="lazy" onerror="this.style.display='none'">
++    <div class="ads-card-info">
++      <div class="ads-card-title">${esc(ad.title ?? '')}</div>
++      <span class="ads-card-badge">Sponsored</span>
++    </div>
++  </div>`).join('');
++}
++
+ // ΓöÇΓöÇ Footer ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+ function renderFooter() {
+   const el = document.getElementById('site-footer');
+diff --git a/Linka-Web/src/css/pages.css b/Linka-Web/src/css/pages.css
+index c899165..e8ef14a 100644
+--- a/Linka-Web/src/css/pages.css
++++ b/Linka-Web/src/css/pages.css
+@@ -319,6 +319,47 @@
+ }
+ .chat-input-row .input { resize: none; border-radius: var(--r-lg); padding: 10px 16px; max-height: 120px; }
+ 
++/* ΓöÇΓöÇ Ads card ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ */
++.ads-card {
++  background: var(--surface);
++  border: 1px solid var(--border);
++  border-radius: 16px;
++  overflow: hidden;
++  cursor: pointer;
++  transition: transform .2s var(--ease), box-shadow .2s var(--ease);
++  margin-bottom: 12px;
++}
++.ads-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
++.ads-card img { width: 100%; height: 120px; object-fit: cover; display: block; }
++.ads-card-info { padding: 10px 12px; }
++.ads-card-title { font-size: 13px; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
++.ads-card-badge {
++  display: inline-block;
++  margin-top: 4px;
++  font-size: 10px;
++  font-weight: 700;
++  color: var(--text-muted);
++  text-transform: uppercase;
++  letter-spacing: .5px;
++}
++
++/* ΓöÇΓöÇ Chat unread badge ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ */
++.chat-item-badge {
++  flex-shrink: 0;
++  background: var(--gradient-primary);
++  color: #fff;
++  font-size: 11px;
++  font-weight: 800;
++  min-width: 20px;
++  height: 20px;
++  border-radius: 10px;
++  display: flex;
++  align-items: center;
++  justify-content: center;
++  padding: 0 6px;
++  margin-left: 6px;
++}
++
+ /* ΓöÇΓöÇ Profile page ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ */
+ .profile-banner {
+   height: 200px;

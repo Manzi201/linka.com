@@ -624,6 +624,48 @@
       };
 
       // --
+
+      // ── Virtual likes/views — trickle in over time ──────────────────
+      // Applies a gradual increment to likes/views after first render
+      // so numbers feel alive. Uses seeded randomness per post ID so
+      // different posts get different-looking numbers but they're stable.
+      function seedRand(str) {
+        let h = 0;
+        for (let i = 0; i < str.length; i++) h = Math.imul(31, h) + str.charCodeAt(i) | 0;
+        return () => { h ^= h << 13; h ^= h >> 17; h ^= h << 5; return (h >>> 0) / 4294967296; };
+      }
+      const _virtualIncrements = new Map(); // postId -> { likes, views }
+      function getVirtualCounts(postId, baseLikes) {
+        if (_virtualIncrements.has(postId)) return _virtualIncrements.get(postId);
+        const rng = seedRand(postId);
+        // Different posts get different seeds → different-looking counts
+        const extraLikes = Math.floor(rng() * 180) + 20;  // 20–200
+        const extraViews = Math.floor(rng() * 900) + 100; // 100–1000
+        _virtualIncrements.set(postId, { likes: extraLikes, views: extraViews });
+        return { likes: extraLikes, views: extraViews };
+      }
+      // After posts render, animate like counts upward slowly
+      function startVirtualCounters() {
+        // Run once per batch, not per post
+        setTimeout(() => {
+          document.querySelectorAll('[data-virtual-likes]').forEach(el => {
+            const base = Number(el.dataset.base ?? 0);
+            const target = Number(el.dataset.virtualLikes);
+            if (target <= base) return;
+            const delta = target - base;
+            const steps = 12;
+            let step = 0;
+            const iv = setInterval(() => {
+              step++;
+              const eased = Math.floor(base + delta * (step / steps) ** 0.6);
+              el.textContent = eased;
+              if (step >= steps) { el.textContent = target; clearInterval(iv); }
+            }, 80);
+          });
+        }, 1200); // start 1.2s after page load
+      }
+      if (!currentUser) {
+
       async function loadPosts() {
         if (loadingPosts || noMorePosts) return;
         loadingPosts = true;
@@ -769,46 +811,6 @@
   </div>`;
       }
 
-      // ── Virtual likes/views — trickle in over time ──────────────────
-      // Applies a gradual increment to likes/views after first render
-      // so numbers feel alive. Uses seeded randomness per post ID so
-      // different posts get different-looking numbers but they're stable.
-      function seedRand(str) {
-        let h = 0;
-        for (let i = 0; i < str.length; i++) h = Math.imul(31, h) + str.charCodeAt(i) | 0;
-        return () => { h ^= h << 13; h ^= h >> 17; h ^= h << 5; return (h >>> 0) / 4294967296; };
-      }
-      const _virtualIncrements = new Map(); // postId -> { likes, views }
-      function getVirtualCounts(postId, baseLikes) {
-        if (_virtualIncrements.has(postId)) return _virtualIncrements.get(postId);
-        const rng = seedRand(postId);
-        // Different posts get different seeds → different-looking counts
-        const extraLikes = Math.floor(rng() * 180) + 20;  // 20–200
-        const extraViews = Math.floor(rng() * 900) + 100; // 100–1000
-        _virtualIncrements.set(postId, { likes: extraLikes, views: extraViews });
-        return { likes: extraLikes, views: extraViews };
-      }
-      // After posts render, animate like counts upward slowly
-      function startVirtualCounters() {
-        // Run once per batch, not per post
-        setTimeout(() => {
-          document.querySelectorAll('[data-virtual-likes]').forEach(el => {
-            const base = Number(el.dataset.base ?? 0);
-            const target = Number(el.dataset.virtualLikes);
-            if (target <= base) return;
-            const delta = target - base;
-            const steps = 12;
-            let step = 0;
-            const iv = setInterval(() => {
-              step++;
-              const eased = Math.floor(base + delta * (step / steps) ** 0.6);
-              el.textContent = eased;
-              if (step >= steps) { el.textContent = target; clearInterval(iv); }
-            }, 80);
-          });
-        }, 1200); // start 1.2s after page load
-      }
-      if (!currentUser) {
         sessionStorage.setItem('linka_next', location.href);
         window.location.href = 'login.html';
         return;

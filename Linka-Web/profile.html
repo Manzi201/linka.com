@@ -553,13 +553,15 @@
         container.innerHTML = `<div class="empty-state">${Grid}<h3>No posts yet</h3><p>Share something from the feed!</p></div>`;
         return;
       }
-      container.innerHTML = `<div style="columns:3;gap:8px;column-gap:8px;">${data.map(p => `
-  <div style="break-inside:avoid;margin-bottom:8px;border-radius:12px;overflow:hidden;background:var(--surface-2);position:relative;">
+      container.innerHTML = `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+${data.map(p => `
+  <div style="border-radius:12px;overflow:hidden;background:var(--surface-2);position:relative;aspect-ratio:1/1;">
     ${p.media_urls?.[0]
-          ? `<img src="${esc(p.media_urls[0])}" style="width:100%;display:block;border-radius:12px;" loading="lazy" onerror="this.style.background='var(--surface-2)'">`
-          : `<div style="padding:14px;font-size:13px;color:var(--text-secondary);min-height:80px;line-height:1.5;">${esc(p.content?.slice(0, 120) ?? '')}</div>`}
+          ? `<img src="${esc(p.media_urls[0])}" style="width:100%;height:100%;object-fit:cover;display:block;" loading="lazy" onerror="this.style.background='var(--surface-2)'">`
+          : `<div style="padding:14px;font-size:13px;color:var(--text-secondary);height:100%;display:flex;align-items:center;line-height:1.5;">${esc(p.content?.slice(0, 80) ?? '')}</div>`}
     <button onclick="deletePost('${p.id}')" title="Delete post" style="position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;background:rgba(239,68,68,.85);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;backdrop-filter:blur(4px);">&#215;</button>
-  </div>`).join('')}</div>`;
+  </div>`).join('')}
+</div>`;
     }
 
     // --Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬ Products tab Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬

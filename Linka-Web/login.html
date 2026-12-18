@@ -1,15 +1,27 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sign In — Linka</title>
   <link rel="icon" href="assets/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { height: 100%; }
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      height: 100%;
+    }
 
     body {
       font-family: 'Inter', sans-serif;
@@ -26,59 +38,100 @@
       display: none;
       overflow: hidden;
     }
-    @media (min-width: 768px) { .photo-side { display: block; } }
+
+    @media (min-width: 768px) {
+      .photo-side {
+        display: block;
+      }
+    }
 
     .photo-side img {
-      position: absolute; inset: 0;
-      width: 100%; height: 100%;
-      object-fit: cover; object-position: center;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
     }
+
     /* gradient overlay so text is readable */
     .photo-side::after {
       content: '';
-      position: absolute; inset: 0;
-      background: linear-gradient(
-        to right,
-        rgba(12,14,24,.1) 0%,
-        rgba(12,14,24,.25) 100%
-      ),
-      linear-gradient(
-        to top,
-        rgba(12,14,24,.85) 0%,
-        rgba(12,14,24,.2) 50%,
-        transparent 100%
-      );
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right,
+          rgba(12, 14, 24, .1) 0%,
+          rgba(12, 14, 24, .25) 100%),
+        linear-gradient(to top,
+          rgba(12, 14, 24, .85) 0%,
+          rgba(12, 14, 24, .2) 50%,
+          transparent 100%);
     }
 
     .photo-content {
-      position: absolute; bottom: 0; left: 0; right: 0;
-      z-index: 1; padding: 44px 48px;
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 1;
+      padding: 44px 48px;
     }
+
     .photo-logo {
-      font-size: 48px; font-weight: 900; letter-spacing: -2px;
-      background: linear-gradient(135deg,#FF006A,#FF8C42);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-      margin-bottom: 10px; line-height: 1;
+      font-size: 48px;
+      font-weight: 900;
+      letter-spacing: -2px;
+      background: linear-gradient(135deg, #FF006A, #FF8C42);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 10px;
+      line-height: 1;
     }
+
     .photo-tagline {
-      font-size: 15px; color: rgba(255,255,255,.65); font-weight: 500;
+      font-size: 15px;
+      color: rgba(255, 255, 255, .65);
+      font-weight: 500;
       margin-bottom: 28px;
     }
+
     .photo-stats {
-      display: flex; gap: 28px; flex-wrap: wrap;
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
     }
-    .photo-stat { text-align: left; }
-    .photo-stat-num { font-size: 24px; font-weight: 900; color: #fff; letter-spacing: -0.5px; }
-    .photo-stat-lbl { font-size: 12px; color: rgba(255,255,255,.5); font-weight: 600; margin-top: 2px; }
+
+    .photo-stat {
+      text-align: left;
+    }
+
+    .photo-stat-num {
+      font-size: 24px;
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: -0.5px;
+    }
+
+    .photo-stat-lbl {
+      font-size: 12px;
+      color: rgba(255, 255, 255, .5);
+      font-weight: 600;
+      margin-top: 2px;
+    }
 
     /* ══════════════ RIGHT — Form side ══════════════ */
     .form-side {
-      width: 100%; max-width: 440px;
-      display: flex; align-items: center; justify-content: center;
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       padding: 32px 24px;
       background: #0c0e18;
-      border-left: 1px solid rgba(255,255,255,.07);
+      border-left: 1px solid rgba(255, 255, 255, .07);
     }
+
     @media (max-width: 767px) {
       .form-side {
         max-width: 100%;
@@ -86,135 +139,384 @@
         align-items: flex-start;
         padding-top: 56px;
         /* On mobile, show the bg photo full-screen behind the form */
-        background: rgba(12,14,24,.88);
+        background: rgba(12, 14, 24, .88);
         backdrop-filter: blur(18px);
         position: relative;
       }
+
       /* Mobile: show photo as fixed background */
       body::before {
         content: '';
-        position: fixed; inset: 0; z-index: -1;
+        position: fixed;
+        inset: 0;
+        z-index: -1;
         background: url('assets/auth_bg.jpg') center/cover no-repeat;
       }
     }
 
-    .form-box { width: 100%; max-width: 380px; }
+    .form-box {
+      width: 100%;
+      max-width: 380px;
+    }
 
     /* Logo */
-    .logo-row { display: flex; align-items: center; gap: 10px; margin-bottom: 32px; }
-    .logo-row img { width: 36px; height: 36px; border-radius: 10px; object-fit: contain; background: rgba(255,255,255,.08); }
-    .logo-name { font-size: 22px; font-weight: 900; letter-spacing: -0.5px; }
+    .logo-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+
+    .logo-row img {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      object-fit: contain;
+      background: rgba(255, 255, 255, .08);
+    }
+
+    .logo-name {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+    }
 
     /* Tab switcher */
     .tabs {
-      display: flex; gap: 0;
-      border-bottom: 1.5px solid rgba(255,255,255,.1);
+      display: flex;
+      gap: 0;
+      border-bottom: 1.5px solid rgba(255, 255, 255, .1);
       margin-bottom: 28px;
     }
+
     .tab-btn {
-      flex: 1; padding: 10px 8px 12px;
-      background: none; border: none; border-bottom: 2.5px solid transparent;
+      flex: 1;
+      padding: 10px 8px 12px;
+      background: none;
+      border: none;
+      border-bottom: 2.5px solid transparent;
       margin-bottom: -1.5px;
-      color: rgba(255,255,255,.4); font-size: 14px; font-weight: 700;
-      cursor: pointer; font-family: inherit; transition: all .2s;
+      color: rgba(255, 255, 255, .4);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all .2s;
     }
-    .tab-btn.active { color: #fff; border-bottom-color: #FF006A; }
+
+    .tab-btn.active {
+      color: #fff;
+      border-bottom-color: #FF006A;
+    }
 
     /* Titles */
-    .form-title { font-size: 24px; font-weight: 900; letter-spacing: -.5px; margin-bottom: 5px; }
-    .form-sub { font-size: 13px; color: rgba(255,255,255,.4); margin-bottom: 22px; }
+    .form-title {
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: -.5px;
+      margin-bottom: 5px;
+    }
+
+    .form-sub {
+      font-size: 13px;
+      color: rgba(255, 255, 255, .4);
+      margin-bottom: 22px;
+    }
 
     /* Error */
     .error-msg {
-      display: none; background: rgba(239,68,68,.1);
-      border: 1px solid rgba(239,68,68,.3); border-radius: 10px;
-      color: #FCA5A5; padding: 10px 14px; font-size: 13px;
-      font-weight: 600; margin-bottom: 16px;
+      display: none;
+      background: rgba(239, 68, 68, .1);
+      border: 1px solid rgba(239, 68, 68, .3);
+      border-radius: 10px;
+      color: #FCA5A5;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 16px;
     }
-    .error-msg.show { display: block; }
+
+    .error-msg.show {
+      display: block;
+    }
 
     /* Form */
-    .form { display: flex; flex-direction: column; gap: 15px; }
+    .form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
 
     .field-label {
-      display: block; font-size: 11px; font-weight: 800;
-      color: rgba(255,255,255,.45); margin-bottom: 7px;
-      text-transform: uppercase; letter-spacing: .5px;
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      color: rgba(255, 255, 255, .45);
+      margin-bottom: 7px;
+      text-transform: uppercase;
+      letter-spacing: .5px;
     }
-    .input-wrap { position: relative; display: flex; align-items: center; }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
     .input-icon {
-      position: absolute; left: 13px;
-      color: rgba(255,255,255,.3); pointer-events: none;
-      display: flex; align-items: center;
+      position: absolute;
+      left: 13px;
+      color: rgba(255, 255, 255, .3);
+      pointer-events: none;
+      display: flex;
+      align-items: center;
     }
+
     .field-input {
-      width: 100%; background: rgba(255,255,255,.07);
-      border: 1.5px solid rgba(255,255,255,.1); border-radius: 12px;
-      padding: 13px 13px 13px 42px; color: #fff;
-      font-size: 15px; font-family: inherit; outline: none;
+      width: 100%;
+      background: rgba(255, 255, 255, .07);
+      border: 1.5px solid rgba(255, 255, 255, .1);
+      border-radius: 12px;
+      padding: 13px 13px 13px 42px;
+      color: #fff;
+      font-size: 15px;
+      font-family: inherit;
+      outline: none;
       transition: border-color .18s, background .18s, box-shadow .18s;
     }
-    .field-input::placeholder { color: rgba(255,255,255,.2); }
-    .field-input:focus {
-      border-color: rgba(255,0,106,.5);
-      background: rgba(255,255,255,.09);
-      box-shadow: 0 0 0 3px rgba(255,0,106,.1);
-    }
-    .pw-toggle {
-      position: absolute; right: 11px; background: none; border: none;
-      cursor: pointer; color: rgba(255,255,255,.3); padding: 4px;
-      display: flex; align-items: center; transition: color .18s;
-    }
-    .pw-toggle:hover { color: rgba(255,255,255,.65); }
 
-    .forgot { text-align: right; margin-top: -6px; }
-    .forgot a { font-size: 12px; color: rgba(255,0,106,.8); font-weight: 700; text-decoration: none; }
-    .forgot a:hover { color: #FF006A; }
+    .field-input::placeholder {
+      color: rgba(255, 255, 255, .2);
+    }
+
+    .field-input:focus {
+      border-color: rgba(255, 0, 106, .5);
+      background: rgba(255, 255, 255, .09);
+      box-shadow: 0 0 0 3px rgba(255, 0, 106, .1);
+    }
+
+    .pw-toggle {
+      position: absolute;
+      right: 11px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: rgba(255, 255, 255, .3);
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      transition: color .18s;
+    }
+
+    .pw-toggle:hover {
+      color: rgba(255, 255, 255, .65);
+    }
+
+    .forgot {
+      text-align: right;
+      margin-top: -6px;
+    }
+
+    .forgot a {
+      font-size: 12px;
+      color: rgba(255, 0, 106, .8);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .forgot a:hover {
+      color: #FF006A;
+    }
 
     /* Submit button */
     .submit-btn {
-      width: 100%; padding: 14px; border: none; border-radius: 12px;
-      background: linear-gradient(135deg,#FF006A,#FF8C42);
-      color: #fff; font-size: 15px; font-weight: 800; letter-spacing: .2px;
-      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
-      box-shadow: 0 4px 20px rgba(255,0,106,.3);
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #FF006A, #FF8C42);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: .2px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 20px rgba(255, 0, 106, .3);
       transition: transform .15s, box-shadow .15s, opacity .15s;
       font-family: inherit;
     }
-    .submit-btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 6px 24px rgba(255,0,106,.45); }
-    .submit-btn:disabled { opacity: .55; cursor: not-allowed; }
 
-    .switch-row { text-align: center; font-size: 13px; color: rgba(255,255,255,.35); margin-top: 16px; }
-    .switch-row a { color: #FF8C42; font-weight: 700; cursor: pointer; text-decoration: none; }
+    .submit-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 24px rgba(255, 0, 106, .45);
+    }
+
+    .submit-btn:disabled {
+      opacity: .55;
+      cursor: not-allowed;
+    }
+
+    .switch-row {
+      text-align: center;
+      font-size: 13px;
+      color: rgba(255, 255, 255, .35);
+      margin-top: 16px;
+    }
+
+    .switch-row a {
+      color: #FF8C42;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+    }
 
     /* Step dots */
-    .step-dots { display: flex; align-items: center; justify-content: center; margin-bottom: 24px; }
-    .step-dot {
-      width: 32px; height: 32px; border-radius: 50%;
-      background: rgba(255,255,255,.08); border: 2px solid rgba(255,255,255,.12);
-      color: rgba(255,255,255,.35); font-size: 13px; font-weight: 800;
-      display: flex; align-items: center; justify-content: center; transition: all .25s;
+    .step-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
     }
-    .step-dot.active { background: linear-gradient(135deg,#FF006A,#FF8C42); border-color: transparent; color: #fff; box-shadow: 0 4px 14px rgba(255,0,106,.3); }
-    .step-dot.done { background: rgba(16,185,129,.15); border-color: #10B981; color: #10B981; }
-    .step-line { flex: 1; height: 1.5px; max-width: 44px; background: rgba(255,255,255,.1); transition: background .25s; }
-    .step-line.done { background: #10B981; }
+
+    .step-dot {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .08);
+      border: 2px solid rgba(255, 255, 255, .12);
+      color: rgba(255, 255, 255, .35);
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all .25s;
+    }
+
+    .step-dot.active {
+      background: linear-gradient(135deg, #FF006A, #FF8C42);
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(255, 0, 106, .3);
+    }
+
+    .step-dot.done {
+      background: rgba(16, 185, 129, .15);
+      border-color: #10B981;
+      color: #10B981;
+    }
+
+    .step-line {
+      flex: 1;
+      height: 1.5px;
+      max-width: 44px;
+      background: rgba(255, 255, 255, .1);
+      transition: background .25s;
+    }
+
+    .step-line.done {
+      background: #10B981;
+    }
 
     /* Spinner */
-    .spin { width: 22px; height: 22px; border-radius: 50%; border: 2.5px solid rgba(255,255,255,.15); border-top-color: #FF006A; animation: sp .7s linear infinite; }
-    @keyframes sp { to { transform: rotate(360deg); } }
+    .spin {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2.5px solid rgba(255, 255, 255, .15);
+      border-top-color: #FF006A;
+      animation: sp .7s linear infinite;
+    }
+
+    @keyframes sp {
+      to {
+        transform: rotate(360deg);
+      }
+    }
 
     /* Toast */
-    #toast-container { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; z-index: 9999; pointer-events: none; }
-    .toast { padding: 10px 20px; border-radius: 999px; font-size: 13px; font-weight: 700; color: #fff; box-shadow: 0 4px 16px rgba(0,0,0,.35); animation: fadeUp .25s ease; }
-    .toast.success { background: #10B981; }
-    .toast.error   { background: #EF4444; }
-    @keyframes fadeUp { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+    #toast-container {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      z-index: 9999;
+      pointer-events: none;
+    }
+
+    .toast {
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, .35);
+      animation: fadeUp .25s ease;
+    }
+
+    .toast.success {
+      background: #10B981;
+    }
+
+    .toast.error {
+      background: #EF4444;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
 
     /* Footer note */
-    .footer-note { font-size: 11px; color: rgba(255,255,255,.18); text-align: center; margin-top: 24px; line-height: 1.6; }
+    .footer-note {
+      font-size: 11px;
+      color: rgba(255, 255, 255, .18);
+      text-align: center;
+      margin-top: 24px;
+      line-height: 1.6;
+    }
+
+    /* Google OAuth button */
+    .google-btn {
+      width: 100%;
+      padding: 13px 16px;
+      border: 1.5px solid rgba(255, 255, 255, .12);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, .06);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: .1px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-family: inherit;
+      transition: background .18s, border-color .18s;
+    }
+
+    .google-btn:hover {
+      background: rgba(255, 255, 255, .1);
+      border-color: rgba(255, 255, 255, .22);
+    }
   </style>
 </head>
+
 <body>
 
   <!-- LEFT: photo -->
@@ -263,24 +565,65 @@
           <div>
             <label class="field-label">Email</label>
             <div class="input-wrap">
-              <span class="input-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>
-              <input class="field-input" type="email" id="l-email" placeholder="you@example.com" required autocomplete="email">
+              <span class="input-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                  <polyline points="22,6 12,13 2,6" />
+                </svg></span>
+              <input class="field-input" type="email" id="l-email" placeholder="you@example.com" required
+                autocomplete="email">
             </div>
           </div>
           <div>
             <label class="field-label">Password</label>
             <div class="input-wrap">
-              <span class="input-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
-              <input class="field-input" type="password" id="l-pass" placeholder="Your password" required autocomplete="current-password">
-              <button type="button" class="pw-toggle" onclick="togglePw('l-pass',this)"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+              <span class="input-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="11" rx="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg></span>
+              <input class="field-input" type="password" id="l-pass" placeholder="Your password" required
+                autocomplete="current-password">
+              <button type="button" class="pw-toggle" onclick="togglePw('l-pass',this)"><svg
+                  xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg></button>
             </div>
           </div>
           <div class="forgot"><a href="forgot.html">Forgot password?</a></div>
           <button type="submit" class="submit-btn" id="login-btn">
             Sign In
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
           </button>
         </form>
+        <!-- Divider -->
+        <div style="display:flex;align-items:center;gap:10px;margin:16px 0;">
+          <div style="flex:1;height:1px;background:rgba(255,255,255,.1);"></div>
+          <span style="font-size:11px;font-weight:700;color:rgba(255,255,255,.25);">OR</span>
+          <div style="flex:1;height:1px;background:rgba(255,255,255,.1);"></div>
+        </div>
+        <!-- Google Sign In -->
+        <button class="google-btn" onclick="handleGoogleAuth()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 48 48">
+            <path fill="#FFC107"
+              d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24c0,11.045,8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z" />
+            <path fill="#FF3D00"
+              d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z" />
+            <path fill="#4CAF50"
+              d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z" />
+            <path fill="#1976D2"
+              d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571c0.001-0.001,0.002-0.001,0.003-0.002l6.19,5.238C36.971,39.205,44,34,44,24C44,22.659,43.862,21.35,43.611,20.083z" />
+          </svg>
+          Continue with Google
+        </button>
         <p class="switch-row">Don't have an account? <a onclick="switchTab('signup')">Create one free</a></p>
       </div>
 
@@ -303,28 +646,75 @@
             <div>
               <label class="field-label">Email</label>
               <div class="input-wrap">
-                <span class="input-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>
-                <input class="field-input" type="email" id="s-email" placeholder="you@example.com" required autocomplete="email">
+                <span class="input-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                    <polyline points="22,6 12,13 2,6" />
+                  </svg></span>
+                <input class="field-input" type="email" id="s-email" placeholder="you@example.com" required
+                  autocomplete="email">
               </div>
             </div>
             <div>
               <label class="field-label">Password</label>
               <div class="input-wrap">
-                <span class="input-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
-                <input class="field-input" type="password" id="s-pass" placeholder="Min 6 characters" required minlength="6" autocomplete="new-password">
-                <button type="button" class="pw-toggle" onclick="togglePw('s-pass',this)"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                <span class="input-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <rect x="3" y="11" width="18" height="11" rx="2" />
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                  </svg></span>
+                <input class="field-input" type="password" id="s-pass" placeholder="Min 6 characters" required
+                  minlength="6" autocomplete="new-password">
+                <button type="button" class="pw-toggle" onclick="togglePw('s-pass',this)"><svg
+                    xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg></button>
               </div>
             </div>
             <div>
               <label class="field-label">Confirm Password</label>
               <div class="input-wrap">
-                <span class="input-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
-                <input class="field-input" type="password" id="s-pass2" placeholder="Repeat password" required minlength="6" autocomplete="new-password">
-                <button type="button" class="pw-toggle" onclick="togglePw('s-pass2',this)"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                <span class="input-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <rect x="3" y="11" width="18" height="11" rx="2" />
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                  </svg></span>
+                <input class="field-input" type="password" id="s-pass2" placeholder="Repeat password" required
+                  minlength="6" autocomplete="new-password">
+                <button type="button" class="pw-toggle" onclick="togglePw('s-pass2',this)"><svg
+                    xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg></button>
               </div>
             </div>
             <button type="submit" class="submit-btn">Continue &rarr;</button>
           </form>
+          <!-- Divider -->
+          <div style="display:flex;align-items:center;gap:10px;margin:16px 0;">
+            <div style="flex:1;height:1px;background:rgba(255,255,255,.1);"></div>
+            <span style="font-size:11px;font-weight:700;color:rgba(255,255,255,.25);">OR</span>
+            <div style="flex:1;height:1px;background:rgba(255,255,255,.1);"></div>
+          </div>
+          <button class="google-btn" onclick="handleGoogleAuth()">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 48 48">
+              <path fill="#FFC107"
+                d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24c0,11.045,8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z" />
+              <path fill="#FF3D00"
+                d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z" />
+              <path fill="#4CAF50"
+                d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z" />
+              <path fill="#1976D2"
+                d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571c0.001-0.001,0.002-0.001,0.003-0.002l6.19,5.238C36.971,39.205,44,34,44,24C44,22.659,43.862,21.35,43.611,20.083z" />
+            </svg>
+            Sign up with Google
+          </button>
           <p class="switch-row">Already have an account? <a onclick="switchTab('login')">Sign in</a></p>
         </div>
 
@@ -337,25 +727,38 @@
               <label class="field-label">Username</label>
               <div class="input-wrap">
                 <span class="input-icon" style="font-size:14px;font-weight:900;opacity:.4;padding-left:2px;">@</span>
-                <input class="field-input" type="text" id="s-user" placeholder="yourname" required autocomplete="username" oninput="this.value=this.value.toLowerCase().replace(/[^a-z0-9_.]/g,'')">
+                <input class="field-input" type="text" id="s-user" placeholder="yourname" required
+                  autocomplete="username" oninput="this.value=this.value.toLowerCase().replace(/[^a-z0-9_.]/g,'')">
               </div>
             </div>
             <div>
               <label class="field-label">Full Name</label>
               <div class="input-wrap">
-                <span class="input-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+                <span class="input-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                    <circle cx="12" cy="7" r="4" />
+                  </svg></span>
                 <input class="field-input" type="text" id="s-name" placeholder="Your full name" autocomplete="name">
               </div>
             </div>
             <div>
-              <label class="field-label">Phone <span style="opacity:.4;text-transform:none;letter-spacing:0;font-weight:500;">(optional)</span></label>
+              <label class="field-label">Phone <span
+                  style="opacity:.4;text-transform:none;letter-spacing:0;font-weight:500;">(optional)</span></label>
               <div class="input-wrap">
-                <span class="input-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.5 2.2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.29 6.29l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+                <span class="input-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path
+                      d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.5 2.2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.29 6.29l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                  </svg></span>
                 <input class="field-input" type="tel" id="s-phone" placeholder="078..." autocomplete="tel">
               </div>
             </div>
             <div style="display:flex;gap:10px;">
-              <button type="button" class="submit-btn" onclick="goSignupStep(1)" style="background:rgba(255,255,255,.1);box-shadow:none;flex:0 0 50px;">&#8592;</button>
+              <button type="button" class="submit-btn" onclick="goSignupStep(1)"
+                style="background:rgba(255,255,255,.1);box-shadow:none;flex:0 0 50px;">&#8592;</button>
               <button type="submit" class="submit-btn" style="flex:1;">Continue &rarr;</button>
             </div>
           </form>
@@ -364,20 +767,34 @@
         <!-- Step 3 -->
         <div id="signup-step-3" style="display:none;text-align:center;padding:16px 0;">
           <div id="step3-creating">
-            <div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#FF006A,#FF8C42);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;">
-              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <div
+              style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#FF006A,#FF8C42);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
+                stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
             </div>
             <h1 class="form-title" style="text-align:center;">Creating your account…</h1>
             <div class="spin" style="margin:24px auto;"></div>
           </div>
           <div id="step3-done" style="display:none;">
-            <div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#10B981,#059669);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;">
-              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            <div
+              style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#10B981,#059669);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
+                stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                <polyline points="22 4 12 14.01 9 11.01" />
+              </svg>
             </div>
             <h1 class="form-title" style="text-align:center;">Welcome to Linka! 🎉</h1>
-            <p class="form-sub" style="text-align:center;margin-bottom:20px;">Check your email to confirm your account, then sign in.</p>
-            <div style="padding:14px 16px;background:rgba(255,255,255,.06);border-radius:12px;border:1px solid rgba(255,255,255,.1);margin-bottom:20px;">
-              <div style="font-size:11px;color:rgba(255,255,255,.35);margin-bottom:4px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;">Email sent to</div>
+            <p class="form-sub" style="text-align:center;margin-bottom:20px;">Check your email to confirm your account,
+              then sign in.</p>
+            <div
+              style="padding:14px 16px;background:rgba(255,255,255,.06);border-radius:12px;border:1px solid rgba(255,255,255,.1);margin-bottom:20px;">
+              <div
+                style="font-size:11px;color:rgba(255,255,255,.35);margin-bottom:4px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;">
+                Email sent to</div>
               <div id="step3-email" style="font-weight:800;font-size:15px;"></div>
             </div>
             <button class="submit-btn" onclick="switchTab('login')">Go to Sign In &rarr;</button>
@@ -410,11 +827,28 @@
       window.location.replace(next || 'index.html');
     }
 
+
+    // Google OAuth — same flow as the Flutter app (signInWithOAuth)
+    window.handleGoogleAuth = async () => {
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: 'google',
+        options: {
+          redirectTo: window.location.origin + '/index.html',
+          queryParams: { access_type: 'offline', prompt: 'consent' },
+        },
+      });
+      if (error) {
+        const errEl = document.getElementById('login-error') ?? document.getElementById('signup-error');
+        if (errEl) { errEl.textContent = error.message; errEl.classList.add('show'); }
+      }
+      // Supabase will redirect to Google — no further action needed here
+    };
+
     window.switchTab = (tab) => {
       const isLogin = tab === 'login';
-      document.getElementById('form-login').style.display  = isLogin ? 'block' : 'none';
-      document.getElementById('form-signup').style.display = isLogin ? 'none'  : 'block';
-      document.getElementById('tab-login').classList.toggle('active',  isLogin);
+      document.getElementById('form-login').style.display = isLogin ? 'block' : 'none';
+      document.getElementById('form-signup').style.display = isLogin ? 'none' : 'block';
+      document.getElementById('tab-login').classList.toggle('active', isLogin);
       document.getElementById('tab-signup').classList.toggle('active', !isLogin);
       if (!isLogin) goSignupStep(1);
     };
@@ -459,7 +893,7 @@
     let _email = '', _pass = '';
 
     window.goSignupStep = (n) => {
-      [1,2,3].forEach(i => {
+      [1, 2, 3].forEach(i => {
         document.getElementById('signup-step-' + i).style.display = i === n ? 'block' : 'none';
         const dot = document.getElementById('dot-' + i);
         if (dot) dot.className = 'step-dot' + (i < n ? ' done' : i === n ? ' active' : '');
@@ -473,10 +907,10 @@
       clearError('signup-error');
       const pass = document.getElementById('s-pass').value;
       const pass2 = document.getElementById('s-pass2').value;
-      if (pass !== pass2)  { showError('signup-error', 'Passwords do not match'); return; }
+      if (pass !== pass2) { showError('signup-error', 'Passwords do not match'); return; }
       if (pass.length < 6) { showError('signup-error', 'Password must be at least 6 characters'); return; }
       _email = document.getElementById('s-email').value.trim();
-      _pass  = pass;
+      _pass = pass;
       goSignupStep(2);
     };
 
@@ -485,8 +919,8 @@
       clearError('signup-error');
       const username = document.getElementById('s-user').value.trim();
       const fullName = document.getElementById('s-name').value.trim();
-      const phone    = document.getElementById('s-phone').value.trim();
-      if (!username)           { showError('signup-error', 'Username is required'); return; }
+      const phone = document.getElementById('s-phone').value.trim();
+      if (!username) { showError('signup-error', 'Username is required'); return; }
       if (username.length < 3) { showError('signup-error', 'Username must be at least 3 characters'); return; }
       goSignupStep(3);
       document.getElementById('step3-creating').style.display = 'block';
@@ -503,7 +937,8 @@
   </script>
 
   <script>
-    (function(){function r(){document.querySelectorAll('a[href*="netlify.com"]').forEach(function(e){e.remove();});}r();new MutationObserver(r).observe(document.documentElement,{childList:true,subtree:true});})();
+    (function () { function r() { document.querySelectorAll('a[href*="netlify.com"]').forEach(function (e) { e.remove(); }); } r(); new MutationObserver(r).observe(document.documentElement, { childList: true, subtree: true }); })();
   </script>
 </body>
+
 </html>

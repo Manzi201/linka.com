@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us — Linka</title>
+  <link rel="icon" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="src/css/variables.css">
+  <link rel="stylesheet" href="src/css/base.css">
+  <link rel="stylesheet" href="src/css/navbar.css">
+  <link rel="stylesheet" href="src/css/pages.css">
+  <style>
+    .contact-wrap { max-width: 760px; margin: 0 auto; padding: 40px 20px 80px; }
+    .contact-wrap h1 { font-size: 2rem; font-weight: 900; letter-spacing: -1px; margin-bottom: 6px; }
+    .contact-wrap .sub { font-size: 14px; color: var(--text-secondary); margin-bottom: 40px; line-height: 1.6; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 40px; }
+    @media (max-width: 540px) { .contact-grid { grid-template-columns: 1fr; } }
+    .contact-card {
+      background: var(--surface); border: 1.5px solid var(--border);
+      border-radius: 16px; padding: 24px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .contact-card-icon {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: rgba(255,0,138,.1); color: var(--linka-pink);
+      display: flex; align-items: center; justify-content: center; margin-bottom: 4px;
+    }
+    .contact-card h3 { font-size: 14px; font-weight: 800; color: var(--text-primary); }
+    .contact-card p { font-size: 13px; color: var(--text-secondary); line-height: 1.5; }
+    .contact-card a {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 13px; font-weight: 700; color: var(--linka-pink);
+      text-decoration: none; margin-top: 4px;
+    }
+    .contact-card a:hover { text-decoration: underline; }
+
+    .contact-form-section h2 { font-size: 1.1rem; font-weight: 800; margin-bottom: 20px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 540px) { .form-row { grid-template-columns: 1fr; } }
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .field label { font-size: 11px; font-weight: 800; color: var(--text-secondary); text-transform: uppercase; letter-spacing: .5px; }
+    .field input, .field textarea, .field select {
+      background: var(--surface); border: 1.5px solid var(--border);
+      border-radius: 10px; padding: 12px 14px;
+      color: var(--text-primary); font-size: 14px; font-family: inherit;
+      outline: none; transition: border-color .18s;
+    }
+    .field input:focus, .field textarea:focus, .field select:focus { border-color: var(--linka-pink); }
+    .field textarea { resize: vertical; min-height: 110px; }
+    .submit-btn {
+      background: var(--gradient-primary); color: #fff; border: none;
+      border-radius: 12px; padding: 13px 28px;
+      font-size: 14px; font-weight: 800; cursor: pointer; font-family: inherit;
+      transition: opacity .18s, transform .18s;
+    }
+    .submit-btn:hover { opacity: .9; transform: translateY(-1px); }
+    .submit-msg { display: none; padding: 14px; background: rgba(16,185,129,.1); border: 1px solid rgba(16,185,129,.3); border-radius: 10px; font-size: 14px; font-weight: 700; color: #10B981; margin-top: 16px; }
+    .submit-msg.show { display: block; }
+    .back-link { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: var(--text-secondary); text-decoration: none; margin-bottom: 32px; }
+    .back-link:hover { color: var(--linka-pink); }
+    .hours-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
+    .hours-table td { padding: 7px 0; color: var(--text-secondary); border-bottom: 1px solid var(--border); }
+    .hours-table td:first-child { font-weight: 700; color: var(--text-primary); width: 140px; }
+    .hours-table tr:last-child td { border-bottom: none; }
+  </style>
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-logo"><img src="assets/logo.png" onerror="this.style.display='none'"><span>Linka</span></a>
+    </div>
+  </nav>
+
+  <main class="page-root">
+    <div class="contact-wrap">
+      <a href="index.html" class="back-link">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        Back to Linka
+      </a>
+
+      <h1>Contact Us</h1>
+      <p class="sub">We're based in Kigali, Rwanda. Reach us by email, WhatsApp, or use the form below and we'll get back to you within one business day.</p>
+
+      <div class="contact-grid">
+
+        <div class="contact-card">
+          <div class="contact-card-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <h3>Email</h3>
+          <p>For general questions and support.</p>
+          <a href="mailto:gadmanzikwizera@gmail.com">gadmanzikwizera@gmail.com</a>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-card-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.374 0 0 5.373 0 12c0 2.117.549 4.107 1.504 5.838L0 24l6.335-1.652A11.95 11.95 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.787 9.787 0 0 1-5.032-1.388l-.361-.214-3.741.975.998-3.648-.235-.374A9.77 9.77 0 0 1 2.182 12C2.182 6.57 6.569 2.182 12 2.182S21.818 6.57 21.818 12c0 5.431-4.387 9.818-9.818 9.818z"/></svg>
+          </div>
+          <h3>WhatsApp</h3>
+          <p>Fastest way to reach us. Available during business hours.</p>
+          <a href="https://wa.me/250781776348" target="_blank" rel="noopener">+250 781 776 348</a>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-card-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <h3>Location</h3>
+          <p>Linka App Ltd.<br>Kigali, Rwanda</p>
+          <a href="https://maps.google.com/?q=Kigali,Rwanda" target="_blank" rel="noopener">View on Map</a>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-card-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <h3>Business Hours</h3>
+          <table class="hours-table">
+            <tr><td>Monday – Friday</td><td>8:00 AM – 6:00 PM</td></tr>
+            <tr><td>Saturday</td><td>9:00 AM – 1:00 PM</td></tr>
+            <tr><td>Sunday</td><td>Closed</td></tr>
+          </table>
+        </div>
+
+      </div>
+
+      <!-- Contact Form -->
+      <div class="contact-form-section">
+        <h2>Send a Message</h2>
+        <form id="contact-form" onsubmit="submitContact(event)">
+          <div class="form-row">
+            <div class="field">
+              <label>Your Name</label>
+              <input type="text" id="c-name" placeholder="Full name" required>
+            </div>
+            <div class="field">
+              <label>Email Address</label>
+              <input type="email" id="c-email" placeholder="you@example.com" required>
+            </div>
+          </div>
+          <div class="field">
+            <label>Subject</label>
+            <select id="c-subject">
+              <option value="">Select a topic</option>
+              <option>Account issue</option>
+              <option>Seller application</option>
+              <option>Report a listing</option>
+              <option>Payment question</option>
+              <option>Technical problem</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Message</label>
+            <textarea id="c-message" placeholder="Describe your question or issue in detail." required></textarea>
+          </div>
+          <button type="submit" class="submit-btn" id="contact-btn">Send Message</button>
+          <div class="submit-msg" id="contact-success">Your message has been sent. We will get back to you within one business day.</div>
+        </form>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-logo-sm"><img src="assets/logo.png" onerror="this.style.display='none'"><span>Linka</span></div>
+        <span class="footer-copy-sm">&copy; 2026 Linka App Ltd. &middot; Rwanda</span>
+        <div class="footer-links-sm">
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast-container"></div>
+
+  <script>
+    function submitContact(e) {
+      e.preventDefault();
+      const btn = document.getElementById('contact-btn');
+      btn.textContent = 'Sending...';
+      btn.disabled = true;
+      // Send via WhatsApp as fallback (no backend required)
+      const name    = document.getElementById('c-name').value.trim();
+      const email   = document.getElementById('c-email').value.trim();
+      const subject = document.getElementById('c-subject').value || 'General';
+      const msg     = document.getElementById('c-message').value.trim();
+      const waMsg   = `Contact via Linka Website\n\nName: ${name}\nEmail: ${email}\nSubject: ${subject}\n\nMessage:\n${msg}`;
+      window.open('https://wa.me/250781776348?text=' + encodeURIComponent(waMsg), '_blank');
+      document.getElementById('contact-success').classList.add('show');
+      btn.textContent = 'Send Message';
+      btn.disabled = false;
+      document.getElementById('contact-form').reset();
+    }
+    (function(){function r(){document.querySelectorAll('a[href*="netlify.com"]').forEach(function(e){e.remove();});}r();new MutationObserver(r).observe(document.documentElement,{childList:true,subtree:true});})();
+  </script>
+</body>
+</html>

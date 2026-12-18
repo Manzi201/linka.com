@@ -2971,3 +2971,37 @@
     height: 200px;
   }
 }
+
+/* ── Marketplace grid — wider min card width so WA button fits ── */
+#products-grid.grid-auto,
+.marketplace-main > .grid-auto {
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+/* WhatsApp button — never wrap, shrink font slightly on narrow cards */
+.product-whatsapp-btn {
+  white-space: nowrap;
+  font-size: 12.5px;
+  padding: 10px 8px;
+}
+
+@media (max-width: 768px) {
+  #products-grid.grid-auto,
+  .marketplace-main > .grid-auto {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .product-whatsapp-btn {
+    font-size: 12px;
+    padding: 8px 6px;
+  }
+}
+
+@media (max-width: 400px) {
+  #products-grid.grid-auto,
+  .marketplace-main > .grid-auto {
+    grid-template-columns: 1fr;
+  }
+}

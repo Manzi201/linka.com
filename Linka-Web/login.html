@@ -1,1058 +1,944 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101827">
-  <title>Sign In — LinkaMarket</title>
-
+  <title>Sign In — Linka</title>
   <link rel="icon" href="assets/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
   <style>
-    * {
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
       margin: 0;
       padding: 0;
-      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      height: 100%;
     }
 
     body {
-      min-height: 100vh;
-      background: #0b1220;
-      color: #f8fafc;
       font-family: 'Inter', sans-serif;
+      min-height: 100dvh;
       display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
+      background: #0c0e18;
+      color: #fff;
     }
 
-    .auth-container {
+    /* ══════════════ LEFT — Photo side ══════════════ */
+    .photo-side {
+      flex: 1;
+      position: relative;
+      display: none;
+      overflow: hidden;
+    }
+
+    @media (min-width: 768px) {
+      .photo-side {
+        display: block;
+      }
+    }
+
+    .photo-side img {
+      position: absolute;
+      inset: 0;
       width: 100%;
-      max-width: 460px;
-      background: #111c2e;
-      border: 1px solid #263449;
-      border-radius: 18px;
-      padding: 34px;
-      box-shadow: 0 20px 60px rgba(0,0,0,.25);
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
     }
 
-    .brand {
-      text-align: center;
+    /* gradient overlay so text is readable */
+    .photo-side::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right,
+          rgba(12, 14, 24, .1) 0%,
+          rgba(12, 14, 24, .25) 100%),
+        linear-gradient(to top,
+          rgba(12, 14, 24, .85) 0%,
+          rgba(12, 14, 24, .2) 50%,
+          transparent 100%);
+    }
+
+    .photo-content {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 1;
+      padding: 44px 48px;
+    }
+
+    .photo-logo {
+      font-size: 48px;
+      font-weight: 900;
+      letter-spacing: -2px;
+      background: linear-gradient(135deg, #FF006A, #FF8C42);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 10px;
+      line-height: 1;
+    }
+
+    .photo-tagline {
+      font-size: 15px;
+      color: rgba(255, 255, 255, .65);
+      font-weight: 500;
       margin-bottom: 28px;
     }
 
-    .brand-logo {
-      width: 54px;
-      height: 54px;
-      object-fit: contain;
-      margin-bottom: 12px;
-    }
-
-    .brand-name {
-      font-size: 27px;
-      font-weight: 800;
-      letter-spacing: -1px;
-    }
-
-    .brand-name span {
-      color: #19b879;
-    }
-
-    .brand p {
-      color: #94a3b8;
-      font-size: 13px;
-      margin-top: 8px;
-    }
-
-    .tabs {
+    .photo-stats {
       display: flex;
-      background: #0b1423;
-      border-radius: 10px;
-      padding: 4px;
-      margin-bottom: 25px;
+      gap: 28px;
+      flex-wrap: wrap;
     }
 
-    .tab {
-      flex: 1;
-      padding: 12px;
-      border: 0;
-      border-radius: 8px;
-      background: transparent;
-      color: #94a3b8;
+    .photo-stat {
+      text-align: left;
+    }
+
+    .photo-stat-num {
+      font-size: 24px;
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: -0.5px;
+    }
+
+    .photo-stat-lbl {
+      font-size: 12px;
+      color: rgba(255, 255, 255, .5);
       font-weight: 600;
-      cursor: pointer;
-      font-family: inherit;
+      margin-top: 2px;
     }
 
-    .tab.active {
-      background: #1c2b40;
-      color: white;
-    }
-
-    .form-title {
-      font-size: 21px;
-      font-weight: 700;
-      margin-bottom: 7px;
-    }
-
-    .form-subtitle {
-      color: #94a3b8;
-      font-size: 13px;
-      margin-bottom: 23px;
-      line-height: 1.5;
-    }
-
-    .form-group {
-      margin-bottom: 17px;
-    }
-
-    label {
-      display: block;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 8px;
-      color: #dbe4ef;
-    }
-
-    input {
+    /* ══════════════ RIGHT — Form side ══════════════ */
+    .form-side {
       width: 100%;
-      padding: 13px 14px;
-      background: #0b1423;
-      border: 1px solid #304057;
-      border-radius: 9px;
-      color: white;
-      outline: none;
-      font-size: 14px;
-      font-family: inherit;
-      transition: border .2s;
-    }
-
-    input:focus {
-      border-color: #19b879;
-    }
-
-    input::placeholder {
-      color: #64748b;
-    }
-
-    .password-wrap {
-      position: relative;
-    }
-
-    .password-wrap input {
-      padding-right: 55px;
-    }
-
-    .toggle-password {
-      position: absolute;
-      right: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      background: none;
-      border: none;
-      color: #94a3b8;
-      cursor: pointer;
-      font-size: 12px;
-    }
-
-    .forgot {
-      display: block;
-      text-align: right;
-      color: #19b879;
-      font-size: 12px;
-      text-decoration: none;
-      margin-top: -7px;
-      margin-bottom: 19px;
-    }
-
-    .primary-btn {
-      width: 100%;
-      padding: 14px;
-      background: #19b879;
-      color: #06150f;
-      border: none;
-      border-radius: 9px;
-      font-weight: 800;
-      font-size: 14px;
-      cursor: pointer;
-      font-family: inherit;
-      transition: .2s;
-    }
-
-    .primary-btn:hover {
-      background: #13a66c;
-    }
-
-    button:disabled {
-      opacity: .65;
-      cursor: not-allowed;
-    }
-
-    .divider {
-      display: flex;
-      align-items: center;
-      gap: 13px;
-      color: #64748b;
-      font-size: 12px;
-      margin: 22px 0;
-    }
-
-    .divider::before,
-    .divider::after {
-      content: "";
-      height: 1px;
-      flex: 1;
-      background: #304057;
-    }
-
-    .google-btn {
-      width: 100%;
+      max-width: 440px;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 11px;
-      padding: 13px;
-      background: #fff;
-      color: #1e293b;
-      border: 1px solid #dbe2ea;
-      border-radius: 9px;
+      padding: 32px 24px;
+      background: #0c0e18;
+      border-left: 1px solid rgba(255, 255, 255, .07);
+    }
+
+    @media (max-width: 767px) {
+      .form-side {
+        max-width: 100%;
+        min-height: 100dvh;
+        align-items: flex-start;
+        padding-top: 56px;
+        /* On mobile, show the bg photo full-screen behind the form */
+        background: rgba(12, 14, 24, .88);
+        backdrop-filter: blur(18px);
+        position: relative;
+      }
+
+      /* Mobile: show photo as fixed background */
+      body::before {
+        content: '';
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        background: url('assets/auth_bg.jpg') center/cover no-repeat;
+      }
+    }
+
+    .form-box {
+      width: 100%;
+      max-width: 380px;
+    }
+
+    /* Logo */
+    .logo-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+
+    .logo-row img {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      object-fit: contain;
+      background: rgba(255, 255, 255, .08);
+    }
+
+    .logo-name {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+    }
+
+    /* Tab switcher */
+    .tabs {
+      display: flex;
+      gap: 0;
+      border-bottom: 1.5px solid rgba(255, 255, 255, .1);
+      margin-bottom: 28px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 10px 8px 12px;
+      background: none;
+      border: none;
+      border-bottom: 2.5px solid transparent;
+      margin-bottom: -1.5px;
+      color: rgba(255, 255, 255, .4);
+      font-size: 14px;
       font-weight: 700;
-      font-size: 13px;
       cursor: pointer;
       font-family: inherit;
+      transition: all .2s;
     }
 
-    .google-btn:hover {
-      background: #f1f5f9;
+    .tab-btn.active {
+      color: #fff;
+      border-bottom-color: #FF006A;
     }
 
-    .google-btn svg {
-      width: 19px;
-      height: 19px;
+    /* Titles */
+    .form-title {
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: -.5px;
+      margin-bottom: 5px;
     }
 
-    .message {
+    .form-sub {
+      font-size: 13px;
+      color: rgba(255, 255, 255, .4);
+      margin-bottom: 22px;
+    }
+
+    /* Error */
+    .error-msg {
       display: none;
-      padding: 12px;
-      border-radius: 8px;
-      font-size: 12px;
-      line-height: 1.5;
-      margin-bottom: 17px;
+      background: rgba(239, 68, 68, .1);
+      border: 1px solid rgba(239, 68, 68, .3);
+      border-radius: 10px;
+      color: #FCA5A5;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 16px;
     }
 
-    .message.show {
+    .error-msg.show {
       display: block;
     }
 
-    .message.error {
-      color: #fecaca;
-      background: rgba(220,38,38,.12);
-      border: 1px solid rgba(220,38,38,.3);
+    /* Form */
+    .form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
     }
 
-    .message.success {
-      color: #bbf7d0;
-      background: rgba(22,163,74,.12);
-      border: 1px solid rgba(22,163,74,.3);
-    }
-
-    .terms {
-      color: #64748b;
+    .field-label {
+      display: block;
       font-size: 11px;
-      text-align: center;
-      line-height: 1.6;
-      margin-top: 22px;
+      font-weight: 800;
+      color: rgba(255, 255, 255, .45);
+      margin-bottom: 7px;
+      text-transform: uppercase;
+      letter-spacing: .5px;
     }
 
-    .terms a {
-      color: #19b879;
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 13px;
+      color: rgba(255, 255, 255, .3);
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+    }
+
+    .field-input {
+      width: 100%;
+      background: rgba(255, 255, 255, .07);
+      border: 1.5px solid rgba(255, 255, 255, .1);
+      border-radius: 12px;
+      padding: 13px 13px 13px 42px;
+      color: #fff;
+      font-size: 15px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color .18s, background .18s, box-shadow .18s;
+    }
+
+    .field-input::placeholder {
+      color: rgba(255, 255, 255, .2);
+    }
+
+    .field-input:focus {
+      border-color: rgba(255, 0, 106, .5);
+      background: rgba(255, 255, 255, .09);
+      box-shadow: 0 0 0 3px rgba(255, 0, 106, .1);
+    }
+
+    .pw-toggle {
+      position: absolute;
+      right: 11px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: rgba(255, 255, 255, .3);
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      transition: color .18s;
+    }
+
+    .pw-toggle:hover {
+      color: rgba(255, 255, 255, .65);
+    }
+
+    .forgot {
+      text-align: right;
+      margin-top: -6px;
+    }
+
+    .forgot a {
+      font-size: 12px;
+      color: rgba(255, 0, 106, .8);
+      font-weight: 700;
       text-decoration: none;
     }
 
-    .footer {
-      color: #64748b;
+    .forgot a:hover {
+      color: #FF006A;
+    }
+
+    /* Submit button */
+    .submit-btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #FF006A, #FF8C42);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: .2px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 20px rgba(255, 0, 106, .3);
+      transition: transform .15s, box-shadow .15s, opacity .15s;
+      font-family: inherit;
+    }
+
+    .submit-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 24px rgba(255, 0, 106, .45);
+    }
+
+    .submit-btn:disabled {
+      opacity: .55;
+      cursor: not-allowed;
+    }
+
+    .switch-row {
       text-align: center;
-      font-size: 11px;
-      margin-top: 23px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, .35);
+      margin-top: 16px;
     }
 
-    .hidden {
-      display: none !important;
+    .switch-row a {
+      color: #FF8C42;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
     }
 
-    .spinner {
-      display: inline-block;
-      width: 15px;
-      height: 15px;
-      border: 2px solid rgba(255,255,255,.35);
-      border-top-color: currentColor;
+    /* Step dots */
+    .step-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+
+    .step-dot {
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
-      animation: spin .7s linear infinite;
-      vertical-align: middle;
+      background: rgba(255, 255, 255, .08);
+      border: 2px solid rgba(255, 255, 255, .12);
+      color: rgba(255, 255, 255, .35);
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all .25s;
     }
 
-    @keyframes spin {
-      to { transform: rotate(360deg); }
+    .step-dot.active {
+      background: linear-gradient(135deg, #FF006A, #FF8C42);
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(255, 0, 106, .3);
     }
 
-    @media (max-width: 480px) {
-      body {
-        padding: 14px;
+    .step-dot.done {
+      background: rgba(16, 185, 129, .15);
+      border-color: #10B981;
+      color: #10B981;
+    }
+
+    .step-line {
+      flex: 1;
+      height: 1.5px;
+      max-width: 44px;
+      background: rgba(255, 255, 255, .1);
+      transition: background .25s;
+    }
+
+    .step-line.done {
+      background: #10B981;
+    }
+
+    /* Spinner */
+    .spin {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2.5px solid rgba(255, 255, 255, .15);
+      border-top-color: #FF006A;
+      animation: sp .7s linear infinite;
+    }
+
+    @keyframes sp {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* Toast */
+    #toast-container {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      z-index: 9999;
+      pointer-events: none;
+    }
+
+    .toast {
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, .35);
+      animation: fadeUp .25s ease;
+    }
+
+    .toast.success {
+      background: #10B981;
+    }
+
+    .toast.error {
+      background: #EF4444;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
       }
 
-      .auth-container {
-        padding: 25px 20px;
+      to {
+        opacity: 1;
+        transform: translateY(0);
       }
+    }
+
+    /* Footer note */
+    .footer-note {
+      font-size: 11px;
+      color: rgba(255, 255, 255, .18);
+      text-align: center;
+      margin-top: 24px;
+      line-height: 1.6;
+    }
+
+    /* Google OAuth button */
+    .google-btn {
+      width: 100%;
+      padding: 13px 16px;
+      border: 1.5px solid rgba(255, 255, 255, .12);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, .06);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: .1px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-family: inherit;
+      transition: background .18s, border-color .18s;
+    }
+
+    .google-btn:hover {
+      background: rgba(255, 255, 255, .1);
+      border-color: rgba(255, 255, 255, .22);
     }
   </style>
 </head>
 
 <body>
 
-  <main class="auth-container">
-
-    <div class="brand">
-      <img src="assets/logo.png" alt="LinkaMarket Logo"
-           class="brand-logo"
-           onerror="this.style.display='none'">
-
-      <div class="brand-name">Linka<span>Market</span></div>
-      <p>Connect. Discover. Trade.</p>
+  <!-- LEFT: photo -->
+  <div class="photo-side">
+    <img src="assets/auth_bg.jpg" alt="Kigali">
+    <div class="photo-content">
+      <div class="photo-logo">Linka</div>
+      <p class="photo-tagline">Rwanda's Super App — Buy, Sell &amp; Connect</p>
+      <div class="photo-stats">
+        <div class="photo-stat">
+          <div class="photo-stat-num">3K+</div>
+          <div class="photo-stat-lbl">Active Users</div>
+        </div>
+        <div class="photo-stat">
+          <div class="photo-stat-num">....+</div>
+          <div class="photo-stat-lbl">Products Listed</div>
+        </div>
+        <div class="photo-stat">
+          <div class="photo-stat-num">Free</div>
+          <div class="photo-stat-lbl">To Get Started</div>
+        </div>
+      </div>
     </div>
+  </div>
 
-    <div class="tabs">
-      <button type="button" class="tab active" id="login-tab">
-        Sign In
-      </button>
+  <!-- RIGHT: form -->
+  <div class="form-side">
+    <div class="form-box">
 
-      <button type="button" class="tab" id="signup-tab">
-        Create Account
-      </button>
-    </div>
+      <div class="logo-row">
+        <img src="assets/logo.png" alt="Linka" onerror="this.style.display='none'">
+        <span class="logo-name">Linka</span>
+      </div>
 
-    <!-- LOGIN FORM -->
-    <section id="login-section">
+      <div class="tabs">
+        <button class="tab-btn active" id="tab-login" onclick="switchTab('login')">Sign In</button>
+        <button class="tab-btn" id="tab-signup" onclick="switchTab('signup')">Create Account</button>
+      </div>
 
-      <h1 class="form-title">Welcome back!</h1>
-      <p class="form-subtitle">
-        Sign in to your LinkaMarket account to continue.
+      <!-- LOGIN -->
+      <div id="form-login">
+        <h1 class="form-title">Welcome back</h1>
+        <p class="form-sub">Sign in to your Linka account</p>
+        <div class="error-msg" id="login-error"></div>
+        <form class="form" onsubmit="handleLogin(event)">
+          <div>
+            <label class="field-label">Email</label>
+            <div class="input-wrap">
+              <span class="input-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                  <polyline points="22,6 12,13 2,6" />
+                </svg></span>
+              <input class="field-input" type="email" id="l-email" placeholder="you@example.com" required
+                autocomplete="email">
+            </div>
+          </div>
+          <div>
+            <label class="field-label">Password</label>
+            <div class="input-wrap">
+              <span class="input-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="11" rx="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg></span>
+              <input class="field-input" type="password" id="l-pass" placeholder="Your password" required
+                autocomplete="current-password">
+              <button type="button" class="pw-toggle" onclick="togglePw('l-pass',this)"><svg
+                  xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg></button>
+            </div>
+          </div>
+          <div class="forgot"><a href="forgot.html">Forgot password?</a></div>
+          <button type="submit" class="submit-btn" id="login-btn">
+            Sign In
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </button>
+        </form>
+        <!-- Divider -->
+        <div style="display:flex;align-items:center;gap:10px;margin:16px 0;">
+          <div style="flex:1;height:1px;background:rgba(255,255,255,.1);"></div>
+          <span style="font-size:11px;font-weight:700;color:rgba(255,255,255,.25);">OR</span>
+          <div style="flex:1;height:1px;background:rgba(255,255,255,.1);"></div>
+        </div>
+        <!-- Google Sign In -->
+        <button class="google-btn" onclick="handleGoogleAuth()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 48 48">
+            <path fill="#FFC107"
+              d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24c0,11.045,8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z" />
+            <path fill="#FF3D00"
+              d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z" />
+            <path fill="#4CAF50"
+              d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z" />
+            <path fill="#1976D2"
+              d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571c0.001-0.001,0.002-0.001,0.003-0.002l6.19,5.238C36.971,39.205,44,34,44,24C44,22.659,43.862,21.35,43.611,20.083z" />
+          </svg>
+          Continue with Google
+        </button>
+        <p class="switch-row">Don't have an account? <a onclick="switchTab('signup')">Create one free</a></p>
+      </div>
+
+      <!-- SIGNUP -->
+      <div id="form-signup" style="display:none;">
+        <div class="step-dots">
+          <div class="step-dot active" id="dot-1">1</div>
+          <div class="step-line" id="line-1"></div>
+          <div class="step-dot" id="dot-2">2</div>
+          <div class="step-line" id="line-2"></div>
+          <div class="step-dot" id="dot-3">3</div>
+        </div>
+        <div class="error-msg" id="signup-error"></div>
+
+        <!-- Step 1 -->
+        <div id="signup-step-1">
+          <h1 class="form-title">Create Account</h1>
+          <p class="form-sub">Start for free — no credit card needed</p>
+          <form class="form" onsubmit="signupStep1(event)">
+            <div>
+              <label class="field-label">Email</label>
+              <div class="input-wrap">
+                <span class="input-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                    <polyline points="22,6 12,13 2,6" />
+                  </svg></span>
+                <input class="field-input" type="email" id="s-email" placeholder="you@example.com" required
+                  autocomplete="email">
+              </div>
+            </div>
+            <div>
+              <label class="field-label">Password</label>
+              <div class="input-wrap">
+                <span class="input-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <rect x="3" y="11" width="18" height="11" rx="2" />
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                  </svg></span>
+                <input class="field-input" type="password" id="s-pass" placeholder="Min 6 characters" required
+                  minlength="6" autocomplete="new-password">
+                <button type="button" class="pw-toggle" onclick="togglePw('s-pass',this)"><svg
+                    xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg></button>
+              </div>
+            </div>
+            <div>
+              <label class="field-label">Confirm Password</label>
+              <div class="input-wrap">
+                <span class="input-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <rect x="3" y="11" width="18" height="11" rx="2" />
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                  </svg></span>
+                <input class="field-input" type="password" id="s-pass2" placeholder="Repeat password" required
+                  minlength="6" autocomplete="new-password">
+                <button type="button" class="pw-toggle" onclick="togglePw('s-pass2',this)"><svg
+                    xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg></button>
+              </div>
+            </div>
+            <button type="submit" class="submit-btn">Continue &rarr;</button>
+          </form>
+          <!-- Divider -->
+          <div style="display:flex;align-items:center;gap:10px;margin:16px 0;">
+            <div style="flex:1;height:1px;background:rgba(255,255,255,.1);"></div>
+            <span style="font-size:11px;font-weight:700;color:rgba(255,255,255,.25);">OR</span>
+            <div style="flex:1;height:1px;background:rgba(255,255,255,.1);"></div>
+          </div>
+          <button class="google-btn" onclick="handleGoogleAuth()">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 48 48">
+              <path fill="#FFC107"
+                d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24c0,11.045,8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z" />
+              <path fill="#FF3D00"
+                d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z" />
+              <path fill="#4CAF50"
+                d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z" />
+              <path fill="#1976D2"
+                d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571c0.001-0.001,0.002-0.001,0.003-0.002l6.19,5.238C36.971,39.205,44,34,44,24C44,22.659,43.862,21.35,43.611,20.083z" />
+            </svg>
+            Sign up with Google
+          </button>
+          <p class="switch-row">Already have an account? <a onclick="switchTab('login')">Sign in</a></p>
+        </div>
+
+        <!-- Step 2 -->
+        <div id="signup-step-2" style="display:none;">
+          <h1 class="form-title">Your Profile</h1>
+          <p class="form-sub">Tell us a little about yourself</p>
+          <form class="form" onsubmit="signupStep2(event)">
+            <div>
+              <label class="field-label">Username</label>
+              <div class="input-wrap">
+                <span class="input-icon" style="font-size:14px;font-weight:900;opacity:.4;padding-left:2px;">@</span>
+                <input class="field-input" type="text" id="s-user" placeholder="yourname" required
+                  autocomplete="username" oninput="this.value=this.value.toLowerCase().replace(/[^a-z0-9_.]/g,'')">
+              </div>
+            </div>
+            <div>
+              <label class="field-label">Full Name</label>
+              <div class="input-wrap">
+                <span class="input-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                    <circle cx="12" cy="7" r="4" />
+                  </svg></span>
+                <input class="field-input" type="text" id="s-name" placeholder="Your full name" autocomplete="name">
+              </div>
+            </div>
+            <div>
+              <label class="field-label">Phone <span
+                  style="opacity:.4;text-transform:none;letter-spacing:0;font-weight:500;">(optional)</span></label>
+              <div class="input-wrap">
+                <span class="input-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path
+                      d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.5 2.2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.29 6.29l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                  </svg></span>
+                <input class="field-input" type="tel" id="s-phone" placeholder="078..." autocomplete="tel">
+              </div>
+            </div>
+            <div style="display:flex;gap:10px;">
+              <button type="button" class="submit-btn" onclick="goSignupStep(1)"
+                style="background:rgba(255,255,255,.1);box-shadow:none;flex:0 0 50px;">&#8592;</button>
+              <button type="submit" class="submit-btn" style="flex:1;">Continue &rarr;</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Step 3 -->
+        <div id="signup-step-3" style="display:none;text-align:center;padding:16px 0;">
+          <div id="step3-creating">
+            <div
+              style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#FF006A,#FF8C42);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
+                stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+            </div>
+            <h1 class="form-title" style="text-align:center;">Creating your account…</h1>
+            <div class="spin" style="margin:24px auto;"></div>
+          </div>
+          <div id="step3-done" style="display:none;">
+            <div
+              style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#10B981,#059669);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
+                stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                <polyline points="22 4 12 14.01 9 11.01" />
+              </svg>
+            </div>
+            <h1 class="form-title" style="text-align:center;">Welcome to Linka! 🎉</h1>
+            <p class="form-sub" style="text-align:center;margin-bottom:20px;">Check your email to confirm your account,
+              then sign in.</p>
+            <div
+              style="padding:14px 16px;background:rgba(255,255,255,.06);border-radius:12px;border:1px solid rgba(255,255,255,.1);margin-bottom:20px;">
+              <div
+                style="font-size:11px;color:rgba(255,255,255,.35);margin-bottom:4px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;">
+                Email sent to</div>
+              <div id="step3-email" style="font-weight:800;font-size:15px;"></div>
+            </div>
+            <button class="submit-btn" onclick="switchTab('login')">Go to Sign In &rarr;</button>
+          </div>
+        </div>
+
+      </div>
+
+      <p class="footer-note">
+        By continuing you agree to Linka's Terms &amp; Privacy Policy.<br>
+        &copy; 2026 Linka App Ltd. &middot; Rwanda
       </p>
 
-      <div id="login-error" class="message error"></div>
-      <div id="login-success" class="message success"></div>
-
-      <form id="login-form">
-
-        <div class="form-group">
-          <label for="login-email">Email Address</label>
-          <input
-            type="email"
-            id="login-email"
-            placeholder="Enter your email"
-            autocomplete="email"
-            required>
-        </div>
-
-        <div class="form-group">
-          <label for="login-password">Password</label>
-
-          <div class="password-wrap">
-            <input
-              type="password"
-              id="login-password"
-              placeholder="Enter your password"
-              autocomplete="current-password"
-              required>
-
-            <button type="button"
-                    class="toggle-password"
-                    data-target="login-password">
-              Show
-            </button>
-          </div>
-        </div>
-
-        <a href="#" id="forgot-password" class="forgot">
-          Forgot password?
-        </a>
-
-        <button type="submit" class="primary-btn" id="login-submit">
-          Sign In
-        </button>
-
-      </form>
-
-      <div class="divider">OR</div>
-
-      <button type="button" class="google-btn" id="login-google">
-        <svg viewBox="0 0 48 48" aria-hidden="true">
-          <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
-          <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.76 7.18l7.73 6C44.42 37.96 46.98 31.88 46.98 24.55z"/>
-          <path fill="#FBBC05" d="M10.53 28.59a14.4 14.4 0 0 1 0-9.18l-7.98-6.19a23.9 23.9 0 0 0 0 21.56l7.98-6.19z"/>
-          <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.91-5.8l-7.73-6c-2.14 1.45-4.89 2.3-8.18 2.3-6.26 0-11.57-4.22-13.46-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
-        </svg>
-        <span>Continue with LinkaMarket</span>
-      </button>
-
-    </section>
-
-
-    <!-- SIGNUP FORM -->
-    <section id="signup-section" class="hidden">
-
-      <h1 class="form-title">Create your account</h1>
-      <p class="form-subtitle">
-        Join LinkaMarket and start discovering opportunities.
-      </p>
-
-      <div id="signup-error" class="message error"></div>
-      <div id="signup-success" class="message success"></div>
-
-      <form id="signup-form">
-
-        <div class="form-group">
-          <label for="signup-fullname">Full Name</label>
-          <input
-            type="text"
-            id="signup-fullname"
-            placeholder="Enter your full name"
-            autocomplete="name"
-            required>
-        </div>
-
-        <div class="form-group">
-          <label for="signup-username">Username</label>
-          <input
-            type="text"
-            id="signup-username"
-            placeholder="Choose a username"
-            autocomplete="username"
-            required>
-        </div>
-
-        <div class="form-group">
-          <label for="signup-phone">Phone Number</label>
-          <input
-            type="tel"
-            id="signup-phone"
-            placeholder="+250 7XX XXX XXX"
-            autocomplete="tel"
-            required>
-        </div>
-
-        <div class="form-group">
-          <label for="signup-email">Email Address</label>
-          <input
-            type="email"
-            id="signup-email"
-            placeholder="Enter your email"
-            autocomplete="email"
-            required>
-        </div>
-
-        <div class="form-group">
-          <label for="signup-password">Password</label>
-
-          <div class="password-wrap">
-            <input
-              type="password"
-              id="signup-password"
-              placeholder="Create a password"
-              minlength="6"
-              autocomplete="new-password"
-              required>
-
-            <button type="button"
-                    class="toggle-password"
-                    data-target="signup-password">
-              Show
-            </button>
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label for="signup-confirm-password">Confirm Password</label>
-
-          <div class="password-wrap">
-            <input
-              type="password"
-              id="signup-confirm-password"
-              placeholder="Confirm your password"
-              minlength="6"
-              autocomplete="new-password"
-              required>
-
-            <button type="button"
-                    class="toggle-password"
-                    data-target="signup-confirm-password">
-              Show
-            </button>
-          </div>
-        </div>
-
-        <button type="submit" class="primary-btn" id="signup-submit">
-          Create Account
-        </button>
-
-      </form>
-
-      <div class="divider">OR</div>
-
-      <button type="button" class="google-btn" id="signup-google">
-        <svg viewBox="0 0 48 48" aria-hidden="true">
-          <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
-          <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.76 7.18l7.73 6C44.42 37.96 46.98 31.88 46.98 24.55z"/>
-          <path fill="#FBBC05" d="M10.53 28.59a14.4 14.4 0 0 1 0-9.18l-7.98-6.19a23.9 23.9 0 0 0 0 21.56l7.98-6.19z"/>
-          <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.91-5.8l-7.73-6c-2.14 1.45-4.89 2.3-8.18 2.3-6.26 0-11.57-4.22-13.46-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
-        </svg>
-        <span>Continue with LinkaMarket</span>
-      </button>
-
-    </section>
-
-    <p class="terms">
-      By continuing, you agree to LinkaMarket's
-      <a href="terms.html">Terms of Service</a>
-      and
-      <a href="privacy.html">Privacy Policy</a>.
-    </p>
-
-    <div class="footer">
-      © <span id="year"></span> LinkaMarket. All rights reserved.
     </div>
+  </div>
 
-  </main>
-
+  <div id="toast-container"></div>
 
   <script type="module">
-
-    import { createClient }
-      from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-
-
-    // ==========================================
-    // SUPABASE CONFIGURATION
-    // ==========================================
-
-    const SUPABASE_URL =
-      'https://xspvldealkcmxxmsomil.supabase.co';
-
-    const SUPABASE_ANON_KEY =
-      'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhzcHZsZGVhbGtjbXh4bXNvbWlsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ5MzY4OTgsImV4cCI6MjA5MDUxMjg5OH0.SJO2QyY8AEsCRG2Lt1IRMB6F-TOcXLyOV1I1pHs1N9ZM';
-
+    import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
     const supabase = createClient(
-      SUPABASE_URL,
-      SUPABASE_ANON_KEY
+      'https://xspvldealkcmxxmsomil.supabase.co',
+      'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhzcHZsZGVhbGtjbXh4bXNvbWlsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ5MzY4OTgsImV4cCI6MjA5MDUxMjg5OH0.SJO2QyY8AEsCRG2Lt1IRMB6F-TOcXLyOVI1pHs1N9ZM'
     );
 
-
-    // ==========================================
-    // GENERAL SETTINGS
-    // ==========================================
-
-    const DEFAULT_REDIRECT = 'index.html';
-
-    document.getElementById('year').textContent =
-      new Date().getFullYear();
-
-    function getRedirectUrl() {
+    const { data: { session } } = await supabase.auth.getSession();
+    if (session) {
       const next = sessionStorage.getItem('linka_next');
-
-      if (!next) return DEFAULT_REDIRECT;
-
-      // Avoid external redirects.
-      if (/^(https?:)?\/\//i.test(next)) {
-        return DEFAULT_REDIRECT;
-      }
-
-      if (next.startsWith('/')) {
-        return next;
-      }
-
-      return next;
-    }
-
-    function redirectUser() {
-      const destination = getRedirectUrl();
       sessionStorage.removeItem('linka_next');
-      window.location.replace(destination);
+      window.location.replace(next || 'index.html');
     }
 
 
-    // ==========================================
-    // ELEMENTS
-    // ==========================================
+    // Google OAuth — same flow as the Flutter app (signInWithOAuth)
+    window.handleGoogleAuth = async () => {
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: 'google',
+        options: {
+          redirectTo: window.location.origin + '/index.html',
+          queryParams: { access_type: 'offline', prompt: 'consent' },
+        },
+      });
+      if (error) {
+        const errEl = document.getElementById('login-error') ?? document.getElementById('signup-error');
+        if (errEl) { errEl.textContent = error.message; errEl.classList.add('show'); }
+      }
+      // Supabase will redirect to Google — no further action needed here
+    };
 
-    const loginSection =
-      document.getElementById('login-section');
+    window.switchTab = (tab) => {
+      const isLogin = tab === 'login';
+      document.getElementById('form-login').style.display = isLogin ? 'block' : 'none';
+      document.getElementById('form-signup').style.display = isLogin ? 'none' : 'block';
+      document.getElementById('tab-login').classList.toggle('active', isLogin);
+      document.getElementById('tab-signup').classList.toggle('active', !isLogin);
+      if (!isLogin) goSignupStep(1);
+    };
 
-    const signupSection =
-      document.getElementById('signup-section');
+    if (new URLSearchParams(location.search).get('tab') === 'signup') switchTab('signup');
 
-    const loginTab =
-      document.getElementById('login-tab');
+    window.togglePw = (id, btn) => {
+      const inp = document.getElementById(id);
+      const show = inp.type === 'password';
+      inp.type = show ? 'text' : 'password';
+      btn.style.opacity = show ? '.8' : '.3';
+      btn.querySelector('svg').innerHTML = show
+        ? '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>'
+        : '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>';
+    };
 
-    const signupTab =
-      document.getElementById('signup-tab');
+    function showError(id, msg) { const e = document.getElementById(id); e.textContent = msg; e.classList.add('show'); }
+    function clearError(id) { document.getElementById(id).classList.remove('show'); }
 
-
-    // ==========================================
-    // TAB SWITCHING
-    // ==========================================
-
-    function showLogin() {
-      loginSection.classList.remove('hidden');
-      signupSection.classList.add('hidden');
-
-      loginTab.classList.add('active');
-      signupTab.classList.remove('active');
-
-      clearMessages();
-    }
-
-    function showSignup() {
-      signupSection.classList.remove('hidden');
-      loginSection.classList.add('hidden');
-
-      signupTab.classList.add('active');
-      loginTab.classList.remove('active');
-
-      clearMessages();
-    }
-
-    loginTab.addEventListener('click', showLogin);
-    signupTab.addEventListener('click', showSignup);
-
-
-    // ==========================================
-    // MESSAGE HANDLING
-    // ==========================================
-
-    function showMessage(id, message, type = 'error') {
-      const element = document.getElementById(id);
-
-      if (!element) return;
-
-      element.textContent = message;
-      element.className = `message ${type} show`;
-    }
-
-    function clearMessage(id) {
-      const element = document.getElementById(id);
-
-      if (!element) return;
-
-      element.textContent = '';
-      element.className = 'message';
-    }
-
-    function clearMessages() {
-      [
-        'login-error',
-        'login-success',
-        'signup-error',
-        'signup-success'
-      ].forEach(clearMessage);
-    }
-
-
-    // ==========================================
-    // LOADING STATE
-    // ==========================================
-
-    function setLoading(button, loading, originalText) {
-      button.disabled = loading;
-
-      if (loading) {
-        button.innerHTML =
-          '<span class="spinner"></span> Please wait...';
+    window.handleLogin = async (e) => {
+      e.preventDefault();
+      clearError('login-error');
+      const btn = document.getElementById('login-btn');
+      btn.innerHTML = '<div class="spin"></div>';
+      btn.disabled = true;
+      const { error } = await supabase.auth.signInWithPassword({
+        email: document.getElementById('l-email').value.trim(),
+        password: document.getElementById('l-pass').value,
+      });
+      if (error) {
+        showError('login-error', error.message);
+        btn.innerHTML = 'Sign In <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
+        btn.disabled = false;
       } else {
-        button.textContent = originalText;
+        btn.innerHTML = '&#10003; Signed in!';
+        const next = sessionStorage.getItem('linka_next');
+        sessionStorage.removeItem('linka_next');
+        setTimeout(() => window.location.replace(next || 'index.html'), 500);
       }
-    }
+    };
 
+    let _email = '', _pass = '';
 
-    // ==========================================
-    // PASSWORD VISIBILITY
-    // ==========================================
-
-    document.querySelectorAll('.toggle-password')
-      .forEach(button => {
-
-        button.addEventListener('click', () => {
-
-          const input = document.getElementById(
-            button.dataset.target
-          );
-
-          if (input.type === 'password') {
-            input.type = 'text';
-            button.textContent = 'Hide';
-          } else {
-            input.type = 'password';
-            button.textContent = 'Show';
-          }
-
-        });
-
+    window.goSignupStep = (n) => {
+      [1, 2, 3].forEach(i => {
+        document.getElementById('signup-step-' + i).style.display = i === n ? 'block' : 'none';
+        const dot = document.getElementById('dot-' + i);
+        if (dot) dot.className = 'step-dot' + (i < n ? ' done' : i === n ? ' active' : '');
+        const line = document.getElementById('line-' + i);
+        if (line) line.className = 'step-line' + (i <= n ? ' done' : '');
       });
+    };
 
+    window.signupStep1 = (e) => {
+      e.preventDefault();
+      clearError('signup-error');
+      const pass = document.getElementById('s-pass').value;
+      const pass2 = document.getElementById('s-pass2').value;
+      if (pass !== pass2) { showError('signup-error', 'Passwords do not match'); return; }
+      if (pass.length < 6) { showError('signup-error', 'Password must be at least 6 characters'); return; }
+      _email = document.getElementById('s-email').value.trim();
+      _pass = pass;
+      goSignupStep(2);
+    };
 
-    // ==========================================
-    // EMAIL AND PASSWORD LOGIN
-    // ==========================================
-
-    const loginForm =
-      document.getElementById('login-form');
-
-    const loginButton =
-      document.getElementById('login-submit');
-
-    loginForm.addEventListener('submit', async (event) => {
-
-      event.preventDefault();
-
-      clearMessages();
-
-      const email = document
-        .getElementById('login-email')
-        .value.trim();
-
-      const password = document
-        .getElementById('login-password')
-        .value;
-
-      setLoading(loginButton, true, 'Sign In');
-
-      try {
-
-        const { data, error } =
-          await supabase.auth.signInWithPassword({
-            email,
-            password
-          });
-
-        if (error) throw error;
-
-        if (!data.session) {
-          throw new Error('Login was not completed. Please try again.');
-        }
-
-        redirectUser();
-
-      } catch (error) {
-
-        showMessage(
-          'login-error',
-          error.message || 'Unable to sign in.'
-        );
-
-        setLoading(loginButton, false, 'Sign In');
-
-      }
-
-    });
-
-
-    // ==========================================
-    // CREATE ACCOUNT
-    // ==========================================
-
-    const signupForm =
-      document.getElementById('signup-form');
-
-    const signupButton =
-      document.getElementById('signup-submit');
-
-    signupForm.addEventListener('submit', async (event) => {
-
-      event.preventDefault();
-
-      clearMessages();
-
-      const fullName = document
-        .getElementById('signup-fullname')
-        .value.trim();
-
-      const username = document
-        .getElementById('signup-username')
-        .value.trim();
-
-      const phone = document
-        .getElementById('signup-phone')
-        .value.trim();
-
-      const email = document
-        .getElementById('signup-email')
-        .value.trim();
-
-      const password = document
-        .getElementById('signup-password')
-        .value;
-
-      const confirmPassword = document
-        .getElementById('signup-confirm-password')
-        .value;
-
-
-      if (password.length < 6) {
-        showMessage(
-          'signup-error',
-          'Password must contain at least 6 characters.'
-        );
-        return;
-      }
-
-      if (password !== confirmPassword) {
-        showMessage(
-          'signup-error',
-          'Passwords do not match.'
-        );
-        return;
-      }
-
-      setLoading(signupButton, true, 'Create Account');
-
-      try {
-
-        const { data, error } =
-          await supabase.auth.signUp({
-
-            email,
-            password,
-
-            options: {
-              emailRedirectTo:
-                window.location.origin + '/index.html',
-
-              data: {
-                full_name: fullName,
-                username: username,
-                phone: phone
-              }
-            }
-
-          });
-
-        if (error) throw error;
-
-        if (data.session) {
-
-          redirectUser();
-
-        } else {
-
-          showMessage(
-            'signup-success',
-            'Your account has been created. Please check your email to confirm your account.',
-            'success'
-          );
-
-          signupForm.reset();
-
-          setLoading(
-            signupButton,
-            false,
-            'Create Account'
-          );
-
-        }
-
-      } catch (error) {
-
-        showMessage(
-          'signup-error',
-          error.message || 'Unable to create your account.'
-        );
-
-        setLoading(
-          signupButton,
-          false,
-          'Create Account'
-        );
-
-      }
-
-    });
-
-
-    // ==========================================
-    // GOOGLE AUTHENTICATION
-    // ==========================================
-
-    const googleButtons = [
-      document.getElementById('login-google'),
-      document.getElementById('signup-google')
-    ];
-
-    const originalGoogleHTML =
-      googleButtons.map(button => button.innerHTML);
-
-    async function handleGoogleAuth() {
-
-      clearMessages();
-
-      googleButtons.forEach(button => {
-        button.disabled = true;
-        button.innerHTML =
-          '<span class="spinner"></span><span>Connecting to LinkaMarket...</span>';
+    window.signupStep2 = async (e) => {
+      e.preventDefault();
+      clearError('signup-error');
+      const username = document.getElementById('s-user').value.trim();
+      const fullName = document.getElementById('s-name').value.trim();
+      const phone = document.getElementById('s-phone').value.trim();
+      if (!username) { showError('signup-error', 'Username is required'); return; }
+      if (username.length < 3) { showError('signup-error', 'Username must be at least 3 characters'); return; }
+      goSignupStep(3);
+      document.getElementById('step3-creating').style.display = 'block';
+      document.getElementById('step3-done').style.display = 'none';
+      const { error } = await supabase.auth.signUp({
+        email: _email, password: _pass,
+        options: { data: { username, full_name: fullName || username, phone: phone || null } }
       });
-
-      try {
-
-        const { error } =
-          await supabase.auth.signInWithOAuth({
-
-            provider: 'google',
-
-            options: {
-              redirectTo:
-                window.location.origin + '/index.html',
-
-              queryParams: {
-                access_type: 'offline',
-                prompt: 'select_account'
-              }
-            }
-
-          });
-
-        if (error) throw error;
-
-      } catch (error) {
-
-        const isSignup =
-          !signupSection.classList.contains('hidden');
-
-        showMessage(
-          isSignup ? 'signup-error' : 'login-error',
-          error.message || 'Google authentication failed.'
-        );
-
-        googleButtons.forEach((button, index) => {
-          button.disabled = false;
-          button.innerHTML = originalGoogleHTML[index];
-        });
-
-      }
-
-    }
-
-    googleButtons.forEach(button => {
-      button.addEventListener('click', handleGoogleAuth);
-    });
-
-
-    // ==========================================
-    // FORGOT PASSWORD
-    // ==========================================
-
-    document
-      .getElementById('forgot-password')
-      .addEventListener('click', async (event) => {
-
-        event.preventDefault();
-
-        clearMessages();
-
-        const email = document
-          .getElementById('login-email')
-          .value.trim();
-
-        if (!email) {
-
-          showMessage(
-            'login-error',
-            'Please enter your email address first.'
-          );
-
-          document.getElementById('login-email').focus();
-          return;
-
-        }
-
-        try {
-
-          const { error } =
-            await supabase.auth.resetPasswordForEmail(email, {
-
-              redirectTo:
-                window.location.origin + '/reset-password.html'
-
-            });
-
-          if (error) throw error;
-
-          showMessage(
-            'login-success',
-            'Password reset instructions have been sent to your email.',
-            'success'
-          );
-
-        } catch (error) {
-
-          showMessage(
-            'login-error',
-            error.message || 'Unable to send password reset email.'
-          );
-
-        }
-
-      });
-
-
-    // ==========================================
-    // CHECK EXISTING SESSION
-    // ==========================================
-
-    async function checkExistingSession() {
-
-      try {
-
-        const { data, error } =
-          await supabase.auth.getSession();
-
-        if (error) throw error;
-
-        if (data.session) {
-          redirectUser();
-        }
-
-      } catch (error) {
-
-        console.error(
-          'Session check error:',
-          error.message
-        );
-
-      }
-
-    }
-
-    checkExistingSession();
-
-
-    // ==========================================
-    // AUTH STATE CHANGES
-    // ==========================================
-
-    supabase.auth.onAuthStateChange((event, session) => {
-
-      if (
-        event === 'SIGNED_IN' &&
-        session
-      ) {
-        // The OAuth redirect is handled by the session check
-        // and the normal page flow.
-      }
-
-    });
-
+      document.getElementById('step3-creating').style.display = 'none';
+      if (error) { goSignupStep(1); showError('signup-error', error.message); return; }
+      document.getElementById('step3-email').textContent = _email;
+      document.getElementById('step3-done').style.display = 'block';
+    };
   </script>
 
+  <script>
+    (function () { function r() { document.querySelectorAll('a[href*="netlify.com"]').forEach(function (e) { e.remove(); }); } r(); new MutationObserver(r).observe(document.documentElement, { childList: true, subtree: true }); })();
+  </script>
 </body>
+
 </html>

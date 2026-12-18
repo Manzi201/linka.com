@@ -1619,15 +1619,18 @@
       const p = products.find(x => x.id === id) ?? selProd;
       if (!p) return;
       _orderProduct = p;
+      // Track which image was selected when buyer opened the order modal
+      _orderProduct._selectedImg = (selProd && selProd._activeImgUrl) || p.images?.[0] || '';
       // Pre-fill user info
       if (profile) {
         document.getElementById('o-name').value = profile.full_name ?? profile.username ?? '';
         document.getElementById('o-phone').value = profile.phone ?? '';
       }
       document.getElementById('o-qty').value = selQty ?? 1;
-      // Product summary
+      // Product summary — show the selected image, not always image[0]
+      const displayImg = _orderProduct._selectedImg || p.images?.[0] || '';
       document.getElementById('order-product-summary').innerHTML = `
-          <img src="${esc(p.images?.[0] ?? '')}" style="width:56px;height:56px;border-radius:10px;object-fit:contain;background:var(--surface-2);flex-shrink:0;" onerror="this.style.background='var(--surface-2)'">
+          <img src="${esc(displayImg)}" style="width:56px;height:56px;border-radius:10px;object-fit:cover;background:var(--surface-2);flex-shrink:0;" onerror="this.style.background='var(--surface-2)'">
           <div style="flex:1;min-width:0;">
             <div style="font-weight:800;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(p.name)}</div>
             <div style="font-size:13px;color:var(--linka-pink);font-weight:900;">${Number(p.price).toLocaleString()} RWF each</div>
@@ -1671,6 +1674,7 @@
         buyer_phone: document.getElementById('o-phone').value,
         buyer_name: document.getElementById('o-name').value,
         total_price: qty * p.price,
+        selected_image: p._selectedImg || null,
         note: document.getElementById('o-note').value || null,
         status: 'pending',
       });
@@ -1678,11 +1682,28 @@
       if (error) { toast(error.message, 'error'); return; }
       toast('Order placed! The seller will contact you.', 'success');
       closeModal('modal-order');
-      // Also notify via WhatsApp if seller has a phone
+      // Notify seller via WhatsApp — include the selected product image
       const phone = p.seller_phone ?? p.seller?.phone;
       if (phone) {
-        const msg = `New order on Linka!\n\n*${p.name}*\nQty: ${qty}\nBuyer: ${document.getElementById('o-name').value}\nPhone: ${document.getElementById('o-phone').value}\nAddress: ${document.getElementById('o-address').value}\nTotal: ${(qty * p.price).toLocaleString()} RWF`;
-        window.open(`https://wa.me/${phone.replace(/\D/g, '').replace(/^0/, '250')}?text=${encodeURIComponent(msg)}`, '_blank');
+        const selImg = p._selectedImg || p.images?.[0] || '';
+        const imgLine = selImg ? `\n\n🖼️ Selected photo:\n${selImg}` : '';
+        const sizeLine = document.getElementById('o-size').value ? `\n👕 Size/Color: ${document.getElementById('o-size').value}` : '';
+        const msg = `🛒 New Order on *Linka*!\n\n*${p.name}*\n📦 Qty: ${qty}${sizeLine}\n💰 Total: ${(qty * p.price).toLocaleString()} RWF\n👤 Buyer: ${document.getElementById('o-name').value}\n📞 Phone: ${document.getElementById('o-phone').value}\n📍 Address: ${document.getElementById('o-address').value}${imgLine}`;
+        // On mobile try Web Share with actual image file first
+        const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+        const waUrl = `https://wa.me/${phone.replace(/\D/g, '').replace(/^0/, '250')}?text=${encodeURIComponent(msg)}`;
+        if (isMobile && selImg && navigator.share && navigator.canShare) {
+          try {
+            const resp = await fetch(selImg);
+            const blob = await resp.blob();
+            const file = new File([blob], `order.${blob.type.includes('png') ? 'png' : 'jpg'}`, { type: blob.type });
+            if (navigator.canShare({ files: [file] })) {
+              await navigator.share({ title: p.name, text: msg, files: [file] });
+              return;
+            }
+          } catch { /* fall through */ }
+        }
+        window.open(waUrl, '_blank');
       }
     };
 

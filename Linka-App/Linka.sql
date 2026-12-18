@@ -2370,3 +2370,11 @@ CREATE TRIGGER on_seller_app_insert
 
 -- Refresh PostgREST schema cache
 NOTIFY pgrst, 'reload schema';
+
+-- ============================================================
+-- MIGRATION 006 -- orders.selected_image
+-- Stores the specific product photo the buyer chose when ordering
+-- ============================================================
+ALTER TABLE public.orders ADD COLUMN IF NOT EXISTS selected_image TEXT;
+
+NOTIFY pgrst, 'reload schema';

@@ -694,16 +694,63 @@
 
     // ── Virtual likes/views ─────────────────────────────────────────
     // Seeded per post ID so numbers are stable and unique per post
+    // ── Virtual likes — age-based, growing over time ──────────────
+    // Uses post creation time + a seeded random factor per post.
+    // A brand-new post starts near 0 and grows to K-level over days.
+    // Numbers are stored in localStorage so they persist across sessions.
+    const VL_KEY = 'linka_vl_v2';
+    const _vlCache = (() => {
+      try { return JSON.parse(localStorage.getItem(VL_KEY) ?? '{}'); } catch { return {}; }
+    })();
+    function saveVLCache() {
+      try { localStorage.setItem(VL_KEY, JSON.stringify(_vlCache)); } catch { }
+    }
+
+    function getVirtualLikes(postId, createdAt) {
+      // Return cached value if exists and was set recently (within 30 min)
+      const cached = _vlCache[postId];
+      if (cached && (Date.now() - cached.ts) < 30 * 60 * 1000) return cached.v;
+
+      // Seeded per-post random factors
+      let h = 0;
+      for (let i = 0; i < postId.length; i++) h = Math.imul(31, h) + postId.charCodeAt(i) | 0;
+      h ^= h << 13; h ^= h >> 17; h ^= h << 5;
+      const seed1 = (h >>> 0) / 4294967296; // 0–1, unique per post
+      h ^= h << 7; h ^= h >> 3;
+      const seed2 = (h >>> 0) / 4294967296;
+
+      // Age in hours since post was created
+      const ageH = Math.max(0, (Date.now() - new Date(createdAt).getTime()) / 3600000);
+
+      // Growth curve: fast at first, then slows (logarithmic-ish)
+      // Target peak: 2K–8K after ~720 hours (30 days)
+      const peakLikes = Math.floor(seed1 * 6000 + 2000); // 2000–8000 target
+      const growthRate = 0.3 + seed2 * 0.5;              // 0.3–0.8 (varies per post)
+      const progress = Math.min(1, (ageH / 720) ** growthRate);
+      // Add a small random daily fluctuation so numbers feel alive
+      const jitter = Math.floor((seed2 * 20) * Math.sin(Date.now() / 86400000 + seed1 * 10));
+      const count = Math.floor(peakLikes * progress) + Math.max(0, jitter);
+
+      // Floor at 0 for brand-new posts (< 1 hour old shows 0–5)
+      const finalCount = ageH < 1 ? Math.floor(seed1 * 5) : count;
+
+      _vlCache[postId] = { v: finalCount, ts: Date.now() };
+      saveVLCache();
+      return finalCount;
+    }
+
+    function formatLikes(n) {
+      if (n >= 1000) return (n / 1000).toFixed(n >= 10000 ? 0 : 1).replace('.0', '') + 'K';
+      return n.toString();
+    }
+
     function virtualExtra(id, type) {
+      // kept for views only (comments stay 0)
       let h = 0;
       for (let i = 0; i < id.length; i++) h = Math.imul(31, h) + id.charCodeAt(i) | 0;
-      h ^= h << 13; h ^= h >> 17; h ^= h << 5;
-      const r = (h >>> 0) / 4294967296;
       h ^= h << 7; h ^= h >> 5;
       const r2 = (h >>> 0) / 4294967296;
-      return type === 'likes'
-        ? (Math.floor(r * 180) + 20)   // 20–200 extra likes
-        : (Math.floor(r2 * 900) + 100); // 100–1000 views
+      return type === 'views' ? Math.floor(r2 * 900) + 100 : 0;
     }
 
     function renderPost(post) {
@@ -772,8 +819,8 @@
     ${post.content ? `<div class="post-caption">${linkifyContent(post.content)}</div>` : ''}
     ${mediaHtml}
     <div class="post-actions">
-      <button class="post-action-btn${likedByMe ? ' liked' : ''}" onclick="likePost('${post.id}',this)">${Heart} <span class="like-count">${likeCount + virtualExtra(post.id, 'likes')}</span></button>
-      <button class="post-action-btn">${MessageCircle} <span>${virtualExtra(post.id, 'views')}</span></button>
+      <button class="post-action-btn${likedByMe ? ' liked' : ''}" onclick="likePost('${post.id}',this)">${Heart} <span class="like-count">${formatLikes(likeCount + getVirtualLikes(post.id, post.created_at))}</span></button>
+      <button class="post-action-btn">${MessageCircle} <span>0</span></button>
       <button class="post-action-btn" onclick="sharePost('${post.id}',event)">${Share2} Share</button>
     </div>
   </div>`;

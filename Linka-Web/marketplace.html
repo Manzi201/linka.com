@@ -603,11 +603,10 @@
         try {
           profile = await getProfile(u.id);
         } catch { }
-        initNotifications(supabase, u.id).catch(() => { });
-      } else {
-        initNotificationsBell();
       }
       renderNavbar();
+      if (u) initNotifications(supabase, u.id).catch(() => { });
+      else initNotificationsBell();
     }).catch(() => { });
 
     window.addEventListener("scroll", () => {
@@ -1317,7 +1316,7 @@
       _applySlideIdx(cardId, 0);
     };
 
-    window.doWhatsApp = async (id) => {
+    window.doWhatsApp = (id) => {
       const p = products.find((x) => x.id === id) ?? selProd;
       const phone = p?.seller_phone ?? p?.seller?.phone ?? "";
       if (!phone) { toast("No WhatsApp number", "error"); return; }
@@ -1331,22 +1330,9 @@
       const totalPrice = (Number(p.price) * qty).toLocaleString();
       const msgText = `Hello! 👋 I'd like to order from *Linka*:\n\n🛒 *${name}*\n💰 Price: ${price} RWF × ${qty} = ${totalPrice} RWF\n📦 Qty: ${qty}${size}\n📍 Location: ${loc}${imgLine}\n\nIs this available? Please confirm my order!`;
       const waUrl = 'https://wa.me/' + phone.replace(/\D/g, '').replace(/^0/, '250') + '?text=' + encodeURIComponent(msgText);
-      // On mobile: try Web Share API to send the actual image
       const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-      if (isMobile && imgUrl && navigator.share && navigator.canShare) {
-        try {
-          const resp = await fetch(imgUrl);
-          const blob = await resp.blob();
-          const ext = blob.type.includes("png") ? "png" : "jpg";
-          const file = new File([blob], "product." + ext, { type: blob.type });
-          if (navigator.canShare({ files: [file] })) {
-            await navigator.share({ title: name, text: msgText, files: [file] });
-            return;
-          }
-        } catch (e) { /* fall through */ }
-      }
-      // Desktop and fallback: open WhatsApp directly
-      window.open(waUrl, "_blank");
+      if (isMobile) window.location.assign(waUrl);
+      else window.open(waUrl, "_blank", "noopener");
     };
 
     // --Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬ Delete product Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬
@@ -1690,21 +1676,10 @@
         const imgLine = selImg ? `\n\n🖼️ Selected photo:\n${selImg}` : '';
         const sizeLine = document.getElementById('o-size').value ? `\n👕 Size/Color: ${document.getElementById('o-size').value}` : '';
         const msg = `🛒 New Order on *Linka*!\n\n*${p.name}*\n📦 Qty: ${qty}${sizeLine}\n💰 Total: ${(qty * p.price).toLocaleString()} RWF\n👤 Buyer: ${document.getElementById('o-name').value}\n📞 Phone: ${document.getElementById('o-phone').value}\n📍 Address: ${document.getElementById('o-address').value}${imgLine}`;
-        // On mobile try Web Share with actual image file first
         const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
         const waUrl = `https://wa.me/${phone.replace(/\D/g, '').replace(/^0/, '250')}?text=${encodeURIComponent(msg)}`;
-        if (isMobile && selImg && navigator.share && navigator.canShare) {
-          try {
-            const resp = await fetch(selImg);
-            const blob = await resp.blob();
-            const file = new File([blob], `order.${blob.type.includes('png') ? 'png' : 'jpg'}`, { type: blob.type });
-            if (navigator.canShare({ files: [file] })) {
-              await navigator.share({ title: p.name, text: msg, files: [file] });
-              return;
-            }
-          } catch { /* fall through */ }
-        }
-        window.open(waUrl, '_blank');
+        if (isMobile) window.location.assign(waUrl);
+        else window.open(waUrl, '_blank', 'noopener');
       }
     };
 

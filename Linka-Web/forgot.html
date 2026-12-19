@@ -455,6 +455,8 @@
 
 <script type="module">
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+import { initNotificationsBell } from './src/js/notifications.js';
+initNotificationsBell();
 
 const supabase = createClient(
   'https://xspvldealkcmxxmsomil.supabase.co',

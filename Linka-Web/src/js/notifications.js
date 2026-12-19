@@ -6,10 +6,15 @@
 import { avatarUrl, esc, timeAgo } from './utils.js';
 import { Bell } from './icons.js';
 
-// Mount the bell for guests (no userId) — clicking shows sign-in prompt
-export function initNotificationsBell() {
-  const navRight = document.querySelector('.nav-right');
-  if (!navRight || document.getElementById('nav-bell-btn')) return;
+function _mountBell() {
+  let navRight = document.querySelector('.nav-right');
+  const floating = !navRight;
+  if (!navRight) {
+    navRight = document.createElement('div');
+    navRight.className = 'nav-right';
+    navRight.style.cssText = 'position:fixed;top:16px;right:16px;z-index:1000;';
+    document.body.appendChild(navRight);
+  }
 
   const bellBtn = document.createElement('button');
   bellBtn.className = 'nav-bell';
@@ -17,18 +22,36 @@ export function initNotificationsBell() {
   bellBtn.setAttribute('aria-label', 'Notifications');
   bellBtn.setAttribute('title', 'Notifications');
   bellBtn.innerHTML = Bell;
+  if (floating) bellBtn.style.cssText = 'width:40px;height:40px;border:1px solid rgba(255,255,255,.2);border-radius:10px;background:rgba(255,255,255,.1);color:#fff;cursor:pointer;';
   navRight.insertBefore(bellBtn, navRight.firstChild);
 
-  if (!document.getElementById('notif-panel')) {
-    const panel = document.createElement('div');
+  let panel = document.getElementById('notif-panel');
+  if (!panel) {
+    panel = document.createElement('div');
     panel.id = 'notif-panel';
     document.body.appendChild(panel);
   }
+  if (floating) {
+    panel.style.cssText = 'position:fixed;top:64px;right:16px;width:min(360px,calc(100vw - 32px));max-height:calc(100dvh - 80px);overflow-y:auto;background:#fff;color:#172033;border:1px solid #dfe4ec;border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.25);z-index:1000;display:none;flex-direction:column;font:14px/1.45 system-ui,sans-serif;';
+    if (!document.getElementById('notif-floating-style')) {
+      const style = document.createElement('style');
+      style.id = 'notif-floating-style';
+      style.textContent = '#notif-panel.open{display:flex}.notif-panel-header{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid #e5e7eb;font-weight:800}.notif-mark-all{border:0;background:none;color:#db2777;font-weight:700;cursor:pointer}.notif-empty{padding:28px 16px;color:#64748b;text-align:center}.notif-item{display:flex;gap:10px;padding:12px 14px;border-bottom:1px solid #eef0f4;cursor:pointer}.notif-avatar{width:36px;height:36px;border-radius:50%;object-fit:cover}.notif-body{flex:1;min-width:0}.notif-title{font-weight:700}.notif-sub,.notif-time{font-size:12px;color:#64748b}';
+      document.head.appendChild(style);
+    }
+  }
+  return { bellBtn, panel, floating };
+}
+
+// Mount the bell for guests (no userId) — clicking shows sign-in prompt
+export function initNotificationsBell() {
+  if (document.getElementById('nav-bell-btn')) return;
+  const { bellBtn, panel, floating } = _mountBell();
 
   bellBtn.addEventListener('click', (e) => {
     e.stopPropagation();
-    const panel = document.getElementById('notif-panel');
     const open = panel.classList.toggle('open');
+    if (floating) panel.style.display = open ? 'flex' : 'none';
     if (open) {
       panel.innerHTML = `
         <div class="notif-panel-header">
@@ -42,47 +65,30 @@ export function initNotificationsBell() {
     }
   });
   document.addEventListener('click', () => {
-    document.getElementById('notif-panel')?.classList.remove('open');
+    panel.classList.remove('open');
+    if (floating) panel.style.display = 'none';
   });
-  document.getElementById('notif-panel')?.addEventListener('click', e => e.stopPropagation());
+  panel.addEventListener('click', e => e.stopPropagation());
 }
 
 export async function initNotifications(supabase, userId) {
-  // 1. Inject bell into .nav-right
-  const navRight = document.querySelector('.nav-right');
-  if (!navRight || document.getElementById('nav-bell-btn')) return; // already mounted
+  if (document.getElementById('nav-bell-btn')) return;
+  const { bellBtn, panel, floating } = _mountBell();
 
-  const bellBtn = document.createElement('button');
-  bellBtn.className = 'nav-bell';
-  bellBtn.id = 'nav-bell-btn';
-  bellBtn.setAttribute('aria-label', 'Notifications');
-  bellBtn.setAttribute('title', 'Notifications');
-  bellBtn.innerHTML = Bell;
-  navRight.insertBefore(bellBtn, navRight.firstChild);
-
-  // 2. Inject panel into body
-  if (!document.getElementById('notif-panel')) {
-    const panel = document.createElement('div');
-    panel.id = 'notif-panel';
-    document.body.appendChild(panel);
-  }
-
-  // 3. Toggle
   bellBtn.addEventListener('click', (e) => {
     e.stopPropagation();
-    const panel = document.getElementById('notif-panel');
     const open = panel.classList.toggle('open');
+    if (floating) panel.style.display = open ? 'flex' : 'none';
     if (open) _loadNotifications(supabase, userId);
   });
   document.addEventListener('click', () => {
-    document.getElementById('notif-panel')?.classList.remove('open');
+    panel.classList.remove('open');
+    if (floating) panel.style.display = 'none';
   });
-  document.getElementById('notif-panel')?.addEventListener('click', e => e.stopPropagation());
+  panel.addEventListener('click', e => e.stopPropagation());
 
-  // 4. Badge count
   await _refreshBadge(supabase, userId);
 
-  // 5. Realtime — new notification → update badge
   supabase.channel('notifs_' + userId)
     .on('postgres_changes', {
       event: 'INSERT', schema: 'public', table: 'notifications',

@@ -443,9 +443,19 @@
         } else if (subStatus === 'active') {
           subBanner = btBadge + `<div style="padding:10px 14px;background:rgba(16,185,129,.08);border:1.5px solid rgba(16,185,129,.2);border-radius:12px;margin-bottom:16px;font-size:13px;font-weight:700;color:#10B981;">&#10003; Verified Seller — Active Subscription</div>`;
         }
-        const [ordersRes, productsRes] = await Promise.all([
+        const [ordersRes, serviceOrdersRes, hotelBookingsRes, productsRes] = await Promise.all([
           supabase.from('orders')
             .select('*, products(name,images,price), buyer:profiles!orders_buyer_id_fkey(username,profile_image)')
+            .eq('seller_id', user.id)
+            .order('created_at', { ascending: false })
+            .limit(50),
+          supabase.from('service_orders')
+            .select('*, services(title,image_url), buyer:profiles!service_orders_buyer_id_fkey(username,profile_image)')
+            .eq('seller_id', user.id)
+            .order('created_at', { ascending: false })
+            .limit(50),
+          supabase.from('hotel_bookings')
+            .select('*, services(title,image_url)')
             .eq('seller_id', user.id)
             .order('created_at', { ascending: false })
             .limit(50),
@@ -455,6 +465,8 @@
             .order('created_at', { ascending: false }),
         ]);
         const orders = ordersRes.data ?? [];
+        const serviceOrders = serviceOrdersRes.data ?? [];
+        const hotelBookings = hotelBookingsRes.data ?? [];
         const prods = productsRes.data ?? [];
 
         const statusColor = { pending: '#F59E0B', confirmed: '#3B82F6', shipped: '#8B5CF6', delivered: '#10B981', cancelled: '#EF4444' };
@@ -466,7 +478,7 @@
   <!-- Stats row -->
   <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
     <div class="card" style="padding:16px;text-align:center;">
-      <div style="font-size:28px;font-weight:900;color:var(--linka-pink);">${orders.length}</div>
+      <div style="font-size:28px;font-weight:900;color:var(--linka-pink);">${orders.length + serviceOrders.length + hotelBookings.length}</div>
       <div style="font-size:12px;color:var(--text-muted);font-weight:600;">Orders</div>
     </div>
     <div class="card" style="padding:16px;text-align:center;">
@@ -481,7 +493,7 @@
 
   <!-- Orders received -->
   <div class="card" style="padding:20px;">
-    <h3 style="font-weight:900;font-size:15px;margin-bottom:16px;">Orders Received</h3>
+    <h3 style="font-weight:900;font-size:15px;margin-bottom:16px;">Product Orders</h3>
     ${!orders.length ? '<p style="font-size:13px;color:var(--text-muted);">No orders yet</p>' :
             `<div style="display:flex;flex-direction:column;gap:10px;">${orders.map(o => `
     <div style="display:flex;align-items:center;gap:12px;padding:12px;background:var(--surface-2);border-radius:12px;">
@@ -499,6 +511,42 @@
           ${['pending', 'confirmed', 'shipped', 'delivered', 'cancelled'].map(s => `<option value="${s}"${o.status === s ? ' selected' : ''}>${s}</option>`).join('')}
         </select>
       </div>
+    </div>`).join('')}</div>`}
+  </div>
+
+  <div class="card" style="padding:20px;">
+    <h3 style="font-weight:900;font-size:15px;margin-bottom:16px;">Service Requests</h3>
+    ${serviceOrdersRes.error ? '<p style="font-size:13px;color:#EF4444;">Run migration 006_service_orders.sql to enable service requests.</p>' : !serviceOrders.length ? '<p style="font-size:13px;color:var(--text-muted);">No service requests yet</p>' :
+            `<div style="display:flex;flex-direction:column;gap:10px;">${serviceOrders.map(o => `
+    <div style="display:flex;align-items:flex-start;gap:12px;padding:12px;background:var(--surface-2);border-radius:12px;">
+      <img src="${esc(o.services?.image_url ?? '')}" style="width:52px;height:52px;border-radius:10px;object-fit:cover;flex-shrink:0;" onerror="this.style.background='var(--border)'">
+      <div style="flex:1;min-width:0;">
+        <div style="font-weight:800;font-size:13px;">${esc(o.services?.title ?? 'Service')}</div>
+        <div style="font-size:12px;color:var(--text-muted);">${esc(o.buyer_name ?? o.buyer?.username ?? 'Buyer')} &middot; ${esc(o.buyer_phone ?? '')}</div>
+        <div style="font-size:12px;margin-top:4px;white-space:pre-wrap;">${esc(o.notes ?? '')}</div>
+        ${o.service_price ? `<div style="font-size:12px;font-weight:800;color:var(--linka-pink);">${Number(o.service_price).toLocaleString()} RWF</div>` : ''}
+      </div>
+      <select style="font-size:11px;padding:3px 6px;border-radius:6px;border:1px solid var(--border);background:var(--surface);cursor:pointer;" onchange="updateServiceOrderStatus('${o.id}',this.value)">
+        ${['pending', 'confirmed', 'completed', 'cancelled'].map(s => `<option value="${s}"${o.status === s ? ' selected' : ''}>${s}</option>`).join('')}
+      </select>
+    </div>`).join('')}</div>`}
+  </div>
+
+  <div class="card" style="padding:20px;">
+    <h3 style="font-weight:900;font-size:15px;margin-bottom:16px;">Hotel Bookings</h3>
+    ${!hotelBookings.length ? '<p style="font-size:13px;color:var(--text-muted);">No hotel bookings yet</p>' :
+            `<div style="display:flex;flex-direction:column;gap:10px;">${hotelBookings.map(o => `
+    <div style="display:flex;align-items:flex-start;gap:12px;padding:12px;background:var(--surface-2);border-radius:12px;">
+      <div style="flex:1;min-width:0;">
+        <div style="font-weight:800;font-size:13px;">${esc(o.services?.title ?? 'Hotel booking')}</div>
+        <div style="font-size:12px;color:var(--text-muted);">${esc(o.buyer_name ?? 'Buyer')} &middot; ${esc(o.buyer_phone ?? '')}</div>
+        <div style="font-size:12px;margin-top:4px;">${esc(o.check_in)} to ${esc(o.check_out)} &middot; ${o.nights ?? ''} nights</div>
+        ${o.notes ? `<div style="font-size:12px;margin-top:4px;">${esc(o.notes)}</div>` : ''}
+        ${o.total_price ? `<div style="font-size:12px;font-weight:800;color:var(--linka-pink);">${Number(o.total_price).toLocaleString()} RWF</div>` : ''}
+      </div>
+      <select style="font-size:11px;padding:3px 6px;border-radius:6px;border:1px solid var(--border);background:var(--surface);cursor:pointer;" onchange="updateHotelBookingStatus('${o.id}',this.value)">
+        ${['pending', 'confirmed', 'cancelled'].map(s => `<option value="${s}"${o.status === s ? ' selected' : ''}>${s}</option>`).join('')}
+      </select>
     </div>`).join('')}</div>`}
   </div>
 
@@ -531,6 +579,18 @@
       const { error } = await supabase.from('orders').update({ status }).eq('id', orderId);
       if (error) toast(error.message, 'error');
       else toast('Order status updated', 'success');
+    };
+
+    window.updateServiceOrderStatus = async (orderId, status) => {
+      const { error } = await supabase.from('service_orders').update({ status }).eq('id', orderId);
+      if (error) toast(error.message, 'error');
+      else toast('Service request updated', 'success');
+    };
+
+    window.updateHotelBookingStatus = async (bookingId, status) => {
+      const { error } = await supabase.from('hotel_bookings').update({ status }).eq('id', bookingId);
+      if (error) toast(error.message, 'error');
+      else toast('Booking status updated', 'success');
     };
 
     window.requestPromotion = async (productId) => {

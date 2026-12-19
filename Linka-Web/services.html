@@ -130,6 +130,34 @@
     </div>
   </div>
 
+  <!-- ══ Service request modal ══ -->
+  <div class="modal-backdrop" id="modal-service-order" onclick="if(event.target===this)closeModal('modal-service-order')">
+    <div class="modal" style="max-width:480px;" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h2 style="font-weight:900;">Request this Service</h2>
+        <button onclick="closeModal('modal-service-order')" class="modal-close">&#215;</button>
+      </div>
+      <div class="modal-body">
+        <form id="service-order-form" onsubmit="submitServiceOrder(event)" style="display:flex;flex-direction:column;gap:14px;">
+          <input type="hidden" id="so-service-id">
+          <div>
+            <label class="form-label">Your Full Name *</label>
+            <input class="input" id="so-name" placeholder="Enter your name" required>
+          </div>
+          <div>
+            <label class="form-label">Your Phone / WhatsApp *</label>
+            <input class="input" id="so-phone" type="tel" placeholder="078..." required>
+          </div>
+          <div>
+            <label class="form-label">What do you need? *</label>
+            <textarea class="input" id="so-notes" rows="3" placeholder="Describe the service you need" required style="resize:vertical;"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" id="so-btn" style="width:100%;justify-content:center;">Submit Request</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
   <!-- ══ List / Add Service modal ══ -->
   <div class="modal-backdrop" id="modal-list-svc" onclick="if(event.target===this)closeModal('modal-list-svc')">
     <div class="modal" onclick="event.stopPropagation()">
@@ -365,9 +393,10 @@
 
     getOptionalUser(supabase).then(async u => {
       user = u;
-      if (u) { try { profile = await getProfile(u.id); } catch { } initNotifications(supabase, u.id).catch(() => { }); }
-      else { initNotificationsBell(); }
+      if (u) { try { profile = await getProfile(u.id); } catch { } }
       renderNavbar();
+      if (u) initNotifications(supabase, u.id).catch(() => { });
+      else initNotificationsBell();
     }).catch(() => { });
 
     // ── Navbar ───────────────────────────────────────────────────────
@@ -509,6 +538,7 @@
     <button class="product-whatsapp-btn" onclick="event.stopPropagation();${isHotel ? `openBookingModal('${s.id}')` : `contactService('${s.id}')`}">
       ${WA_SVG} ${isHotel ? 'Book Room' : 'Contact via WhatsApp'}
     </button>
+    ${!isHotel ? `<button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:8px;" onclick="event.stopPropagation();openServiceOrderModal('${s.id}')">Request Service</button>` : ''}
   </div>
 </div>`;
     }
@@ -567,7 +597,8 @@ ${s.phone ? (isHotel ? `
 </div>` : `
 <button class="svc-wa-btn" onclick="contactService('${s.id}')">
   ${WA_SVG} Order via WhatsApp
-</button>`) : ''}`;
+</button>
+<button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:8px;" onclick="openServiceOrderModal('${s.id}')">Request Service on Linka</button>`) : ''}`;
 
       document.getElementById('modal-svc').classList.add('open');
     };
@@ -586,7 +617,51 @@ ${s.phone ? (isHotel ? `
       const intro = isHotel
         ? `Hello! 👋 I found your hotel on *Linka* and I have a question:\n\n🏨 *${s.title}*${priceNote}${locNote}${mapNote}${imageNote}`
         : `Hello! 👋 I found your service on *Linka* and I'm interested:\n\n🛠️ *${s.title}*${priceNote}${locNote}${imageNote}`;
-      window.open(`https://wa.me/${s.phone.replace(/\D/g, '').replace(/^0/, '250')}?text=${encodeURIComponent(intro + '\n\nIs this still available? I\'d like to know more.')}`, '_blank');
+      const waUrl = `https://wa.me/${s.phone.replace(/\D/g, '').replace(/^0/, '250')}?text=${encodeURIComponent(intro + '\n\nIs this still available? I\'d like to know more.')}`;
+      if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) window.location.assign(waUrl);
+      else window.open(waUrl, '_blank', 'noopener');
+    };
+
+    window.openServiceOrderModal = id => {
+      if (!user) {
+        sessionStorage.setItem('linka_next', location.href);
+        location.href = 'login.html';
+        return;
+      }
+      const s = services.find(x => x.id === id);
+      if (!s) return;
+      document.getElementById('so-service-id').value = id;
+      document.getElementById('so-name').value = profile?.full_name ?? profile?.username ?? '';
+      document.getElementById('so-phone').value = profile?.phone ?? '';
+      document.getElementById('so-notes').value = '';
+      closeModal('modal-svc');
+      document.getElementById('modal-service-order').classList.add('open');
+    };
+
+    window.submitServiceOrder = async e => {
+      e.preventDefault();
+      if (!user) { location.href = 'login.html'; return; }
+      const btn = document.getElementById('so-btn');
+      btn.disabled = true;
+      const id = document.getElementById('so-service-id').value;
+      const s = services.find(x => x.id === id);
+      const name = document.getElementById('so-name').value.trim();
+      const phone = document.getElementById('so-phone').value.trim();
+      const notes = document.getElementById('so-notes').value.trim();
+      const { error } = await supabase.from('service_orders').insert({
+        service_id: id,
+        seller_id: s?.seller_id,
+        buyer_id: user.id,
+        buyer_name: name,
+        buyer_phone: phone,
+        notes,
+        service_price: s?.price ?? null,
+        status: 'pending',
+      });
+      btn.disabled = false;
+      if (error) { toast(error.message, 'error'); return; }
+      closeModal('modal-service-order');
+      toast('Service request sent to the seller.', 'success');
     };
 
     // ── Hotel booking modal ──────────────────────────────────────────
@@ -642,7 +717,7 @@ ${s.phone ? (isHotel ? `
 
       // Save to Supabase (best effort — will work after migration 004)
       try {
-        await supabase.from('hotel_bookings').insert({
+        const { error } = await supabase.from('hotel_bookings').insert({
           service_id: id,
           seller_id: s?.seller_id ?? null,
           buyer_id: user?.id ?? null,
@@ -654,7 +729,13 @@ ${s.phone ? (isHotel ? `
           notes: notes || null,
           status: 'pending',
         });
-      } catch (err) { console.warn('Booking DB error (non-fatal):', err); }
+        if (error) throw error;
+      } catch (err) {
+        console.warn('Booking DB error:', err);
+        toast('Could not save the booking. Please try again.', 'error');
+        btn.disabled = false; btn.style.opacity = '1';
+        return;
+      }
 
       // Always send WhatsApp message
       const mapNote = mapsUrl(s) ? `\n🗺️ Map: ${mapsUrl(s)}` : '';
@@ -664,7 +745,9 @@ ${s.phone ? (isHotel ? `
       btn.disabled = false; btn.style.opacity = '1';
       closeModal('modal-booking');
       toast('Redirecting to WhatsApp… 🎉', 'success');
-      setTimeout(() => window.open(`https://wa.me/${s?.phone?.replace(/\D/g, '').replace(/^0/, '250')}?text=${encodeURIComponent(msg)}`, '_blank'), 300);
+      const waUrl = `https://wa.me/${s?.phone?.replace(/\D/g, '').replace(/^0/, '250')}?text=${encodeURIComponent(msg)}`;
+      if (s?.phone && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) window.location.assign(waUrl);
+      else if (s?.phone) window.open(waUrl, '_blank', 'noopener');
     };
 
     // ── Multi-image preview in form ──────────────────────────────────

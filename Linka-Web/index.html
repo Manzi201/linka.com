@@ -322,11 +322,10 @@
     if (currentUser) {
       try { currentProfile = await getProfile(currentUser.id); } catch { currentProfile = null; }
       window._openUserProfile = (uid) => openUserProfile(supabase, uid, currentUser.id);
-      initNotifications(supabase, currentUser.id).catch(e => console.warn('notif:', e));
-    } else {
-      initNotificationsBell();
     }
     renderNavbar();
+    if (currentUser) initNotifications(supabase, currentUser.id).catch(e => console.warn('notif:', e));
+    else initNotificationsBell();
     renderMobileNav('feed');
     renderSidebarProfile();
     renderSidebarNav();

@@ -2403,6 +2403,24 @@ CREATE TRIGGER on_seller_app_insert
   AFTER INSERT ON public.seller_applications
   FOR EACH ROW EXECUTE FUNCTION public.cache_business_type_on_apply();
 
+-- Keep profile business_type in sync when a seller re-applies with a new type.
+CREATE OR REPLACE FUNCTION public.update_business_type_on_reapply()
+RETURNS TRIGGER AS $$
+BEGIN
+  IF NEW.business_type IS DISTINCT FROM OLD.business_type THEN
+    UPDATE public.profiles
+    SET business_type = NEW.business_type
+    WHERE id = NEW.user_id;
+  END IF;
+  RETURN NEW;
+END;
+$$ LANGUAGE plpgsql SECURITY DEFINER;
+
+DROP TRIGGER IF EXISTS on_seller_app_updated ON public.seller_applications;
+CREATE TRIGGER on_seller_app_updated
+  AFTER UPDATE OF business_type ON public.seller_applications
+  FOR EACH ROW EXECUTE FUNCTION public.update_business_type_on_reapply();
+
 -- Refresh PostgREST schema cache
 NOTIFY pgrst, 'reload schema';
 

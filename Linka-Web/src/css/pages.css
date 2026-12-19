@@ -826,6 +826,12 @@
   color: #fff;
 }
 
+.feed-hero-shortcuts > :nth-child(1),
+.feed-hero-shortcuts > :nth-child(2),
+.feed-hero-shortcuts > :nth-child(4) {
+  display: none !important;
+}
+
 /* Product detail modal */
 .product-detail-grid {
   display: grid;

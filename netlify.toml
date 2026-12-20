@@ -9,6 +9,11 @@
   status = 302
 
 [[redirects]]
+  from = "/product/:id"
+  to = "/marketplace.html?product=:id"
+  status = 200
+
+[[redirects]]
   from   = "/:page.html"
   to     = "/:page.html"
   status = 200

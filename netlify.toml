@@ -14,6 +14,11 @@
   status = 200
 
 [[redirects]]
+  from = "/service/:id"
+  to = "/services.html?service=:id"
+  status = 200
+
+[[redirects]]
   from   = "/:page.html"
   to     = "/:page.html"
   status = 200

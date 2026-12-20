@@ -6,6 +6,13 @@
   <meta name="netlify-identity-widget" content="false">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    if (/^\/product\//.test(location.pathname)) {
+      const base = document.createElement('base');
+      base.href = '/';
+      document.head.prepend(base);
+    }
+  </script>
   <meta name="google-adsense-account" content="ca-pub-4895191113794498">
   <title>Marketplace</title>
   <link rel="icon" href="assets/logo.png">
@@ -1324,12 +1331,11 @@
       if (!phone) { toast("No WhatsApp number", "error"); return; }
       const price = Number(p.price).toLocaleString();
       const name = p.name ?? "";
-      const loc = p.location ?? "Rwanda";
       const qty = selQty ?? 1;
-      const size = selSize ? `\n👕 Size: ${selSize}` : '';
+      const size = selSize ? `\nSize: ${selSize}` : '';
       const productUrl = `https://linkamarket.store/product/${encodeURIComponent(p.id)}`;
       const totalPrice = (Number(p.price) * qty).toLocaleString();
-      const msgText = `Hello! 👋 I'd like to order from *Linka*:\n\n🛒 *${name}*\n💰 Price: ${price} RWF × ${qty} = ${totalPrice} RWF\n📦 Qty: ${qty}${size}\n📍 Location: ${loc}\n🔗 Product: ${productUrl}\n\nIs this available? Please confirm my order!`;
+      const msgText = `Hello! I'd like to order from Linka:\n\nProduct: ${name}\nPrice: ${price} RWF x ${qty} = ${totalPrice} RWF\nQuantity: ${qty}${size}\nProduct link: ${productUrl}\n\nIs this available? Please confirm my order!`;
       const waUrl = 'https://wa.me/' + phone.replace(/\D/g, '').replace(/^0/, '250') + '?text=' + encodeURIComponent(msgText);
       const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
       if (isMobile) window.location.assign(waUrl);

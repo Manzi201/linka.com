@@ -27,7 +27,9 @@
       width: 40px; height: 40px; border-radius: 12px;
       background: rgba(255,0,138,.1); color: var(--linka-pink);
       display: flex; align-items: center; justify-content: center; margin-bottom: 4px;
+      transition: color .15s, background .15s;
     }
+    .contact-card:hover .contact-card-icon { background: none; color: var(--linka-orange); }
     .contact-card h3 { font-size: 14px; font-weight: 800; color: var(--text-primary); }
     .contact-card p { font-size: 13px; color: var(--text-secondary); line-height: 1.5; }
     .contact-card a {
@@ -35,7 +37,7 @@
       font-size: 13px; font-weight: 700; color: var(--linka-pink);
       text-decoration: none; margin-top: 4px;
     }
-    .contact-card a:hover { text-decoration: underline; }
+    .contact-card a:hover { color: var(--linka-orange); text-decoration: underline; }
 
     .contact-form-section h2 { font-size: 1.1rem; font-weight: 800; margin-bottom: 20px; }
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
@@ -60,7 +62,7 @@
     .submit-msg { display: none; padding: 14px; background: rgba(16,185,129,.1); border: 1px solid rgba(16,185,129,.3); border-radius: 10px; font-size: 14px; font-weight: 700; color: #10B981; margin-top: 16px; }
     .submit-msg.show { display: block; }
     .back-link { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: var(--text-secondary); text-decoration: none; margin-bottom: 32px; }
-    .back-link:hover { color: var(--linka-pink); }
+    .back-link:hover { color: var(--linka-orange); background: none; }
     .hours-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
     .hours-table td { padding: 7px 0; color: var(--text-secondary); border-bottom: 1px solid var(--border); }
     .hours-table td:first-child { font-weight: 700; color: var(--text-primary); width: 140px; }
@@ -201,5 +203,6 @@
     }
     (function(){function r(){document.querySelectorAll('a[href*="netlify.com"]').forEach(function(e){e.remove();});}r();new MutationObserver(r).observe(document.documentElement,{childList:true,subtree:true});})();
   </script>
+  <script type="module" src="src/js/mobile-ad-overlay.js?v=20261220"></script>
 </body>
 </html>

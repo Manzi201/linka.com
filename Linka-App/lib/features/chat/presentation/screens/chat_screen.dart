@@ -36,7 +36,6 @@ import '../../data/chat_repository.dart';
 import '../../../auth/data/auth_repository.dart';
 import '../../data/call_service.dart';
 import 'call_screen.dart';
-import '../../../../shared/widgets/promoted_ads_ticker.dart';
 import '../../../../shared/widgets/ad_promotion_widgets.dart';
 import '../../../../shared/widgets/full_screen_image_viewer.dart';
 import '../../../../shared/widgets/linka_error_widget.dart';
@@ -373,7 +372,6 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
 
     showModalBottomSheet(
       context: context,
-      
       isScrollControlled: true,
       builder: (context) => ClipRRect(
         borderRadius: const BorderRadius.vertical(top: Radius.circular(32)),
@@ -399,8 +397,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                   height: 4,
                   margin: const EdgeInsets.only(bottom: 20, top: 4),
                   decoration: BoxDecoration(
-                    color: (isDark ? Colors.white : Colors.black)
-                        .withOpacity(0.1),
+                    color:
+                        (isDark ? Colors.white : Colors.black).withOpacity(0.1),
                     borderRadius: BorderRadius.circular(2),
                   ),
                 ),
@@ -492,8 +490,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                 hintText: 'https://example.com',
                 prefixIcon: const Icon(Icons.language_rounded, size: 20),
                 filled: true,
-                fillColor: theme.colorScheme.surfaceContainerHighest
-                    .withOpacity(0.3),
+                fillColor:
+                    theme.colorScheme.surfaceContainerHighest.withOpacity(0.3),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
                   borderSide: BorderSide.none,
@@ -1088,7 +1086,6 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
         body: ChatBackground(
           child: Column(
             children: [
-              const PromotedAdsTicker(),
               Expanded(
                 child: StreamBuilder<List<Message>>(
                   stream: _messagesStream,
@@ -1380,7 +1377,6 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     final theme = Theme.of(context);
     showModalBottomSheet(
       context: context,
-      
       builder: (ctx) => Container(
         decoration: BoxDecoration(
           color: theme.scaffoldBackgroundColor,
@@ -1615,8 +1611,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                               gradient: LinearGradient(
                                 colors: [
                                   theme.colorScheme.primary,
-                                  theme.colorScheme.primary
-                                      .withOpacity(0.8)
+                                  theme.colorScheme.primary.withOpacity(0.8)
                                 ],
                               ),
                               borderRadius: BorderRadius.circular(16),
@@ -2182,8 +2177,7 @@ class _MessageBubbleState extends ConsumerState<_MessageBubble> {
                           ? LinearGradient(
                               colors: [
                                 theme.colorScheme.primary,
-                                theme.colorScheme.primary
-                                    .withOpacity(0.85),
+                                theme.colorScheme.primary.withOpacity(0.85),
                               ],
                               begin: Alignment.topLeft,
                               end: Alignment.bottomRight,
@@ -2202,8 +2196,8 @@ class _MessageBubbleState extends ConsumerState<_MessageBubble> {
                       ),
                       boxShadow: [
                         BoxShadow(
-                            color: Colors.black
-                                .withOpacity(isDark ? 0.2 : 0.05),
+                            color:
+                                Colors.black.withOpacity(isDark ? 0.2 : 0.05),
                             blurRadius: 10,
                             offset: const Offset(0, 4)),
                       ],
@@ -2226,13 +2220,15 @@ class _MessageBubbleState extends ConsumerState<_MessageBubble> {
                         if (message.text.isNotEmpty)
                           Padding(
                             padding: message.mediaType == 'image'
-                                ? const EdgeInsets.symmetric(horizontal: 10, vertical: 8)
+                                ? const EdgeInsets.symmetric(
+                                    horizontal: 10, vertical: 8)
                                 : EdgeInsets.zero,
-                            child: message.text.startsWith('📦 New Order Placed!')
+                            child: message.text
+                                    .startsWith('📦 New Order Placed!')
                                 ? _buildOrderCardContent(message, isMe, theme)
                                 : Linkify(
-                                    onOpen: (link) =>
-                                        _showLinkConfirmation(context, link.url),
+                                    onOpen: (link) => _showLinkConfirmation(
+                                        context, link.url),
                                     text: message.text,
                                     style: TextStyle(
                                       color: isMe
@@ -2250,50 +2246,50 @@ class _MessageBubbleState extends ConsumerState<_MessageBubble> {
                           ),
                         // Hide parent timestamp for audio — AudioPlayerWidget renders it internally
                         if (message.mediaType != 'audio') ...[
-                        const SizedBox(height: 4),
-                        Row(
-                          mainAxisSize: MainAxisSize.min,
-                          mainAxisAlignment: MainAxisAlignment.end,
-                          children: [
-                            if (message.isEdited)
-                              Padding(
-                                  padding: const EdgeInsets.only(right: 4),
-                                  child: Text('edited',
-                                      style: TextStyle(
-                                          fontSize: 9,
-                                          color: (isMe
-                                                  ? Colors.white
-                                                  : theme.colorScheme.onSurface)
-                                              .withOpacity(0.4),
-                                          fontStyle: FontStyle.italic))),
-                            Text(
-                                DateFormat('hh:mm a')
-                                    .format(message.timestamp.toLocal()),
-                                style: TextStyle(
-                                    fontSize: 9,
-                                    color: (isMe
+                          const SizedBox(height: 4),
+                          Row(
+                            mainAxisSize: MainAxisSize.min,
+                            mainAxisAlignment: MainAxisAlignment.end,
+                            children: [
+                              if (message.isEdited)
+                                Padding(
+                                    padding: const EdgeInsets.only(right: 4),
+                                    child: Text('edited',
+                                        style: TextStyle(
+                                            fontSize: 9,
+                                            color: (isMe
+                                                    ? Colors.white
+                                                    : theme
+                                                        .colorScheme.onSurface)
+                                                .withOpacity(0.4),
+                                            fontStyle: FontStyle.italic))),
+                              Text(
+                                  DateFormat('hh:mm a')
+                                      .format(message.timestamp.toLocal()),
+                                  style: TextStyle(
+                                      fontSize: 9,
+                                      color: (isMe
+                                              ? Colors.white
+                                              : theme.colorScheme.onSurface)
+                                          .withOpacity(0.5),
+                                      fontWeight: FontWeight.w600)),
+                              if (isMe) ...[
+                                const SizedBox(width: 4),
+                                Icon(
+                                    message.isPending
+                                        ? Icons.schedule_rounded
+                                        : (message.isSeen
+                                            ? Icons.done_all_rounded
+                                            : Icons.done_rounded),
+                                    size: 13,
+                                    color: message.isPending
+                                        ? Colors.white.withOpacity(0.3)
+                                        : (message.isSeen
                                             ? Colors.white
-                                            : theme.colorScheme.onSurface)
-                                        .withOpacity(0.5),
-                                    fontWeight: FontWeight.w600)),
-                            if (isMe) ...[
-                              const SizedBox(width: 4),
-                              Icon(
-                                  message.isPending
-                                      ? Icons.schedule_rounded
-                                      : (message.isSeen
-                                          ? Icons.done_all_rounded
-                                          : Icons.done_rounded),
-                                  size: 13,
-                                  color: message.isPending
-                                      ? Colors.white.withOpacity(0.3)
-                                      : (message.isSeen
-                                          ? Colors.white
-                                          : Colors.white
-                                              .withOpacity(0.5))),
+                                            : Colors.white.withOpacity(0.5))),
+                              ],
                             ],
-                          ],
-                        ),
+                          ),
                         ], // end if (message.mediaType != 'audio')
                       ],
                     ),
@@ -2351,8 +2347,7 @@ class _MessageBubbleState extends ConsumerState<_MessageBubble> {
                         fontSize: 11,
                         color: isMe
                             ? Colors.white70
-                            : theme.colorScheme.onSurface
-                                .withOpacity(0.6),
+                            : theme.colorScheme.onSurface.withOpacity(0.6),
                         fontStyle: FontStyle.italic)),
               ],
             )
@@ -2513,8 +2508,7 @@ class _MessageBubbleState extends ConsumerState<_MessageBubble> {
                 Text('Image (${message.fileName ?? "unknown"})',
                     style: TextStyle(
                         fontSize: 10,
-                        color:
-                            theme.colorScheme.onSurface.withOpacity(0.4))),
+                        color: theme.colorScheme.onSurface.withOpacity(0.4))),
                 const SizedBox(height: 12),
                 ElevatedButton.icon(
                   onPressed: () => _handleMediaTap(context),
@@ -2532,7 +2526,7 @@ class _MessageBubbleState extends ConsumerState<_MessageBubble> {
           ),
         );
       }
-      
+
       if (message.mediaType == 'video' || message.mediaType == 'audio') {
         return Container(
           padding: const EdgeInsets.all(12),
@@ -2559,8 +2553,8 @@ class _MessageBubbleState extends ConsumerState<_MessageBubble> {
                     Text(message.fileName ?? 'Media file',
                         style: TextStyle(
                             fontSize: 10,
-                            color: theme.colorScheme.onSurface
-                                .withOpacity(0.4))),
+                            color:
+                                theme.colorScheme.onSurface.withOpacity(0.4))),
                   ],
                 ),
               ),
@@ -2627,10 +2621,12 @@ class _MessageBubbleState extends ConsumerState<_MessageBubble> {
                     width: double.infinity,
                     fit: BoxFit.cover,
                     placeholder: (context, url) => Container(
-                      height: 200,
-                      color: theme.colorScheme.onSurface.withOpacity(0.1),
-                      child: const Center(child: CircularProgressIndicator())),
-                    errorWidget: (context, url, error) => _buildFilePlaceholder(),
+                        height: 200,
+                        color: theme.colorScheme.onSurface.withOpacity(0.1),
+                        child:
+                            const Center(child: CircularProgressIndicator())),
+                    errorWidget: (context, url, error) =>
+                        _buildFilePlaceholder(),
                   ),
                 )
               else
@@ -2681,7 +2677,9 @@ class _MessageBubbleState extends ConsumerState<_MessageBubble> {
             Container(
               padding: const EdgeInsets.all(6),
               decoration: BoxDecoration(
-                color: isMe ? Colors.white24 : theme.colorScheme.primary.withOpacity(0.1),
+                color: isMe
+                    ? Colors.white24
+                    : theme.colorScheme.primary.withOpacity(0.1),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Icon(
@@ -2694,7 +2692,9 @@ class _MessageBubbleState extends ConsumerState<_MessageBubble> {
             Text(
               'NEW ORDER',
               style: TextStyle(
-                color: isMe ? Colors.white.withOpacity(0.8) : theme.colorScheme.primary,
+                color: isMe
+                    ? Colors.white.withOpacity(0.8)
+                    : theme.colorScheme.primary,
                 fontSize: 10,
                 fontWeight: FontWeight.w900,
                 letterSpacing: 1.2,
@@ -2813,8 +2813,7 @@ class _MessageBubbleState extends ConsumerState<_MessageBubble> {
                           fontWeight: FontWeight.w800,
                           color: widget.isMe
                               ? Colors.white70
-                              : theme.colorScheme.onSurface
-                                  .withOpacity(0.5),
+                              : theme.colorScheme.onSurface.withOpacity(0.5),
                           letterSpacing: 0.8),
                     ),
                     const SizedBox(width: 8),
@@ -2836,8 +2835,7 @@ class _MessageBubbleState extends ConsumerState<_MessageBubble> {
                         fontWeight: FontWeight.w800,
                         color: widget.isMe
                             ? Colors.white70
-                            : theme.colorScheme.onSurface
-                                .withOpacity(0.5),
+                            : theme.colorScheme.onSurface.withOpacity(0.5),
                       ),
                     ),
                   ],
@@ -2881,7 +2879,6 @@ class _MessageBubbleState extends ConsumerState<_MessageBubble> {
     final theme = Theme.of(context);
     showModalBottomSheet(
       context: context,
-      
       builder: (context) => Container(
         decoration: BoxDecoration(
           color: theme.scaffoldBackgroundColor,
@@ -2940,4 +2937,3 @@ class _MessageBubbleState extends ConsumerState<_MessageBubble> {
     );
   }
 }
-

@@ -810,11 +810,7 @@
   <div id="toast-container"></div>
 
   <script type="module">
-    import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-    const supabase = createClient(
-      'https://xspvldealkcmxxmsomil.supabase.co',
-      'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhzcHZsZGVhbGtjbXh4bXNvbWlsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ5MzY4OTgsImV4cCI6MjA5MDUxMjg5OH0.SJO2QyY8AEsCRG2Lt1IRMB6F-TOcXLyOVI1pHs1N9ZM'
-    );
+    import { supabase } from './src/js/supabase.js';
 
     const { data: { session } } = await supabase.auth.getSession();
     if (session) {
@@ -935,6 +931,7 @@
   <script>
     (function () { function r() { document.querySelectorAll('a[href*="netlify.com"]').forEach(function (e) { e.remove(); }); } r(); new MutationObserver(r).observe(document.documentElement, { childList: true, subtree: true }); })();
   </script>
+  <script type="module" src="src/js/mobile-ad-overlay.js?v=20261220"></script>
 </body>
 
 </html>

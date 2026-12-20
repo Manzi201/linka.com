@@ -237,7 +237,7 @@
 }
 
 .sidebar-nav-link:hover {
-  color: var(--text-secondary);
+  color: var(--linka-orange);
   background: none;
 }
 

@@ -82,16 +82,16 @@
   flex-shrink: 0;
 }
 .nav-link:hover {
-  color: var(--text-secondary);
+  color: var(--linka-orange);
   background: none;
 }
 .nav-link.active:hover {
   color: var(--linka-orange);
-  background: rgba(255, 122, 0, 0.08);
+  background: none;
 }
 .nav-link.active {
   color: var(--linka-orange);
-  background: rgba(255, 122, 0, 0.08);
+  background: none;
   font-weight: 800;
 }
 
@@ -625,22 +625,11 @@
     position: relative;
   }
   .mob-tab:hover {
-    color: var(--text-primary);
+    color: var(--linka-orange);
+    background: none;
   }
   .mob-tab.active {
     color: var(--linka-orange);
-  }
-  .mob-tab.active::before {
-    content: '';
-    position: absolute;
-    top: 4px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 32px;
-    height: 32px;
-    border-radius: 10px;
-    background: rgba(255, 122, 0, .1);
-    z-index: -1;
   }
   .mob-tab svg {
     width: 22px;

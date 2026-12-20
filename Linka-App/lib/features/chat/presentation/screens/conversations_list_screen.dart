@@ -1,4 +1,4 @@
- import 'dart:async'; 
+import 'dart:async';
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -17,7 +17,6 @@ import '../../data/chat_repository.dart';
 import '../../domain/conversation.dart';
 import '../../../auth/data/auth_repository.dart';
 import '../../../../core/localization/app_translations.dart';
-import '../../../../shared/widgets/promoted_ads_ticker.dart';
 
 class ConversationsListScreen extends ConsumerStatefulWidget {
   const ConversationsListScreen({super.key});
@@ -110,7 +109,6 @@ class _ConversationsListScreenState
 
     return Scaffold(
       resizeToAvoidBottomInset: true,
-      
       body: SafeArea(
         bottom: false,
         child: RefreshIndicator(
@@ -195,7 +193,6 @@ class _ConversationsListScreenState
                   ],
                 ),
               ),
-              const PromotedAdsTicker(),
               Padding(
                 padding:
                     const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
@@ -213,17 +210,14 @@ class _ConversationsListScreenState
                   decoration: InputDecoration(
                     hintText: t('search_conversations'),
                     hintStyle: TextStyle(
-                        color:
-                            theme.colorScheme.onSurface.withOpacity(0.4),
+                        color: theme.colorScheme.onSurface.withOpacity(0.4),
                         fontSize: 15,
                         fontWeight: FontWeight.w600),
                     prefixIcon: Icon(Icons.search_rounded,
-                        color:
-                            theme.colorScheme.onSurface.withOpacity(0.4),
+                        color: theme.colorScheme.onSurface.withOpacity(0.4),
                         size: 22),
                     filled: true,
-                    fillColor:
-                        theme.colorScheme.onSurface.withOpacity(0.08),
+                    fillColor: theme.colorScheme.onSurface.withOpacity(0.08),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(28),
                       borderSide: BorderSide.none,
@@ -321,42 +315,41 @@ class _ConversationsListScreenState
     final groupsAsync = ref.watch(userGroupsStreamProvider(userId));
 
     return groupsAsync.when(
-        data: (groups) {
-          final items =
-              groups.where((g) => !_archivedItemIds.contains(g['id'])).toList();
+      data: (groups) {
+        final items =
+            groups.where((g) => !_archivedItemIds.contains(g['id'])).toList();
 
-          final filtered = _searchQuery.isEmpty
-              ? items
-              : items
-                  .where((g) => (g['name'] ?? '')
-                      .toString()
-                      .toLowerCase()
-                      .contains(_searchQuery))
-                  .toList();
+        final filtered = _searchQuery.isEmpty
+            ? items
+            : items
+                .where((g) => (g['name'] ?? '')
+                    .toString()
+                    .toLowerCase()
+                    .contains(_searchQuery))
+                .toList();
 
-          if (filtered.isEmpty) return _buildEmptyState();
+        if (filtered.isEmpty) return _buildEmptyState();
 
-          return ListView.builder(
-            itemCount: filtered.length,
-            padding: const EdgeInsets.symmetric(vertical: 8),
-            physics: const BouncingScrollPhysics(),
-            itemBuilder: (context, index) {
-              final group = filtered[index];
-              return GestureDetector(
-                onLongPress: () => _showChatOptions(group['id'], true),
-                child: _buildGroupTile(group),
-              );
-            },
-          );
-        },
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (err, stack) {
-          debugPrint('Groups tab error: $err');
-          return _buildEmptyState();
-        },
-      );
+        return ListView.builder(
+          itemCount: filtered.length,
+          padding: const EdgeInsets.symmetric(vertical: 8),
+          physics: const BouncingScrollPhysics(),
+          itemBuilder: (context, index) {
+            final group = filtered[index];
+            return GestureDetector(
+              onLongPress: () => _showChatOptions(group['id'], true),
+              child: _buildGroupTile(group),
+            );
+          },
+        );
+      },
+      loading: () => const Center(child: CircularProgressIndicator()),
+      error: (err, stack) {
+        debugPrint('Groups tab error: $err');
+        return _buildEmptyState();
+      },
+    );
   }
-
 
   Widget _buildBroadcastTab(String userId, bool isDark, ThemeData theme) {
     return Center(
@@ -364,8 +357,7 @@ class _ConversationsListScreenState
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Icon(Icons.campaign_outlined,
-              size: 64,
-              color: theme.colorScheme.primary.withOpacity(0.2)),
+              size: 64, color: theme.colorScheme.primary.withOpacity(0.2)),
           const SizedBox(height: 16),
           Text(
             _t('broadcast_coming_soon'),
@@ -419,8 +411,7 @@ class _ConversationsListScreenState
       return Center(
         child: Text(
           _t('no_archived_chats'),
-          style: TextStyle(
-              color: theme.colorScheme.onSurface.withOpacity(0.4)),
+          style: TextStyle(color: theme.colorScheme.onSurface.withOpacity(0.4)),
         ),
       );
     }
@@ -557,7 +548,6 @@ class _ConversationsListScreenState
 
     showModalBottomSheet(
       context: context,
-      
       builder: (context) => Container(
         decoration: BoxDecoration(
           color: Theme.of(context).scaffoldBackgroundColor,
@@ -973,7 +963,6 @@ class _ConversationsListScreenState
 
     showModalBottomSheet(
       context: context,
-      
       isScrollControlled: true,
       builder: (context) => Container(
         decoration: BoxDecoration(
@@ -1032,8 +1021,7 @@ class _ConversationsListScreenState
                           'You have ${_pendingInvitations.length} pending requests',
                           style: TextStyle(
                             fontSize: 13,
-                            color: theme.colorScheme.onSurface
-                                .withOpacity(0.5),
+                            color: theme.colorScheme.onSurface.withOpacity(0.5),
                           ),
                         ),
                       ],
@@ -1054,12 +1042,10 @@ class _ConversationsListScreenState
                     margin:
                         const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
                     decoration: BoxDecoration(
-                      color:
-                          theme.colorScheme.onSurface.withOpacity(0.03),
+                      color: theme.colorScheme.onSurface.withOpacity(0.03),
                       borderRadius: BorderRadius.circular(20),
                       border: Border.all(
-                        color:
-                            theme.colorScheme.onSurface.withOpacity(0.05),
+                        color: theme.colorScheme.onSurface.withOpacity(0.05),
                       ),
                     ),
                     child: ListTile(
@@ -1168,4 +1154,3 @@ class _ConversationsListScreenState
     );
   }
 }
-

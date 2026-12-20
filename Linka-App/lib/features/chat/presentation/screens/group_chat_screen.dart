@@ -17,7 +17,6 @@ import 'package:flutter_linkify/flutter_linkify.dart';
 import 'package:linka_app/shared/widgets/full_screen_image_viewer.dart';
 import '../../../../core/widgets/linka_back_button.dart';
 import '../widgets/chat_background.dart';
-import '../../../../shared/widgets/promoted_ads_ticker.dart';
 import '../../../../shared/widgets/ad_promotion_widgets.dart';
 import '../../data/chat_repository.dart';
 import '../../domain/message.dart';
@@ -418,7 +417,6 @@ class _GroupChatScreenState extends ConsumerState<GroupChatScreen> {
 
     showModalBottomSheet(
       context: context,
-      
       isScrollControlled: true,
       builder: (context) => ClipRRect(
         borderRadius: const BorderRadius.vertical(top: Radius.circular(32)),
@@ -444,8 +442,8 @@ class _GroupChatScreenState extends ConsumerState<GroupChatScreen> {
                   height: 4,
                   margin: const EdgeInsets.only(bottom: 20, top: 4),
                   decoration: BoxDecoration(
-                    color: (isDark ? Colors.white : Colors.black)
-                        .withOpacity(0.1),
+                    color:
+                        (isDark ? Colors.white : Colors.black).withOpacity(0.1),
                     borderRadius: BorderRadius.circular(2),
                   ),
                 ),
@@ -537,8 +535,8 @@ class _GroupChatScreenState extends ConsumerState<GroupChatScreen> {
                 hintText: 'https://example.com',
                 prefixIcon: const Icon(Icons.language_rounded, size: 20),
                 filled: true,
-                fillColor: theme.colorScheme.surfaceContainerHighest
-                    .withOpacity(0.3),
+                fillColor:
+                    theme.colorScheme.surfaceContainerHighest.withOpacity(0.3),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
                   borderSide: BorderSide.none,
@@ -814,7 +812,6 @@ class _GroupChatScreenState extends ConsumerState<GroupChatScreen> {
 
     showModalBottomSheet(
       context: context,
-      
       builder: (ctx) => Container(
         decoration: BoxDecoration(
           color: theme.scaffoldBackgroundColor,
@@ -983,8 +980,7 @@ class _GroupChatScreenState extends ConsumerState<GroupChatScreen> {
                         fontSize: 11,
                         color: isMe
                             ? Colors.white70
-                            : theme.colorScheme.onSurface
-                                .withOpacity(0.6),
+                            : theme.colorScheme.onSurface.withOpacity(0.6),
                         fontStyle: FontStyle.italic)),
               ],
             )
@@ -1037,8 +1033,7 @@ class _GroupChatScreenState extends ConsumerState<GroupChatScreen> {
               children: [
                 CircleAvatar(
                   radius: 18,
-                  backgroundColor:
-                      theme.colorScheme.primary.withOpacity(0.2),
+                  backgroundColor: theme.colorScheme.primary.withOpacity(0.2),
                   backgroundImage: widget.groupImage != null
                       ? NetworkImage(widget.groupImage!)
                       : null,
@@ -1068,8 +1063,7 @@ class _GroupChatScreenState extends ConsumerState<GroupChatScreen> {
                         style: TextStyle(
                             fontSize: 11,
                             color: _typingUsers.isEmpty
-                                ? theme.colorScheme.onSurface
-                                    .withOpacity(0.5)
+                                ? theme.colorScheme.onSurface.withOpacity(0.5)
                                 : theme.colorScheme.primary,
                             fontWeight: FontWeight.w600),
                       ),
@@ -1093,7 +1087,6 @@ class _GroupChatScreenState extends ConsumerState<GroupChatScreen> {
       body: ChatBackground(
         child: Column(
           children: [
-            const PromotedAdsTicker(),
             // Messages list
             Expanded(
               child: StreamBuilder<List<Message>>(
@@ -1700,8 +1693,7 @@ class _GroupChatScreenState extends ConsumerState<GroupChatScreen> {
                               gradient: LinearGradient(
                                 colors: [
                                   theme.colorScheme.primary,
-                                  theme.colorScheme.primary
-                                      .withOpacity(0.8)
+                                  theme.colorScheme.primary.withOpacity(0.8)
                                 ],
                               ),
                               borderRadius: BorderRadius.circular(16),
@@ -2186,7 +2178,6 @@ class _GroupChatScreenState extends ConsumerState<GroupChatScreen> {
     final theme = Theme.of(context);
     showModalBottomSheet(
       context: context,
-      
       isScrollControlled: true,
       builder: (ctx) => Container(
         decoration: BoxDecoration(
@@ -2417,4 +2408,3 @@ class _GroupChatScreenState extends ConsumerState<GroupChatScreen> {
     );
   }
 }
-

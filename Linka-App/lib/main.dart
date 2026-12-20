@@ -1,5 +1,6 @@
 import 'dart:async';
-import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter/foundation.dart'
+    show defaultTargetPlatform, kIsWeb, TargetPlatform;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -32,6 +33,7 @@ import 'core/stubs/offline_queue_stub.dart'
     if (dart.library.io) 'features/chat/data/offline_message_queue.dart';
 import 'core/stubs/call_service_stub.dart'
     if (dart.library.io) 'features/chat/data/call_service.dart';
+import 'shared/widgets/promoted_ads_ticker.dart';
 
 final navigatorKey = GlobalKey<NavigatorState>();
 
@@ -108,11 +110,12 @@ class _LinkaAppState extends ConsumerState<LinkaApp>
     if (user != null) {
       CallService.instance.startListening(navigatorKey);
       ref.read(chatRepositoryProvider).trackPresence(user.id);
-      
+
       // Flush queue if already online on startup
       WidgetsBinding.instance.addPostFrameCallback((_) {
         final connectivity = ref.read(connectivityProvider).value;
-        if (connectivity != null && !connectivity.contains(ConnectivityResult.none)) {
+        if (connectivity != null &&
+            !connectivity.contains(ConnectivityResult.none)) {
           ref.read(chatRepositoryProvider).retryPendingMessages();
         }
       });
@@ -198,8 +201,21 @@ class _LinkaAppState extends ConsumerState<LinkaApp>
                 isDark ? Brightness.light : Brightness.dark,
             statusBarBrightness: isDark ? Brightness.dark : Brightness.light,
           ),
-          child: ConnectivityOverlay(
-            child: child!,
+          child: Stack(
+            children: [
+              Positioned.fill(
+                child: ConnectivityOverlay(child: child!),
+              ),
+              if (!kIsWeb &&
+                  (defaultTargetPlatform == TargetPlatform.android ||
+                      defaultTargetPlatform == TargetPlatform.iOS))
+                const Positioned(
+                  top: 0,
+                  left: 0,
+                  right: 0,
+                  child: PromotedAdsTicker(),
+                ),
+            ],
           ),
         );
       },
@@ -364,15 +380,15 @@ class _LinkaSplashScreenState extends State<LinkaSplashScreen> {
   Widget build(BuildContext context) {
     return const AuthBackground(
       child: Center(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              LinkaLogo(size: 48, showTagline: true),
-              SizedBox(height: 32),
-              CircularProgressIndicator(color: Color(0xFFFF008A)),
-            ],
-          ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            LinkaLogo(size: 48, showTagline: true),
+            SizedBox(height: 32),
+            CircularProgressIndicator(color: Color(0xFFFF008A)),
+          ],
         ),
-      );
+      ),
+    );
   }
 }

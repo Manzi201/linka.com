@@ -82,8 +82,12 @@
   flex-shrink: 0;
 }
 .nav-link:hover {
-  color: var(--text-primary);
-  background: var(--surface-2);
+  color: var(--text-secondary);
+  background: none;
+}
+.nav-link.active:hover {
+  color: var(--linka-orange);
+  background: rgba(255, 122, 0, 0.08);
 }
 .nav-link.active {
   color: var(--linka-orange);
@@ -127,8 +131,8 @@
   transition: background 0.15s, color 0.15s;
 }
 .theme-toggle:hover {
-  background: var(--surface-2);
-  color: var(--text-primary);
+  background: none;
+  color: var(--text-secondary);
 }
 
 .nav-sign-out {
@@ -145,8 +149,8 @@
   transition: background 0.15s, color 0.15s;
 }
 .nav-sign-out:hover {
-  background: rgba(239, 68, 68, 0.1);
-  color: #ef4444;
+  background: none;
+  color: var(--text-secondary);
 }
 
 .nav-avatar-btn {
@@ -161,7 +165,7 @@
   transition: border-color 0.15s;
 }
 .nav-avatar-btn:hover {
-  border-color: var(--linka-orange);
+  border-color: var(--border);
 }
 .nav-avatar-btn img {
   width: 28px;
@@ -194,8 +198,8 @@
   transition: background 0.15s, color 0.15s;
 }
 .modal-close:hover {
-  background: var(--surface-2);
-  color: var(--text-primary);
+  background: none;
+  color: var(--text-muted);
 }
 .modal-close svg {
   width: 18px;
@@ -289,8 +293,8 @@
   transition: background 0.15s, color 0.15s;
 }
 .nav-bell:hover {
-  background: var(--surface-2);
-  color: var(--text-primary);
+  background: none;
+  color: var(--text-secondary);
 }
 .nav-bell svg {
   width: 18px;
@@ -370,7 +374,7 @@
   border-bottom: none;
 }
 .notif-item:hover {
-  background: var(--surface-2);
+  background: none;
 }
 .notif-item.unseen {
   background: rgba(255, 0, 138, 0.04);
@@ -428,8 +432,8 @@
   transition: background 0.15s, color 0.15s;
 }
 .nav-bell:hover {
-  background: var(--surface-2);
-  color: var(--text-primary);
+  background: none;
+  color: var(--text-secondary);
 }
 .nav-bell svg {
   stroke: currentColor;
@@ -508,7 +512,7 @@
   border-bottom: none;
 }
 .notif-item:hover {
-  background: var(--surface-2);
+  background: none;
 }
 .notif-item.unseen {
   background: rgba(255, 0, 138, 0.04);

@@ -173,7 +173,7 @@ ol {
 }
 
 .btn:hover {
-  opacity: 0.92;
+  opacity: 1;
 }
 
 .btn:active {
@@ -197,7 +197,7 @@ ol {
 }
 
 .btn-secondary:hover {
-  border-color: var(--text-muted);
+  border-color: var(--border);
   color: var(--text-primary);
   background: var(--surface-2);
 }
@@ -208,8 +208,8 @@ ol {
 }
 
 .btn-ghost:hover {
-  color: var(--text-primary);
-  background: var(--surface-2);
+  color: var(--text-secondary);
+  background: none;
   border-radius: var(--r-md);
 }
 
@@ -236,7 +236,7 @@ ol {
 }
 
 .card:hover {
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-sm);
 }
 
 /* Badge */
@@ -669,6 +669,23 @@ transform: translateY(0);
 
 .footer-bottom-links a:hover {
   color: var(--text-primary);
+}
+
+/* Hover effects are disabled; keep all controls visually stable. */
+.card:hover,
+.post-card:hover,
+.product-card:hover,
+.house-card:hover,
+.svc-card:hover,
+.ads-card:hover,
+.chat-item:hover,
+.story-item:hover,
+.story-ring:hover,
+.post-carousel-btn:hover,
+.product-like-btn:hover,
+.svc-wa-btn:hover {
+  box-shadow: var(--shadow-sm);
+  transform: none !important;
 }
 
 @media (max-width: 1024px) {

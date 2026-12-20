@@ -237,8 +237,8 @@
 }
 
 .sidebar-nav-link:hover {
-  color: var(--text-primary);
-  background: var(--surface-2);
+  color: var(--text-secondary);
+  background: none;
 }
 
 .sidebar-ad-carousel {

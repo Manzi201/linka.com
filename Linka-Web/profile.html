@@ -308,7 +308,12 @@
     renderNavbar();
     renderMobileNav('profile');
     try { await initNotifications(supabase, user.id); } catch { }
-    loadTab('posts');
+    const initialTab = location.hash === '#settings' ? 'settings' : 'posts';
+    if (initialTab === 'settings') {
+      document.querySelectorAll('.profile-tab').forEach(tab => tab.classList.remove('active'));
+      document.querySelector('[data-tab="settings"]')?.classList.add('active');
+    }
+    loadTab(initialTab);
 
     // Auto-open seller apply modal if redirected from marketplace/realestate/services
     if (location.hash === '#apply' || sessionStorage.getItem('linka_apply_trigger')) {

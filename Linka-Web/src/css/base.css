@@ -197,9 +197,9 @@ ol {
 }
 
 .btn-secondary:hover {
-  border-color: var(--linka-pink);
-  color: var(--linka-pink);
-  background: rgba(255, 0, 138, 0.04);
+  border-color: var(--text-muted);
+  color: var(--text-primary);
+  background: var(--surface-2);
 }
 
 .btn-ghost {

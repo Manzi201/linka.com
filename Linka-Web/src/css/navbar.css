@@ -620,7 +620,10 @@
     transition: color .15s, background .15s;
     position: relative;
   }
-  .mob-tab:hover, .mob-tab.active {
+  .mob-tab:hover {
+    color: var(--text-primary);
+  }
+  .mob-tab.active {
     color: var(--linka-pink);
   }
   .mob-tab.active::before {

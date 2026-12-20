@@ -198,6 +198,40 @@
   padding: 16px 0 0;
 }
 
+.feed-right-col #featured-sellers img,
+.feed-right-col #trending-products img {
+  width: 48px;
+  height: 48px;
+  aspect-ratio: 1;
+  object-fit: cover;
+  flex: 0 0 48px;
+}
+
+.sidebar-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sidebar-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background var(--fast), color var(--fast);
+}
+
+.sidebar-nav-link:hover {
+  color: var(--text-primary);
+  background: var(--surface-2);
+}
+
 /* Desktop: fixed height so only center scrolls */
 @media (min-width: 901px) {
   .feed-layout {
@@ -419,8 +453,8 @@
 }
 
 .post-action-btn:hover {
-  background: rgba(255, 0, 138, 0.06);
-  color: var(--linka-pink);
+  background: var(--surface-2);
+  color: var(--text-primary);
   border-radius: 8px;
 }
 
@@ -672,7 +706,12 @@
   transition: all var(--fast);
 }
 
-.filter-chip:hover,
+.filter-chip:hover {
+  background: var(--surface-2);
+  border-color: var(--text-muted);
+  color: var(--text-primary);
+}
+
 .filter-chip.active {
   background: var(--linka-pink);
   border-color: var(--linka-pink);
@@ -694,32 +733,30 @@
   cursor: pointer;
   border-radius: 20px;
   overflow: hidden;
-  transition: box-shadow 0.2s ease, transform 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.2s ease;
 }
 
 .product-card:hover {
-  box-shadow: 0 4px 20px rgba(255, 0, 138, 0.15);
-  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
 }
 
 .product-img-wrap {
   position: relative;
   overflow: hidden;
+  aspect-ratio: 4 / 3;
   border-radius: 16px 16px 0 0;
   background: var(--surface-2);
 }
 
 .product-img-wrap img {
   width: 100%;
-  aspect-ratio: 1 / 1;
+  height: 100%;
   object-fit: contain;
-  transition: transform 0.4s ease;
+  transition: none;
   display: block;
   padding: 6px;
-}
-
-.product-card:hover .product-img-wrap img {
-  transform: scale(1.04);
 }
 
 .product-img-wrap .product-like-btn {
@@ -742,6 +779,7 @@
 
 .product-info {
   padding: 14px;
+  flex: 1;
 }
 
 .product-name {
@@ -860,8 +898,13 @@
   transition: all var(--fast);
 }
 
-.size-chip.selected,
 .size-chip:hover {
+  background: var(--surface-2);
+  border-color: var(--text-muted);
+  color: var(--text-primary);
+}
+
+.size-chip.selected {
   background: var(--linka-pink);
   border-color: var(--linka-pink);
   color: #fff;
@@ -904,29 +947,26 @@
   cursor: pointer;
   border-radius: 20px;
   overflow: hidden;
-  transition: box-shadow 0.2s ease, transform 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.2s ease;
 }
 
 .house-card:hover {
-  box-shadow: 0 6px 28px rgba(0, 0, 0, .14);
-  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
 }
 
 .house-img-wrap {
   position: relative;
   overflow: hidden;
+  aspect-ratio: 4 / 3;
 }
 
 .house-img-wrap img {
   width: 100%;
-  height: 280px;
+  height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform var(--slow);
-}
-
-.house-card:hover .house-img-wrap img {
-  transform: scale(1.04);
 }
 
 .house-price-overlay {
@@ -955,6 +995,7 @@
 
 .house-info {
   padding: 16px;
+  flex: 1;
 }
 
 .house-price {
@@ -1152,7 +1193,8 @@
 
 .ads-card img {
   width: 100%;
-  height: 120px;
+  aspect-ratio: 4 / 3;
+  height: auto;
   object-fit: cover;
   display: block;
 }
@@ -1544,6 +1586,12 @@
 
 /* ── Real estate ────────────────────────────── */
 @media (max-width: 768px) {
+  .services-grid,
+  #houses-grid.grid-auto,
+  #products-grid.grid-auto {
+    grid-auto-rows: 1fr;
+  }
+
   .house-info {
     padding: 12px;
   }
@@ -1563,12 +1611,6 @@
 
   #re-filter {
     width: 100% !important;
-  }
-}
-
-@media (max-width: 480px) {
-  .house-img-wrap img {
-    height: 180px;
   }
 }
 
@@ -2216,8 +2258,8 @@
 }
 
 .re-chip:hover {
-  border-color: var(--linka-pink);
-  color: var(--linka-pink);
+  border-color: var(--text-muted);
+  color: var(--text-primary);
 }
 
 .re-chip.active {
@@ -2439,7 +2481,7 @@
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--linka-pink);
+  background: var(--text-muted);
 }
 
 * {
@@ -2457,7 +2499,8 @@
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 20px;
-  align-items: start;
+  align-content: start;
+  align-items: stretch;
 }
 
 /* Service card */
@@ -2471,8 +2514,7 @@
 }
 
 .svc-card:hover {
-  box-shadow: 0 6px 28px rgba(255, 0, 138, 0.18);
-  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
 }
 
 /* Card image area */
@@ -2487,11 +2529,7 @@
   aspect-ratio: 4 / 3;
   object-fit: cover;
   display: block;
-  transition: transform 0.4s ease;
-}
-
-.svc-card:hover .svc-card-img img {
-  transform: scale(1.04);
+  transition: none;
 }
 
 .svc-card-img-placeholder {
@@ -2536,6 +2574,7 @@
 /* Card body */
 .svc-card-body {
   padding: 16px;
+  flex: 1;
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -2656,10 +2695,6 @@
     -webkit-line-clamp: 2;
   }
 
-  .svc-card-img img,
-  .svc-card-img-placeholder {
-    aspect-ratio: 16 / 9;
-  }
 }
 
 /* ── WhatsApp Order Button — services ───────── */
@@ -2816,8 +2851,8 @@
 }
 
 .post-inline-link:hover {
-  color: #c8006a;
-  border-bottom-color: #c8006a;
+  color: var(--text-primary);
+  border-bottom-color: var(--text-muted);
 }
 
 /* Link preview card below the caption */
@@ -2834,9 +2869,7 @@
 }
 
 .post-link-preview:hover {
-  border-color: var(--linka-pink);
-  box-shadow: 0 4px 18px rgba(255, 0, 138, 0.14);
-  transform: translateY(-1px);
+  border-color: var(--text-muted);
 }
 
 .post-link-preview-inner {
@@ -2903,6 +2936,7 @@
 #houses-grid.grid-auto {
   grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
   gap: 20px;
+  align-items: stretch;
 }
 
 /* Price overlay — larger text */
@@ -2936,9 +2970,6 @@
     gap: 14px;
   }
 
-  .house-img-wrap img {
-    height: 220px;
-  }
 }
 
 @media (max-width: 480px) {
@@ -2946,9 +2977,6 @@
     grid-template-columns: 1fr;
   }
 
-  .house-img-wrap img {
-    height: 200px;
-  }
 }
 
 /* ── Marketplace grid — wider min card width so WA button fits ── */
@@ -2956,6 +2984,8 @@
 .marketplace-main > .grid-auto {
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 16px;
+  align-content: start;
+  align-items: stretch;
 }
 
 /* WhatsApp button — never wrap, shrink font slightly on narrow cards */

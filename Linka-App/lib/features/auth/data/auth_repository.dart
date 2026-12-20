@@ -45,7 +45,7 @@ class GoogleSignInException implements Exception {
 // Web Client ID from Supabase Dashboard → Authentication → Providers → Google → Client ID
 // This must match exactly what is configured in Supabase Google provider
 const String googleWebClientId =
-    '339152717281-9hi68jg1icop9vhqf643lgn27mr7fnl2.apps.googleusercontent.com';
+    '172119222953-m0uhk8grvqga4tktna52qfgr46tg6etj.apps.googleusercontent.com';
 
 class AuthRepository {
   final _supabase = Supabase.instance.client;

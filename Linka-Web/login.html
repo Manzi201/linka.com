@@ -125,14 +125,29 @@
     }
 
     @media (max-width: 767px) {
+      body {
+        position: relative;
+        isolation: isolate;
+      }
+
+      body::before {
+        content: '';
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        background: url('assets/auth_bg.jpg') center / cover no-repeat;
+        filter: brightness(.48);
+      }
+
       .form-side {
         max-width: 100%;
         min-height: 100dvh;
         align-items: flex-start;
         padding-top: 56px;
-        /* On mobile, show the bg photo full-screen behind the form */
-        background: #111827;
+        background: rgba(17,24,39,.72);
         position: relative;
+        z-index: 1;
       }
     }
 

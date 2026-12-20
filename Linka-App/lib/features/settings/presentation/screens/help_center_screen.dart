@@ -79,7 +79,7 @@ class HelpCenterScreen extends ConsumerWidget {
             _buildInfoCard(
               theme,
               title: t('email_us'),
-              description: 'support@linka.app',
+              description: 'info@linkamarket.store',
               icon: Icons.email_rounded,
             ),
           ],
@@ -102,8 +102,8 @@ class HelpCenterScreen extends ConsumerWidget {
       decoration: BoxDecoration(
         color: theme.colorScheme.onSurface.withOpacity(0.05),
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(
-            color: theme.colorScheme.onSurface.withOpacity(0.05)),
+        border:
+            Border.all(color: theme.colorScheme.onSurface.withOpacity(0.05)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -146,8 +146,7 @@ class HelpCenterScreen extends ConsumerWidget {
                       color: theme.scaffoldBackgroundColor,
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(
-                          color: theme.colorScheme.onSurface
-                              .withOpacity(0.05)),
+                          color: theme.colorScheme.onSurface.withOpacity(0.05)),
                     ),
                     child: Row(
                       children: [
@@ -190,8 +189,7 @@ class HelpCenterScreen extends ConsumerWidget {
       child: Row(
         children: [
           Icon(icon,
-              color: theme.colorScheme.onSurface.withOpacity(0.4),
-              size: 24),
+              color: theme.colorScheme.onSurface.withOpacity(0.4), size: 24),
           const SizedBox(width: 20),
           Expanded(
             child: Column(
@@ -219,4 +217,3 @@ class HelpCenterScreen extends ConsumerWidget {
     );
   }
 }
-

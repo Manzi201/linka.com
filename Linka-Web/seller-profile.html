@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta name="netlify-identity-widget" content="false">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seller Profile — Linka</title>
+  <link rel="icon" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="src/css/variables.css">
+  <link rel="stylesheet" href="src/css/base.css">
+  <link rel="stylesheet" href="src/css/navbar.css">
+  <link rel="stylesheet" href="src/css/pages.css">
+  <style>
+    .seller-page { max-width: 980px; margin: 32px auto 64px; padding: 0 18px; }
+    .seller-topbar { display:flex; align-items:center; justify-content:space-between; margin:0 auto; padding:14px 20px; border-bottom:1px solid var(--border); }
+    .seller-brand { display:flex; align-items:center; gap:9px; color:var(--text-primary); font-size:18px; font-weight:900; text-decoration:none; }
+    .seller-brand img { width:32px; height:32px; object-fit:contain; }
+    .seller-panel { padding:24px; margin-bottom:18px; }
+    .seller-identity { display:flex; align-items:center; gap:18px; }
+    .seller-avatar { width:92px; height:92px; border-radius:50%; object-fit:cover; background:var(--surface-2); flex:none; }
+    .seller-gallery { display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:10px; }
+    .seller-gallery a { display:block; aspect-ratio:1; overflow:hidden; border-radius:12px; background:var(--surface-2); }
+    .seller-gallery img,.listing-image { width:100%; height:100%; object-fit:cover; display:block; }
+    .listing-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:12px; }
+    .listing-card { overflow:hidden; }
+    .listing-image-wrap { height:160px; background:var(--surface-2); }
+    .listing-body { padding:13px; }
+    .listing-title { font-weight:800; font-size:14px; margin-bottom:6px; }
+    .listing-meta { font-size:12px; color:var(--text-muted); line-height:1.5; }
+    .seller-badge { display:inline-flex; align-items:center; gap:5px; padding:4px 10px; border-radius:999px; background:rgba(16,185,129,.12); color:#059669; font-size:11px; font-weight:800; }
+    @media (max-width:560px) {
+      .seller-page { margin-top:18px; padding:0 12px; }
+      .seller-panel { padding:17px; }
+      .seller-avatar { width:72px; height:72px; }
+      .seller-identity { align-items:flex-start; gap:12px; }
+      .seller-gallery { grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; }
+      .listing-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+      .listing-image-wrap { height:125px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="seller-topbar">
+    <a class="seller-brand" href="/" aria-label="Linka home">
+      <img src="assets/logo.png" alt="">
+      <span>Linka</span>
+    </a>
+    <a href="/" class="btn btn-secondary btn-sm">Back to Linka</a>
+  </nav>
+
+  <main class="seller-page">
+    <div id="seller-profile-state" class="card seller-panel" role="status">Loading seller profile...</div>
+    <div id="seller-profile-content" hidden>
+      <section id="seller-summary" class="card seller-panel"></section>
+      <section class="card seller-panel">
+        <h2 style="font-size:18px;font-weight:900;margin:0 0 14px;">Seller Photos</h2>
+        <div id="seller-gallery" class="seller-gallery"></div>
+      </section>
+      <section class="card seller-panel">
+        <h2 style="font-size:18px;font-weight:900;margin:0 0 14px;">Products</h2>
+        <div id="seller-products"></div>
+      </section>
+      <section class="card seller-panel">
+        <h2 style="font-size:18px;font-weight:900;margin:0 0 14px;">Services</h2>
+        <div id="seller-services"></div>
+      </section>
+      <section class="card seller-panel">
+        <h2 style="font-size:18px;font-weight:900;margin:0 0 14px;">Properties</h2>
+        <div id="seller-houses"></div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module">
+    import { supabase } from './src/js/supabase.js';
+    import { initTheme } from './src/js/utils.js';
+
+    initTheme();
+    const state = document.getElementById('seller-profile-state');
+    const content = document.getElementById('seller-profile-content');
+    const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, char => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    })[char]);
+    const safeImageUrl = (value) => {
+      if (typeof value !== 'string' || !value.trim()) return '';
+      try {
+        const url = new URL(value, window.location.origin);
+        return url.protocol === 'https:' || url.protocol === 'http:' ? url.href : '';
+      } catch {
+        return '';
+      }
+    };
+    const money = (value) => value === null || value === undefined || value === ''
+      ? 'Contact for price'
+      : `${Number(value).toLocaleString()} RWF`;
+    const showState = (message) => {
+      state.textContent = message;
+      state.hidden = false;
+    };
+    const renderListings = (targetId, listings, { titleKey, imageKey, metaKey, descriptionKey }) => {
+      const target = document.getElementById(targetId);
+      if (!listings.length) {
+        target.innerHTML = '<p class="listing-meta">No listings yet.</p>';
+        return;
+      }
+      target.innerHTML = `<div class="listing-grid">${listings.map(item => {
+        const image = safeImageUrl(Array.isArray(item[imageKey]) ? item[imageKey][0] : item[imageKey]);
+        const metaParts = [item.category, item[metaKey]].filter(Boolean);
+        if (item.bedrooms) metaParts.push(`${item.bedrooms} bedrooms`);
+        if (item.bathrooms) metaParts.push(`${item.bathrooms} bathrooms`);
+        if (item.area) metaParts.push(`Area ${item.area}`);
+        const meta = metaParts.join(' · ');
+        return `<article class="card listing-card">
+          <div class="listing-image-wrap">${image ? `<img class="listing-image" src="${escapeHtml(image)}" alt="" loading="lazy">` : ''}</div>
+          <div class="listing-body">
+            <div class="listing-title">${escapeHtml(item[titleKey])}</div>
+            <div style="font-size:13px;font-weight:800;color:var(--linka-pink);margin-bottom:5px;">${escapeHtml(money(item.price))}</div>
+            ${meta ? `<div class="listing-meta">${escapeHtml(meta)}</div>` : ''}
+            ${item[descriptionKey] ? `<p class="listing-meta" style="margin:8px 0 0;">${escapeHtml(item[descriptionKey])}</p>` : ''}
+          </div>
+        </article>`;
+      }).join('')}</div>`;
+    };
+
+    async function loadSellerProfile() {
+      const sellerId = new URLSearchParams(window.location.search).get('id');
+      if (!sellerId) {
+        showState('This seller profile link is missing an ID.');
+        return;
+      }
+
+      const { data: seller, error } = await supabase.from('profiles')
+        .select('id,username,full_name,profile_image,profile_gallery,bio,phone,location,specialization,experience_years,is_verified,is_seller_verified,followers_count,role')
+        .eq('id', sellerId)
+        .eq('role', 'seller')
+        .maybeSingle();
+      if (error) throw error;
+      if (!seller) {
+        showState('This seller profile could not be found.');
+        return;
+      }
+
+      const [productsRes, servicesRes, housesRes] = await Promise.all([
+        supabase.from('products').select('name,price,images,category,location,description')
+          .eq('seller_id', sellerId).order('created_at', { ascending: false }).limit(12),
+        supabase.from('services').select('title,price,image_url,category,location,description')
+          .eq('seller_id', sellerId).eq('is_active', true).order('created_at', { ascending: false }).limit(12),
+        supabase.from('houses').select('title,price,images,category,location,description,bedrooms,bathrooms,area')
+          .eq('owner_id', sellerId).order('created_at', { ascending: false }).limit(12)
+      ]);
+      if (productsRes.error) throw productsRes.error;
+      if (servicesRes.error) throw servicesRes.error;
+      if (housesRes.error) throw housesRes.error;
+
+      const name = seller.full_name || seller.username || 'Linka Seller';
+      const avatar = safeImageUrl(seller.profile_image);
+      const verified = seller.is_verified || seller.is_seller_verified;
+      const phoneDigits = String(seller.phone || '').replace(/\D/g, '');
+      const whatsappNumber = phoneDigits.startsWith('0') ? `250${phoneDigits.slice(1)}` : phoneDigits;
+      const details = [
+        seller.location,
+        seller.specialization,
+        seller.experience_years > 0 ? `${seller.experience_years} years experience` : null,
+        `${seller.followers_count ?? 0} followers`
+      ].filter(Boolean);
+
+      document.title = `${name} — Seller Profile | Linka`;
+      document.getElementById('seller-summary').innerHTML = `
+        <div class="seller-identity">
+          ${avatar
+            ? `<img class="seller-avatar" src="${escapeHtml(avatar)}" alt="${escapeHtml(name)}">`
+            : `<div class="seller-avatar" style="display:grid;place-items:center;font-size:32px;font-weight:900;color:var(--text-muted);">${escapeHtml(name.slice(0, 1).toUpperCase())}</div>`}
+          <div style="min-width:0;">
+            <div style="display:flex;align-items:center;flex-wrap:wrap;gap:8px;">
+              <h1 style="font-size:24px;font-weight:900;margin:0;">${escapeHtml(name)}</h1>
+              ${verified ? '<span class="seller-badge">&#10003; Verified Seller</span>' : ''}
+            </div>
+            <div class="listing-meta" style="margin-top:5px;">@${escapeHtml(seller.username)}</div>
+            <div class="listing-meta" style="margin-top:7px;">${details.map(escapeHtml).join(' · ')}</div>
+          </div>
+        </div>
+        ${seller.bio ? `<p style="font-size:14px;line-height:1.7;color:var(--text-secondary);margin:18px 0 0;white-space:pre-wrap;">${escapeHtml(seller.bio)}</p>` : ''}
+        ${whatsappNumber ? `<a class="btn btn-primary btn-sm" href="https://wa.me/${encodeURIComponent(whatsappNumber)}" target="_blank" rel="noopener noreferrer" style="margin-top:16px;">Contact Seller on WhatsApp</a>` : ''}
+      `;
+
+      const gallery = Array.isArray(seller.profile_gallery) ? seller.profile_gallery : [];
+      document.getElementById('seller-gallery').innerHTML = gallery.length
+        ? gallery.map((photo, index) => {
+          const image = safeImageUrl(photo);
+          return image ? `<a href="${escapeHtml(image)}" target="_blank" rel="noopener noreferrer"><img src="${escapeHtml(image)}" alt="${escapeHtml(name)} photo ${index + 1}" loading="lazy"></a>` : '';
+        }).join('')
+        : '<p class="listing-meta">This seller has not added profile photos yet.</p>';
+
+      renderListings('seller-products', productsRes.data ?? [], {
+        titleKey: 'name', imageKey: 'images', metaKey: 'location', descriptionKey: 'description'
+      });
+      renderListings('seller-services', servicesRes.data ?? [], {
+        titleKey: 'title', imageKey: 'image_url', metaKey: 'location', descriptionKey: 'description'
+      });
+      renderListings('seller-houses', housesRes.data ?? [], {
+        titleKey: 'title', imageKey: 'images', metaKey: 'location', descriptionKey: 'description'
+      });
+
+      state.hidden = true;
+      content.hidden = false;
+    }
+
+    loadSellerProfile().catch(error => {
+      console.error('Could not load seller profile:', error);
+      showState(`Could not load this seller profile: ${error.message ?? 'Please try again later.'}`);
+    });
+  </script>
+  <script type="module" src="src/js/mobile-ad-overlay.js?v=20261220"></script>
+</body>
+</html>

@@ -259,8 +259,8 @@
             </div>
           </div>
           <div>
-            <label class="form-label">Photos (up to 8, optional)</label>
-            <input type="file" class="input" id="sv-image" accept="image/*" multiple>
+            <label class="form-label">Photo (optional; choose one image)</label>
+            <input type="file" class="input" id="sv-image" accept="image/*">
             <div id="sv-img-preview" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;"></div>
           </div>
           <button type="submit" class="btn btn-primary" style="width:100%;" id="svc-btn">Publish Service</button>
@@ -291,6 +291,10 @@
     let page = 0, loading = false, done = false;
     const PER = 20;
     let services = [];
+    let editingServiceId = null;
+    let existingServiceImageUrl = null;
+    const requestedServiceEditId = new URLSearchParams(location.search).get('edit')
+      || sessionStorage.getItem('linka_edit_service');
 
     // ── SVG icon helpers ─────────────────────────────────────────────
     const WA_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.374 0 0 5.373 0 12c0 2.117.549 4.107 1.504 5.838L0 24l6.335-1.652A11.95 11.95 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.787 9.787 0 0 1-5.032-1.388l-.361-.214-3.741.975.998-3.648-.235-.374A9.77 9.77 0 0 1 2.182 12C2.182 6.57 6.569 2.182 12 2.182S21.818 6.57 21.818 12c0 5.431-4.387 9.818-9.818 9.818z"/></svg>`;
@@ -397,6 +401,15 @@
       renderNavbar();
       if (u) initNotifications(supabase, u.id).catch(() => { });
       else initNotificationsBell();
+      if (requestedServiceEditId) {
+        sessionStorage.removeItem('linka_edit_service');
+        if (!u) {
+          sessionStorage.setItem('linka_next', location.href);
+          location.href = 'login.html';
+          return;
+        }
+        await window.openServiceEditor(requestedServiceEditId);
+      }
     }).catch(() => { });
 
     // ── Navbar ───────────────────────────────────────────────────────
@@ -766,6 +779,16 @@ ${s.phone ? (isHotel ? `
     });
 
     // ── Open "Offer a Service" modal ─────────────────────────────────
+    function populateServiceCategories(selectedCategory = '') {
+      const allCategories = ['Cleaning', 'Plumbing', 'Electrical', 'Tutoring', 'Tailoring', 'Photography', 'Transport', 'Beauty', 'IT & Tech', 'Hotel Management', 'Other'];
+      const allowed = getAllowedCategories(profile, 'services', allCategories);
+      if (selectedCategory && !allowed.includes(selectedCategory)) allowed.push(selectedCategory);
+      const catSel = document.getElementById('sv-cat');
+      catSel.innerHTML = `<option value="">Select</option>` +
+        allowed.map(category => `<option value="${esc(category)}">${esc(category)}</option>`).join('');
+      catSel.value = selectedCategory;
+    }
+
     window.openListServiceModal = () => {
       if (!user) { sessionStorage.setItem('linka_next', location.href); location.href = 'login.html'; return; }
       if (profile?.role !== 'seller' && profile?.role !== 'admin') {
@@ -777,14 +800,50 @@ ${s.phone ? (isHotel ? `
         toast(`Your business type (${profile.business_type}) is not allowed to offer services. Please contact support.`, 'error');
         return;
       }
-      // Filter category dropdown to only allowed categories
-      const allSvcCats = ['Cleaning', 'Plumbing', 'Electrical', 'Tutoring', 'Tailoring', 'Photography', 'Transport', 'Beauty', 'IT & Tech', 'Hotel Management', 'Other'];
-      const allowed = getAllowedCategories(profile, 'services', allSvcCats);
-      const catSel = document.getElementById('sv-cat');
-      if (catSel) {
-        catSel.innerHTML = `<option value="">Select</option>` +
-          allowed.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+      editingServiceId = null;
+      existingServiceImageUrl = null;
+      document.getElementById('svc-form').reset();
+      document.getElementById('sv-img-preview').innerHTML = '';
+      document.querySelector('#modal-list-svc .modal-header h2').textContent = 'Offer a Service';
+      document.getElementById('svc-btn').textContent = 'Publish Service';
+      populateServiceCategories();
+      window.onFormCatChange('');
+      requestAnimationFrame(() => document.getElementById('modal-list-svc').classList.add('open'));
+    };
+
+    window.openServiceEditor = async id => {
+      if (!user || (profile?.role !== 'seller' && profile?.role !== 'admin')) {
+        toast('Sign in as the seller to edit this service.', 'error');
+        return;
       }
+      const { data: service, error } = await supabase.from('services')
+        .select('*')
+        .eq('id', id)
+        .eq('seller_id', user.id)
+        .maybeSingle();
+      if (error) { toast(error.message, 'error'); return; }
+      if (!service) { toast('Service not found or you do not have permission to edit it.', 'error'); return; }
+
+      editingServiceId = service.id;
+      existingServiceImageUrl = service.image_url ?? null;
+      document.getElementById('svc-form').reset();
+      populateServiceCategories(service.category ?? '');
+      document.getElementById('sv-title').value = service.title ?? '';
+      document.getElementById('sv-desc').value = service.description ?? '';
+      document.getElementById('sv-phone').value = service.phone ?? '';
+      document.getElementById('sv-loc').value = service.location ?? '';
+      document.getElementById('sv-address').value = service.location ?? '';
+      document.getElementById('sv-price').value = service.price ?? '';
+      document.getElementById('sv-price-night').value = service.price ?? '';
+      document.getElementById('sv-room-type').value = service.room_type ?? '';
+      document.getElementById('sv-lat').value = service.latitude ?? '';
+      document.getElementById('sv-lng').value = service.longitude ?? '';
+      window.onFormCatChange(service.category ?? '');
+      document.getElementById('sv-img-preview').innerHTML = existingServiceImageUrl
+        ? `<img src="${esc(existingServiceImageUrl)}" alt="Current service photo" style="width:64px;height:64px;object-fit:cover;border-radius:8px;border:1.5px solid var(--border);">`
+        : '';
+      document.querySelector('#modal-list-svc .modal-header h2').textContent = 'Edit Service';
+      document.getElementById('svc-btn').textContent = 'Save Changes';
       requestAnimationFrame(() => document.getElementById('modal-list-svc').classList.add('open'));
     };
 
@@ -792,54 +851,77 @@ ${s.phone ? (isHotel ? `
     window.handleListService = async e => {
       e.preventDefault();
       const btn = document.getElementById('svc-btn');
-      btn.textContent = 'Publishing...'; btn.disabled = true;
-      const cat = document.getElementById('sv-cat').value;
-      const isHotel = cat === 'Hotel Management';
+      const isEditing = Boolean(editingServiceId);
+      btn.textContent = isEditing ? 'Saving...' : 'Publishing...';
+      btn.disabled = true;
+      let uploadedPath = null;
 
-      let imageUrl = null;
-      const imgFiles = Array.from(document.getElementById('sv-image').files).slice(0, 5);
-      const uploadedUrls = [];
-      for (const imgFile of imgFiles) {
-        const path = `services/${Date.now()}_${imgFile.name}`;
-        const { error: upErr } = await supabase.storage.from('ads').upload(path, imgFile);
-        if (!upErr) uploadedUrls.push(supabase.storage.from('ads').getPublicUrl(path).data.publicUrl);
+      try {
+        const cat = document.getElementById('sv-cat').value;
+        const isHotel = cat === 'Hotel Management';
+        let imageUrl = existingServiceImageUrl;
+        const imageFile = document.getElementById('sv-image').files[0];
+        if (imageFile) {
+          const extension = imageFile.name.split('.').pop()?.toLowerCase().replace(/[^a-z0-9]/g, '') || 'jpg';
+          uploadedPath = `${user.id}/services/${Date.now()}-${Math.random().toString(36).slice(2)}.${extension}`;
+          const { error: uploadError } = await supabase.storage.from('ads').upload(uploadedPath, imageFile, { cacheControl: '3600', upsert: false });
+          if (uploadError) throw uploadError;
+          imageUrl = supabase.storage.from('ads').getPublicUrl(uploadedPath).data.publicUrl;
+        }
+
+        const payload = {
+          seller_id: user.id,
+          title: document.getElementById('sv-title').value,
+          category: cat,
+          price: isHotel
+            ? (Number(document.getElementById('sv-price-night').value) || null)
+            : (Number(document.getElementById('sv-price').value) || null),
+          price_unit: isHotel ? 'per_night' : 'service',
+          description: document.getElementById('sv-desc').value,
+          phone: document.getElementById('sv-phone').value,
+          location: isHotel
+            ? (document.getElementById('sv-address').value || 'Rwanda')
+            : (document.getElementById('sv-loc').value || 'Rwanda'),
+          image_url: imageUrl,
+          is_active: true,
+          room_type: isHotel ? (document.getElementById('sv-room-type').value || null) : null,
+          latitude: isHotel ? (parseFloat(document.getElementById('sv-lat').value) || null) : null,
+          longitude: isHotel ? (parseFloat(document.getElementById('sv-lng').value) || null) : null,
+        };
+
+        const result = isEditing
+          ? await supabase.from('services').update(payload)
+            .eq('id', editingServiceId).eq('seller_id', user.id).select('id').maybeSingle()
+          : await supabase.from('services').insert(payload).select('id').maybeSingle();
+        if (result.error) throw result.error;
+        if (!result.data) throw new Error('Service not found or you do not have permission to change it.');
+
+        toast(isEditing ? 'Service updated!' : 'Service published!', 'success');
+        closeModal('modal-list-svc');
+        reset();
+        await loadServices();
+      } catch (error) {
+        if (uploadedPath) {
+          const { error: cleanupError } = await supabase.storage.from('ads').remove([uploadedPath]);
+          if (cleanupError) console.warn('Could not clean up failed service photo upload:', cleanupError.message);
+        }
+        toast(error.message ?? 'Could not save this service.', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = editingServiceId ? 'Save Changes' : 'Publish Service';
       }
-      imageUrl = uploadedUrls[0] ?? null; // first image as primary
-
-      const priceVal = isHotel
-        ? (Number(document.getElementById('sv-price-night').value) || null)
-        : (Number(document.getElementById('sv-price').value) || null);
-
-      const payload = {
-        seller_id: user.id,
-        title: document.getElementById('sv-title').value,
-        category: cat,
-        price: priceVal,
-        price_unit: isHotel ? 'per_night' : 'service',
-        description: document.getElementById('sv-desc').value,
-        phone: document.getElementById('sv-phone').value,
-        location: isHotel ? (document.getElementById('sv-address').value || 'Rwanda') : (document.getElementById('sv-loc').value || 'Rwanda'),
-        image_url: imageUrl,
-        is_active: true,
-      };
-      if (isHotel) {
-        payload.room_type = document.getElementById('sv-room-type').value || null;
-        payload.latitude = parseFloat(document.getElementById('sv-lat').value) || null;
-        payload.longitude = parseFloat(document.getElementById('sv-lng').value) || null;
-      }
-
-      const { error } = await supabase.from('services').insert(payload);
-      btn.textContent = 'Publish Service'; btn.disabled = false;
-      if (error) { toast(error.message, 'error'); return; }
-      toast(isHotel ? 'Hotel room listed! 🏨' : 'Service published! ✅', 'success');
-      closeModal('modal-list-svc');
-      reset(); loadServices();
     };
 
     window.deleteSvc = async id => {
       if (!confirm('Remove this service?')) return;
-      const { error } = await supabase.from('services').update({ is_active: false }).eq('id', id).eq('seller_id', user.id);
+      const { data, error } = await supabase.from('services')
+        .update({ is_active: false })
+        .eq('id', id)
+        .eq('seller_id', user.id)
+        .select('id')
+        .maybeSingle();
       if (error) { toast(error.message, 'error'); return; }
+      if (!data) { toast('Service not found or you do not have permission to remove it.', 'error'); return; }
       toast('Service removed', 'success');
       reset(); loadServices();
     };
@@ -849,6 +931,12 @@ ${s.phone ? (isHotel ? `
       if (id === 'modal-list-svc') {
         const p = document.getElementById('sv-img-preview'); if (p) p.innerHTML = '';
         const inp = document.getElementById('sv-image'); if (inp) inp.value = '';
+        editingServiceId = null;
+        existingServiceImageUrl = null;
+        document.getElementById('svc-form').reset();
+        document.querySelector('#modal-list-svc .modal-header h2').textContent = 'Offer a Service';
+        document.getElementById('svc-btn').textContent = 'Publish Service';
+        window.onFormCatChange('');
       }
     };
 

@@ -9,6 +9,7 @@ CREATE TABLE IF NOT EXISTS public.profiles (
   email TEXT UNIQUE NOT NULL,
   full_name TEXT,
   profile_image TEXT,
+  profile_gallery TEXT[] DEFAULT '{}',
   gender TEXT,
   bio TEXT,
   location TEXT,
@@ -76,6 +77,9 @@ BEGIN
     ALTER TABLE public.profiles ADD COLUMN accent_color TEXT DEFAULT '#6366F1';
   END IF;
 END $$;
+
+ALTER TABLE public.profiles
+  ADD COLUMN IF NOT EXISTS profile_gallery TEXT[] DEFAULT '{}';
 
 -- Ensure all existing profiles have a role set
 UPDATE public.profiles SET role = 'user' WHERE role IS NULL;

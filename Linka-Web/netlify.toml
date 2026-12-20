@@ -81,6 +81,12 @@
   force = true
 
 [[redirects]]
+  from = "/seller-profile.html"
+  to = "/seller-profile"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/terms.html"
   to = "/terms"
   status = 301
@@ -150,6 +156,11 @@
 [[redirects]]
   from = "/services"
   to = "/services.html"
+  status = 200
+
+[[redirects]]
+  from = "/seller-profile"
+  to = "/seller-profile.html"
   status = 200
 
 [[redirects]]

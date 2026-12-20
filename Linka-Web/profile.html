@@ -473,12 +473,29 @@
         const serviceOrders = serviceOrdersRes.data ?? [];
         const hotelBookings = hotelBookingsRes.data ?? [];
         const prods = productsRes.data ?? [];
+        const gallery = Array.isArray(profile?.profile_gallery) ? profile.profile_gallery : [];
 
         const statusColor = { pending: '#F59E0B', confirmed: '#3B82F6', shipped: '#8B5CF6', delivered: '#10B981', cancelled: '#EF4444' };
 
         container.innerHTML = `
 <div style="display:flex;flex-direction:column;gap:24px;">
   ${subBanner}
+
+  <div class="card" style="padding:20px;">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;">
+      <h3 style="font-weight:900;font-size:15px;">Public Profile Photos</h3>
+      <span style="font-size:12px;color:var(--text-muted);font-weight:700;">${gallery.length}/12</span>
+    </div>
+    <p style="font-size:13px;color:var(--text-muted);margin:0 0 14px;">Add up to 12 photos so visitors can see your business without signing in. We recommend adding at least 6.</p>
+    ${gallery.length ? `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-bottom:14px;">
+      ${gallery.map((url, index) => `<div style="position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--surface-2);">
+        <img src="${esc(url)}" alt="Profile photo ${index + 1}" loading="lazy" style="width:100%;height:100%;object-fit:cover;">
+        <button type="button" aria-label="Remove photo ${index + 1}" onclick="removeSellerGalleryPhoto(${index})" style="position:absolute;top:5px;right:5px;width:26px;height:26px;border:0;border-radius:50%;background:rgba(15,23,42,.8);color:#fff;font-size:18px;line-height:1;cursor:pointer;">&times;</button>
+      </div>`).join('')}
+    </div>` : ''}
+    <input id="seller-gallery-upload" type="file" accept="image/*" multiple style="display:none;" onchange="uploadSellerGallery(this)">
+    <label for="seller-gallery-upload" class="btn btn-secondary btn-sm" style="display:inline-flex;cursor:pointer;">${gallery.length ? 'Add Photos' : 'Upload Profile Photos'}</label>
+  </div>
 
   <!-- Stats row -->
   <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
@@ -912,6 +929,78 @@ ${data.map(p => `
     };
 
     // --Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬ Avatar upload Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬
+    window.uploadSellerGallery = async (input) => {
+      const files = Array.from(input.files ?? []);
+      if (!files.length) return;
+      input.value = '';
+      if (profile?.role !== 'seller' && profile?.role !== 'admin') {
+        toast('Only sellers can add profile photos.', 'error');
+        return;
+      }
+
+      const currentGallery = Array.isArray(profile.profile_gallery) ? profile.profile_gallery : [];
+      if (currentGallery.length + files.length > 12) {
+        toast(`You can add ${12 - currentGallery.length} more photo(s).`, 'error');
+        return;
+      }
+      const invalidFile = files.find(file => !file.type.startsWith('image/') || file.size > 8 * 1024 * 1024);
+      if (invalidFile) {
+        toast('Choose image files that are no larger than 8 MB each.', 'error');
+        return;
+      }
+
+      const uploadedPaths = [];
+      const uploadedUrls = [];
+      try {
+        for (const [index, file] of files.entries()) {
+          const extension = file.name.split('.').pop()?.toLowerCase().replace(/[^a-z0-9]/g, '') || 'jpg';
+          const path = `${user.id}/seller-gallery/${Date.now()}-${index}-${Math.random().toString(36).slice(2)}.${extension}`;
+          const { error } = await supabase.storage.from('ads').upload(path, file, { cacheControl: '3600', upsert: false });
+          if (error) throw error;
+          uploadedPaths.push(path);
+          uploadedUrls.push(supabase.storage.from('ads').getPublicUrl(path).data.publicUrl);
+        }
+
+        const nextGallery = [...currentGallery, ...uploadedUrls];
+        const { data, error } = await supabase.from('profiles')
+          .update({ profile_gallery: nextGallery })
+          .eq('id', user.id)
+          .select('profile_gallery')
+          .single();
+        if (error) throw error;
+        profile.profile_gallery = data.profile_gallery ?? nextGallery;
+        toast('Profile photos uploaded!', 'success');
+        await loadTab('seller');
+      } catch (error) {
+        if (uploadedPaths.length) {
+          const { error: cleanupError } = await supabase.storage.from('ads').remove(uploadedPaths);
+          if (cleanupError) console.warn('Could not clean up incomplete seller gallery upload:', cleanupError.message);
+        }
+        toast(error.message ?? 'Could not upload profile photos.', 'error');
+      }
+    };
+
+    window.removeSellerGalleryPhoto = async (index) => {
+      const gallery = Array.isArray(profile?.profile_gallery) ? profile.profile_gallery : [];
+      if (!Number.isInteger(index) || index < 0 || index >= gallery.length) {
+        toast('That profile photo could not be found.', 'error');
+        return;
+      }
+      const nextGallery = gallery.filter((_, itemIndex) => itemIndex !== index);
+      const { data, error } = await supabase.from('profiles')
+        .update({ profile_gallery: nextGallery })
+        .eq('id', user.id)
+        .select('profile_gallery')
+        .single();
+      if (error) {
+        toast(error.message, 'error');
+        return;
+      }
+      profile.profile_gallery = data.profile_gallery ?? nextGallery;
+      toast('Photo removed from your public profile.', 'success');
+      await loadTab('seller');
+    };
+
     window.uploadAvatar = async (input) => {
       const file = input.files[0];
       if (!file) return;
@@ -943,14 +1032,26 @@ ${data.map(p => `
 
     window.deleteService = async (id) => {
       if (!confirm('Delete this service?')) return;
-      await supabase.from('services').update({ is_active: false }).eq('id', id);
+      const { data, error } = await supabase.from('services')
+        .update({ is_active: false })
+        .eq('id', id)
+        .eq('seller_id', user.id)
+        .select('id')
+        .maybeSingle();
+      if (error) {
+        toast(error.message, 'error');
+        return;
+      }
+      if (!data) {
+        toast('Service not found or you do not have permission to delete it.', 'error');
+        return;
+      }
       toast('Service removed', 'success');
-      loadTab('products');
+      await loadTab('seller');
     };
 
     window.editServiceItem = id => {
-      sessionStorage.setItem('linka_edit_service', id);
-      location.href = 'services.html?edit=' + id;
+      location.href = '/services?edit=' + encodeURIComponent(id);
     };
 
     window.deleteHouse = async (id) => {

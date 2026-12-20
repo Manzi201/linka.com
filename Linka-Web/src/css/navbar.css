@@ -81,6 +81,11 @@
   font-family: inherit;
   flex-shrink: 0;
 }
+.nav-links .nav-link {
+  flex-direction: column;
+  gap: 4px;
+  padding: 5px 12px;
+}
 .nav-link:hover {
   color: var(--linka-orange);
   background: none;

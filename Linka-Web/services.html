@@ -529,16 +529,21 @@
   <div class="svc-card-body">
     <div class="svc-card-title">${esc(s.title)}</div>
     ${s.description ? `<div class="svc-card-desc">${esc(s.description.slice(0, 80))}${s.description.length > 80 ? '…' : ''}</div>` : ''}
+    <div class="svc-card-actions">
+      ${isHotel ? `
+        <button class="product-whatsapp-btn" onclick="event.stopPropagation();openBookingModal('${s.id}')">${WA_SVG} Book Room</button>
+        <button class="btn btn-primary" onclick="event.stopPropagation();contactService('${s.id}')">Ask via WhatsApp</button>
+      ` : `
+        <button class="product-whatsapp-btn" onclick="event.stopPropagation();contactService('${s.id}')">${WA_SVG} Order via WhatsApp</button>
+        <button class="btn btn-primary" onclick="event.stopPropagation();openServiceOrderModal('${s.id}')">Place Order</button>
+      `}
+    </div>
     <div class="${s.price ? 'svc-card-price' : 'svc-card-price-req'}">${priceLabel}</div>
     ${(isHotel && locationText(s)) ? `<div class="svc-card-loc">${PIN_SVG} ${esc(locationText(s))}</div>` : ''}
     <div class="svc-card-seller">
       <img class="avatar avatar-circle" src="${avatarUrl(seller.profile_image, seller.username)}" style="width:22px;height:22px;flex-shrink:0;">
       <span>${esc(seller.full_name ?? seller.username ?? '')}</span>
     </div>
-    <button class="product-whatsapp-btn" onclick="event.stopPropagation();${isHotel ? `openBookingModal('${s.id}')` : `contactService('${s.id}')`}">
-      ${WA_SVG} ${isHotel ? 'Book Room' : 'Contact via WhatsApp'}
-    </button>
-    ${!isHotel ? `<button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:8px;" onclick="event.stopPropagation();openServiceOrderModal('${s.id}')">Request Service</button>` : ''}
   </div>
 </div>`;
     }

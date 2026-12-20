@@ -994,20 +994,26 @@
 
 .product-whatsapp-btn {
   width: 100%;
-  margin-top: 10px;
-  min-height: 60px;
-  padding: 14px 16px;
-  border-radius: 22px;
+  margin-top: 8px;
+  min-height: 48px;
+  padding: 10px 12px;
+  border-radius: 16px;
   font-weight: 800;
   background: #20cf69;
   border: 0;
   color: #fff;
-  font-size: 16px;
+  font-size: 14px;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
   transition: all var(--fast);
+}
+
+.product-whatsapp-btn svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
 }
 
 .product-whatsapp-btn:hover {
@@ -1762,9 +1768,9 @@
   }
 
   .product-whatsapp-btn {
-    min-height: 54px;
-    font-size: 14px;
-    padding: 12px 14px;
+    min-height: 44px;
+    font-size: 13px;
+    padding: 8px 10px;
   }
 
   .product-detail-grid {
@@ -3233,8 +3239,9 @@
 /* WhatsApp button — never wrap, shrink font slightly on narrow cards */
 .product-whatsapp-btn {
   white-space: nowrap;
-  font-size: 12.5px;
-  padding: 10px 8px;
+  min-height: 44px;
+  font-size: 13px;
+  padding: 8px 10px;
 }
 
 @media (max-width: 768px) {
@@ -3245,8 +3252,9 @@
   }
 
   .product-whatsapp-btn {
+    min-height: 44px;
     font-size: 12px;
-    padding: 8px 6px;
+    padding: 8px;
   }
 }
 

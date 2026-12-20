@@ -52,7 +52,6 @@
                 <div class="skeleton" style="width:80px;height:12px;"></div>
               </div>
             </div>
-            <!-- Sidebar ads slot -- filled by loadSidebarAds() -->
             <div id="sidebar-ads" style="margin-top:16px;display:flex;flex-direction:column;gap:12px;"></div>
             <div style="margin-top:16px;display:flex;flex-direction:column;gap:4px;" id="sidebar-nav"></div>
           </div>
@@ -77,13 +76,13 @@
               <div style="position:relative;z-index:1;max-width:68%;">
                 <div
                   style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0;color:var(--linka-orange);margin-bottom:6px;">
-                  Welcome to Linka</div>
+                  Discover Linka</div>
                 <h2
                   style="font-size:clamp(1.05rem,3vw,1.5rem);font-weight:800;color:var(--text-primary);letter-spacing:0;line-height:1.15;margin-bottom:4px;word-break:break-word;">
-                  Buy, sell &amp; connect</h2>
+                  Your marketplace to shop, sell &amp; connect</h2>
                 <p
                   style="font-size:12px;color:var(--text-secondary);margin-bottom:8px;line-height:1.35;max-width:100%;">
-                  Products, homes and services.</p>
+                  Explore quality products, properties, and trusted services—all in one place.</p>
                 <div style="display:flex;gap:8px;">
                   <a href="login.html?tab=signup" class="btn"
                     style="background:var(--linka-orange);color:#fff;font-weight:800;border-radius:8px;font-size:12px;padding:8px 14px;">
@@ -93,7 +92,7 @@
                       <line x1="3" y1="6" x2="21" y2="6" />
                       <path d="M16 10a4 4 0 0 1-8 0" />
                     </svg>
-                    Get Started Free</a>
+                    Create Your Free Account</a>
                 </div>
               </div>
             </div>
@@ -344,13 +343,7 @@
     function renderSidebarProfile() {
       const p = currentProfile;
       if (!p) {
-        document.getElementById('sidebar-profile-card').innerHTML = `
-    <div style="text-align:center;padding:8px 0;">
-      <div style="font-weight:900;font-size:15px;margin-bottom:8px;">Welcome to Linka</div>
-      <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px;">Sign in to post, follow sellers, and more.</p>
-      <a href="login.html" class="btn btn-primary" style="width:100%;justify-content:center;">Sign In</a>
-      <a href="login.html?tab=signup" class="btn btn-secondary" style="width:100%;justify-content:center;margin-top:8px;">Get Started Free</a>
-    </div>`;
+        document.getElementById('sidebar-profile-card').style.display = 'none';
         return;
       }
       document.getElementById('sidebar-profile-card').innerHTML = `
@@ -411,7 +404,7 @@
       try {
         const today = new Date().toISOString().slice(0, 10);
         const { data, error } = await supabase.from('ads')
-          .select('id, title, image_url, target_url, budget')
+          .select('id, title, image_url, media_urls, target_url, budget')
           .eq('is_active', true)
           .lte('start_date', today)
           .gte('end_date', today)
@@ -463,7 +456,7 @@
             });
           };
           const startAutoSlide = () => {
-            if (!timer && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            if (!timer) {
               timer = setInterval(() => showSlide(activeIndex + 1), 5000);
             }
           };
@@ -472,8 +465,6 @@
             timer = null;
           };
           dots.forEach((dot, index) => dot.addEventListener('click', () => showSlide(index)));
-          carousel.addEventListener('mouseenter', stopAutoSlide);
-          carousel.addEventListener('mouseleave', startAutoSlide);
           carousel.addEventListener('focusin', stopAutoSlide);
           carousel.addEventListener('focusout', event => {
             if (!carousel.contains(event.relatedTarget)) startAutoSlide();

@@ -331,13 +331,6 @@
   background: var(--linka-orange);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .sidebar-ad-track,
-  .sidebar-ad-dot {
-    transition: none;
-  }
-}
-
 /* Desktop: fixed height so only center scrolls */
 @media (min-width: 901px) {
   .feed-layout {
@@ -2341,6 +2334,7 @@
     display: none !important;
   }
 }
+
 
 /* -- Real Estate type chips -- */
 .re-chip {

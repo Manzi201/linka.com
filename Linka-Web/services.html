@@ -399,6 +399,9 @@
       user = u;
       if (u) { try { profile = await getProfile(u.id); } catch { } }
       renderNavbar();
+      if (u && services.length) {
+        document.getElementById('services-grid').innerHTML = services.map(serviceCard).join('');
+      }
       if (u) initNotifications(supabase, u.id).catch(() => { });
       else initNotificationsBell();
       if (requestedServiceEditId) {
@@ -537,7 +540,10 @@
     ${s.image_url ? `<img src="${esc(s.image_url)}" alt="${esc(s.title)}">` : `<div class="svc-card-img-placeholder">${getCatIcon(s.category)}</div>`}
     <span class="svc-card-cat-badge">${getCatIcon(s.category)} ${esc(s.category ?? 'Service')}</span>
     ${isHotel && s.room_type ? `<span class="svc-card-room-badge">${esc(s.room_type)}</span>` : ''}
-    ${isOwner ? `<button class="product-like-btn" title="Delete service" style="background:rgba(239,68,68,.9);" onclick="event.stopPropagation();deleteSvc('${s.id}')"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg></button>` : ''}
+    ${isOwner ? `<div style="position:absolute;top:10px;right:10px;display:flex;align-items:center;gap:6px;z-index:3;">
+      <button type="button" class="btn btn-secondary btn-sm" style="padding:6px 10px;background:var(--surface);box-shadow:var(--shadow-sm);" onclick="event.stopPropagation();openServiceEditor('${s.id}')">Edit</button>
+      <button type="button" class="product-like-btn" title="Remove service" aria-label="Remove ${esc(s.title)}" style="position:static;width:32px;height:32px;padding:0;background:rgba(239,68,68,.9);" onclick="event.stopPropagation();deleteSvc('${s.id}')"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg></button>
+    </div>` : ''}
   </div>
   <div class="svc-card-body">
     <div class="svc-card-title">${esc(s.title)}</div>

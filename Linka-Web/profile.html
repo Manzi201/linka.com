@@ -448,7 +448,7 @@
         } else if (subStatus === 'active') {
           subBanner = btBadge + `<div style="padding:10px 14px;background:rgba(16,185,129,.08);border:1.5px solid rgba(16,185,129,.2);border-radius:12px;margin-bottom:16px;font-size:13px;font-weight:700;color:#10B981;">&#10003; Verified Seller — Active Subscription</div>`;
         }
-        const [ordersRes, serviceOrdersRes, hotelBookingsRes, productsRes] = await Promise.all([
+        const [ordersRes, serviceOrdersRes, hotelBookingsRes, productsRes, servicesRes] = await Promise.all([
           supabase.from('orders')
             .select('*, products(name,images,price), buyer:profiles!orders_buyer_id_fkey(username,profile_image)')
             .eq('seller_id', user.id)
@@ -468,11 +468,17 @@
             .select('id,name,price,images,stock_quantity,views,is_featured,created_at')
             .eq('seller_id', user.id)
             .order('created_at', { ascending: false }),
+          supabase.from('services')
+            .select('id,title,category,price,image_url,location')
+            .eq('seller_id', user.id)
+            .eq('is_active', true)
+            .order('created_at', { ascending: false }),
         ]);
         const orders = ordersRes.data ?? [];
         const serviceOrders = serviceOrdersRes.data ?? [];
         const hotelBookings = hotelBookingsRes.data ?? [];
         const prods = productsRes.data ?? [];
+        const myServices = servicesRes.data ?? [];
         const gallery = Array.isArray(profile?.profile_gallery) ? profile.profile_gallery : [];
 
         const statusColor = { pending: '#F59E0B', confirmed: '#3B82F6', shipped: '#8B5CF6', delivered: '#10B981', cancelled: '#EF4444' };
@@ -511,6 +517,31 @@
       <div style="font-size:28px;font-weight:900;color:#10B981;">${prods.reduce((s, p) => s + (p.views || 0), 0)}</div>
       <div style="font-size:12px;color:var(--text-muted);font-weight:600;">Views</div>
     </div>
+  </div>
+
+  <div class="card" style="padding:20px;">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;">
+      <h3 style="font-weight:900;font-size:15px;">My Services</h3>
+      <a href="services.html" class="btn btn-primary btn-sm">+ Add Service</a>
+    </div>
+    ${servicesRes.error
+      ? `<p style="font-size:13px;color:#EF4444;">${esc(servicesRes.error.message)}</p>`
+      : myServices.length
+        ? `<div style="display:flex;flex-direction:column;gap:10px;">${myServices.map(service => `
+          <div style="display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--surface-2);border-radius:12px;">
+            ${service.image_url
+              ? `<img src="${esc(service.image_url)}" alt="" style="width:48px;height:48px;border-radius:8px;object-fit:cover;flex-shrink:0;">`
+              : `<div style="width:48px;height:48px;border-radius:8px;background:var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;">${Briefcase}</div>`}
+            <div style="flex:1;min-width:0;">
+              <div style="font-weight:800;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(service.title)}</div>
+              <div style="font-size:11px;color:var(--text-muted);">${esc(service.category ?? 'Service')}${service.price ? ' · ' + Number(service.price).toLocaleString() + ' RWF' : ''}${service.location ? ' · ' + esc(service.location) : ''}</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-shrink:0;">
+              <button class="btn btn-secondary btn-sm" onclick="editServiceItem('${service.id}')">${Pencil} Edit</button>
+              <button class="btn btn-sm" style="background:#EF444415;color:#EF4444;border:1px solid #EF444430;" onclick="deleteService('${service.id}')">${Trash2} Delete</button>
+            </div>
+          </div>`).join('')}</div>`
+        : `<p style="font-size:13px;color:var(--text-muted);">You have not posted any services yet. <a href="services.html" style="color:var(--text-primary);font-weight:700;">Add your first service</a>.</p>`}
   </div>
 
   <!-- Orders received -->
@@ -1051,7 +1082,7 @@ ${data.map(p => `
     };
 
     window.editServiceItem = id => {
-      location.href = '/services?edit=' + encodeURIComponent(id);
+      location.href = 'services.html?edit=' + encodeURIComponent(id);
     };
 
     window.deleteHouse = async (id) => {

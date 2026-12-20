@@ -52,9 +52,9 @@
                 <div class="skeleton" style="width:80px;height:12px;"></div>
               </div>
             </div>
-            <div style="margin-top:16px;display:flex;flex-direction:column;gap:4px;" id="sidebar-nav"></div>
             <!-- Sidebar ads slot -- filled by loadSidebarAds() -->
             <div id="sidebar-ads" style="margin-top:16px;display:flex;flex-direction:column;gap:12px;"></div>
+            <div style="margin-top:16px;display:flex;flex-direction:column;gap:4px;" id="sidebar-nav"></div>
           </div>
         </aside>
 
@@ -373,13 +373,18 @@
       const isAdmin = currentProfile?.role === 'admin';
       const isSeller = currentProfile?.role === 'seller' || isAdmin;
 
-      const navLinks = currentUser ? [
-        { href: 'profile.html', icon: User, label: 'Profile' },
-        { href: 'profile.html#settings', icon: Settings, label: 'Settings' },
-        ...(!isSeller ? [{ href: 'profile.html#apply', icon: Briefcase, label: 'Apply to Become a Seller' }] : []),
-      ] : [];
+      const navLinks = [
+        { href: currentUser ? 'profile.html' : 'login.html', icon: User, label: 'Profile' },
+        { href: currentUser ? 'profile.html#settings' : 'login.html', icon: Settings, label: 'Settings' },
+        ...(!isSeller ? [{
+          href: currentUser ? 'profile.html#apply' : 'login.html?tab=signup',
+          icon: Briefcase,
+          label: 'Apply to Become a Seller',
+        }] : []),
+      ];
 
       document.getElementById('sidebar-nav').innerHTML = `
+  <div class="sidebar-quick-links-title">Quick Links</div>
   <div class="sidebar-nav-list">
     ${navLinks.map(n => `
     <a href="${n.href}" class="sidebar-nav-link">
@@ -405,29 +410,76 @@
       if (!slot) return;
       try {
         const today = new Date().toISOString().slice(0, 10);
-        const { data } = await supabase.from('ads')
+        const { data, error } = await supabase.from('ads')
           .select('id, title, image_url, target_url, budget')
           .eq('is_active', true)
           .lte('start_date', today)
           .gte('end_date', today)
           .order('budget', { ascending: false })
-          .limit(4);
-        if (!data?.length) return;
-        slot.innerHTML = data.map(ad => `
-  <a href="${esc(ad.target_url ?? '#')}" target="_blank" rel="noopener"
-     style="display:block;border-radius:16px;overflow:hidden;text-decoration:none;border:1.5px solid var(--border);background:var(--surface);transition:transform .2s,box-shadow .2s;"
-     onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='var(--shadow-md)'"
-     onmouseout="this.style.transform='';this.style.boxShadow=''">
-    <div style="position:relative;">
-      <img src="${esc(ad.image_url ?? '')}" alt="${esc(ad.title)}"
-           style="width:100%;height:100px;object-fit:cover;display:block;"
-           onerror="this.style.display='none'">
-      <span style="position:absolute;top:6px;left:6px;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);color:#fff;font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;padding:3px 7px;border-radius:999px;">Ad</span>
+          .limit(12);
+        if (error) throw error;
+        const imageAds = (data ?? []).flatMap(ad => {
+          const mediaUrls = Array.isArray(ad.media_urls) && ad.media_urls.length
+            ? ad.media_urls
+            : (ad.image_url ? [ad.image_url] : []);
+          return mediaUrls.map(imageUrl => ({
+            id: ad.id,
+            title: ad.title,
+            target_url: ad.target_url,
+            image_url: imageUrl,
+          }));
+        });
+        if (!imageAds.length) return;
+
+        slot.innerHTML = `
+  <div class="sidebar-ad-carousel" aria-label="Sponsored advertisements" aria-roledescription="carousel">
+    <div class="sidebar-ad-track">
+      ${imageAds.map(ad => `
+      <a class="sidebar-ad-slide" href="${esc(ad.target_url ?? '#')}" target="_blank" rel="noopener" aria-label="${esc(ad.title)}">
+        <img src="${esc(ad.image_url)}" alt="${esc(ad.title)}" loading="lazy">
+        <span class="sidebar-ad-scrim"></span>
+        <span class="sidebar-ad-label">Ad</span>
+        <span class="sidebar-ad-title">${esc(ad.title)}</span>
+      </a>`).join('')}
     </div>
-    <div style="padding:8px 12px 10px;">
-      <div style="font-size:12px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(ad.title)}</div>
-    </div>
-  </a>`).join('');
+    ${imageAds.length > 1 ? `
+    <div class="sidebar-ad-pagination" aria-label="Choose an advertisement">
+      ${imageAds.map((ad, index) => `<button class="sidebar-ad-dot${index === 0 ? ' active' : ''}" type="button" data-slide="${index}" aria-label="Show ad ${index + 1}"></button>`).join('')}
+    </div>` : ''}
+  </div>`;
+
+        if (imageAds.length > 1) {
+          const carousel = slot.querySelector('.sidebar-ad-carousel');
+          const track = slot.querySelector('.sidebar-ad-track');
+          const dots = [...slot.querySelectorAll('.sidebar-ad-dot')];
+          let activeIndex = 0;
+          let timer;
+          const showSlide = index => {
+            activeIndex = (index + imageAds.length) % imageAds.length;
+            track.style.transform = `translateX(-${activeIndex * 100}%)`;
+            dots.forEach((dot, dotIndex) => {
+              dot.classList.toggle('active', dotIndex === activeIndex);
+              dot.setAttribute('aria-current', dotIndex === activeIndex ? 'true' : 'false');
+            });
+          };
+          const startAutoSlide = () => {
+            if (!timer && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+              timer = setInterval(() => showSlide(activeIndex + 1), 5000);
+            }
+          };
+          const stopAutoSlide = () => {
+            clearInterval(timer);
+            timer = null;
+          };
+          dots.forEach((dot, index) => dot.addEventListener('click', () => showSlide(index)));
+          carousel.addEventListener('mouseenter', stopAutoSlide);
+          carousel.addEventListener('mouseleave', startAutoSlide);
+          carousel.addEventListener('focusin', stopAutoSlide);
+          carousel.addEventListener('focusout', event => {
+            if (!carousel.contains(event.relatedTarget)) startAutoSlide();
+          });
+          startAutoSlide();
+        }
       } catch (e) { console.warn('sidebar ads:', e); }
     }
 

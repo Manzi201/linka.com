@@ -30,6 +30,7 @@ class _AdCreationScreenState extends ConsumerState<AdCreationScreen>
   bool _isLoading = false;
   File? _logoFile;
   File? _mediaFile;
+  final List<File> _mediaFiles = [];
   bool _isVideo = false;
   final _picker = ImagePicker();
   final _supabase = Supabase.instance.client;
@@ -58,14 +59,30 @@ class _AdCreationScreenState extends ConsumerState<AdCreationScreen>
   }
 
   Future<void> _pickMedia() async {
-    final XFile? pickedFile = _isVideo
-        ? await _picker.pickVideo(
-            source: ImageSource.gallery,
-            maxDuration: const Duration(seconds: 30))
-        : await _picker.pickImage(source: ImageSource.gallery);
+    if (_isVideo) {
+      final XFile? pickedFile = await _picker.pickVideo(
+        source: ImageSource.gallery,
+        maxDuration: const Duration(seconds: 30),
+      );
+      if (pickedFile != null) {
+        setState(() {
+          _mediaFile = File(pickedFile.path);
+          _mediaFiles.clear();
+        });
+      }
+      return;
+    }
 
-    if (pickedFile != null) {
-      setState(() => _mediaFile = File(pickedFile.path));
+    final pickedFiles = await _picker.pickMultiImage(
+      imageQuality: 85,
+    );
+    if (pickedFiles.isNotEmpty) {
+      setState(() {
+        _mediaFiles
+          ..clear()
+          ..addAll(pickedFiles.map((file) => File(file.path)).take(10));
+        _mediaFile = _mediaFiles.first;
+      });
     }
   }
 
@@ -95,10 +112,10 @@ class _AdCreationScreenState extends ConsumerState<AdCreationScreen>
 
   Future<void> _submitAd() async {
     if (!_formKey.currentState!.validate()) return;
-    if (_mediaFile == null) {
+    if (_isVideo ? _mediaFile == null : _mediaFiles.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('Please upload your ad media first.'),
+          content: Text('Please upload your ad photo(s) or video first.'),
           backgroundColor: Colors.redAccent,
         ),
       );
@@ -113,8 +130,18 @@ class _AdCreationScreenState extends ConsumerState<AdCreationScreen>
       }
 
       final folder = _isVideo ? 'videos' : 'banners';
-      final mediaUrl = await _uploadFile(_mediaFile!, folder);
-      if (mediaUrl == null) throw 'Upload failed. Please try again.';
+      final mediaUrls = <String>[];
+      if (_isVideo) {
+        final mediaUrl = await _uploadFile(_mediaFile!, folder);
+        if (mediaUrl == null) throw 'Upload failed. Please try again.';
+        mediaUrls.add(mediaUrl);
+      } else {
+        for (final file in _mediaFiles) {
+          final mediaUrl = await _uploadFile(file, folder);
+          if (mediaUrl == null) throw 'One or more photo uploads failed.';
+          mediaUrls.add(mediaUrl);
+        }
+      }
 
       final repo = ref.read(dashboardRepositoryProvider);
       final isAdmin = ref.read(sellerStatsProvider).value?.role == 'admin';
@@ -122,7 +149,7 @@ class _AdCreationScreenState extends ConsumerState<AdCreationScreen>
       await repo.createAd(
         title: _titleController.text.trim(),
         typingText: _typingTextController.text.trim(),
-        mediaUrls: [mediaUrl],
+        mediaUrls: mediaUrls,
         logoUrl: logoUrl ?? '',
         externalUrl: _externalUrlController.text.trim(),
         type: _isVideo ? 'video' : 'image',
@@ -224,7 +251,9 @@ class _AdCreationScreenState extends ConsumerState<AdCreationScreen>
                             _buildMediaPicker(
                               label: _isVideo
                                   ? 'Ad Video (max 30 seconds)'
-                                  : 'Main Advertisement Image',
+                                  : _mediaFiles.isEmpty
+                                      ? 'Advertisement Portrait Photos'
+                                      : '${_mediaFiles.length} Advertisement Photos Selected',
                               file: _mediaFile,
                               isVideo: _isVideo,
                               onTap: _pickMedia,

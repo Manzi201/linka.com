@@ -1,22 +1,6 @@
 -- LINKA APP - FULL CONSOLIDATED DATABASE SCHEMA
 -- This script sets up the entire Supabase backend: Profiles, Social, Marketplace, Chat, Ads, and Security.
 
--- 1. ADMIN CREDENTIALS & ROLE UPDATE
--- Update gadmanzi08@gmail.com to be the main admin with the new password
--- Run this in the Supabase SQL Editor
-/*
-UPDATE auth.users 
-SET 
-  encrypted_password = crypt('Manzi@2005', gen_salt('bf')),
-  email_confirmed_at = COALESCE(email_confirmed_at, NOW()),
-  updated_at = NOW()
-WHERE email = 'gadmanzi08@gmail.com';
-
-UPDATE public.profiles 
-SET role = 'admin'
-WHERE email = 'gadmanzi08@gmail.com';
-*/
-
 -- 1. PROFILES TABLE (Includes is_featured and referral logic)
 CREATE TABLE IF NOT EXISTS public.profiles (
   id UUID REFERENCES auth.users ON DELETE CASCADE PRIMARY KEY,
@@ -95,6 +79,16 @@ END $$;
 
 -- Ensure all existing profiles have a role set
 UPDATE public.profiles SET role = 'user' WHERE role IS NULL;
+
+-- Keep the official Linka administrator profile synchronized.
+UPDATE public.profiles
+SET
+  role = 'admin',
+  is_verified = TRUE,
+  is_featured = TRUE,
+  full_name = COALESCE(full_name, 'Linka Admin'),
+  bio = COALESCE(bio, 'Official Linka Administrator')
+WHERE lower(email) = 'gadmanzi08@gmail.com';
 
 ALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS "Public profiles are viewable by everyone" ON public.profiles;
@@ -1055,8 +1049,8 @@ BEGIN
     NULLIF(NEW.raw_user_meta_data->>'birthdate', '')::DATE,
     NEW.raw_user_meta_data->>'referred_by',
     ref_code,
-    true, -- Automatically Featured
-    true, -- Automatically Verified
+    CASE WHEN NEW.email = 'gadmanzi08@gmail.com' THEN TRUE ELSE FALSE END,
+    CASE WHEN NEW.email = 'gadmanzi08@gmail.com' THEN TRUE ELSE FALSE END,
     NEW.raw_user_meta_data->>'push_token',
     CASE WHEN NEW.email = 'gadmanzi08@gmail.com' THEN 'admin' ELSE 'user' END
   )
@@ -1067,8 +1061,18 @@ BEGIN
     gender = COALESCE(EXCLUDED.gender, profiles.gender),
     birthdate = COALESCE(EXCLUDED.birthdate, profiles.birthdate),
     push_token = COALESCE(EXCLUDED.push_token, profiles.push_token),
-    role = COALESCE(profiles.role, EXCLUDED.role),
-    is_featured = COALESCE(profiles.is_featured, EXCLUDED.is_featured);
+    role = CASE
+      WHEN lower(NEW.email) = 'gadmanzi08@gmail.com' THEN 'admin'
+      ELSE COALESCE(profiles.role, EXCLUDED.role)
+    END,
+    is_featured = CASE
+      WHEN lower(NEW.email) = 'gadmanzi08@gmail.com' THEN TRUE
+      ELSE COALESCE(profiles.is_featured, EXCLUDED.is_featured)
+    END,
+    is_verified = CASE
+      WHEN lower(NEW.email) = 'gadmanzi08@gmail.com' THEN TRUE
+      ELSE COALESCE(profiles.is_verified, EXCLUDED.is_verified)
+    END;
   
   -- Handle referral reward
   IF NEW.raw_user_meta_data->>'referred_by' IS NOT NULL THEN
@@ -1128,22 +1132,11 @@ END;
 $$ LANGUAGE plpgsql SECURITY DEFINER;
 
 -- --- ADMIN ACCOUNT SETUP ---
--- Run this in Supabase SQL Editor to fix admin login and update password.
-
--- 1. Confirm email and update password for admin account
-UPDATE auth.users 
-SET 
-  encrypted_password = crypt('Manzi@2005', gen_salt('bf')),
-  email_confirmed_at = COALESCE(email_confirmed_at, NOW()),
-  updated_at = NOW()
+-- Set/reset the password in Supabase Dashboard; this SQL block is password-free.
+UPDATE auth.users
+SET email_confirmed_at = COALESCE(email_confirmed_at, NOW())
 WHERE email = 'gadmanzi08@gmail.com';
 
--- 2. Ensure role is set to 'admin' in profiles table
-UPDATE public.profiles 
-SET role = 'admin'
-WHERE email = 'gadmanzi08@gmail.com';
-
--- 3. Verify changes were applied
 SELECT id, email, email_confirmed_at FROM auth.users WHERE email = 'gadmanzi08@gmail.com';
 -- 12. ORDERS (Marketplace)
 CREATE TABLE IF NOT EXISTS public.orders (
@@ -1399,7 +1392,7 @@ WHERE group_image LIKE '%xspvldealkcmxxmsomil.supabase.co%';
 -- --- ADMIN ACCOUNT SETUP (FINAL VERSION) ---
 -- IMPORTANT: To login as admin, you MUST FIRST create the user in the Supabase Dashboard:
 -- 1. Go to Authentication -> Users -> Add User -> Create New User
--- 2. Use Email: gadmanzi08@gmail.com and Password: Manzi@2005 (Check 'Auto-confirm email')
+-- 2. Use Email: gadmanzi08@gmail.com and set a password (check 'Auto-confirm email')
 -- 3. Then, RUN this SQL below to make the account a real admin:
 
 -- Ensure role is set to 'admin' in profiles table for the admin account

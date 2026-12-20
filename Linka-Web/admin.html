@@ -64,6 +64,24 @@
     .role-admin  { background:rgba(255,0,138,.1); color:var(--linka-pink); }
     .role-seller { background:rgba(255,122,0,.1); color:var(--linka-orange); }
     .role-user   { background:rgba(100,116,139,.1); color:var(--text-secondary); }
+    .ad-create-modal {
+      display:none; position:fixed; inset:0; z-index:1000;
+      align-items:center; justify-content:center; padding:20px;
+      background:rgba(15,23,42,.55); backdrop-filter:blur(8px);
+    }
+    .ad-create-modal.open { display:flex; }
+    .ad-create-modal-card {
+      width:min(620px,100%); max-height:calc(100vh - 40px); overflow-y:auto;
+      background:var(--surface); border:1px solid var(--border);
+      border-radius:20px; padding:24px; box-shadow:var(--shadow-lg);
+    }
+    .ad-preview-grid {
+      display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px;
+    }
+    .ad-preview-grid img { width:100%; aspect-ratio:3/4; object-fit:cover; border-radius:10px; }
+    @media (max-width:520px) {
+      .ad-preview-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    }
     @media (max-width:768px) {
       .admin-layout { grid-template-columns:1fr; }
       .admin-sidebar { display:none; }
@@ -184,8 +202,13 @@
 
       <!-- Ads -->
       <div class="admin-section" id="section-ads">
-        <h1 style="font-size:24px;font-weight:900;margin-bottom:4px;">Ads</h1>
-        <p style="color:var(--text-secondary);font-size:14px;margin-bottom:24px;">Active advertisements</p>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;gap:12px;">
+          <div>
+            <h1 style="font-size:24px;font-weight:900;margin-bottom:4px;">Ads</h1>
+            <p style="color:var(--text-secondary);font-size:14px;">Active advertisements</p>
+          </div>
+          <button class="btn btn-primary" type="button" onclick="openAdModal()">+ Create Ad</button>
+        </div>
         <div id="ads-grid" class="grid-auto"></div>
       </div>
 
@@ -205,6 +228,39 @@
 </main>
 
 <div id="toast-container"></div>
+
+<div class="ad-create-modal" id="ad-create-modal" onclick="if(event.target===this) closeAdModal()">
+  <div class="ad-create-modal-card">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
+      <h2 style="font-size:18px;font-weight:900;">Create Advertisement</h2>
+      <button class="btn btn-secondary btn-sm" type="button" onclick="closeAdModal()">Close</button>
+    </div>
+    <form id="ad-create-form" onsubmit="createAd(event)">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+        <label style="font-size:12px;font-weight:800;">Title
+          <input class="input" id="ad-title" required style="width:100%;margin-top:6px;">
+        </label>
+        <label style="font-size:12px;font-weight:800;">Budget (RWF)
+          <input class="input" id="ad-budget" type="number" min="0" value="5000" required style="width:100%;margin-top:6px;">
+        </label>
+        <label style="font-size:12px;font-weight:800;">Start date
+          <input class="input" id="ad-start" type="date" required style="width:100%;margin-top:6px;">
+        </label>
+        <label style="font-size:12px;font-weight:800;">End date
+          <input class="input" id="ad-end" type="date" required style="width:100%;margin-top:6px;">
+        </label>
+      </div>
+      <label style="display:block;font-size:12px;font-weight:800;margin-top:12px;">Target URL
+        <input class="input" id="ad-target" type="url" placeholder="https://" required style="width:100%;margin-top:6px;">
+      </label>
+      <label style="display:block;font-size:12px;font-weight:800;margin-top:12px;">Portrait photos (4 or more recommended)
+        <input class="input" id="ad-images" type="file" accept="image/*" multiple required style="width:100%;margin-top:6px;padding:8px;">
+      </label>
+      <div class="ad-preview-grid" id="ad-preview" style="margin-top:12px;"></div>
+      <button class="btn btn-primary" id="ad-submit" type="submit" style="width:100%;margin-top:16px;">Publish Advertisement</button>
+    </form>
+  </div>
+</div>
 
 <script type="module">
 import { supabase, getProfile, signOut } from './src/js/supabase.js';
@@ -517,7 +573,11 @@ async function loadAds() {
   if (!data?.length) { document.getElementById('ads-grid').innerHTML = '<div class="empty-state"><p>No ads</p></div>'; return; }
   document.getElementById('ads-grid').innerHTML = data.map(ad => `
   <div class="card" style="overflow:hidden;">
-    <img src="${esc(ad.image_url??'')}" style="width:100%;height:160px;object-fit:cover;background:var(--surface-2);" onerror="this.style.background='var(--surface-2)'">
+    <div class="admin-ad-preview" style="position:relative;aspect-ratio:3/4;max-height:360px;overflow:hidden;background:var(--surface-2);">
+      ${(ad.media_urls?.length ? ad.media_urls : (ad.image_url ? [ad.image_url] : [])).map((url, index) => `
+        <img src="${esc(url)}" alt="${esc(ad.title??'Advertisement')}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:${index === 0 ? 1 : 0};transition:opacity .5s;" class="admin-ad-image">
+      `).join('')}
+    </div>
     <div style="padding:14px;">
       <div style="font-weight:800;margin-bottom:4px;">${esc(ad.title??'')}</div>
       <div style="font-size:11px;color:var(--text-muted);margin-bottom:8px;">${ad.start_date?.slice(0,10) ?? ''} → ${ad.end_date?.slice(0,10) ?? ''}</div>
@@ -527,6 +587,20 @@ async function loadAds() {
       </div>
     </div>
   </div>`).join('');
+  startAdminAdPreviewRotation();
+}
+
+function startAdminAdPreviewRotation() {
+  document.querySelectorAll('.admin-ad-preview').forEach(preview => {
+    const images = [...preview.querySelectorAll('.admin-ad-image')];
+    if (images.length < 2) return;
+    let index = 0;
+    setInterval(() => {
+      images[index].style.opacity = '0';
+      index = (index + 1) % images.length;
+      images[index].style.opacity = '1';
+    }, 5000);
+  });
 }
 
 window.deleteAd = async (id) => {
@@ -534,6 +608,87 @@ window.deleteAd = async (id) => {
   await supabase.from('ads').delete().eq('id', id);
   toast('Ad deleted', 'success');
   loadAds();
+};
+
+window.openAdModal = () => {
+  const modal = document.getElementById('ad-create-modal');
+  modal.classList.add('open');
+  const today = new Date();
+  const end = new Date(today);
+  end.setDate(end.getDate() + 30);
+  document.getElementById('ad-start').value = today.toISOString().slice(0, 10);
+  document.getElementById('ad-end').value = end.toISOString().slice(0, 10);
+};
+
+window.closeAdModal = () => {
+  document.getElementById('ad-create-modal').classList.remove('open');
+};
+
+document.getElementById('ad-images').addEventListener('change', (event) => {
+  const files = [...event.target.files];
+  const preview = document.getElementById('ad-preview');
+  preview.innerHTML = files.map(file => `<img src="${URL.createObjectURL(file)}" alt="Advertisement preview">`).join('');
+});
+
+window.createAd = async (event) => {
+  event.preventDefault();
+  const submit = document.getElementById('ad-submit');
+  const title = document.getElementById('ad-title').value.trim();
+  const targetUrl = document.getElementById('ad-target').value.trim();
+  const startDate = document.getElementById('ad-start').value;
+  const endDate = document.getElementById('ad-end').value;
+  const budget = Number(document.getElementById('ad-budget').value);
+  const files = [...document.getElementById('ad-images').files];
+
+  if (!title || !targetUrl || !files.length) {
+    toast('Add a title, target URL, and at least one photo.', 'error');
+    return;
+  }
+  if (endDate < startDate) {
+    toast('End date must be after start date.', 'error');
+    return;
+  }
+
+  submit.disabled = true;
+  submit.textContent = 'Uploading photos…';
+  const mediaUrls = [];
+  try {
+    for (const file of files) {
+      if (!file.type.startsWith('image/')) continue;
+      const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+      const path = `admin-ads/${user.id}/${Date.now()}_${safeName}`;
+      const { error } = await supabase.storage.from('ads').upload(path, file, { upsert: true });
+      if (error) throw error;
+      mediaUrls.push(supabase.storage.from('ads').getPublicUrl(path).data.publicUrl);
+    }
+    if (!mediaUrls.length) throw new Error('No valid image was uploaded.');
+
+    const { error } = await supabase.from('ads').insert({
+      user_id: user.id,
+      title,
+      type: 'image',
+      image_url: mediaUrls[0],
+      media_urls: mediaUrls,
+      target_url: targetUrl,
+      budget,
+      start_date: `${startDate}T00:00:00.000Z`,
+      end_date: `${endDate}T23:59:59.000Z`,
+      status: 'active',
+      is_active: true,
+    });
+    if (error) throw error;
+
+    document.getElementById('ad-create-form').reset();
+    document.getElementById('ad-preview').innerHTML = '';
+    closeAdModal();
+    toast('Advertisement published', 'success');
+    await loadAds();
+  } catch (error) {
+    toast(error.message || 'Could not publish advertisement', 'error');
+  } finally {
+    submit.disabled = false;
+    submit.textContent = 'Publish Advertisement';
+  }
 };
 </script>
 </body>

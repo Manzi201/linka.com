@@ -227,24 +227,33 @@ class _PromotedAdWidgetState extends State<PromotedAdWidget> with RouteAware {
                                 color: Colors.black,
                               ),
                               child: mediaUrls.isNotEmpty
-                                  ? AdMediaView(
-                                      key: ValueKey('media_${currentAd['id']}'),
-                                      url: mediaUrls.first,
-                                      isMuted: widget.isMuted,
-                                      isVideo: currentAd['type']
-                                              ?.toString()
-                                              .toLowerCase() ==
-                                          'video',
-                                      targetLoops: 1,
-                                      onLoopsCompleted: (count) {
-                                        if (count >= 1) {
-                                          if (mounted) {
-                                            setState(() => _canDismiss = true);
-                                          }
-                                          if (!widget.disableRotation) {
-                                            _nextAd();
-                                          }
-                                        }
+                                  ? PageView.builder(
+                                      itemCount: mediaUrls.length,
+                                      itemBuilder: (context, mediaIndex) {
+                                        final isVideo = currentAd['type']
+                                                ?.toString()
+                                                .toLowerCase() ==
+                                            'video';
+                                        return AdMediaView(
+                                          key: ValueKey(
+                                              'media_${currentAd['id']}_$mediaIndex'),
+                                          url: mediaUrls[mediaIndex].toString(),
+                                          isMuted: widget.isMuted,
+                                          isVideo: isVideo,
+                                          targetLoops: 1,
+                                          onLoopsCompleted: (count) {
+                                            if (count >= 1) {
+                                              if (mounted) {
+                                                setState(
+                                                    () => _canDismiss = true);
+                                              }
+                                              if (!widget.disableRotation &&
+                                                  isVideo) {
+                                                _nextAd();
+                                              }
+                                            }
+                                          },
+                                        );
                                       },
                                     )
                                   : Image.asset(

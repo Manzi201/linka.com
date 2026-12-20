@@ -2598,6 +2598,7 @@
 .services-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-auto-rows: max-content;
   gap: 20px;
   align-content: start;
   align-items: stretch;
@@ -2801,7 +2802,6 @@
 @media (max-width: 768px) {
   .services-grid {
     grid-template-columns: repeat(2, 1fr) !important;
-    grid-auto-rows: max-content;
     gap: 12px;
     padding: 12px 0 80px !important;
     overflow: visible !important;

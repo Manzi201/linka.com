@@ -16,26 +16,24 @@
     .contact-wrap { max-width: 760px; margin: 0 auto; padding: 40px 20px 80px; }
     .contact-wrap h1 { font-size: 2rem; font-weight: 900; letter-spacing: -1px; margin-bottom: 6px; }
     .contact-wrap .sub { font-size: 14px; color: var(--text-secondary); margin-bottom: 40px; line-height: 1.6; }
-    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 40px; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 48px; margin-bottom: 40px; }
     @media (max-width: 540px) { .contact-grid { grid-template-columns: 1fr; } }
-    .contact-card {
-      background: var(--surface); border: 1.5px solid var(--border);
-      border-radius: 16px; padding: 24px;
+    .contact-item {
       display: flex; flex-direction: column; gap: 8px;
     }
-    .contact-card-icon {
+    .contact-item-icon {
       width: 40px; height: 40px; border-radius: 12px;
       background: none; color: var(--linka-orange);
       display: flex; align-items: center; justify-content: center; margin-bottom: 4px;
     }
-    .contact-card h3 { font-size: 14px; font-weight: 800; color: var(--text-primary); }
-    .contact-card p { font-size: 13px; color: var(--text-secondary); line-height: 1.5; }
-    .contact-card a {
+    .contact-item h3 { font-size: 14px; font-weight: 800; color: var(--text-primary); }
+    .contact-item p { font-size: 13px; color: var(--text-secondary); line-height: 1.5; }
+    .contact-item a {
       display: inline-flex; align-items: center; gap: 6px;
       font-size: 13px; font-weight: 700; color: var(--linka-pink);
       text-decoration: none; margin-top: 4px;
     }
-    .contact-card a:hover { color: var(--linka-orange); text-decoration: underline; }
+    .contact-item a:hover { color: var(--linka-orange); text-decoration: underline; }
 
     .contact-form-section h2 { font-size: 1.1rem; font-weight: 800; margin-bottom: 20px; }
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
@@ -86,8 +84,8 @@
 
       <div class="contact-grid">
 
-        <div class="contact-card">
-          <div class="contact-card-icon">
+        <div class="contact-item">
+          <div class="contact-item-icon">
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
           </div>
           <h3>Email</h3>
@@ -95,8 +93,8 @@
           <a href="mailto:info@linkamarket.store">info@linkamarket.store</a>
         </div>
 
-        <div class="contact-card">
-          <div class="contact-card-icon">
+        <div class="contact-item">
+          <div class="contact-item-icon">
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.374 0 0 5.373 0 12c0 2.117.549 4.107 1.504 5.838L0 24l6.335-1.652A11.95 11.95 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.787 9.787 0 0 1-5.032-1.388l-.361-.214-3.741.975.998-3.648-.235-.374A9.77 9.77 0 0 1 2.182 12C2.182 6.57 6.569 2.182 12 2.182S21.818 6.57 21.818 12c0 5.431-4.387 9.818-9.818 9.818z"/></svg>
           </div>
           <h3>WhatsApp</h3>
@@ -104,8 +102,8 @@
           <a href="https://wa.me/250781776348" target="_blank" rel="noopener">+250 781 776 348</a>
         </div>
 
-        <div class="contact-card">
-          <div class="contact-card-icon">
+        <div class="contact-item">
+          <div class="contact-item-icon">
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
           </div>
           <h3>Location</h3>
@@ -113,8 +111,8 @@
           <a href="https://maps.google.com/?q=Kigali,Rwanda" target="_blank" rel="noopener">View on Map</a>
         </div>
 
-        <div class="contact-card">
-          <div class="contact-card-icon">
+        <div class="contact-item">
+          <div class="contact-item-icon">
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
           </div>
           <h3>Business Hours</h3>

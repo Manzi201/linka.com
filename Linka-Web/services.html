@@ -528,7 +528,6 @@
   </div>
   <div class="svc-card-body">
     <div class="svc-card-title">${esc(s.title)}</div>
-    ${s.description ? `<div class="svc-card-desc">${esc(s.description.slice(0, 80))}${s.description.length > 80 ? '…' : ''}</div>` : ''}
     <div class="svc-card-actions">
       ${isHotel ? `
         <button class="product-whatsapp-btn" onclick="event.stopPropagation();openBookingModal('${s.id}')">${WA_SVG} Book Room</button>
@@ -538,6 +537,7 @@
         <button class="btn btn-primary" onclick="event.stopPropagation();openServiceOrderModal('${s.id}')">Place Order</button>
       `}
     </div>
+    ${s.description ? `<div class="svc-card-desc">${esc(s.description.slice(0, 80))}${s.description.length > 80 ? '…' : ''}</div>` : ''}
     <div class="${s.price ? 'svc-card-price' : 'svc-card-price-req'}">${priceLabel}</div>
     ${(isHotel && locationText(s)) ? `<div class="svc-card-loc">${PIN_SVG} ${esc(locationText(s))}</div>` : ''}
     <div class="svc-card-seller">

@@ -923,6 +923,14 @@
   background: var(--surface-2);
 }
 
+#products-grid .product-img-wrap {
+  aspect-ratio: 1 / 1;
+}
+
+#products-grid .product-img-wrap img {
+  padding: 2px;
+}
+
 .product-img-wrap img {
   width: 100%;
   height: 100%;

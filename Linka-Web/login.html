@@ -60,7 +60,7 @@
       content: '';
       position: absolute;
       inset: 0;
-      background: rgba(12, 14, 24, .42);
+      background: rgba(12, 14, 24, .62);
     }
 
     .photo-content {
@@ -126,6 +126,8 @@
 
     @media (max-width: 767px) {
       body {
+        height: auto;
+        min-height: 100dvh;
         position: relative;
         isolation: isolate;
       }
@@ -137,7 +139,7 @@
         z-index: 0;
         pointer-events: none;
         background: url('assets/auth_bg.jpg') center / cover no-repeat;
-        filter: brightness(.48);
+        filter: brightness(.4);
       }
 
       .form-side {
@@ -145,7 +147,7 @@
         min-height: 100dvh;
         align-items: flex-start;
         padding-top: 56px;
-        background: rgba(17,24,39,.72);
+        background: #111827;
         position: relative;
         z-index: 1;
       }
@@ -248,7 +250,7 @@
       display: block;
       font-size: 11px;
       font-weight: 800;
-      color: rgba(255, 255, 255, .45);
+      color: rgba(255, 255, 255, .92);
       margin-bottom: 7px;
       text-transform: uppercase;
       letter-spacing: .5px;
@@ -263,7 +265,7 @@
     .input-icon {
       position: absolute;
       left: 13px;
-      color: rgba(255, 255, 255, .3);
+      color: rgba(255, 255, 255, .68);
       pointer-events: none;
       display: flex;
       align-items: center;
@@ -271,8 +273,8 @@
 
     .field-input {
       width: 100%;
-      background: rgba(255, 255, 255, .07);
-      border: 1.5px solid rgba(255, 255, 255, .1);
+      background: #1f2937;
+      border: 1.5px solid rgba(255, 255, 255, .22);
       border-radius: 12px;
       padding: 13px 13px 13px 42px;
       color: #fff;
@@ -283,12 +285,12 @@
     }
 
     .field-input::placeholder {
-      color: rgba(255, 255, 255, .2);
+      color: rgba(255, 255, 255, .58);
     }
 
     .field-input:focus {
       border-color: #FF7A00;
-      background: rgba(255, 255, 255, .09);
+      background: #263345;
       box-shadow: none;
     }
 
@@ -367,54 +369,6 @@
       font-weight: 700;
       cursor: pointer;
       text-decoration: none;
-    }
-
-    /* Step dots */
-    .step-dots {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 24px;
-    }
-
-    .step-dot {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, .08);
-      border: 2px solid rgba(255, 255, 255, .12);
-      color: rgba(255, 255, 255, .35);
-      font-size: 13px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: all .25s;
-    }
-
-    .step-dot.active {
-      background: #FF7A00;
-      border-color: #FF7A00;
-      color: #fff;
-      box-shadow: none;
-    }
-
-    .step-dot.done {
-      background: rgba(16, 185, 129, .15);
-      border-color: #10B981;
-      color: #10B981;
-    }
-
-    .step-line {
-      flex: 1;
-      height: 1.5px;
-      max-width: 44px;
-      background: rgba(255, 255, 255, .1);
-      transition: background .25s;
-    }
-
-    .step-line.done {
-      background: #10B981;
     }
 
     /* Spinner */
@@ -625,13 +579,6 @@
 
       <!-- SIGNUP -->
       <div id="form-signup" style="display:none;">
-        <div class="step-dots">
-          <div class="step-dot active" id="dot-1">1</div>
-          <div class="step-line" id="line-1"></div>
-          <div class="step-dot" id="dot-2">2</div>
-          <div class="step-line" id="line-2"></div>
-          <div class="step-dot" id="dot-3">3</div>
-        </div>
         <div class="error-msg" id="signup-error"></div>
 
         <!-- Step 1 -->
@@ -842,7 +789,7 @@
       document.getElementById('form-signup').style.display = isLogin ? 'none' : 'block';
       document.getElementById('tab-login').classList.toggle('active', isLogin);
       document.getElementById('tab-signup').classList.toggle('active', !isLogin);
-      if (!isLogin) goSignupStep(1);
+      if (!isLogin && window.goSignupStep) window.goSignupStep(1);
     };
 
     if (new URLSearchParams(location.search).get('tab') === 'signup') switchTab('signup');
@@ -887,10 +834,6 @@
     window.goSignupStep = (n) => {
       [1, 2, 3].forEach(i => {
         document.getElementById('signup-step-' + i).style.display = i === n ? 'block' : 'none';
-        const dot = document.getElementById('dot-' + i);
-        if (dot) dot.className = 'step-dot' + (i < n ? ' done' : i === n ? ' active' : '');
-        const line = document.getElementById('line-' + i);
-        if (line) line.className = 'step-line' + (i <= n ? ' done' : '');
       });
     };
 

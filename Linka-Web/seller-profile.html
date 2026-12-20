@@ -21,8 +21,18 @@
     .seller-identity { display:flex; align-items:center; gap:18px; }
     .seller-avatar { width:92px; height:92px; border-radius:50%; object-fit:cover; background:var(--surface-2); flex:none; }
     .seller-gallery { display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:10px; }
-    .seller-gallery a { display:block; aspect-ratio:1; overflow:hidden; border-radius:12px; background:var(--surface-2); }
+    .seller-gallery-photo { display:block; width:100%; aspect-ratio:1; overflow:hidden; padding:0; border:0; border-radius:12px; background:var(--surface-2); cursor:zoom-in; }
     .seller-gallery img,.listing-image { width:100%; height:100%; object-fit:cover; display:block; }
+    .seller-lightbox { display:none; position:fixed; inset:0; z-index:1200; align-items:center; justify-content:center; gap:20px; padding:24px; background:rgba(0,0,0,.92); }
+    .seller-lightbox.open { display:flex; }
+    .seller-lightbox-content { display:flex; flex-direction:column; align-items:center; gap:12px; max-width:calc(100vw - 180px); }
+    .seller-lightbox-image { display:block; max-width:100%; max-height:82vh; object-fit:contain; border-radius:10px; }
+    .seller-lightbox-count { color:#fff; font-size:13px; font-weight:700; }
+    .seller-lightbox-control { display:flex; align-items:center; justify-content:center; width:46px; height:46px; flex:none; border:1px solid rgba(255,255,255,.35); border-radius:50%; background:rgba(255,255,255,.12); color:#fff; font-size:30px; line-height:1; cursor:pointer; }
+    .seller-lightbox-control[hidden] { display:none; }
+    .seller-lightbox-control:hover { background:rgba(255,255,255,.24); }
+    .seller-lightbox-control:focus-visible { outline:2px solid #fff; outline-offset:3px; }
+    .seller-lightbox-close { position:absolute; top:18px; right:20px; font-size:28px; }
     .listing-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:12px; }
     .listing-card { overflow:hidden; }
     .listing-image-wrap { height:160px; background:var(--surface-2); }
@@ -36,6 +46,10 @@
       .seller-avatar { width:72px; height:72px; }
       .seller-identity { align-items:flex-start; gap:12px; }
       .seller-gallery { grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; }
+      .seller-lightbox { gap:8px; padding:12px; }
+      .seller-lightbox-content { max-width:calc(100vw - 112px); }
+      .seller-lightbox-control { width:38px; height:38px; font-size:24px; }
+      .seller-lightbox-close { top:10px; right:12px; }
       .listing-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
       .listing-image-wrap { height:125px; }
     }
@@ -73,6 +87,16 @@
     </div>
   </main>
 
+  <div id="seller-photo-lightbox" class="seller-lightbox" role="dialog" aria-modal="true" aria-label="Seller photo gallery" aria-hidden="true" onclick="if(event.target===this)closeSellerPhotoViewer()">
+    <button type="button" class="seller-lightbox-control seller-lightbox-close" aria-label="Close photo viewer" onclick="closeSellerPhotoViewer()">&times;</button>
+    <button type="button" id="seller-photo-previous" class="seller-lightbox-control" aria-label="Previous photo" onclick="showAdjacentSellerPhoto(-1)">&lsaquo;</button>
+    <div class="seller-lightbox-content">
+      <img id="seller-photo-full" class="seller-lightbox-image" src="" alt="">
+      <div id="seller-photo-count" class="seller-lightbox-count"></div>
+    </div>
+    <button type="button" id="seller-photo-next" class="seller-lightbox-control" aria-label="Next photo" onclick="showAdjacentSellerPhoto(1)">&rsaquo;</button>
+  </div>
+
   <script type="module">
     import { supabase } from './src/js/supabase.js';
     import { initTheme } from './src/js/utils.js';
@@ -80,6 +104,10 @@
     initTheme();
     const state = document.getElementById('seller-profile-state');
     const content = document.getElementById('seller-profile-content');
+    let sellerGalleryImages = [];
+    let sellerGalleryIndex = 0;
+    let galleryReturnFocus = null;
+    let previousBodyOverflow = '';
     const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, char => ({
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
     })[char]);
@@ -92,6 +120,45 @@
         return '';
       }
     };
+    const renderSellerPhoto = () => {
+      const photoUrl = sellerGalleryImages[sellerGalleryIndex];
+      document.getElementById('seller-photo-full').src = photoUrl;
+      document.getElementById('seller-photo-full').alt = `Seller photo ${sellerGalleryIndex + 1} of ${sellerGalleryImages.length}`;
+      document.getElementById('seller-photo-count').textContent = `Photo ${sellerGalleryIndex + 1} of ${sellerGalleryImages.length}`;
+      const hasMultiplePhotos = sellerGalleryImages.length > 1;
+      document.getElementById('seller-photo-previous').hidden = !hasMultiplePhotos;
+      document.getElementById('seller-photo-next').hidden = !hasMultiplePhotos;
+    };
+    window.openSellerGalleryPhoto = (index) => {
+      if (!Number.isInteger(index) || index < 0 || index >= sellerGalleryImages.length) return;
+      sellerGalleryIndex = index;
+      galleryReturnFocus = document.activeElement;
+      previousBodyOverflow = document.body.style.overflow;
+      renderSellerPhoto();
+      const lightbox = document.getElementById('seller-photo-lightbox');
+      lightbox.classList.add('open');
+      lightbox.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      document.querySelector('.seller-lightbox-close').focus();
+    };
+    window.showAdjacentSellerPhoto = (direction) => {
+      if (sellerGalleryImages.length < 2) return;
+      sellerGalleryIndex = (sellerGalleryIndex + direction + sellerGalleryImages.length) % sellerGalleryImages.length;
+      renderSellerPhoto();
+    };
+    window.closeSellerPhotoViewer = () => {
+      const lightbox = document.getElementById('seller-photo-lightbox');
+      lightbox.classList.remove('open');
+      lightbox.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = previousBodyOverflow;
+      galleryReturnFocus?.focus();
+    };
+    document.addEventListener('keydown', event => {
+      if (!document.getElementById('seller-photo-lightbox').classList.contains('open')) return;
+      if (event.key === 'Escape') window.closeSellerPhotoViewer();
+      if (event.key === 'ArrowLeft') window.showAdjacentSellerPhoto(-1);
+      if (event.key === 'ArrowRight') window.showAdjacentSellerPhoto(1);
+    });
     const money = (value) => value === null || value === undefined || value === ''
       ? 'Contact for price'
       : `${Number(value).toLocaleString()} RWF`;
@@ -185,12 +252,13 @@
         ${whatsappNumber ? `<a class="btn btn-primary btn-sm" href="https://wa.me/${encodeURIComponent(whatsappNumber)}" target="_blank" rel="noopener noreferrer" style="margin-top:16px;">Contact Seller on WhatsApp</a>` : ''}
       `;
 
-      const gallery = Array.isArray(seller.profile_gallery) ? seller.profile_gallery : [];
+      sellerGalleryImages = (Array.isArray(seller.profile_gallery) ? seller.profile_gallery : [])
+        .filter(photo => safeImageUrl(photo));
+      const gallery = sellerGalleryImages;
       document.getElementById('seller-gallery').innerHTML = gallery.length
-        ? gallery.map((photo, index) => {
-          const image = safeImageUrl(photo);
-          return image ? `<a href="${escapeHtml(image)}" target="_blank" rel="noopener noreferrer"><img src="${escapeHtml(image)}" alt="${escapeHtml(name)} photo ${index + 1}" loading="lazy"></a>` : '';
-        }).join('')
+        ? gallery.map((photo, index) => `<button type="button" class="seller-gallery-photo" aria-label="Open seller photo ${index + 1}" onclick="openSellerGalleryPhoto(${index})">
+            <img src="${escapeHtml(photo)}" alt="${escapeHtml(name)} photo ${index + 1}" loading="lazy">
+          </button>`).join('')
         : '<p class="listing-meta">This seller has not added profile photos yet.</p>';
 
       renderListings('seller-products', productsRes.data ?? [], {

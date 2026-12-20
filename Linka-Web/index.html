@@ -198,6 +198,16 @@
     <img id="story-image" style="max-width:100%;max-height:100vh;object-fit:contain;" src="" alt="">
   </div>
 
+  <div id="post-image-lightbox" class="post-image-lightbox" role="dialog" aria-modal="true" aria-label="Post photo gallery" aria-hidden="true" onclick="if(event.target===this)closePostImageViewer()">
+    <button type="button" class="post-image-lightbox-control post-image-lightbox-close" aria-label="Close photo viewer" onclick="closePostImageViewer()">&times;</button>
+    <button type="button" id="post-image-previous" class="post-image-lightbox-control" aria-label="Previous photo" onclick="showAdjacentPostImage(-1)">&lsaquo;</button>
+    <div class="post-image-lightbox-content">
+      <img id="post-image-full" class="post-image-lightbox-image" src="" alt="">
+      <div id="post-image-count" class="post-image-lightbox-count"></div>
+    </div>
+    <button type="button" id="post-image-next" class="post-image-lightbox-control" aria-label="Next photo" onclick="showAdjacentPostImage(1)">&rsaquo;</button>
+  </div>
+
   <div id="toast-container"></div>
 
   <!-- Remove Netlify badge (injected by Netlify's free tier) -->
@@ -734,21 +744,31 @@
 
       // Build media section -- detect videos by URL extension or media_type field
       const isVideoUrl = (url) => /\.(mp4|webm|mov|ogg|m4v)(\?|$)/i.test(url);
+      const postGalleryId = `post-gallery-${post.id}`;
+      const imageMedia = media.filter(url => !isVideoUrl(url));
+      window._postImageGalleries = window._postImageGalleries || {};
+      window._postImageGalleries[postGalleryId] = imageMedia;
       let mediaHtml = '';
       if (media.length === 1) {
         const url = media[0];
         const isVideo = post.media_type === 'video' || isVideoUrl(url);
         mediaHtml = isVideo
           ? `<video class="post-media-video" src="${esc(url)}" controls playsinline preload="metadata" onerror="this.style.display='none'"></video>`
-          : `<img class="post-media" src="${esc(url)}" alt="post" loading="lazy" onerror="this.style.display='none'" onclick="this.requestFullscreen?.()">`;
+          : `<img class="post-media" src="${esc(url)}" alt="post" loading="lazy" tabindex="-1" onerror="this.style.display='none'" data-post-gallery-id="${esc(postGalleryId)}" data-post-gallery-index="0" onclick="openPostImageViewer(this)">`;
       } else if (media.length > 1) {
         // Facebook-style carousel with prev/next arrows and dot indicators
         const postCarouselId = `carousel_${post.id}`;
         window._postCarousels = window._postCarousels || {};
-        window._postCarousels[postCarouselId] = { imgs: media, idx: 0 };
+        window._postCarousels[postCarouselId] = {
+          imgs: media,
+          idx: 0,
+          galleryIndexes: media.map((url, index) => isVideoUrl(url)
+            ? -1
+            : media.slice(0, index).filter(item => !isVideoUrl(item)).length),
+        };
         mediaHtml = `
   <div class="post-carousel" id="${postCarouselId}" style="position:relative;overflow:hidden;background:var(--surface-2);">
-    <img class="post-media post-carousel-img" src="${esc(media[0])}" alt="post" loading="lazy" style="max-height:500px;width:100%;object-fit:contain;display:block;">
+    <img class="post-media post-carousel-img" src="${esc(media[0])}" alt="post" loading="lazy" tabindex="-1" style="max-height:500px;width:100%;object-fit:contain;display:block;" data-post-gallery-id="${esc(postGalleryId)}" data-post-gallery-index="${imageMedia.indexOf(media[0])}" onclick="openPostImageViewer(this)">
     <button class="post-carousel-btn post-carousel-prev" onclick="postCarouselStep('${postCarouselId}',-1)">&#8249;</button>
     <button class="post-carousel-btn post-carousel-next" onclick="postCarouselStep('${postCarouselId}',1)">&#8250;</button>
     <div class="post-carousel-dots">
@@ -894,11 +914,61 @@
       const el = document.getElementById(carouselId);
       if (!el) return;
       const img = el.querySelector('.post-carousel-img');
-      if (img) { img.style.opacity = '0'; setTimeout(() => { img.src = c.imgs[c.idx]; img.style.opacity = '1'; }, 120); }
+      if (img) {
+        img.dataset.postGalleryIndex = String(c.galleryIndexes[c.idx]);
+        img.style.opacity = '0';
+        setTimeout(() => { img.src = c.imgs[c.idx]; img.style.opacity = '1'; }, 120);
+      }
       el.querySelectorAll('.post-carousel-dot').forEach((d, i) => d.classList.toggle('active', i === c.idx));
       const counter = el.querySelector('.post-carousel-counter');
       if (counter) counter.textContent = `${c.idx + 1} / ${c.imgs.length}`;
     };
+
+    let postImageViewerGallery = [];
+    let postImageViewerIndex = 0;
+    let postImageViewerReturnFocus = null;
+    let postImageViewerPreviousOverflow = '';
+    const renderPostImageViewer = () => {
+      document.getElementById('post-image-full').src = postImageViewerGallery[postImageViewerIndex];
+      document.getElementById('post-image-full').alt = `Post photo ${postImageViewerIndex + 1} of ${postImageViewerGallery.length}`;
+      document.getElementById('post-image-count').textContent = `Photo ${postImageViewerIndex + 1} of ${postImageViewerGallery.length}`;
+      const hasMultiplePhotos = postImageViewerGallery.length > 1;
+      document.getElementById('post-image-previous').hidden = !hasMultiplePhotos;
+      document.getElementById('post-image-next').hidden = !hasMultiplePhotos;
+    };
+    window.openPostImageViewer = (image) => {
+      const gallery = window._postImageGalleries?.[image.dataset.postGalleryId];
+      const index = Number(image.dataset.postGalleryIndex);
+      if (!gallery?.length || !Number.isInteger(index) || index < 0 || index >= gallery.length) return;
+      postImageViewerGallery = gallery;
+      postImageViewerIndex = index;
+      postImageViewerReturnFocus = image;
+      postImageViewerPreviousOverflow = document.body.style.overflow;
+      renderPostImageViewer();
+      const viewer = document.getElementById('post-image-lightbox');
+      viewer.classList.add('open');
+      viewer.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      document.querySelector('.post-image-lightbox-close').focus();
+    };
+    window.showAdjacentPostImage = (direction) => {
+      if (postImageViewerGallery.length < 2) return;
+      postImageViewerIndex = (postImageViewerIndex + direction + postImageViewerGallery.length) % postImageViewerGallery.length;
+      renderPostImageViewer();
+    };
+    window.closePostImageViewer = () => {
+      const viewer = document.getElementById('post-image-lightbox');
+      viewer.classList.remove('open');
+      document.body.style.overflow = postImageViewerPreviousOverflow;
+      postImageViewerReturnFocus?.focus();
+      viewer.setAttribute('aria-hidden', 'true');
+    };
+    document.addEventListener('keydown', event => {
+      if (!document.getElementById('post-image-lightbox').classList.contains('open')) return;
+      if (event.key === 'Escape') window.closePostImageViewer();
+      if (event.key === 'ArrowLeft') window.showAdjacentPostImage(-1);
+      if (event.key === 'ArrowRight') window.showAdjacentPostImage(1);
+    });
 
     window._togglePostMenu = (postId, e) => {
       e.stopPropagation();

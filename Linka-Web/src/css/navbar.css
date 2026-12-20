@@ -158,11 +158,10 @@
   border: 1.5px solid var(--border);
   background: var(--surface);
   cursor: pointer;
-  transition: border-color 0.15s, box-shadow 0.15s;
+  transition: border-color 0.15s;
 }
 .nav-avatar-btn:hover {
-  border-color: var(--linka-pink);
-  box-shadow: 0 0 0 3px rgba(255, 0, 138, 0.1);
+  border-color: var(--linka-orange);
 }
 .nav-avatar-btn img {
   width: 28px;

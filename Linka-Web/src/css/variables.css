@@ -4,9 +4,9 @@
    ═══════════════════════════════════════════ */
 
 :root {
-  /* Brand gradients */
-  --gradient-primary: linear-gradient(135deg, #ff7a00, #ff008a);
-  --gradient-dark: linear-gradient(135deg, #1e293b, #334155);
+  /* Brand colors */
+  --gradient-primary: var(--linka-orange);
+  --gradient-dark: var(--linka-navy);
   --gradient-blue: linear-gradient(135deg, #1e3a8a, #3b82f6);
 
   /* Core colors */

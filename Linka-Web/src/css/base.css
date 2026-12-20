@@ -89,7 +89,7 @@ ol {
 
 /* Focus ring */
 :focus-visible {
-  outline: 2px solid var(--linka-pink);
+  outline: 2px solid var(--linka-orange);
   outline-offset: 2px;
   border-radius: var(--r-sm);
 }
@@ -173,7 +173,7 @@ ol {
 }
 
 .btn:hover {
-  transform: translateY(-1px);
+  opacity: 0.92;
 }
 
 .btn:active {
@@ -188,23 +188,6 @@ ol {
   position: relative;
   overflow: hidden;
   box-shadow: none;
-}
-
-.btn-primary::after {
-  content: "";
-  position: absolute;
-  top: -50%;
-  left: -60%;
-  width: 40%;
-  height: 200%;
-  background: rgba(255, 255, 255, 0.15);
-  transform: skewX(-20deg);
-  transition: left 0.5s;
-  pointer-events: none;
-}
-
-.btn-primary:hover::after {
-  left: 120%;
 }
 
 .btn-secondary {
@@ -446,9 +429,8 @@ transform: translateY(0);
 }
 
 .input:focus {
-  outline: none;
-  border-color: var(--linka-pink);
-  box-shadow: 0 0 0 4px rgba(255, 0, 138, 0.08);
+  border-color: var(--linka-orange);
+  box-shadow: none;
 }
 
 .input::placeholder {
@@ -652,12 +634,11 @@ transform: translateY(0);
   font-size: 13px;
   font-weight: 700;
   color: var(--text-primary);
-  transition: border-color var(--fast), box-shadow var(--fast);
+  transition: border-color var(--fast);
 }
 
 .footer-app-badge:hover {
-  border-color: var(--linka-pink);
-  box-shadow: 0 0 0 3px rgba(255, 0, 138, 0.1);
+  border-color: var(--linka-orange);
 }
 
 .footer-bottom {

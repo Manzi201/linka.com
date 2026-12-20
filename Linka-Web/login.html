@@ -28,7 +28,7 @@
       font-family: 'Inter', sans-serif;
       min-height: 100dvh;
       display: flex;
-      background: #0c0e18;
+      background: #111827;
       color: #fff;
     }
 
@@ -60,13 +60,7 @@
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(to right,
-          rgba(12, 14, 24, .1) 0%,
-          rgba(12, 14, 24, .25) 100%),
-        linear-gradient(to top,
-          rgba(12, 14, 24, .85) 0%,
-          rgba(12, 14, 24, .2) 50%,
-          transparent 100%);
+      background: rgba(12, 14, 24, .42);
     }
 
     .photo-content {
@@ -82,10 +76,7 @@
       font-size: 48px;
       font-weight: 900;
       letter-spacing: -2px;
-      background: linear-gradient(135deg, #FF006A, #FF8C42);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+      color: #fff;
       margin-bottom: 10px;
       line-height: 1;
     }
@@ -129,7 +120,7 @@
       align-items: center;
       justify-content: center;
       padding: 32px 24px;
-      background: #0c0e18;
+      background: #111827;
       border-left: 1px solid rgba(255, 255, 255, .07);
     }
 
@@ -140,18 +131,8 @@
         align-items: flex-start;
         padding-top: 56px;
         /* On mobile, show the bg photo full-screen behind the form */
-        background: rgba(12, 14, 24, .88);
-        backdrop-filter: blur(18px);
+        background: #111827;
         position: relative;
-      }
-
-      /* Mobile: show photo as fixed background */
-      body::before {
-        content: '';
-        position: fixed;
-        inset: 0;
-        z-index: -1;
-        background: url('assets/auth_bg.jpg') center/cover no-repeat;
       }
     }
 
@@ -207,7 +188,7 @@
 
     .tab-btn.active {
       color: #fff;
-      border-bottom-color: #FF006A;
+      border-bottom-color: #FF7A00;
     }
 
     /* Titles */
@@ -291,9 +272,9 @@
     }
 
     .field-input:focus {
-      border-color: rgba(255, 0, 106, .5);
+      border-color: #FF7A00;
       background: rgba(255, 255, 255, .09);
-      box-shadow: 0 0 0 3px rgba(255, 0, 106, .1);
+      box-shadow: none;
     }
 
     .pw-toggle {
@@ -320,13 +301,13 @@
 
     .forgot a {
       font-size: 12px;
-      color: rgba(255, 0, 106, .8);
+      color: #FF7A00;
       font-weight: 700;
       text-decoration: none;
     }
 
     .forgot a:hover {
-      color: #FF006A;
+      color: #FF9633;
     }
 
     /* Submit button */
@@ -335,7 +316,7 @@
       padding: 14px;
       border: none;
       border-radius: 12px;
-      background: linear-gradient(135deg, #FF006A, #FF8C42);
+      background: #FF7A00;
       color: #fff;
       font-size: 15px;
       font-weight: 800;
@@ -345,14 +326,13 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      box-shadow: 0 4px 20px rgba(255, 0, 106, .3);
-      transition: transform .15s, box-shadow .15s, opacity .15s;
+      box-shadow: none;
+      transition: opacity .15s;
       font-family: inherit;
     }
 
     .submit-btn:hover:not(:disabled) {
-      transform: translateY(-1px);
-      box-shadow: 0 6px 24px rgba(255, 0, 106, .45);
+      opacity: .9;
     }
 
     .submit-btn:disabled {
@@ -398,10 +378,10 @@
     }
 
     .step-dot.active {
-      background: linear-gradient(135deg, #FF006A, #FF8C42);
-      border-color: transparent;
+      background: #FF7A00;
+      border-color: #FF7A00;
       color: #fff;
-      box-shadow: 0 4px 14px rgba(255, 0, 106, .3);
+      box-shadow: none;
     }
 
     .step-dot.done {
@@ -428,7 +408,7 @@
       height: 22px;
       border-radius: 50%;
       border: 2.5px solid rgba(255, 255, 255, .15);
-      border-top-color: #FF006A;
+      border-top-color: #FF7A00;
       animation: sp .7s linear infinite;
     }
 
@@ -458,7 +438,7 @@
       font-size: 13px;
       font-weight: 700;
       color: #fff;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, .35);
+      box-shadow: none;
       animation: fadeUp .25s ease;
     }
 
@@ -769,7 +749,7 @@
         <div id="signup-step-3" style="display:none;text-align:center;padding:16px 0;">
           <div id="step3-creating">
             <div
-              style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#FF006A,#FF8C42);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;">
+              style="width:64px;height:64px;border-radius:50%;background:#FF7A00;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;">
               <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
                 stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
@@ -781,7 +761,7 @@
           </div>
           <div id="step3-done" style="display:none;">
             <div
-              style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#10B981,#059669);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;">
+              style="width:64px;height:64px;border-radius:50%;background:#059669;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;">
               <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
                 stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />

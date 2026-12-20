@@ -817,7 +817,7 @@
     };
     window.sharePost = (id, e) => {
       if (e) e.stopPropagation();
-      const postUrl = `${location.origin}/index.html#post-${id}`;
+      const postUrl = `${location.origin}/#post-${id}`;
       const enc = encodeURIComponent(postUrl);
       const txt = encodeURIComponent('Check this out on Linka! ');
       const ex = document.getElementById('share-modal');

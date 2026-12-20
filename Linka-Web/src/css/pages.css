@@ -2990,11 +2990,11 @@
 
 /* Inline link inside post caption */
 .post-inline-link {
-  color: var(--linka-pink);
+  color: var(--text-primary);
   font-weight: 700;
   text-decoration: none;
   word-break: break-all;
-  border-bottom: 1.5px solid rgba(255, 0, 138, 0.3);
+  border-bottom: 1.5px solid var(--border);
   transition: border-color 0.15s, color 0.15s;
 }
 
@@ -3033,8 +3033,8 @@
   width: 36px;
   height: 36px;
   border-radius: 10px;
-  background: rgba(255, 0, 138, 0.1);
-  color: var(--linka-pink);
+  background: var(--surface);
+  color: var(--text-primary);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -3048,7 +3048,7 @@
 .post-link-url {
   font-size: 12px;
   font-weight: 700;
-  color: var(--linka-pink);
+  color: var(--text-primary);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -3063,8 +3063,8 @@
 
 /* In the Create Post modal — the preview shown while typing */
 #post-link-preview-live {
-  border-color: rgba(255, 0, 138, 0.35);
-  background: rgba(255, 0, 138, 0.04);
+  border-color: var(--border);
+  background: var(--surface-2);
 }
 
 /* ── Share modal slide-up animation ─── */

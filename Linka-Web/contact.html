@@ -16,20 +16,8 @@
     .contact-wrap { max-width: 760px; margin: 0 auto; padding: 40px 20px 80px; }
     .contact-wrap h1 { font-size: 2rem; font-weight: 900; letter-spacing: -1px; margin-bottom: 6px; }
     .contact-wrap .sub { font-size: 14px; color: var(--text-secondary); margin-bottom: 40px; line-height: 1.6; }
-    .contact-owner {
-      display: flex; align-items: center; gap: 14px;
-      padding: 16px; margin: -16px 0 32px;
-      border: 1px solid var(--border); border-radius: 14px;
-      background: var(--surface);
-    }
-    .contact-owner-icon {
-      width: 42px; height: 42px; flex: 0 0 42px;
-      display: flex; align-items: center; justify-content: center;
-      border-radius: 12px; color: var(--linka-orange);
-      background: var(--surface-2);
-    }
-    .contact-owner-label { font-size: 11px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: .5px; }
-    .contact-owner-name { margin-top: 2px; font-size: 16px; font-weight: 900; color: var(--text-primary); }
+    .contact-founder { margin: -16px 0 32px; font-size: 14px; color: var(--text-secondary); }
+    .contact-founder strong { color: var(--text-primary); font-weight: 800; }
     .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 48px; margin-bottom: 40px; }
     @media (max-width: 540px) { .contact-grid { grid-template-columns: 1fr; } }
     .contact-item {
@@ -96,15 +84,7 @@
       <h1>Contact Us</h1>
       <p class="sub">We're based in Kigali, Rwanda. Reach us by email, WhatsApp, or use the form below and we'll get back to you within one business day.</p>
 
-      <div class="contact-owner">
-        <div class="contact-owner-icon" aria-hidden="true">
-          <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
-        </div>
-        <div>
-          <div class="contact-owner-label">Website Owner</div>
-          <div class="contact-owner-name">MANZI KWIZERA Gad</div>
-        </div>
-      </div>
+      <p class="contact-founder">Founder of Linkamarket <strong>MANZI KWIZERA Gad</strong></p>
 
       <div class="contact-grid">
 

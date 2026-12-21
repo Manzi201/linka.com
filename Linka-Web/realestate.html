@@ -141,6 +141,7 @@
     import { renderMobileNav } from './src/js/mobile-nav.js';
 
     initTheme();
+    renderFooter();
     const user = await getOptionalUser(supabase);
     const profile = user ? await getProfile(user.id).catch(() => null) : null;
 
@@ -157,7 +158,6 @@
     if (user) await initNotifications(supabase, user.id).catch(e => console.warn('notif:', e));
     else initNotificationsBell();
     load();
-    renderFooter();
     const housesGrid = document.getElementById('houses-grid');
     const loadMoreOnScroll = () => {
       const gridIsScrollable = housesGrid.scrollHeight > housesGrid.clientHeight;
@@ -475,7 +475,7 @@
         <img src="assets/logo.png" alt="Linka" onerror="this.style.display='none'">
         <span>Linka</span>
       </div>
-      <span class="footer-copy-sm">&copy; ${new Date().getFullYear()} Linka App Ltd. &middot; Rwanda</span>
+      <span class="footer-copy-sm">&copy; ${new Date().getFullYear()} Linkamarket &middot; Rwanda</span>
       <div class="footer-links-sm">
         <a href="privacy.html">Privacy</a>
         <a href="terms.html">Terms</a>

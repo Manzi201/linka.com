@@ -141,7 +141,7 @@ export function renderFooter() {
     </div>
 
     <div class="footer-bottom">
-      <span class="footer-copy">© ${new Date().getFullYear()} Linka App Ltd. All rights reserved. · Rwanda</span>
+      <span class="footer-copy">© ${new Date().getFullYear()} Linkamarket. All rights reserved. · Rwanda</span>
       <div class="footer-bottom-links">
         <a href="#">Privacy Policy</a>
         <a href="#">Terms of Service</a>

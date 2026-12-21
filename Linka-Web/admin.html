@@ -13,18 +13,21 @@
   <link rel="stylesheet" href="src/css/navbar.css">
   <link rel="stylesheet" href="src/css/pages.css">
   <style>
-    .admin-layout { display:grid; grid-template-columns:240px 1fr; gap:0; min-height:calc(100vh - var(--nav-h)); }
+    .admin-page-root { height:100vh; min-height:0; overflow:hidden; }
+    .admin-layout { display:grid; grid-template-columns:240px minmax(0,1fr); gap:0; height:calc(100vh - var(--nav-h)); min-height:0; }
     .admin-sidebar {
       border-right:1px solid var(--border);
       padding:24px 12px;
-      position:sticky; top:var(--nav-h);
-      height:calc(100vh - var(--nav-h));
+      position:sticky; top:0;
+      height:100%; min-height:0;
       overflow-y:auto;
       background:var(--surface);
+      scrollbar-width:thin;
     }
+    .admin-sidebar-label { font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.6px; color:var(--text-muted); padding:0 14px 12px; }
     .admin-nav-item {
       display:flex; align-items:center; gap:10px;
-      padding:10px 14px; border-radius:var(--r-md);
+      min-height:42px; padding:10px 14px; border-radius:var(--r-md);
       font-size:14px; font-weight:600;
       color:var(--text-secondary);
       cursor:pointer; transition:all .15s;
@@ -35,26 +38,59 @@
     .admin-nav-item:hover { background:var(--surface-2); color:var(--text-primary); }
     .admin-nav-item.active { background:rgba(255,0,138,.08); color:var(--linka-pink); font-weight:800; }
     .admin-nav-item svg { width:18px; height:18px; flex-shrink:0; stroke:currentColor; }
-    .admin-main { padding:32px; overflow-y:auto; }
-    .admin-section { display:none; }
+    .admin-main { min-width:0; min-height:0; padding:32px; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; }
+    .admin-section { display:none; max-width:1440px; margin:0 auto; }
     .admin-section.active { display:block; }
+    .admin-section-head {
+      display:flex; align-items:flex-end; justify-content:space-between; gap:16px;
+      margin-bottom:24px;
+    }
+    .admin-section-heading h1 { margin-bottom:5px; font-size:clamp(24px,2.1vw,30px); font-weight:900; letter-spacing:-.04em; line-height:1.15; }
+    .admin-section-heading p { color:var(--text-secondary); font-size:14px; }
+    .admin-section-actions { display:flex; align-items:center; gap:10px; }
+    .admin-search { width:min(320px,100%); }
+    .admin-data-card { overflow:hidden; border-radius:16px; }
+    .admin-card-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:20px 22px 4px; }
+    .admin-card-heading h2 { font-size:16px; font-weight:900; }
+    .admin-card-heading span { color:var(--text-muted); font-size:12px; }
+    .admin-stat-grid { margin-bottom:28px; }
+    .admin-stat-grid > .admin-error-state { grid-column:1/-1; }
+    .admin-ad-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:16px; }
+    .admin-ad-grid > .admin-empty-state { grid-column:1/-1; }
+    .admin-table-wrap { width:100%; overflow-x:auto; scrollbar-width:thin; }
+    .admin-table { min-width:760px; }
+    .admin-table thead { background:var(--surface-2); }
+    .admin-table tbody tr:last-child td { border-bottom:0; }
+    .admin-table tbody tr { transition:background .15s ease; }
+    .seller-apps-card { overflow:hidden; border-radius:16px; }
+    .seller-applicant { display:flex; align-items:center; gap:12px; min-width:220px; }
+    .seller-avatar {
+      position:relative; display:grid; place-items:center; width:40px; height:40px; flex:0 0 40px;
+      overflow:hidden; border-radius:50%; background:var(--surface-2); color:var(--text-secondary);
+      font-size:14px; font-weight:800;
+    }
+    .seller-avatar img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+    .seller-applicant-name { font-weight:800; line-height:1.35; }
+    .seller-applicant-email { margin-top:3px; color:var(--text-muted); font-size:12px; }
+    .seller-actions { display:flex; align-items:center; gap:8px; white-space:nowrap; }
     .stat-card {
       background:var(--surface);
       border:1px solid var(--border);
-      border-radius:14px;
-      padding:24px;
+      border-radius:16px;
+      padding:22px;
       display:flex; flex-direction:column; gap:8px;
+      min-width:0;
     }
-    .stat-card-num { font-size:36px; font-weight:900; }
+    .stat-card-num { font-size:clamp(28px,3vw,36px); font-weight:900; letter-spacing:-.04em; line-height:1; }
     .stat-card-label { font-size:13px; color:var(--text-secondary); font-weight:600; }
     .stat-card-trend { font-size:12px; color:#10B981; font-weight:700; }
     .admin-table { width:100%; border-collapse:collapse; }
     .admin-table th {
       text-align:left; font-size:11px; font-weight:800; text-transform:uppercase;
-      letter-spacing:.5px; color:var(--text-muted);
-      padding:8px 12px; border-bottom:2px solid var(--border);
+      letter-spacing:.5px; color:var(--text-muted); white-space:nowrap;
+      padding:14px 16px; border-bottom:2px solid var(--border);
     }
-    .admin-table td { padding:12px; border-bottom:1px solid var(--border); font-size:14px; }
+    .admin-table td { padding:15px 16px; border-bottom:1px solid var(--border); font-size:14px; vertical-align:middle; }
     .admin-table tr:hover td { background:var(--surface-2); }
     .role-badge {
       display:inline-flex; align-items:center; gap:4px;
@@ -64,40 +100,103 @@
     .role-admin  { background:rgba(255,0,138,.1); color:var(--linka-pink); }
     .role-seller { background:rgba(255,122,0,.1); color:var(--linka-orange); }
     .role-user   { background:rgba(100,116,139,.1); color:var(--text-secondary); }
+    .admin-user-cell, .admin-product-cell, .admin-promotion-cell { display:flex; align-items:center; gap:12px; min-width:210px; }
+    .admin-user-cell img, .admin-product-cell img, .admin-promotion-cell img {
+      width:40px; height:40px; flex:0 0 40px; border-radius:10px; object-fit:cover; background:var(--surface-2);
+    }
+    .admin-user-cell img { border-radius:50%; }
+    .admin-cell-title { font-size:13px; font-weight:800; line-height:1.35; }
+    .admin-cell-subtitle { margin-top:3px; color:var(--text-muted); font-size:11px; }
+    .admin-status { display:inline-flex; align-items:center; padding:5px 10px; border-radius:999px; font-size:11px; font-weight:800; white-space:nowrap; }
+    .admin-status-paid, .admin-status-active, .admin-status-approved { background:rgba(16,185,129,.12); color:#047857; }
+    .admin-status-unpaid, .admin-status-pending { background:rgba(245,158,11,.12); color:#B45309; }
+    .admin-status-failed, .admin-status-rejected { background:rgba(239,68,68,.12); color:#B91C1C; }
+    .admin-status-inactive { background:var(--surface-2); color:var(--text-secondary); }
+    .admin-status-neutral { background:var(--surface-2); color:var(--text-secondary); }
+    [data-theme="dark"] .admin-status-paid,
+    [data-theme="dark"] .admin-status-active,
+    [data-theme="dark"] .admin-status-approved { background:rgba(16,185,129,.2); color:#6EE7B7; }
+    [data-theme="dark"] .admin-status-unpaid,
+    [data-theme="dark"] .admin-status-pending { background:rgba(245,158,11,.2); color:#FCD34D; }
+    [data-theme="dark"] .admin-status-failed,
+    [data-theme="dark"] .admin-status-rejected { background:rgba(239,68,68,.2); color:#FCA5A5; }
+    .admin-empty-state { padding:48px 24px; text-align:center; }
+    .admin-empty-state p { color:var(--text-secondary); }
+    .admin-error-state h3 { color:#B91C1C; }
+    [data-theme="dark"] .admin-error-state h3 { color:#FCA5A5; }
+    .admin-error-state p { max-width:560px; overflow-wrap:anywhere; }
+    .admin-ad-card { overflow:hidden; border-radius:16px; transition:transform .18s ease,border-color .18s ease; }
+    .admin-ad-card:hover { transform:translateY(-2px); border-color:var(--text-muted); }
+    .admin-ad-preview { position:relative; aspect-ratio:3/4; max-height:360px; overflow:hidden; background:var(--surface-2); }
+    .admin-ad-preview img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:opacity .5s; }
+    .admin-ad-placeholder { display:grid; place-items:center; width:100%; height:100%; color:var(--text-muted); font-size:13px; }
+    .admin-ad-content { padding:16px; }
+    .admin-ad-title { overflow:hidden; margin-bottom:5px; font-weight:800; text-overflow:ellipsis; white-space:nowrap; }
+    .admin-ad-dates { margin-bottom:12px; color:var(--text-muted); font-size:12px; }
+    .admin-ad-meta { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+    .ad-create-form-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
     .ad-create-modal {
       display:none; position:fixed; inset:0; z-index:1000;
       align-items:center; justify-content:center; padding:20px;
-      background:rgba(15,23,42,.55); backdrop-filter:blur(8px);
+      background:rgba(15,23,42,.6); backdrop-filter:blur(8px);
     }
     .ad-create-modal.open { display:flex; }
     .ad-create-modal-card {
       width:min(620px,100%); max-height:calc(100vh - 40px); overflow-y:auto;
       background:var(--surface); border:1px solid var(--border);
-      border-radius:14px; padding:24px; box-shadow:var(--shadow-md);
+      border-radius:20px; padding:24px; box-shadow:var(--shadow-md);
     }
-    .ad-preview-grid {
-      display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px;
-    }
+    .ad-preview-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; }
     .ad-preview-grid img { width:100%; aspect-ratio:3/4; object-fit:cover; border-radius:10px; }
     @media (max-width:520px) {
       .ad-preview-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
     }
+    @media (max-width:900px) {
+      .admin-main { padding:24px; }
+      .admin-stat-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+    }
     @media (max-width:768px) {
-      .admin-layout { grid-template-columns:1fr; }
-      .admin-sidebar { display:none; }
+      .admin-page-root { height:auto; min-height:100vh; overflow:visible; }
+      .admin-layout { display:block; height:auto; min-height:calc(100vh - var(--nav-h)); }
+      .admin-sidebar {
+        position:sticky; top:var(--nav-h); z-index:20;
+        display:flex; align-items:center; gap:6px;
+        height:auto; padding:8px 12px; overflow-x:auto; overflow-y:hidden;
+        border-right:0; border-bottom:1px solid var(--border);
+        scrollbar-width:none;
+      }
+      .admin-sidebar::-webkit-scrollbar { display:none; }
+      .admin-sidebar-label { display:none; }
+      .admin-nav-item { width:auto; flex:0 0 auto; min-height:38px; padding:8px 12px; font-size:12px; }
+      .admin-main { padding:20px 16px 80px; overflow:visible; }
+      .admin-table { min-width:760px; }
+      .seller-apps-card { border-radius:12px; }
+      .admin-section-head { align-items:stretch; flex-direction:column; gap:14px; margin-bottom:20px; }
+      .admin-section-actions { width:100%; }
+      .admin-search { width:100%; }
+      .admin-data-card { border-radius:12px; }
+      .admin-card-heading { padding:16px 16px 4px; }
+      .admin-ad-grid { grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:12px; }
+      .stat-card { padding:18px; border-radius:12px; }
+      .ad-create-modal-card { padding:18px; border-radius:16px; }
+    }
+    @media (max-width:380px) {
+      .admin-stat-grid { grid-template-columns:1fr; }
+      .admin-section-actions > .btn { flex:1; justify-content:center; }
+      .ad-create-form-grid { grid-template-columns:1fr; }
     }
   </style>
 </head>
 <body>
 <nav class="navbar" id="navbar"></nav>
 
-<main class="page-root">
+<main class="page-root admin-page-root">
   <div class="admin-layout">
 
     <!-- Sidebar -->
     <aside class="admin-sidebar">
-      <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:var(--text-muted);padding:0 14px 12px;">Admin Panel</div>
-      <button class="admin-nav-item active" data-section="overview" onclick="showSection('overview',this)">
+      <div class="admin-sidebar-label">Admin Panel</div>
+      <button class="admin-nav-item active" data-section="overview" aria-current="page" onclick="showSection('overview',this)">
         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
         Overview
       </button>
@@ -132,94 +231,125 @@
     </aside>
 
     <!-- Main content -->
-    <div class="admin-main">
+    <div class="admin-main" id="admin-main">
 
       <!-- Overview -->
       <div class="admin-section active" id="section-overview">
-        <h1 style="font-size:24px;font-weight:900;margin-bottom:4px;">Overview</h1>
-        <p style="color:var(--text-secondary);font-size:14px;margin-bottom:28px;">Platform health at a glance</p>
-        <div class="grid-4" id="overview-stats" style="margin-bottom:32px;">
+        <header class="admin-section-head">
+          <div class="admin-section-heading">
+            <h1>Overview</h1>
+            <p>Platform health at a glance</p>
+          </div>
+        </header>
+        <div class="grid-4 admin-stat-grid" id="overview-stats">
           <div class="stat-card skeleton" style="height:100px;"></div>
           <div class="stat-card skeleton" style="height:100px;"></div>
           <div class="stat-card skeleton" style="height:100px;"></div>
           <div class="stat-card skeleton" style="height:100px;"></div>
         </div>
-        <div class="card" style="padding:24px;">
-          <h3 style="font-size:16px;font-weight:900;margin-bottom:16px;">Recent Users</h3>
-          <div id="recent-users-table"><div class="loading-center"><div class="spinner"></div></div></div>
+        <div class="card admin-data-card">
+          <div class="admin-card-heading">
+            <h2>Recent Users</h2>
+            <span>Latest accounts on Linka</span>
+          </div>
+          <div id="recent-users-table"><div class="loading-center" style="padding:32px;"><div class="spinner"></div></div></div>
         </div>
       </div>
 
       <!-- Users -->
       <div class="admin-section" id="section-users">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:12px;">
-          <div>
-            <h1 style="font-size:24px;font-weight:900;">Users</h1>
-            <p style="color:var(--text-secondary);font-size:14px;">Manage platform users and roles</p>
+        <header class="admin-section-head">
+          <div class="admin-section-heading">
+            <h1>Users</h1>
+            <p>Manage platform users and roles</p>
           </div>
-          <input class="input" id="user-search" placeholder="Search users…" style="width:240px;" oninput="filterUsers(this.value)">
-        </div>
-        <div class="card" style="padding:0;overflow:hidden;">
+          <div class="admin-section-actions">
+            <input class="input admin-search" id="user-search" type="search" aria-label="Search users" placeholder="Search by name, username, or email" oninput="filterUsers(this.value)">
+          </div>
+        </header>
+        <div class="card admin-data-card">
           <div id="users-table"><div class="loading-center" style="padding:48px;"><div class="spinner"></div></div></div>
         </div>
       </div>
 
       <!-- Products -->
       <div class="admin-section" id="section-products">
-        <h1 style="font-size:24px;font-weight:900;margin-bottom:4px;">Products</h1>
-        <p style="color:var(--text-secondary);font-size:14px;margin-bottom:24px;">All marketplace listings</p>
-        <div class="card" style="padding:0;overflow:hidden;">
+        <header class="admin-section-head">
+          <div class="admin-section-heading">
+            <h1>Products</h1>
+            <p>All marketplace listings</p>
+          </div>
+        </header>
+        <div class="card admin-data-card">
           <div id="products-table"><div class="loading-center" style="padding:48px;"><div class="spinner"></div></div></div>
         </div>
       </div>
 
       <!-- Seller Applications -->
       <div class="admin-section" id="section-sellers">
-        <h1 style="font-size:24px;font-weight:900;margin-bottom:4px;">Seller Applications</h1>
-        <p style="color:var(--text-secondary);font-size:14px;margin-bottom:24px;">Review and approve users who want to become sellers</p>
-        <div class="card" style="padding:0;overflow:hidden;">
+        <header class="admin-section-head">
+          <div class="admin-section-heading">
+            <h1>Seller Applications</h1>
+            <p>Review and approve users who want to become sellers</p>
+          </div>
+        </header>
+        <div class="card admin-data-card seller-apps-card">
           <div id="sellers-table"><div class="loading-center" style="padding:48px;"><div class="spinner"></div></div></div>
         </div>
       </div>
 
       <!-- Promotion Requests -->
       <div class="admin-section" id="section-promotions">
-        <h1 style="font-size:24px;font-weight:900;margin-bottom:4px;">Promotion Requests</h1>
-        <p style="color:var(--text-secondary);font-size:14px;margin-bottom:24px;">Approve products to appear in Promoted and Featured Sellers</p>
-        <div class="card" style="padding:0;overflow:hidden;">
+        <header class="admin-section-head">
+          <div class="admin-section-heading">
+            <h1>Promotion Requests</h1>
+            <p>Approve products to appear in Promoted and Featured Sellers</p>
+          </div>
+        </header>
+        <div class="card admin-data-card">
           <div id="promotions-table"><div class="loading-center" style="padding:48px;"><div class="spinner"></div></div></div>
         </div>
       </div>
 
       <!-- Orders -->
       <div class="admin-section" id="section-orders">
-        <h1 style="font-size:24px;font-weight:900;margin-bottom:4px;">Orders</h1>
-        <p style="color:var(--text-secondary);font-size:14px;margin-bottom:24px;">All platform orders</p>
-        <div class="card" style="padding:0;overflow:hidden;">
+        <header class="admin-section-head">
+          <div class="admin-section-heading">
+            <h1>Orders</h1>
+            <p>All platform orders</p>
+          </div>
+        </header>
+        <div class="card admin-data-card">
           <div id="orders-table"><div class="loading-center" style="padding:48px;"><div class="spinner"></div></div></div>
         </div>
       </div>
 
       <!-- Ads -->
       <div class="admin-section" id="section-ads">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;gap:12px;">
-          <div>
-            <h1 style="font-size:24px;font-weight:900;margin-bottom:4px;">Ads</h1>
-            <p style="color:var(--text-secondary);font-size:14px;">Active advertisements</p>
+        <header class="admin-section-head">
+          <div class="admin-section-heading">
+            <h1>Advertisements</h1>
+            <p>Manage active and scheduled advertisements</p>
           </div>
-          <button class="btn btn-primary" type="button" onclick="openAdModal()">+ Create Ad</button>
-        </div>
-        <div id="ads-grid" class="grid-auto"></div>
+          <div class="admin-section-actions">
+            <button class="btn btn-primary" type="button" onclick="openAdModal()">+ Create Ad</button>
+          </div>
+        </header>
+        <div id="ads-grid" class="admin-ad-grid"></div>
       </div>
 
       <!-- Reports -->
       <div class="admin-section" id="section-reports">
-        <h1 style="font-size:24px;font-weight:900;margin-bottom:4px;">Reports</h1>
-        <p style="color:var(--text-secondary);font-size:14px;margin-bottom:24px;">Flagged content</p>
-        <div class="empty-state">
-          <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:.3"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
-          <h3>No reports</h3>
-          <p>No flagged content at this time.</p>
+        <header class="admin-section-head">
+          <div class="admin-section-heading">
+            <h1>Reports</h1>
+            <p>Review content reported by the community</p>
+          </div>
+        </header>
+        <div class="card admin-data-card admin-empty-state">
+          <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:.35;margin:0 auto 12px;"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+          <h3 style="margin-bottom:6px;">No reports to review</h3>
+          <p>Reported content will appear here when it needs attention.</p>
         </div>
       </div>
 
@@ -236,7 +366,7 @@
       <button class="btn btn-secondary btn-sm" type="button" onclick="closeAdModal()">Close</button>
     </div>
     <form id="ad-create-form" onsubmit="createAd(event)">
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <div class="ad-create-form-grid">
         <label style="font-size:12px;font-weight:800;">Title
           <input class="input" id="ad-title" required style="width:100%;margin-top:6px;">
         </label>
@@ -321,9 +451,15 @@ window.toggleDrawer = () => { document.getElementById('hamburger').classList.tog
 const loaded = new Set();
 window.showSection = (name, el) => {
   document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
-  document.querySelectorAll('.admin-nav-item').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.admin-nav-item').forEach(b => {
+    b.classList.remove('active');
+    b.removeAttribute('aria-current');
+  });
   document.getElementById('section-' + name).classList.add('active');
   el.classList.add('active');
+  el.setAttribute('aria-current', 'page');
+  document.getElementById('admin-main').scrollTo({ top: 0, behavior: 'smooth' });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
   if (!loaded.has(name)) { loaded.add(name); lazyLoad(name); }
 };
 
@@ -336,6 +472,30 @@ function lazyLoad(name) {
   if (name === 'promotions') loadPromotionRequests();
 }
 
+function renderAdminError(containerId, error, section) {
+  const message = String(error?.message || 'Please check your connection and try again.');
+  document.getElementById(containerId).innerHTML = `
+    <div class="empty-state admin-empty-state admin-error-state">
+      <h3>Could not load this section</h3>
+      <p>${esc(message)}</p>
+      <button class="btn btn-secondary btn-sm" type="button" onclick="retryAdminSection('${section}')">Try again</button>
+    </div>`;
+}
+
+window.retryAdminSection = (name) => {
+  const loaders = {
+    overview: loadOverview,
+    users: loadUsers,
+    products: loadProducts,
+    orders: loadOrders,
+    sellers: loadSellerApplications,
+    promotions: loadPromotionRequests,
+    ads: loadAds
+  };
+  const retry = loaders[name];
+  if (retry) retry();
+};
+
 // ── Overview ──────────────────────────────────
 async function loadOverview() {
   const [users, products, orders, ads] = await Promise.all([
@@ -344,6 +504,12 @@ async function loadOverview() {
     supabase.from('orders').select('id', { count: 'exact', head: true }),
     supabase.from('ads').select('id', { count: 'exact', head: true }).eq('is_active', true),
   ]);
+  const statsError = [users.error, products.error, orders.error, ads.error].find(Boolean);
+  if (statsError) {
+    renderAdminError('overview-stats', statsError, 'overview');
+    renderAdminError('recent-users-table', statsError, 'overview');
+    return;
+  }
   const stats = [
     { label: 'Total Users',    value: users.count ?? 0,    color: '#6366F1' },
     { label: 'Products',       value: products.count ?? 0,  color: '#FF7A00' },
@@ -357,86 +523,136 @@ async function loadOverview() {
   </div>`).join('');
 
   // Recent users table
-  const { data } = await supabase.from('profiles').select('id,username,full_name,profile_image,role,created_at')
+  const { data, error } = await supabase.from('profiles').select('id,username,full_name,profile_image,role,created_at')
     .order('created_at', { ascending: false }).limit(8);
+  if (error) {
+    renderAdminError('recent-users-table', error, 'overview');
+    return;
+  }
   renderUsersTable('recent-users-table', data ?? []);
 }
 
 // ── Users ─────────────────────────────────────
 let allUsers = [];
 async function loadUsers() {
-  const { data } = await supabase.from('profiles')
+  const { data, error } = await supabase.from('profiles')
     .select('id,username,full_name,email,profile_image,role,is_verified,followers_count,created_at')
     .order('created_at', { ascending: false });
+  if (error) {
+    renderAdminError('users-table', error, 'users');
+    return;
+  }
   allUsers = data ?? [];
   renderUsersTable('users-table', allUsers);
 }
 
 window.filterUsers = (q) => {
+  const query = q.trim().toLowerCase();
   const filtered = allUsers.filter(u =>
-    (u.username ?? '').toLowerCase().includes(q.toLowerCase()) ||
-    (u.email ?? '').toLowerCase().includes(q.toLowerCase())
+    [u.username, u.full_name, u.email]
+      .some(value => (value ?? '').toLowerCase().includes(query))
   );
   renderUsersTable('users-table', filtered);
 };
 
 function renderUsersTable(containerId, users) {
   if (!users.length) {
-    document.getElementById(containerId).innerHTML = '<div class="empty-state" style="padding:40px;"><p>No users found</p></div>';
+    document.getElementById(containerId).innerHTML = '<div class="empty-state admin-empty-state"><h3>No users found</h3><p>Try a different search or check back later.</p></div>';
     return;
   }
   document.getElementById(containerId).innerHTML = `
-  <div style="overflow-x:auto;">
+  <div class="admin-table-wrap">
   <table class="admin-table">
     <thead><tr>
       <th>User</th><th>Email</th><th>Role</th><th>Followers</th><th>Joined</th><th>Actions</th>
     </tr></thead>
-    <tbody>${users.map(u => `
-    <tr>
-      <td style="display:flex;align-items:center;gap:10px;">
-        <img src="${avatarUrl(u.profile_image, u.username)}" style="width:36px;height:36px;border-radius:50%;object-fit:cover;">
-        <div>
-          <div style="font-weight:800;font-size:13px;">${esc(u.username ?? 'Unknown')}</div>
-          <div style="font-size:11px;color:var(--text-muted);">${esc(u.full_name ?? '')}</div>
+    <tbody>${users.map(u => {
+      const role = ['admin', 'seller', 'user'].includes(u.role) ? u.role : 'user';
+      const displayName = u.username ?? 'Unknown';
+      const initial = (u.full_name || displayName).trim().charAt(0).toUpperCase();
+      return `
+    <tr class="admin-user-row" data-user-id="${u.id}">
+      <td>
+        <div class="admin-user-cell">
+          <div class="seller-avatar">
+            <span>${esc(initial || 'U')}</span>
+            ${u.profile_image ? `<img src="${avatarUrl(u.profile_image, displayName)}" alt="" loading="lazy" onerror="this.remove()">` : ''}
+          </div>
+          <div>
+            <div class="admin-cell-title">${esc(displayName)}</div>
+            <div class="admin-cell-subtitle">${esc(u.full_name ?? '')}</div>
+          </div>
         </div>
       </td>
       <td style="font-size:13px;color:var(--text-secondary);">${esc(u.email ?? '—')}</td>
-      <td><span class="role-badge role-${u.role ?? 'user'}">${u.role ?? 'user'}</span></td>
-      <td style="font-size:13px;">${u.followers_count ?? 0}</td>
+      <td><span class="role-badge role-${role}" data-role-badge>${esc(role)}</span></td>
+      <td style="font-size:13px;">${Number(u.followers_count ?? 0).toLocaleString()}</td>
       <td style="font-size:12px;color:var(--text-muted);">${timeAgo(u.created_at)}</td>
       <td>
-        <select class="input" style="font-size:12px;padding:4px 8px;" onchange="changeRole('${u.id}',this.value)">
-          <option ${u.role==='user'?'selected':''} value="user">User</option>
-          <option ${u.role==='seller'?'selected':''} value="seller">Seller</option>
-          <option ${u.role==='admin'?'selected':''} value="admin">Admin</option>
+        <select class="input" aria-label="Change role for ${esc(displayName)}" style="font-size:12px;padding:8px 10px;min-width:120px;" onchange="changeRole('${u.id}',this.value,this)">
+          <option ${role==='user'?'selected':''} value="user">User</option>
+          <option ${role==='seller'?'selected':''} value="seller">Seller</option>
+          <option ${role==='admin'?'selected':''} value="admin">Admin</option>
         </select>
       </td>
-    </tr>`).join('')}
+    </tr>`;}).join('')}
     </tbody>
   </table></div>`;
 }
 
-window.changeRole = async (userId, role) => {
+window.changeRole = async (userId, role, select) => {
+  const row = select?.closest('.admin-user-row');
+  const badge = row?.querySelector('[data-role-badge]');
+  const previousRole = badge?.textContent.trim().toLowerCase() || 'user';
+  if (!['admin', 'seller', 'user'].includes(role)) {
+    if (select) select.value = previousRole;
+    toast('Select a valid user role.', 'error');
+    return;
+  }
+  if (select) select.disabled = true;
   const { error } = await supabase.from('profiles').update({ role }).eq('id', userId);
-  if (error) toast('Failed to update role', 'error');
-  else toast(`Role updated to ${role}`, 'success');
+  if (error) {
+    toast(`Failed to update role: ${error.message}`, 'error');
+    if (select) {
+      select.value = previousRole;
+      select.disabled = false;
+    }
+    return;
+  }
+  allUsers = allUsers.map(u => u.id === userId ? { ...u, role } : u);
+  document.querySelectorAll('.admin-user-row').forEach(row => {
+    if (row.dataset.userId !== userId) return;
+    const badge = row.querySelector('[data-role-badge]');
+    if (badge) {
+      badge.className = `role-badge role-${role}`;
+      badge.textContent = role;
+    }
+  });
+  if (select) select.disabled = false;
+  toast(`Role updated to ${role}`, 'success');
 };
 
 // ── Products ──────────────────────────────────
 async function loadProducts() {
-  const { data } = await supabase.from('products')
+  const { data, error } = await supabase.from('products')
     .select('id,name,price,category,seller_id,created_at,images')
     .order('created_at', { ascending: false }).limit(50);
-  if (!data?.length) { document.getElementById('products-table').innerHTML = '<div class="empty-state" style="padding:40px;"><p>No products</p></div>'; return; }
+  if (error) {
+    renderAdminError('products-table', error, 'products');
+    return;
+  }
+  if (!data?.length) { document.getElementById('products-table').innerHTML = '<div class="empty-state admin-empty-state"><h3>No products yet</h3><p>Marketplace listings will appear here.</p></div>'; return; }
   document.getElementById('products-table').innerHTML = `
-  <div style="overflow-x:auto;">
+  <div class="admin-table-wrap">
   <table class="admin-table">
     <thead><tr><th>Product</th><th>Price</th><th>Category</th><th>Listed</th><th>Actions</th></tr></thead>
     <tbody>${data.map(p => `
     <tr>
-      <td style="display:flex;align-items:center;gap:10px;">
-        <img src="${esc(p.images?.[0]??'')}" style="width:40px;height:40px;border-radius:8px;object-fit:cover;background:var(--surface-2);">
-        <span style="font-weight:700;font-size:13px;">${esc(p.name)}</span>
+      <td>
+        <div class="admin-product-cell">
+          <img src="${esc(p.images?.[0]??'')}" alt="" loading="lazy" onerror="this.remove()">
+          <span class="admin-cell-title">${esc(p.name ?? 'Untitled product')}</span>
+        </div>
       </td>
       <td style="font-weight:800;color:var(--linka-pink);">${Number(p.price).toLocaleString()} RWF</td>
       <td><span class="badge badge-orange" style="text-transform:none;">${esc(p.category??'Other')}</span></td>
@@ -463,23 +679,28 @@ window.deleteProduct = async (id) => {
 
 // ── Orders ────────────────────────────────────
 async function loadOrders() {
-  const { data } = await supabase.from('orders')
+  const { data, error } = await supabase.from('orders')
     .select('id,buyer_id,product_id,status,payment_status,quantity,created_at,products(name),buyer:profiles!orders_buyer_id_fkey(username)')
     .order('created_at', { ascending: false }).limit(50);
-  if (!data?.length) { document.getElementById('orders-table').innerHTML = '<div class="empty-state" style="padding:40px;"><p>No orders</p></div>'; return; }
+  if (error) {
+    renderAdminError('orders-table', error, 'orders');
+    return;
+  }
+  if (!data?.length) { document.getElementById('orders-table').innerHTML = '<div class="empty-state admin-empty-state"><h3>No orders yet</h3><p>New platform orders will appear here.</p></div>'; return; }
   document.getElementById('orders-table').innerHTML = `
-  <div style="overflow-x:auto;">
+  <div class="admin-table-wrap">
   <table class="admin-table">
     <thead><tr><th>Order ID</th><th>Buyer</th><th>Product</th><th>Qty</th><th>Payment</th><th>Date</th></tr></thead>
     <tbody>${data.map(o => {
-      const payColor = o.payment_status==='paid' ? '#10B981' : o.payment_status==='failed' ? '#EF4444' : '#F59E0B';
+      const paymentStatus = (o.payment_status ?? 'unpaid').toLowerCase();
+      const paymentClass = ['paid', 'failed', 'pending', 'unpaid'].includes(paymentStatus) ? paymentStatus : 'pending';
       return `
     <tr>
       <td style="font-size:11px;color:var(--text-muted);font-family:monospace;">${o.id.slice(0,8)}…</td>
       <td style="font-weight:700;font-size:13px;">${esc(o.buyer?.username ?? '—')}</td>
       <td style="font-size:13px;">${esc(o.products?.name ?? '—')}</td>
       <td>${o.quantity ?? 1}</td>
-      <td><span class="badge" style="background:${payColor}22;color:${payColor};">${o.payment_status ?? 'unpaid'}</span></td>
+      <td><span class="admin-status admin-status-${paymentClass}">${esc(paymentStatus)}</span></td>
       <td style="font-size:12px;color:var(--text-muted);">${timeAgo(o.created_at)}</td>
     </tr>`;}).join('')}
     </tbody>
@@ -490,129 +711,223 @@ async function loadOrders() {
 async function loadSellerApplications() {
   const tbl = document.getElementById('sellers-table');
   tbl.innerHTML = '<div class="loading-center" style="padding:48px;"><div class="spinner"></div></div>';
-  const { data } = await supabase.from('seller_applications')
+  const { data, error } = await supabase.from('seller_applications')
     .select('*, user:profiles!seller_applications_user_id_fkey(username, full_name, email, profile_image)')
     .order('created_at', { ascending: false });
-  if (!data?.length) { tbl.innerHTML = '<div class="empty-state" style="padding:48px;"><p>No applications yet</p></div>'; return; }
-  const sc = { pending:'#F59E0B', approved:'#10B981', rejected:'#EF4444' };
-  tbl.innerHTML = `<table class="admin-table"><thead><tr><th>Applicant</th><th>Business</th><th>Type</th><th>Phone</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+  if (error) {
+    renderAdminError('sellers-table', error, 'sellers');
+    return;
+  }
+  if (!data?.length) { tbl.innerHTML = '<div class="empty-state admin-empty-state"><h3>No applications yet</h3><p>Seller applications will appear here when submitted.</p></div>'; return; }
+  const statusStyles = { pending:'pending', approved:'approved', rejected:'rejected' };
+  tbl.innerHTML = `<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Applicant</th><th>Business</th><th>Type</th><th>Phone</th><th>Status</th><th>Actions</th></tr></thead><tbody>
     ${data.map(a => `<tr>
-      <td style="display:flex;align-items:center;gap:8px;">
-        <img src="${a.user?.profile_image||''}" style="width:32px;height:32px;border-radius:50%;object-fit:cover;background:var(--surface-2);" onerror="this.style.background='var(--surface-2)'">
-        <div><div style="font-weight:700;">${a.user?.full_name||a.user?.username||'Unknown'}</div><div style="font-size:11px;color:var(--text-muted);">${a.user?.email||''}</div></div>
+      <td>
+        <div class="seller-applicant">
+          <div class="seller-avatar">
+            <span>${esc((a.user?.full_name||a.user?.username||'U').trim().charAt(0).toUpperCase())}</span>
+            ${a.user?.profile_image ? `<img src="${avatarUrl(a.user.profile_image, a.user.username ?? 'User')}" alt="" loading="lazy" onerror="this.remove()">` : ''}
+          </div>
+          <div><div class="seller-applicant-name">${esc(a.user?.full_name||a.user?.username||'Unknown')}</div><div class="seller-applicant-email">${esc(a.user?.email||'')}</div></div>
+        </div>
       </td>
-      <td>${a.business_name||'—'}</td>
-      <td>${a.business_type||'—'}</td>
-      <td>${a.phone||'—'}</td>
-      <td><span style="padding:3px 8px;border-radius:999px;font-size:10px;font-weight:800;background:${sc[a.status]||'#94A3B8'}22;color:${sc[a.status]||'#94A3B8'};">${(a.status||'pending').toUpperCase()}</span></td>
-      <td style="display:flex;gap:6px;">
-        ${a.status==='pending' ? `
+      <td>${esc(a.business_name||'—')}</td>
+      <td>${esc(a.business_type||'—')}</td>
+      <td style="white-space:nowrap;">${esc(a.phone||'—')}</td>
+      <td><span class="admin-status admin-status-${statusStyles[a.status]||'neutral'}">${esc((a.status||'pending').toUpperCase())}</span></td>
+      <td>
+        <div class="seller-actions">${a.status==='pending' ? `
         <button class="btn btn-primary btn-sm" onclick="approveSellerApp('${a.id}','${a.user_id}')">Approve</button>
-        <button class="btn btn-sm" style="background:rgba(239,68,68,.1);color:#EF4444;" onclick="rejectSellerApp('${a.id}')">Reject</button>` : '—'}
+        <button class="btn btn-sm" style="background:rgba(239,68,68,.1);color:#EF4444;" onclick="rejectSellerApp('${a.id}')">Reject</button>` : '<span style="color:var(--text-muted);">—</span>'}</div>
       </td>
     </tr>`).join('')}
-  </tbody></table>`;
+  </tbody></table></div>`;
 }
 
 window.approveSellerApp = async (appId, userId) => {
   if (!confirm('Approve this seller application? This will change their role to "seller".')) return;
-  await supabase.from('seller_applications').update({ status: 'approved' }).eq('id', appId);
-  await supabase.from('profiles').update({ role: 'seller' }).eq('id', userId);
+  const { error: applicationError } = await supabase.from('seller_applications')
+    .update({ status: 'approved' }).eq('id', appId);
+  if (applicationError) {
+    toast(`Could not approve application: ${applicationError.message}`, 'error');
+    return;
+  }
+  const { error: roleError } = await supabase.from('profiles').update({ role: 'seller' }).eq('id', userId);
+  if (roleError) {
+    toast(`Application approved, but seller role could not be updated: ${roleError.message}`, 'error');
+    await loadSellerApplications();
+    return;
+  }
   toast('Seller approved!', 'success');
-  loadSellerApplications();
+  await loadSellerApplications();
 };
 
 window.rejectSellerApp = async (appId) => {
   const note = prompt('Rejection reason (optional):');
-  await supabase.from('seller_applications').update({ status: 'rejected', admin_note: note||null }).eq('id', appId);
+  if (note === null) return;
+  const { error } = await supabase.from('seller_applications')
+    .update({ status: 'rejected', admin_note: note || null }).eq('id', appId);
+  if (error) {
+    toast(`Could not reject application: ${error.message}`, 'error');
+    return;
+  }
   toast('Application rejected', 'info');
-  loadSellerApplications();
+  await loadSellerApplications();
 };
 
 // ── Promotion Requests ────────────────────────
 async function loadPromotionRequests() {
   const tbl = document.getElementById('promotions-table');
   tbl.innerHTML = '<div class="loading-center" style="padding:48px;"><div class="spinner"></div></div>';
-  const { data } = await supabase.from('promotion_requests')
+  const { data, error } = await supabase.from('promotion_requests')
     .select('*, product:products(name,images,price,seller_id), seller:profiles!promotion_requests_seller_id_fkey(username,profile_image)')
     .order('created_at', { ascending: false });
-  if (!data?.length) { tbl.innerHTML = '<div class="empty-state" style="padding:48px;"><p>No promotion requests yet</p></div>'; return; }
-  const sc = { pending:'#F59E0B', approved:'#10B981', rejected:'#EF4444' };
-  tbl.innerHTML = `<table class="admin-table"><thead><tr><th>Product</th><th>Seller</th><th>Price</th><th>Status</th><th>Actions</th></tr></thead><tbody>
-    ${data.map(r => `<tr>
-      <td style="display:flex;align-items:center;gap:8px;">
-        <img src="${r.product?.images?.[0]||''}" style="width:40px;height:40px;border-radius:8px;object-fit:contain;background:var(--surface-2);flex-shrink:0;" onerror="this.style.background='var(--surface-2)'">
-        <span style="font-weight:700;">${r.product?.name||'—'}</span>
-      </td>
-      <td>@${r.seller?.username||'—'}</td>
-      <td style="color:var(--linka-pink);font-weight:800;">${Number(r.product?.price||0).toLocaleString()} RWF</td>
-      <td><span style="padding:3px 8px;border-radius:999px;font-size:10px;font-weight:800;background:${sc[r.status]||'#94A3B8'}22;color:${sc[r.status]||'#94A3B8'};">${(r.status||'pending').toUpperCase()}</span></td>
-      <td style="display:flex;gap:6px;">
-        ${r.status==='pending' ? `
-        <button class="btn btn-primary btn-sm" onclick="approvePromotion('${r.id}','${r.product_id}','${r.product?.seller_id}')">Approve</button>
-        <button class="btn btn-sm" style="background:rgba(239,68,68,.1);color:#EF4444;" onclick="rejectPromotion('${r.id}','${r.product_id}')">Reject</button>`
-        : r.status === 'approved' ? `
-        <button class="btn btn-sm" style="background:rgba(239,68,68,.1);color:#EF4444;" onclick="deleteProduct('${r.product_id}')">Delete Product</button>`
-        : '—'}
-      </td>
-    </tr>`).join('')}
-  </tbody></table>`;
+  if (error) {
+    renderAdminError('promotions-table', error, 'promotions');
+    return;
+  }
+  if (!data?.length) { tbl.innerHTML = '<div class="empty-state admin-empty-state"><h3>No promotion requests</h3><p>Requests from sellers will appear here.</p></div>'; return; }
+  tbl.innerHTML = `<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Product</th><th>Seller</th><th>Price</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+    ${data.map(r => {
+      const status = (r.status ?? 'pending').toLowerCase();
+      const statusClass = ['pending', 'approved', 'rejected'].includes(status) ? status : 'pending';
+      return `<tr>
+        <td>
+          <div class="admin-promotion-cell">
+            ${r.product?.images?.[0] ? `<img src="${esc(r.product.images[0])}" alt="" loading="lazy" onerror="this.remove()">` : '<div class="seller-avatar" aria-hidden="true">—</div>'}
+            <span class="admin-cell-title">${esc(r.product?.name || 'Product unavailable')}</span>
+          </div>
+        </td>
+        <td>${r.seller?.username ? `@${esc(r.seller.username)}` : '—'}</td>
+        <td style="color:var(--linka-pink);font-weight:800;white-space:nowrap;">${Number(r.product?.price||0).toLocaleString()} RWF</td>
+        <td><span class="admin-status admin-status-${statusClass}">${esc(status.toUpperCase())}</span></td>
+        <td>
+          <div class="seller-actions">${status==='pending' ? `
+          <button class="btn btn-primary btn-sm" onclick="approvePromotion('${r.id}','${r.product_id}','${r.product?.seller_id ?? ''}')">Approve</button>
+          <button class="btn btn-sm" style="background:rgba(239,68,68,.1);color:#EF4444;" onclick="rejectPromotion('${r.id}','${r.product_id}')">Reject</button>`
+          : status === 'approved' ? `
+          <button class="btn btn-sm" style="background:rgba(239,68,68,.1);color:#EF4444;" onclick="deleteProduct('${r.product_id}')">Delete Product</button>`
+          : '<span style="color:var(--text-muted);">—</span>'}</div>
+        </td>
+      </tr>`;
+    }).join('')}
+  </tbody></table></div>`;
 }
 
 window.approvePromotion = async (reqId, productId, sellerId) => {
-  await supabase.from('promotion_requests').update({ status: 'approved' }).eq('id', reqId);
-  await supabase.from('products').update({ is_featured: true }).eq('id', productId);
-  if (sellerId) await supabase.from('profiles').update({ is_featured: true }).eq('id', sellerId);
+  const { error: requestError } = await supabase.from('promotion_requests')
+    .update({ status: 'approved' }).eq('id', reqId);
+  if (requestError) {
+    toast(`Could not approve promotion: ${requestError.message}`, 'error');
+    return;
+  }
+  const { error: productError } = await supabase.from('products')
+    .update({ is_featured: true }).eq('id', productId);
+  if (productError) {
+    toast(`Promotion approved, but product could not be featured: ${productError.message}`, 'error');
+    await loadPromotionRequests();
+    return;
+  }
+  if (sellerId) {
+    const { error: sellerError } = await supabase.from('profiles')
+      .update({ is_featured: true }).eq('id', sellerId);
+    if (sellerError) {
+      toast(`Product featured, but seller could not be featured: ${sellerError.message}`, 'error');
+      await loadPromotionRequests();
+      return;
+    }
+  }
   toast('Product promoted! It will appear in Promoted Products and Featured Sellers.', 'success');
-  loadPromotionRequests();
+  await loadPromotionRequests();
 };
 
 window.rejectPromotion = async (reqId, productId) => {
-  await supabase.from('promotion_requests').update({ status: 'rejected' }).eq('id', reqId);
-  await supabase.from('products').update({ is_featured: false }).eq('id', productId);
+  const { error: requestError } = await supabase.from('promotion_requests')
+    .update({ status: 'rejected' }).eq('id', reqId);
+  if (requestError) {
+    toast(`Could not reject promotion: ${requestError.message}`, 'error');
+    return;
+  }
+  const { error: productError } = await supabase.from('products')
+    .update({ is_featured: false }).eq('id', productId);
+  if (productError) {
+    toast(`Promotion rejected, but product featured status could not be updated: ${productError.message}`, 'error');
+    await loadPromotionRequests();
+    return;
+  }
   toast('Promotion rejected', 'info');
-  loadPromotionRequests();
+  await loadPromotionRequests();
 };
 
 // ── Ads ───────────────────────────────────────
 async function loadAds() {
-  const { data } = await supabase.from('ads').select('*').order('start_date', { ascending: false }).limit(20);
-  if (!data?.length) { document.getElementById('ads-grid').innerHTML = '<div class="empty-state"><p>No ads</p></div>'; return; }
-  document.getElementById('ads-grid').innerHTML = data.map(ad => `
-  <div class="card" style="overflow:hidden;">
-    <div class="admin-ad-preview" style="position:relative;aspect-ratio:3/4;max-height:360px;overflow:hidden;background:var(--surface-2);">
-      ${(ad.media_urls?.length ? ad.media_urls : (ad.image_url ? [ad.image_url] : [])).map((url, index) => `
-        <img src="${esc(url)}" alt="${esc(ad.title??'Advertisement')}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:${index === 0 ? 1 : 0};transition:opacity .5s;" class="admin-ad-image">
-      `).join('')}
-    </div>
-    <div style="padding:14px;">
-      <div style="font-weight:800;margin-bottom:4px;">${esc(ad.title??'')}</div>
-      <div style="font-size:11px;color:var(--text-muted);margin-bottom:8px;">${ad.start_date?.slice(0,10) ?? ''} → ${ad.end_date?.slice(0,10) ?? ''}</div>
-      <div style="display:flex;gap:6px;align-items:center;">
-        <span class="badge ${ad.is_active?'badge-green':'badge-orange'}">${ad.is_active?'Active':'Inactive'}</span>
+  stopAdminAdPreviewRotation();
+  document.getElementById('ads-grid').innerHTML = '<div class="loading-center" style="padding:48px;"><div class="spinner"></div></div>';
+  const { data, error } = await supabase.from('ads').select('*').order('start_date', { ascending: false }).limit(20);
+  if (error) {
+    renderAdminError('ads-grid', error, 'ads');
+    return;
+  }
+  if (!data?.length) { document.getElementById('ads-grid').innerHTML = '<div class="card admin-empty-state"><h3>No advertisements yet</h3><p>Create an advertisement to display it here.</p></div>'; return; }
+  document.getElementById('ads-grid').innerHTML = data.map(ad => {
+    const mediaUrls = ad.media_urls?.length ? ad.media_urls : (ad.image_url ? [ad.image_url] : []);
+    const preview = mediaUrls.length
+      ? mediaUrls.map((url, index) => `
+          <img src="${esc(url)}" alt="" loading="lazy" onerror="this.remove()" style="opacity:${index === 0 ? 1 : 0};" class="admin-ad-image">
+        `).join('')
+      : '<div class="admin-ad-placeholder">No preview available</div>';
+    return `
+  <article class="card admin-ad-card">
+    <div class="admin-ad-preview">${preview}</div>
+    <div class="admin-ad-content">
+      <div class="admin-ad-title" title="${esc(ad.title ?? '')}">${esc(ad.title ?? 'Untitled advertisement')}</div>
+      <div class="admin-ad-dates">${esc(ad.start_date?.slice(0,10) ?? '—')} &ndash; ${esc(ad.end_date?.slice(0,10) ?? '—')}</div>
+      <div class="admin-ad-meta">
+        <div>
+          <span class="admin-status admin-status-${ad.is_active ? 'active' : 'inactive'}">${ad.is_active ? 'Active' : 'Inactive'}</span>
+          <div class="admin-cell-subtitle">${Number(ad.budget ?? 0).toLocaleString()} RWF budget</div>
+        </div>
         <button class="btn btn-secondary btn-sm" style="color:#EF4444;" onclick="deleteAd('${ad.id}')">Delete</button>
       </div>
     </div>
-  </div>`).join('');
+  </article>`;
+  }).join('');
   startAdminAdPreviewRotation();
 }
 
+let adminAdPreviewRotationTimer;
+function stopAdminAdPreviewRotation() {
+  if (!adminAdPreviewRotationTimer) return;
+  window.clearInterval(adminAdPreviewRotationTimer);
+  adminAdPreviewRotationTimer = null;
+}
+
 function startAdminAdPreviewRotation() {
-  document.querySelectorAll('.admin-ad-preview').forEach(preview => {
-    const images = [...preview.querySelectorAll('.admin-ad-image')];
-    if (images.length < 2) return;
-    let index = 0;
-    setInterval(() => {
-      images[index].style.opacity = '0';
-      index = (index + 1) % images.length;
-      images[index].style.opacity = '1';
-    }, 5000);
-  });
+  stopAdminAdPreviewRotation();
+  const previews = [...document.querySelectorAll('.admin-ad-preview')];
+  if (!previews.some(preview => preview.querySelectorAll('.admin-ad-image').length > 1)) return;
+  adminAdPreviewRotationTimer = window.setInterval(() => {
+    if (document.hidden) return;
+    document.querySelectorAll('.admin-ad-preview').forEach(preview => {
+      const images = [...preview.querySelectorAll('.admin-ad-image')];
+      if (images.length < 2) return;
+      const currentIndex = Number(preview.dataset.currentImage || 0);
+      const currentImage = images[currentIndex] || images[0];
+      currentImage.style.opacity = '0';
+      const nextIndex = (images.indexOf(currentImage) + 1) % images.length;
+      images[nextIndex].style.opacity = '1';
+      preview.dataset.currentImage = String(nextIndex);
+    });
+  }, 5000);
 }
 
 window.deleteAd = async (id) => {
   if (!confirm('Delete this ad?')) return;
-  await supabase.from('ads').delete().eq('id', id);
+  const { error } = await supabase.from('ads').delete().eq('id', id);
+  if (error) {
+    toast(`Could not delete advertisement: ${error.message}`, 'error');
+    return;
+  }
   toast('Ad deleted', 'success');
   loadAds();
 };

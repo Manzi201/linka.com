@@ -1237,7 +1237,7 @@
     }
 
     // -- Promoted products auto-banner (is_featured=true, cycles every 20s) --
-    let _promoIdx = 0, _promoTotal = 0, _promoTimer = null, _promoProducts = [];
+    let _promoIdx = 0, _promoTotal = 0, _promoTimer = null, _promoSlides = [];
 
     async function loadAdsTicker() {
       try {
@@ -1251,17 +1251,23 @@
         const { data: sels } = await supabase.from('profiles')
           .select('id,username,full_name,profile_image').in('id', ids);
         const sm = Object.fromEntries((sels ?? []).map(s => [s.id, s]));
-        _promoProducts = data.map(p => ({ ...p, seller: sm[p.seller_id] ?? {} }));
-        _promoTotal = _promoProducts.length;
+        const products = data.map(p => ({ ...p, seller: sm[p.seller_id] ?? {} }));
+        _promoSlides = products.flatMap(p => {
+          const images = Array.isArray(p.images)
+            ? p.images.filter(image => typeof image === 'string' && image.trim())
+            : [];
+          return (images.length ? images : ['']).map(image => ({ ...p, featuredImage: image }));
+        });
+        _promoTotal = _promoSlides.length;
 
         const banner = document.getElementById('promo-banner');
         const slides = document.getElementById('promo-slides');
         const dots = document.getElementById('promo-dots');
         if (!banner || !slides || !dots) return;
 
-        // Each slide: image fills width with fixed responsive height, text overlaid at bottom
-        slides.innerHTML = _promoProducts.map((p, i) => {
-          const img = p.images?.[0] ?? '';
+        // Each slide shows one image of a featured product.
+        slides.innerHTML = _promoSlides.map((p, i) => {
+          const img = p.featuredImage;
           const seller = p.seller;
           const sellerName = esc(seller.full_name ?? seller.username ?? 'Seller');
           const sellerImg = avatarUrl(seller.profile_image, seller.username);
@@ -1270,7 +1276,7 @@
             style="display:${i === 0 ? 'block' : 'none'};position:relative;width:100%;cursor:pointer;line-height:0;"
             onclick="location.href='marketplace.html'">
             <img src="${esc(img)}" alt="${esc(p.name)}"
-              style="width:100%;height:clamp(160px,45vw,260px);object-fit:cover;display:block;border-radius:16px;"
+              style="width:100%;height:clamp(160px,45vw,260px);object-fit:contain;display:block;border-radius:16px;background:var(--surface-2);"
               onerror="this.parentElement.style.background='#1e293b';this.style.display='none'">
             <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.82) 0%,rgba(0,0,0,.2) 50%,transparent 100%);border-radius:16px;pointer-events:none;"></div>
             <div style="position:absolute;bottom:0;left:0;right:0;padding:clamp(10px,3vw,16px) 48px clamp(10px,3vw,16px) clamp(10px,3vw,16px);line-height:1.3;">
@@ -1285,7 +1291,7 @@
           </div>`;
         }).join('');
 
-        dots.innerHTML = _promoProducts.map((_, i) =>
+        dots.innerHTML = _promoSlides.map((_, i) =>
           `<div class="promo-dot" data-idx="${i}"
             style="width:${i === 0 ? '20px' : '7px'};height:7px;border-radius:999px;background:${i === 0 ? '#fff' : 'rgba(255,255,255,.5)'};transition:all .3s;cursor:pointer;pointer-events:all;"
             onclick="event.stopPropagation();promoGoto(${i})"></div>`

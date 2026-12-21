@@ -452,9 +452,13 @@ async function loadProducts() {
 
 window.deleteProduct = async (id) => {
   if (!confirm('Delete this product?')) return;
-  await supabase.from('products').delete().eq('id', id);
+  const { error } = await supabase.from('products').delete().eq('id', id);
+  if (error) {
+    toast(`Could not delete product: ${error.message}`, 'error');
+    return;
+  }
   toast('Product deleted', 'success');
-  loadProducts();
+  await Promise.all([loadProducts(), loadPromotionRequests()]);
 };
 
 // ── Orders ────────────────────────────────────
@@ -546,7 +550,10 @@ async function loadPromotionRequests() {
       <td style="display:flex;gap:6px;">
         ${r.status==='pending' ? `
         <button class="btn btn-primary btn-sm" onclick="approvePromotion('${r.id}','${r.product_id}','${r.product?.seller_id}')">Approve</button>
-        <button class="btn btn-sm" style="background:rgba(239,68,68,.1);color:#EF4444;" onclick="rejectPromotion('${r.id}','${r.product_id}')">Reject</button>` : '—'}
+        <button class="btn btn-sm" style="background:rgba(239,68,68,.1);color:#EF4444;" onclick="rejectPromotion('${r.id}','${r.product_id}')">Reject</button>`
+        : r.status === 'approved' ? `
+        <button class="btn btn-sm" style="background:rgba(239,68,68,.1);color:#EF4444;" onclick="deleteProduct('${r.product_id}')">Delete Product</button>`
+        : '—'}
       </td>
     </tr>`).join('')}
   </tbody></table>`;

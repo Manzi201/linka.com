@@ -695,7 +695,6 @@
     scrollbar-width: thin;
   }
 
-  .marketplace-main>#products-end,
   .marketplace-main>#services-end {
     flex-shrink: 0;
   }
@@ -1187,35 +1186,59 @@
   gap: 4px;
 }
 
-.house-img-meta {
-  position: absolute;
-  right: 10px;
-  bottom: 10px;
-  left: 10px;
+.house-thumbnails {
   display: flex;
-  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  overflow-x: auto;
+  background: var(--surface);
+  scrollbar-width: thin;
+}
+
+.house-thumbnail {
+  flex: 0 0 72px;
+  width: 72px;
+  height: 56px;
+  overflow: hidden;
+  border: 2px solid transparent;
+  border-radius: 9px;
+  background: var(--surface-2);
+}
+
+.house-thumbnail.active {
+  border-color: var(--linka-pink);
+}
+
+.house-thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.house-meta {
+  display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  padding: 7px 9px;
-  border-radius: 10px;
-  background: rgba(15, 23, 42, .78);
-  backdrop-filter: blur(6px);
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
 }
 
 .house-meta-item {
   display: flex;
   align-items: center;
   gap: 4px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
-  color: #fff;
+  color: var(--text-secondary);
   white-space: nowrap;
 }
 
 .house-meta-item svg {
-  width: 14px;
-  height: 14px;
-  flex: 0 0 14px;
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
 }
 
 /* ── Chat ───────────────────────────────────── */
@@ -3232,13 +3255,6 @@
   grid-column: 1 / -1;
 }
 
-#houses-end {
-  padding: 8px;
-  color: var(--text-muted);
-  font-size: 13px;
-  text-align: center;
-}
-
 @media (min-width: 769px) {
   .page-root.realestate-page {
     height: 100vh;
@@ -3284,9 +3300,6 @@
     scrollbar-width: thin;
   }
 
-  .realestate-main > #houses-end {
-    flex-shrink: 0;
-  }
 }
 
 @media (max-width: 1024px) {
@@ -3415,6 +3428,12 @@
     width: 12px;
     height: 12px;
     flex-basis: 12px;
+  }
+
+  .house-thumbnail {
+    flex-basis: 58px;
+    width: 58px;
+    height: 46px;
   }
 
   .house-card-price-row {

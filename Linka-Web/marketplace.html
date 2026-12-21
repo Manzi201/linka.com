@@ -81,9 +81,6 @@
               <div class="spinner"></div>
             </div>
           </div>
-          <div id="products-end"
-            style="flex-shrink:0;text-align:center;padding:8px;font-size:13px;color:var(--text-muted);">
-          </div>
         </div>
       </div>
     </div>
@@ -841,7 +838,6 @@
       grid.scrollTop = 0;
       grid.innerHTML =
         '<div class="loading-center" style="grid-column:1/-1;"><div class="spinner"></div></div>';
-      document.getElementById("products-end").innerHTML = "";
       loadProducts();
     }
 
@@ -924,10 +920,6 @@
             products.push(p);
             grid.insertAdjacentHTML("beforeend", cardHTML(p));
           });
-          if (done) {
-            document.getElementById("products-end").innerHTML =
-              '<p style="color:var(--text-muted);font-size:13px;">All products loaded &#10003;</p>';
-          }
         }
       } catch (err) {
         console.error("loadProducts:", err);

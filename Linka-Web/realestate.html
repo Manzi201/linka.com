@@ -67,7 +67,6 @@
               <div class="spinner"></div>
             </div>
           </div>
-          <div id="houses-end"></div>
         </div>
       </div>
     </div>
@@ -213,7 +212,6 @@
       const grid = document.getElementById('houses-grid');
       grid.scrollTop = 0;
       grid.innerHTML = '<div class="loading-center"><div class="spinner"></div></div>';
-      document.getElementById('houses-end').innerHTML = '';
     }
     window.onSearch = debounce((q) => { searchQ = q.toLowerCase(); reset(); load(); }, 400);
     window.onFilter = (v) => { catFilter = v; reset(); load(); };
@@ -244,11 +242,11 @@
         return;
       }
       (data ?? []).forEach(h => { houses.push(h); grid.insertAdjacentHTML('beforeend', renderCard(h)); });
-      if (done) document.getElementById('houses-end').innerHTML = '<p style="color:var(--text-muted);font-size:13px;">All properties loaded &#10003;</p>';
     }
 
     function renderCard(h) {
-      const img = h.images?.[0] ?? '';
+      const images = Array.isArray(h.images) ? h.images.filter(Boolean) : [];
+      const img = images[0] ?? '';
       const isOwner = user && h.owner_id === user.id;
       const metaItems = [
         h.bedrooms != null && h.bedrooms !== '' ? `${Bed} ${h.bedrooms} beds` : '',
@@ -258,8 +256,7 @@
       return `
   <div class="card house-card fade-up" onclick="openHouse('${h.id}')">
     <div class="house-img-wrap">
-      <img src="${esc(img)}" alt="${esc(h.title)}" loading="lazy" onerror="this.style.opacity='0';this.parentElement.style.background='var(--surface-2)'">
-      ${metaItems.length ? `<div class="house-img-meta">${metaItems.map(m => `<span class="house-meta-item">${m}</span>`).join('')}</div>` : ''}
+      <img class="house-main-img" src="${esc(img)}" alt="${esc(h.title)}" loading="lazy" onerror="this.style.opacity='0';this.parentElement.style.background='var(--surface-2)'">
       ${isOwner ? `
       <button class="product-like-btn" title="Delete property" style="background:rgba(239,68,68,.9);" onclick="event.stopPropagation();deleteHouseItem('${h.id}')">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
@@ -268,16 +265,33 @@
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
       </button>` : ''}
     </div>
+    ${images.length > 1 ? `<div class="house-thumbnails" aria-label="Property photos">${images.map((url, index) => `
+      <button type="button" class="house-thumbnail${index === 0 ? ' active' : ''}" aria-label="Show photo ${index + 1}" onclick="event.stopPropagation();selectHouseCardImage('${h.id}',${index},this)">
+        <img src="${esc(url)}" alt="" loading="lazy">
+      </button>`).join('')}
+    </div>` : ''}
     <div class="house-info">
       <div class="house-card-price-row">
         <span class="house-card-price">${Number(h.price).toLocaleString()} RWF${h.category === 'For Rent' ? '/mo' : ''}</span>
         <span class="badge ${h.category === 'For Sale' ? 'badge-pink' : 'badge-blue'}">${esc(h.category ?? 'For Rent')}</span>
       </div>
+      ${metaItems.length ? `<div class="house-meta">${metaItems.map(m => `<span class="house-meta-item">${m}</span>`).join('')}</div>` : ''}
       <div class="house-title">${esc(h.title)}</div>
       <div class="house-location">${MapPin} ${esc(h.location)}</div>
     </div>
   </div>`;
     }
+
+    window.selectHouseCardImage = (id, index, button) => {
+      const house = houses.find(item => item.id === id);
+      const image = house?.images?.filter(Boolean)?.[index];
+      const card = button.closest('.house-card');
+      const mainImage = card?.querySelector('.house-main-img');
+      if (!image || !mainImage) return;
+      mainImage.src = image;
+      card.querySelectorAll('.house-thumbnail').forEach(item => item.classList.remove('active'));
+      button.classList.add('active');
+    };
 
     window.openHouse = (id) => {
       const h = houses.find(x => x.id === id);

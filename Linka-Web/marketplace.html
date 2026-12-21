@@ -1329,55 +1329,91 @@
       }
     };
 
+    let _sellUrls = [];
+    let _editingProduct = null;
+
+    function renderSellImagePreview() {
+      const preview = document.getElementById('s-img-preview');
+      if (!preview) return;
+      preview.innerHTML = _sellUrls.map((url, index) => `
+        <div style="position:relative;width:72px;height:72px;flex-shrink:0;">
+          <img src="${esc(url)}" alt="" style="width:72px;height:72px;object-fit:contain;border-radius:8px;border:1.5px solid var(--border);background:var(--surface-2);">
+          <button type="button" data-remove-sell-image="${index}" aria-label="Remove photo" style="position:absolute;top:-6px;right:-6px;width:20px;height:20px;border-radius:50%;background:#EF4444;color:#fff;border:none;font-size:14px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1;">&times;</button>
+        </div>`).join('');
+    }
+
+    function resetSellForm() {
+      document.getElementById('sell-form')?.reset();
+      _sellUrls = [];
+      _editingProduct = null;
+      const preview = document.getElementById('s-img-preview');
+      if (preview) preview.innerHTML = '';
+      const imageInput = document.getElementById('s-images');
+      if (imageInput) imageInput.value = '';
+      const title = document.querySelector('#modal-sell .modal-header h2');
+      if (title) title.textContent = 'List a Product';
+      const submitBtn = document.getElementById('sell-btn');
+      if (submitBtn) {
+        submitBtn.textContent = 'Publish Listing';
+        submitBtn.disabled = false;
+      }
+      const unitLabel = document.getElementById('s-unit-label');
+      if (unitLabel) unitLabel.textContent = '';
+      window.updateSellVariantField?.();
+    }
+
+    document.getElementById('s-img-preview').addEventListener('click', (event) => {
+      const button = event.target.closest('[data-remove-sell-image]');
+      if (!button) return;
+      _sellUrls.splice(Number(button.dataset.removeSellImage), 1);
+      renderSellImagePreview();
+    });
+
     // ── Edit product ─────────────────────────────────────────────
-    window.openEditProductModal = async (id) => {
+    window.openEditProductModal = (id) => {
       const p = products.find(x => x.id === id);
-      if (!p) return;
-      // Re-use the sell modal but pre-fill it and switch to update mode
-      openProductModal_guard();
-      await new Promise(r => setTimeout(r, 80)); // wait for modal fields to render
+      if (!p) {
+        toast('Product not found.', 'error');
+        return;
+      }
+      if (!user || p.seller_id !== user.id) {
+        toast('You can only edit your own products.', 'error');
+        return;
+      }
+      resetSellForm();
+      const modal = document.getElementById('modal-sell');
+      const form = document.getElementById('sell-form');
+      const submitBtn = document.getElementById('sell-btn');
+      if (!modal || !form || !submitBtn) {
+        toast('Could not open the product editor. Please refresh and try again.', 'error');
+        return;
+      }
+      _editingProduct = p;
       const setVal = (elId, val) => { const el = document.getElementById(elId); if (el) el.value = val ?? ''; };
+      const category = document.getElementById('s-cat');
+      if (category && p.category && !Array.from(category.options).some(option => option.value === p.category)) {
+        const option = document.createElement('option');
+        option.value = p.category;
+        option.textContent = p.category;
+        category.add(option);
+      }
       setVal('s-name', p.name);
       setVal('s-price', p.price);
-      setVal('s-old-price', p.old_price ?? '');
-      setVal('s-category', p.category ?? '');
+      setVal('s-oldprice', p.old_price ?? '');
+      setVal('s-cat', p.category ?? '');
       setVal('s-desc', p.description ?? '');
       setVal('s-phone', p.seller_phone ?? '');
-      setVal('s-location', p.location ?? '');
-      setVal('s-qty', p.stock_quantity ?? 1);
-      // Switch the submit button to Update mode
-      const submitBtn = document.getElementById('submit-product-btn') ?? document.querySelector('#product-form button[type=submit]');
-      if (submitBtn) {
-        submitBtn.textContent = 'Update Product';
-        submitBtn.dataset.editId = id;
-      }
-      const form = document.getElementById('product-form') ?? document.querySelector('form[onsubmit*="handleSell"]');
-      if (form) {
-        form._editId = id;
-        form.onsubmit = async (e) => {
-          e.preventDefault();
-          submitBtn.textContent = 'Saving...'; submitBtn.disabled = true;
-          const updates = {
-            name: document.getElementById('s-name')?.value,
-            price: Number(document.getElementById('s-price')?.value) || p.price,
-            old_price: Number(document.getElementById('s-old-price')?.value) || null,
-            category: document.getElementById('s-category')?.value,
-            description: document.getElementById('s-desc')?.value,
-            seller_phone: document.getElementById('s-phone')?.value || null,
-            location: document.getElementById('s-location')?.value || null,
-            stock_quantity: Number(document.getElementById('s-qty')?.value) || 1,
-          };
-          const { error } = await supabase.from('products').update(updates).eq('id', id).eq('seller_id', user.id);
-          submitBtn.textContent = 'Update Product'; submitBtn.disabled = false;
-          if (error) { toast(error.message, 'error'); return; }
-          toast('Product updated! ✅', 'success');
-          closeModal('modal-product');
-          // Reset form to create mode
-          form.onsubmit = null; form._editId = null;
-          submitBtn.textContent = 'List Product'; delete submitBtn.dataset.editId;
-          reset(); loadProducts();
-        };
-      }
+      setVal('s-loc', p.location ?? '');
+      setVal('s-stock', p.stock_quantity ?? 1);
+      setVal('s-sizes', Array.isArray(p.available_sizes) ? p.available_sizes.join(', ') : p.available_sizes ?? '');
+      setVal('s-order-method', p.order_method ?? 'both');
+      category?.dispatchEvent(new Event('change', { bubbles: true }));
+      _sellUrls = Array.isArray(p.images) ? [...p.images] : [];
+      renderSellImagePreview();
+      const title = modal.querySelector('.modal-header h2');
+      if (title) title.textContent = 'Edit Product';
+      submitBtn.textContent = 'Update Product';
+      modal.classList.add('open');
     };
 
     // --Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬ Sell product Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬
@@ -1451,10 +1487,7 @@
         catSel.innerHTML = `<option value="">Select a category</option>` +
           allowed.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
       }
-      // reset preview
-      document.getElementById("s-img-preview").innerHTML = "";
-      document.getElementById("s-images").value = "";
-      _sellUrls = [];
+      resetSellForm();
       document.getElementById("modal-sell").classList.add("open");
     };
     window.adjSellQty = (d) => {
@@ -1485,12 +1518,10 @@
     });
 
     // Multi-image preview with remove
-    let _sellUrls = [];
     document.getElementById("s-images").addEventListener(
       "change",
       async (e) => {
         const btn = document.getElementById("sell-btn");
-        const preview = document.getElementById("s-img-preview");
         btn.disabled = true;
         btn.textContent = "Uploading...";
         for (const f of e.target.files) {
@@ -1508,18 +1539,11 @@
             supabase.storage.from("ads").getPublicUrl(path).data
               .publicUrl;
           _sellUrls.push(url);
-          const idx = _sellUrls.length - 1;
-          const thumb = document.createElement("div");
-          thumb.style.cssText =
-            "position:relative;width:72px;height:72px;flex-shrink:0;";
-          thumb.innerHTML = `<img src="${esc(url)
-            }" style="width:72px;height:72px;object-fit:contain;border-radius:8px;border:1.5px solid var(--border);background:var(--surface-2);">
-          <button type="button" onclick="this.parentElement.remove();_sellUrls.splice(${idx},1)" style="position:absolute;top:-6px;right:-6px;width:20px;height:20px;border-radius:50%;background:#EF4444;color:#fff;border:none;font-size:14px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1;">&times;</button>`;
-          preview.appendChild(thumb);
+          renderSellImagePreview();
         }
         e.target.value = "";
         btn.disabled = false;
-        btn.textContent = "Publish Listing";
+        btn.textContent = _editingProduct ? "Update Product" : "Publish Listing";
       },
     );
 
@@ -1546,11 +1570,67 @@
 
     window.handleSell = async (e) => {
       e.preventDefault();
+      const btn = document.getElementById("sell-btn");
+      if (_editingProduct) {
+        const product = _editingProduct;
+        if (!_sellUrls.length) {
+          toast("Add at least one photo", "error");
+          return;
+        }
+        btn.textContent = "Saving...";
+        btn.disabled = true;
+        const updates = {
+          name: document.getElementById("s-name").value.trim(),
+          price: Number(document.getElementById("s-price").value),
+          old_price: Number(document.getElementById("s-oldprice").value) || null,
+          category: document.getElementById("s-cat").value,
+          description: document.getElementById("s-desc").value,
+          seller_phone: document.getElementById("s-phone").value || null,
+          location: document.getElementById("s-loc").value || null,
+          stock_quantity: Number(document.getElementById("s-stock").value) || 1,
+          available_sizes: document.getElementById("s-sizes").value
+            .split(",").map(value => value.trim()).filter(Boolean),
+          order_method: document.getElementById("s-order-method").value,
+          images: [..._sellUrls],
+        };
+        let result;
+        try {
+          result = await supabase.from("products").update(updates)
+            .eq("id", product.id).eq("seller_id", user.id)
+            .select("id").maybeSingle();
+          if (result.error?.code === "42703") {
+            const legacyUpdates = { ...updates };
+            delete legacyUpdates.order_method;
+            result = await supabase.from("products").update(legacyUpdates)
+              .eq("id", product.id).eq("seller_id", user.id)
+              .select("id").maybeSingle();
+          }
+        } catch (error) {
+          btn.textContent = "Update Product";
+          btn.disabled = false;
+          toast(error.message || "Could not update product.", "error");
+          return;
+        }
+        btn.textContent = "Update Product";
+        btn.disabled = false;
+        if (result.error) {
+          toast(result.error.message, "error");
+          return;
+        }
+        if (!result.data) {
+          toast("Product not found or you do not have permission to edit it.", "error");
+          return;
+        }
+        toast("Product updated!", "success");
+        closeModal("modal-sell");
+        resetAndLoad();
+        return;
+      }
+
       if (!_sellUrls.length) {
         toast("Add at least one photo", "error");
         return;
       }
-      const btn = document.getElementById("sell-btn");
       btn.textContent = "Publishing...";
       btn.disabled = true;
       const listing = {
@@ -1584,14 +1664,14 @@
       }
       toast("Product listed!", "success");
       closeModal("modal-sell");
-      _sellUrls = [];
-      document.getElementById("s-img-preview").innerHTML = "";
       resetAndLoad();
     };
 
     // --Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬ Helpers Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬
-    window.closeModal = (id) =>
+    window.closeModal = (id) => {
       document.getElementById(id)?.classList.remove("open");
+      if (id === 'modal-sell') resetSellForm();
+    };
 
     // -- Place Order --
     let _orderProduct = null;

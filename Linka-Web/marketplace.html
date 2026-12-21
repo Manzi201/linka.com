@@ -1300,11 +1300,11 @@
       const name = p.name ?? "";
       const loc = p.location ?? "Rwanda";
       const qty = selQty ?? 1;
-      const size = selSize ? `\n👕 Size: ${selSize}` : '';
+      const size = selSize ? `\nSize: ${selSize}` : '';
       const imgUrl = whatsappImageUrl((selProd && selProd._activeImgUrl) || p.images?.[0] || '', 'product');
-      const imgLine = imgUrl ? `\n\n🖼️ Product photo:\n${imgUrl}` : '';
+      const imgLine = imgUrl ? `\n\nProduct photo:\n${imgUrl}` : '';
       const totalPrice = (Number(p.price) * qty).toLocaleString();
-      const msgText = `Hello! 👋 I'd like to order from *Linka*:\n\n🛒 *${name}*\n💰 Price: ${price} RWF × ${qty} = ${totalPrice} RWF\n📦 Qty: ${qty}${size}\n📍 Location: ${loc}${imgLine}\n\nIs this available? Please confirm my order!`;
+      const msgText = `Hello! I'd like to order from Linka:\n\nProduct: ${name}\nPrice: ${price} RWF × ${qty} = ${totalPrice} RWF\nQty: ${qty}${size}\nLocation: ${loc}${imgLine}\n\nIs this available? Please confirm my order!`;
       const waUrl = 'https://wa.me/' + phone.replace(/\D/g, '').replace(/^0/, '250') + '?text=' + encodeURIComponent(msgText);
       const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
       if (isMobile) window.location.assign(waUrl);

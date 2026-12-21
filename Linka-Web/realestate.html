@@ -92,7 +92,7 @@
   <div class="modal-backdrop" id="modal-list">
     <div class="modal">
       <div class="modal-header">
-        <h2 style="font-weight:900;">List Property</h2>
+        <h2 id="list-modal-title" style="font-weight:900;">List Property</h2>
         <button onclick="closeModal('modal-list')" class="modal-close"><svg xmlns="http://www.w3.org/2000/svg"
             width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
             stroke-linecap="round" stroke-linejoin="round">
@@ -120,7 +120,7 @@
           <textarea class="input" id="l-desc" rows="3" placeholder="Description" style="resize:none;"></textarea>
           <input class="input" id="l-phone" type="tel" placeholder="Contact WhatsApp number">
           <div>
-            <label class="form-label">Photos *</label>
+            <label class="form-label" id="l-images-label">Photos *</label>
             <input type="file" class="input" id="l-images" accept="image/*" multiple required>
           </div>
           <button type="submit" class="btn btn-primary" style="width:100%;" id="list-btn">List Property</button>
@@ -343,6 +343,7 @@
         toast(`${bt} sellers cannot list Real Estate. Only "Real Estate" business type is allowed here.`, 'error');
         return;
       }
+      resetListFormToCreateMode();
       // Pre-select category from active chip
       const lCat = document.getElementById('l-cat');
       if (lCat && catFilter) lCat.value = catFilter;
@@ -360,8 +361,32 @@
       const lCat = document.getElementById('l-cat');
       if (lCat && isLand) lCat.value = 'Land';
     }
+
+    function resetListFormToCreateMode() {
+      const form = document.getElementById('list-form');
+      if (!form) return;
+      form.reset();
+      form.onsubmit = e => window.handleList(e);
+      form._editId = null;
+      const btn = document.getElementById('list-btn');
+      if (btn) {
+        btn.textContent = 'List Property';
+        btn.disabled = false;
+        delete btn._editId;
+      }
+      const modalTitle = document.getElementById('list-modal-title');
+      if (modalTitle) modalTitle.textContent = 'List Property';
+      const images = document.getElementById('l-images');
+      if (images) images.required = true;
+      const imagesLabel = document.getElementById('l-images-label');
+      if (imagesLabel) imagesLabel.textContent = 'Photos *';
+    }
+
     window.closePropModal = (e) => { if (e.target === e.currentTarget) closeModal('modal-house'); };
-    window.closeModal = (id) => document.getElementById(id).classList.remove('open');
+    window.closeModal = (id) => {
+      if (id === 'modal-list') resetListFormToCreateMode();
+      document.getElementById(id).classList.remove('open');
+    };
 
     window.handleList = async (e) => {
       e.preventDefault();
@@ -407,6 +432,11 @@
     window.openEditHouseModal = id => {
       const h = houses.find(x => x.id === id);
       if (!h) return;
+      if (!user || h.owner_id !== user.id) {
+        toast('You can only edit your own property.', 'error');
+        return;
+      }
+      resetListFormToCreateMode();
       // Pre-fill the existing list form
       const setVal = (elId, val) => { const el = document.getElementById(elId); if (el) el.value = val ?? ''; };
       setVal('l-title', h.title);
@@ -419,8 +449,14 @@
       setVal('l-baths', h.bathrooms ?? '');
       setVal('l-area', h.area ?? '');
       toggleLandFields(h.category);
+      const imagesInput = document.getElementById('l-images');
+      if (imagesInput) imagesInput.required = false;
+      const imagesLabel = document.getElementById('l-images-label');
+      if (imagesLabel) imagesLabel.textContent = 'Photos (optional; leave empty to keep current photos)';
       const btn = document.getElementById('list-btn');
       if (btn) { btn.textContent = 'Update Property'; btn._editId = id; }
+      const modalTitle = document.getElementById('list-modal-title');
+      if (modalTitle) modalTitle.textContent = 'Edit Property';
       const form = document.getElementById('list-form');
       if (form) {
         form._editId = id;
@@ -445,19 +481,20 @@
             for (const f of files) {
               const path = `houses/${Date.now()}_${f.name}`;
               const { error: upErr } = await supabase.storage.from('ads').upload(path, f);
-              if (!upErr) urls.push(supabase.storage.from('ads').getPublicUrl(path).data.publicUrl);
+              if (upErr) {
+                btn.textContent = 'Update Property'; btn.disabled = false;
+                toast(upErr.message, 'error');
+                return;
+              }
+              urls.push(supabase.storage.from('ads').getPublicUrl(path).data.publicUrl);
             }
-            if (urls.length) updates.images = urls;
+            updates.images = urls;
           }
           const { error } = await supabase.from('houses').update(updates).eq('id', id).eq('owner_id', user.id);
           btn.textContent = 'Update Property'; btn.disabled = false;
           if (error) { toast(error.message, 'error'); return; }
           toast('Property updated! ✅', 'success');
           closeModal('modal-list');
-          // Reset form to create mode
-          form.onsubmit = null; form._editId = null;
-          btn.textContent = 'List Property'; delete btn._editId;
-          document.getElementById('l-images').removeAttribute('required');
           reset(); load();
         };
       }

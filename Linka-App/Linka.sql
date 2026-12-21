@@ -149,6 +149,7 @@ CREATE TABLE IF NOT EXISTS public.products (
   longitude DOUBLE PRECISION,
   available_sizes TEXT[] DEFAULT '{}',
   delivery_options TEXT[] DEFAULT '{Delivery, Pickup}',
+  order_method TEXT DEFAULT 'both' CHECK (order_method IN ('system', 'whatsapp', 'both')),
   created_at TIMESTAMP WITH TIME ZONE DEFAULT TIMEZONE('utc'::text, NOW()) NOT NULL
 );
 

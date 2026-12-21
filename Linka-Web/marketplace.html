@@ -6,13 +6,6 @@
   <meta name="netlify-identity-widget" content="false">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <script>
-    if (/^\/product\//.test(location.pathname)) {
-      const base = document.createElement('base');
-      base.href = '/';
-      document.head.prepend(base);
-    }
-  </script>
   <meta name="google-adsense-account" content="ca-pub-4895191113794498">
   <title>Marketplace</title>
   <link rel="icon" href="assets/logo.png">
@@ -50,9 +43,16 @@
             <div
               style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px">
               <h1 class="marketplace-title">Marketplace</h1>
-              <button class="btn btn-primary" onclick="openProductModal()" style="flex-shrink: 0">
-                + Sell
-              </button>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <button class="btn btn-secondary" onclick="openCart()" style="position:relative;flex-shrink:0;">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L21 8H6"/></svg>
+                  Cart
+                  <span id="cart-count" style="display:none;position:absolute;top:-7px;right:-7px;min-width:20px;height:20px;border-radius:999px;background:var(--linka-pink);color:#fff;font-size:11px;font-weight:900;align-items:center;justify-content:center;">0</span>
+                </button>
+                <button class="btn btn-primary" onclick="openProductModal()" style="flex-shrink: 0">
+                  + Sell
+                </button>
+              </div>
             </div>
             <!-- Filter row: single row on desktop, stacked on mobile -->
             <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap">
@@ -315,6 +315,22 @@
               style="resize: none"></textarea>
           </div>
 
+          <!-- Ordering and variant settings -->
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div>
+              <label class="form-label">Order Method *</label>
+              <select class="input" id="s-order-method" required>
+                <option value="system">Place order in Linka</option>
+                <option value="whatsapp">Order via WhatsApp</option>
+                <option value="both">Both options</option>
+              </select>
+            </div>
+            <div id="s-size-field">
+              <label class="form-label" id="s-size-label">Sizes / Variants (optional)</label>
+              <input class="input" id="s-sizes" placeholder="M, L, XL">
+            </div>
+          </div>
+
           <!-- Contact & location -->
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px">
             <div>
@@ -404,9 +420,11 @@
               </select>
             </div>
           </div>
-          <div>
-            <label class="form-label">Size (optional)</label>
-            <input class="input" id="o-size" placeholder="e.g. M, L, XL or leave blank">
+          <div id="o-size-field" style="display:none;">
+            <label class="form-label" id="o-size-label">Size / Variant</label>
+            <select class="input" id="o-size">
+              <option value="">Select an option</option>
+            </select>
           </div>
           <div>
             <label class="form-label">Note to seller (optional)</label>
@@ -423,6 +441,20 @@
             Confirm Order
           </button>
         </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Modal -->
+  <div class="modal-backdrop" id="modal-cart" onclick="if(event.target===this)closeModal('modal-cart')">
+    <div class="modal" style="max-width:620px;" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h2 style="font-weight:900;">My Cart</h2>
+        <button onclick="closeModal('modal-cart')" class="modal-close">&#215;</button>
+      </div>
+      <div class="modal-body">
+        <div id="cart-items"></div>
+        <div id="cart-footer" style="display:flex;flex-direction:column;gap:12px;margin-top:16px;"></div>
       </div>
     </div>
   </div>
@@ -587,10 +619,6 @@
     ];
 
     const openGroups = new Set();
-    const sharedProductId =
-      new URLSearchParams(location.search).get("product") ??
-      location.pathname.match(/^\/product\/([^/]+)\/?$/)?.[1] ??
-      null;
     const catParam = new URLSearchParams(location.search).get("cat");
     if (catParam) {
       activeCategory = catParam;
@@ -606,7 +634,6 @@
     renderMobileNav("marketplace");
     renderSidebar();
     loadProducts();
-    if (sharedProductId) loadSharedProduct(sharedProductId);
     renderFooter();
 
     getOptionalUser(supabase).then(async (u) => {
@@ -635,6 +662,7 @@
         grid.scrollTop + grid.clientHeight >= grid.scrollHeight - 300
       ) loadProducts();
     });
+
     // --Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬ Navbar Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬
     function renderNavbar() {
       const dark =
@@ -830,21 +858,28 @@
             : "created_at";
         const sortAsc = sortMode === "price_asc";
 
-        let q = supabase.from("products")
-          .select(
-            "id,seller_id,name,price,old_price,images,category,location,seller_phone,description,available_sizes,stock_quantity,is_negotiable,created_at",
-          )
-          .order(sortCol, { ascending: sortAsc })
-          .range(page * PER, (page + 1) * PER - 1);
-
         const catVals = activeCategoryValues();
-        if (catVals) {
-          if (catVals.length === 1) q = q.eq("category", catVals[0]);
-          else q = q.in("category", catVals);
+        const buildQuery = (selectColumns) => {
+          let query = supabase.from("products")
+            .select(selectColumns)
+            .order(sortCol, { ascending: sortAsc })
+            .range(page * PER, (page + 1) * PER - 1);
+          if (catVals) {
+            if (catVals.length === 1) query = query.eq("category", catVals[0]);
+            else query = query.in("category", catVals);
+          }
+          if (searchQuery) query = query.ilike("name", `%${searchQuery}%`);
+          return query;
+        };
+        let result = await buildQuery(
+          "id,seller_id,name,price,old_price,images,category,location,seller_phone,description,available_sizes,delivery_options,stock_quantity,is_negotiable,order_method,created_at",
+        );
+        if (result.error?.code === "42703") {
+          result = await buildQuery(
+            "id,seller_id,name,price,old_price,images,category,location,seller_phone,description,available_sizes,stock_quantity,is_negotiable,created_at",
+          );
         }
-        if (searchQuery) q = q.ilike("name", `%${searchQuery}%`);
-
-        const { data, error } = await q;
+        const { data, error } = result;
         if (error) throw error;
         let rows = data ?? [];
 
@@ -963,15 +998,13 @@
             : `<div class="product-seller-link">${avatar}<span>${esc(sellerName)}</span></div>`
           : ""
         }
-    ${!soldOut && phone
+    ${!soldOut
           ? `
-    <button class="product-whatsapp-btn" onclick="event.stopPropagation();doWhatsApp('${p.id}')">
-      Order via WhatsApp
-    </button>`
-          : !soldOut
-            ? `<div class="product-seller">${MapPin} ${esc(p.location ?? "Rwanda")
-            }</div>`
-            : `<div style="font-size:12px;font-weight:700;color:var(--text-muted);margin-top:6px;">This item is sold out</div>`
+    <div style="display:flex;flex-direction:column;gap:6px;margin-top:6px;">
+      ${p.order_method !== "whatsapp" ? `<button class="btn btn-primary" style="width:100%;justify-content:center;min-height:38px;font-size:12px;" onclick="event.stopPropagation();openOrderModal('${p.id}')">Place Order</button>` : ""}
+      ${p.order_method !== "system" && phone ? `<button class="product-whatsapp-btn" onclick="event.stopPropagation();doWhatsApp('${p.id}')">Order via WhatsApp</button>` : ""}
+    </div>`
+          : `<div style="font-size:12px;font-weight:700;color:var(--text-muted);margin-top:6px;">This item is sold out</div>`
         }
   </div>
 </div>`;
@@ -979,8 +1012,8 @@
 
     // --Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬ Open product detail Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬
     let selProd = null, selQty = 1, selSize = null;
-    window.openProduct = (id, productData = null) => {
-      const p = productData ?? products.find((x) => x.id === id);
+    window.openProduct = (id) => {
+      const p = products.find((x) => x.id === id);
       if (!p) return;
       // Increment view count (fire-and-forget)
       supabase.rpc('increment_product_views', { product_id: id }).then(() => {
@@ -1082,11 +1115,15 @@
       <span style="font-size:12px;color:var(--text-muted);">${stock} in stock</span>
     </div>
     <div style="display:flex;flex-direction:column;gap:10px;margin-top:16px;">
-      ${phone
+      ${p.order_method !== "system" && phone
             ? `<button class="btn" style="background:#25D366;color:#fff;width:100%;justify-content:center;" onclick="doWhatsApp('${p.id}')">Order via WhatsApp</button>`
             : ""
           }
-      <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="openOrderModal('${p.id}')">${ShoppingCart} Place Order</button>
+      ${p.order_method !== "whatsapp"
+            ? `<button class="btn btn-secondary" style="width:100%;justify-content:center;" onclick="addToCart('${p.id}')">${ShoppingCart} Add to Cart</button>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="openOrderModal('${p.id}')">Place Order</button>`
+            : ""
+          }
     </div>
     ${p.is_negotiable
             ? `<p style="font-size:12px;color:var(--text-muted);margin-top:8px;text-align:center;">${Star} Price is negotiable</p>`
@@ -1268,34 +1305,18 @@
       if (!phone) { toast("No WhatsApp number", "error"); return; }
       const price = Number(p.price).toLocaleString();
       const name = p.name ?? "";
+      const loc = p.location ?? "Rwanda";
       const qty = selQty ?? 1;
-      const size = selSize ? `\nSize: ${selSize}` : '';
-      const productUrl = `https://linkamarket.store/product/${encodeURIComponent(p.id)}`;
+      const size = selSize ? `\n👕 Size: ${selSize}` : '';
+      const imgUrl = (selProd && selProd._activeImgUrl) || p.images?.[0] || '';
+      const imgLine = imgUrl ? `\n\n🖼️ Product photo:\n${imgUrl}` : '';
       const totalPrice = (Number(p.price) * qty).toLocaleString();
-      const msgText = `Hello! I'd like to order from Linka:\n\nProduct: ${name}\nPrice: ${price} RWF x ${qty} = ${totalPrice} RWF\nQuantity: ${qty}${size}\nProduct link: ${productUrl}\n\nIs this available? Please confirm my order!`;
+      const msgText = `Hello! 👋 I'd like to order from *Linka*:\n\n🛒 *${name}*\n💰 Price: ${price} RWF × ${qty} = ${totalPrice} RWF\n📦 Qty: ${qty}${size}\n📍 Location: ${loc}${imgLine}\n\nIs this available? Please confirm my order!`;
       const waUrl = 'https://wa.me/' + phone.replace(/\D/g, '').replace(/^0/, '250') + '?text=' + encodeURIComponent(msgText);
       const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
       if (isMobile) window.location.assign(waUrl);
       else window.open(waUrl, "_blank", "noopener");
     };
-
-    async function loadSharedProduct(id) {
-      try {
-        const { data: product, error } = await supabase.from("products")
-          .select("id,seller_id,name,price,old_price,images,category,location,seller_phone,description,available_sizes,stock_quantity,is_negotiable,created_at")
-          .eq("id", id)
-          .maybeSingle();
-        if (error) throw error;
-        if (!product) {
-          toast("This product is no longer available.", "error");
-          return;
-        }
-        window.openProduct(product.id, product);
-      } catch (error) {
-        console.error("loadSharedProduct:", error);
-        toast("Could not load this product. Please try again.", "error");
-      }
-    }
 
     // --Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬ Delete product Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬
     window.deleteProduct = async (id) => {
@@ -1516,6 +1537,27 @@
       },
     );
 
+    window.updateSellVariantField = () => {
+      const category = document.getElementById("s-cat")?.value ?? "";
+      const label = document.getElementById("s-size-label");
+      const input = document.getElementById("s-sizes");
+      if (!label || !input) return;
+      if (["Fashion", "Men Fashion", "Women Fashion", "Kids Fashion", "Shoes", "Bags & Accessories"].includes(category)) {
+        label.textContent = "Sizes / Variants";
+        input.placeholder = "S, M, L, XL";
+      } else if (["Phones & Tablets", "Computers & Laptops", "Electronics", "TV & Audio", "Cameras", "Gaming", "Appliances"].includes(category)) {
+        label.textContent = "Models / Colors";
+        input.placeholder = "Black, 128GB, 256GB";
+      } else if (["Vehicles", "Cars", "Motorcycles"].includes(category)) {
+        label.textContent = "Variants";
+        input.placeholder = "Color, model, year";
+      } else {
+        label.textContent = "Size / Variant (optional)";
+        input.placeholder = "e.g. Size, color, or model";
+      }
+    };
+    document.getElementById("s-cat")?.addEventListener("change", updateSellVariantField);
+
     window.handleSell = async (e) => {
       e.preventDefault();
       if (!_sellUrls.length) {
@@ -1525,7 +1567,7 @@
       const btn = document.getElementById("sell-btn");
       btn.textContent = "Publishing...";
       btn.disabled = true;
-      const { error } = await supabase.from("products").insert({
+      const listing = {
         seller_id: user.id,
         name: document.getElementById("s-name").value,
         price: Number(document.getElementById("s-price").value),
@@ -1538,8 +1580,16 @@
         location: document.getElementById("s-loc").value || "Rwanda",
         stock_quantity:
           Number(document.getElementById("s-stock").value) || 1,
+        available_sizes: document.getElementById("s-sizes").value
+          .split(",").map(v => v.trim()).filter(Boolean),
+        order_method: document.getElementById("s-order-method").value,
         images: _sellUrls,
-      });
+      };
+      let { error } = await supabase.from("products").insert(listing);
+      if (error?.code === "42703" && "order_method" in listing) {
+        delete listing.order_method;
+        ({ error } = await supabase.from("products").insert(listing));
+      }
       btn.textContent = "Publish Listing";
       btn.disabled = false;
       if (error) {
@@ -1586,9 +1636,17 @@
           </div>`;
       updateOrderTotal();
       // Set sizes if available
+      const sizeField = document.getElementById('o-size-field');
       const sizeEl = document.getElementById('o-size');
+      sizeEl.innerHTML = '<option value="">Select an option</option>';
       if (p.available_sizes?.length) {
-        sizeEl.placeholder = p.available_sizes.join(', ');
+        sizeField.style.display = '';
+        sizeEl.innerHTML += p.available_sizes.map(v =>
+          `<option value="${esc(v)}"${selSize === v ? ' selected' : ''}>${esc(v)}</option>`
+        ).join('');
+      } else {
+        sizeField.style.display = 'none';
+        sizeEl.value = '';
       }
       requestAnimationFrame(() => document.getElementById('modal-order').classList.add('open'));
     };
@@ -1604,6 +1662,153 @@
       if (el) el.textContent = (qty * price).toLocaleString() + ' RWF';
     }
     document.getElementById('o-qty')?.addEventListener('input', updateOrderTotal);
+
+    const CART_KEY = 'linka_cart';
+    const getCart = () => {
+      try { return JSON.parse(localStorage.getItem(CART_KEY) || '[]'); }
+      catch { return []; }
+    };
+    const saveCart = (cart) => {
+      localStorage.setItem(CART_KEY, JSON.stringify(cart));
+      updateCartCount();
+    };
+    function updateCartCount() {
+      const count = getCart().reduce((sum, item) => sum + Number(item.quantity || 1), 0);
+      const el = document.getElementById('cart-count');
+      if (!el) return;
+      el.textContent = count;
+      el.style.display = count ? 'flex' : 'none';
+    }
+    window.addToCart = (id) => {
+      if (!user) {
+        sessionStorage.setItem('linka_next', location.href);
+        location.href = 'login.html';
+        return;
+      }
+      const p = products.find(x => x.id === id);
+      if (!p || p.order_method === 'whatsapp') return;
+      const quantity = selProd?.id === id ? (selQty || 1) : 1;
+      const size = selProd?.id === id ? (selSize || null) : null;
+      const cart = getCart();
+      const existing = cart.find(i => i.product_id === id && i.size === size);
+      if (existing) existing.quantity = Math.min(p.stock_quantity ?? 99, existing.quantity + quantity);
+      else cart.push({
+        product_id: id,
+        seller_id: p.seller_id,
+        quantity: Math.min(p.stock_quantity ?? 99, quantity),
+        size,
+        selected_image: selProd?.id === id ? (p._activeImgUrl || p.images?.[0] || '') : (p.images?.[0] || ''),
+      });
+      saveCart(cart);
+      toast('Added to cart', 'success');
+    };
+    window.openCart = () => {
+      renderCart();
+      document.getElementById('modal-cart').classList.add('open');
+    };
+    window.removeCartItem = (index) => {
+      const cart = getCart();
+      cart.splice(index, 1);
+      saveCart(cart);
+      renderCart();
+    };
+    window.updateCartQty = (index, delta) => {
+      const cart = getCart();
+      const item = cart[index];
+      const p = products.find(x => x.id === item?.product_id);
+      if (!item || !p) return;
+      item.quantity = Math.max(1, Math.min(p.stock_quantity ?? 99, item.quantity + delta));
+      saveCart(cart);
+      renderCart();
+    };
+    function renderCart() {
+      const cart = getCart();
+      const itemsEl = document.getElementById('cart-items');
+      const footerEl = document.getElementById('cart-footer');
+      if (!cart.length) {
+        itemsEl.innerHTML = '<div class="empty-state"><h3>Your cart is empty</h3><p>Add products before placing an order.</p></div>';
+        footerEl.innerHTML = '';
+        return;
+      }
+      let total = 0;
+      itemsEl.innerHTML = cart.map((item, index) => {
+        const p = products.find(x => x.id === item.product_id);
+        if (!p) return '';
+        total += Number(p.price) * Number(item.quantity);
+        return `
+        <div style="display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);">
+          <img src="${esc(item.selected_image || p.images?.[0] || '')}" style="width:64px;height:64px;border-radius:10px;object-fit:cover;background:var(--surface-2);" onerror="this.style.opacity='.3'">
+          <div style="flex:1;min-width:0;">
+            <div style="font-weight:800;font-size:14px;">${esc(p.name)}</div>
+            ${item.size ? `<div style="font-size:12px;color:var(--text-secondary);margin-top:2px;">${esc(item.size)}</div>` : ''}
+            <div style="font-size:13px;color:var(--linka-pink);font-weight:900;margin-top:4px;">${(Number(p.price) * item.quantity).toLocaleString()} RWF</div>
+          </div>
+          <div style="display:flex;align-items:center;border:1px solid var(--border);border-radius:10px;overflow:hidden;">
+            <button type="button" onclick="updateCartQty(${index},-1)" style="width:34px;height:36px;border:none;background:var(--surface-2);cursor:pointer;">−</button>
+            <span style="min-width:34px;text-align:center;font-weight:800;">${item.quantity}</span>
+            <button type="button" onclick="updateCartQty(${index},1)" style="width:34px;height:36px;border:none;background:var(--surface-2);cursor:pointer;">+</button>
+          </div>
+          <button type="button" onclick="removeCartItem(${index})" title="Remove" style="border:none;background:none;color:#EF4444;cursor:pointer;">&#215;</button>
+        </div>`;
+      }).join('');
+      footerEl.innerHTML = `
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <input class="input" id="cart-name" placeholder="Your name" value="${esc(profile?.full_name ?? profile?.username ?? '')}">
+          <input class="input" id="cart-phone" type="tel" placeholder="Phone / WhatsApp" value="${esc(profile?.phone ?? '')}">
+        </div>
+        <input class="input" id="cart-address" placeholder="Delivery address *">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:12px;background:var(--surface-2);border-radius:12px;">
+          <span style="font-weight:800;">Total</span>
+          <span style="font-size:18px;font-weight:900;color:var(--linka-pink);">${total.toLocaleString()} RWF</span>
+        </div>
+        <button type="button" class="btn btn-primary" id="cart-checkout-btn" onclick="checkoutCart()" style="width:100%;justify-content:center;">Place Orders</button>`;
+    }
+    window.checkoutCart = async () => {
+      if (!user) { location.href = 'login.html'; return; }
+      const cart = getCart();
+      if (!cart.length) return;
+      const name = document.getElementById('cart-name')?.value.trim();
+      const phone = document.getElementById('cart-phone')?.value.trim();
+      const address = document.getElementById('cart-address')?.value.trim();
+      if (!name || !phone || !address) { toast('Enter name, phone, and delivery address', 'error'); return; }
+      const btn = document.getElementById('cart-checkout-btn');
+      btn.disabled = true; btn.textContent = 'Placing orders...';
+      const grouped = new Map();
+      cart.forEach(item => {
+        const p = products.find(x => x.id === item.product_id);
+        if (!p) return;
+        const sellerId = item.seller_id || p.seller_id;
+        if (!grouped.has(sellerId)) grouped.set(sellerId, []);
+        grouped.get(sellerId).push({ item, p });
+      });
+      let failed = false;
+      for (const [sellerId, entries] of grouped) {
+        for (const { item, p } of entries) {
+          const { error } = await supabase.from('orders').insert({
+            product_id: p.id,
+            buyer_id: user.id,
+            seller_id: sellerId,
+            quantity: item.quantity,
+            size: item.size,
+            delivery_option: 'Delivery',
+            delivery_address: address,
+            buyer_phone: phone,
+            buyer_name: name,
+            total_price: Number(p.price) * Number(item.quantity),
+            selected_image: item.selected_image || p.images?.[0] || null,
+            status: 'pending',
+          });
+          if (error) failed = true;
+        }
+      }
+      btn.disabled = false; btn.textContent = 'Place Orders';
+      if (failed) { toast('Some orders could not be placed', 'error'); return; }
+      localStorage.removeItem(CART_KEY);
+      updateCartCount();
+      closeModal('modal-cart');
+      toast('Orders placed! Sellers will contact you.', 'success');
+    };
+    updateCartCount();
 
     window.submitOrder = async (e) => {
       e.preventDefault();
@@ -1631,18 +1836,6 @@
       if (error) { toast(error.message, 'error'); return; }
       toast('Order placed! The seller will contact you.', 'success');
       closeModal('modal-order');
-      // Notify seller via WhatsApp — include the selected product image
-      const phone = p.seller_phone ?? p.seller?.phone;
-      if (phone) {
-        const selImg = p._selectedImg || p.images?.[0] || '';
-        const imgLine = selImg ? `\n\n🖼️ Selected photo:\n${selImg}` : '';
-        const sizeLine = document.getElementById('o-size').value ? `\n👕 Size/Color: ${document.getElementById('o-size').value}` : '';
-        const msg = `🛒 New Order on *Linka*!\n\n*${p.name}*\n📦 Qty: ${qty}${sizeLine}\n💰 Total: ${(qty * p.price).toLocaleString()} RWF\n👤 Buyer: ${document.getElementById('o-name').value}\n📞 Phone: ${document.getElementById('o-phone').value}\n📍 Address: ${document.getElementById('o-address').value}${imgLine}`;
-        const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-        const waUrl = `https://wa.me/${phone.replace(/\D/g, '').replace(/^0/, '250')}?text=${encodeURIComponent(msg)}`;
-        if (isMobile) window.location.assign(waUrl);
-        else window.open(waUrl, '_blank', 'noopener');
-      }
     };
 
     // Close product modal only when clicking the dark backdrop area,

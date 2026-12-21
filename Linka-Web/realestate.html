@@ -159,9 +159,16 @@
     else initNotificationsBell();
     load();
     renderFooter();
-    window.addEventListener('scroll', () => {
-      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 300 && !loading && !done) load();
-    }, { passive: true });
+    const housesGrid = document.getElementById('houses-grid');
+    const loadMoreOnScroll = () => {
+      const gridIsScrollable = housesGrid.scrollHeight > housesGrid.clientHeight;
+      const nearEnd = gridIsScrollable
+        ? housesGrid.scrollTop + housesGrid.clientHeight >= housesGrid.scrollHeight - 300
+        : window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 300;
+      if (nearEnd && !loading && !done) load();
+    };
+    housesGrid.addEventListener('scroll', loadMoreOnScroll, { passive: true });
+    window.addEventListener('scroll', loadMoreOnScroll, { passive: true });
 
     function renderNavbar() {
       const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
@@ -203,7 +210,9 @@
       page = 0;
       done = false;
       window.scrollTo({ top: 0, behavior: 'smooth' });
-      document.getElementById('houses-grid').innerHTML = '<div class="loading-center"><div class="spinner"></div></div>';
+      const grid = document.getElementById('houses-grid');
+      grid.scrollTop = 0;
+      grid.innerHTML = '<div class="loading-center"><div class="spinner"></div></div>';
       document.getElementById('houses-end').innerHTML = '';
     }
     window.onSearch = debounce((q) => { searchQ = q.toLowerCase(); reset(); load(); }, 400);

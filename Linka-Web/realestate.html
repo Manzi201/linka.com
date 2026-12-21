@@ -251,14 +251,15 @@
       const img = h.images?.[0] ?? '';
       const isOwner = user && h.owner_id === user.id;
       const metaItems = [
-        h.bedrooms ? `${Bed} ${h.bedrooms} beds` : '',
-        h.bathrooms ? `${Bath} ${h.bathrooms} baths` : '',
-        h.area ? `${Maximize2} ${h.area}m²` : '',
+        h.bedrooms != null && h.bedrooms !== '' ? `${Bed} ${h.bedrooms} beds` : '',
+        h.bathrooms != null && h.bathrooms !== '' ? `${Bath} ${h.bathrooms} baths` : '',
+        h.area != null && h.area !== '' ? `${Maximize2} ${h.area}m²` : '',
       ].filter(Boolean);
       return `
   <div class="card house-card fade-up" onclick="openHouse('${h.id}')">
     <div class="house-img-wrap">
       <img src="${esc(img)}" alt="${esc(h.title)}" loading="lazy" onerror="this.style.opacity='0';this.parentElement.style.background='var(--surface-2)'">
+      ${metaItems.length ? `<div class="house-img-meta">${metaItems.map(m => `<span class="house-meta-item">${m}</span>`).join('')}</div>` : ''}
       ${isOwner ? `
       <button class="product-like-btn" title="Delete property" style="background:rgba(239,68,68,.9);" onclick="event.stopPropagation();deleteHouseItem('${h.id}')">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
@@ -274,7 +275,6 @@
       </div>
       <div class="house-title">${esc(h.title)}</div>
       <div class="house-location">${MapPin} ${esc(h.location)}</div>
-      ${metaItems.length ? `<div class="house-meta">${metaItems.map(m => `<span class="house-meta-item">${m}</span>`).join('')}</div>` : ''}
     </div>
   </div>`;
     }

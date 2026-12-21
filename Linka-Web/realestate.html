@@ -22,43 +22,55 @@
   <nav class="navbar" id="navbar"></nav>
 
   <main class="page-root realestate-page">
-    <header class="realestate-toolbar">
-      <div class="realestate-toolbar-inner">
-        <h1 class="sr-only">Real Estate</h1>
-        <label class="realestate-search">
-          <span class="sr-only">Search properties by location or title</span>
-          <input class="input" placeholder="Search location, title..." id="re-search" oninput="onSearch(this.value)">
-        </label>
-        <nav id="re-cat-sidebar" class="realestate-type-filters" aria-label="Filter by property type">
-          <button class="re-chip-side active" data-type="" onclick="setReType('',this)">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-            All Properties
-          </button>
-          <button class="re-chip-side" data-type="For Rent" onclick="setReType('For Rent',this)">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-            For Rent
-          </button>
-          <button class="re-chip-side" data-type="For Sale" onclick="setReType('For Sale',this)">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
-            For Sale
-          </button>
-          <button class="re-chip-side" data-type="Land" onclick="setReType('Land',this)">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l4-8 4 4 3-6 4 10"/><path d="M3 21h18"/></svg>
-            Land
-          </button>
-        </nav>
-        <button class="btn btn-primary realestate-list-button" onclick="openListModal()">+ List Property</button>
-      </div>
-    </header>
+    <div class="container">
+      <div class="marketplace-layout realestate-layout">
+        <aside class="marketplace-left-col realestate-sidebar">
+          <div class="card realestate-category-card">
+            <div class="realestate-category-title">Property Type</div>
+            <nav id="re-cat-sidebar" class="realestate-type-filters" aria-label="Filter by property type">
+              <button class="re-chip-side active" data-type="" onclick="setReType('',this)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                All Properties
+              </button>
+              <button class="re-chip-side" data-type="For Rent" onclick="setReType('For Rent',this)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                For Rent
+              </button>
+              <button class="re-chip-side" data-type="For Sale" onclick="setReType('For Sale',this)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+                For Sale
+              </button>
+              <button class="re-chip-side" data-type="Land" onclick="setReType('Land',this)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l4-8 4 4 3-6 4 10"/><path d="M3 21h18"/></svg>
+                Land
+              </button>
+            </nav>
+          </div>
+        </aside>
 
-    <section class="realestate-content" aria-label="Property listings">
-      <div id="houses-grid" class="realestate-grid">
-        <div class="loading-center">
-          <div class="spinner"></div>
+        <div class="realestate-main">
+          <header class="marketplace-header realestate-header">
+            <div class="realestate-header-top">
+              <h1>Real Estate</h1>
+              <button class="btn btn-primary" onclick="openListModal()">+ List Property</button>
+            </div>
+            <label class="realestate-search">
+              <span class="sr-only">Search properties by location or title</span>
+              <input class="input" placeholder="Search location, title..." id="re-search" oninput="onSearch(this.value)">
+            </label>
+          </header>
+          <div class="products-section-heading realestate-section-heading">
+            <h2>All Properties</h2>
+          </div>
+          <div id="houses-grid" class="grid-auto realestate-grid" aria-label="Property listings">
+            <div class="loading-center" style="grid-column:1/-1;">
+              <div class="spinner"></div>
+            </div>
+          </div>
+          <div id="houses-end"></div>
         </div>
       </div>
-      <div id="houses-end"></div>
-    </section>
+    </div>
   </main>
 
   <!-- Detail modal -->

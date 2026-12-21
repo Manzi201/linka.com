@@ -54,10 +54,17 @@
               <h1>Real Estate</h1>
               <button class="btn btn-primary" onclick="openListModal()">+ List Property</button>
             </div>
-            <label class="realestate-search">
-              <span class="sr-only">Search properties by location or title</span>
-              <input class="input" placeholder="Search location, title..." id="re-search" oninput="onSearch(this.value)">
-            </label>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <label class="realestate-search" style="flex:1;min-width:160px;width:auto;">
+                <span class="sr-only">Search properties by location or title</span>
+                <input class="input" placeholder="Search location, title..." id="re-search" oninput="onSearch(this.value)">
+              </label>
+              <select class="input" id="re-sort" aria-label="Sort properties" style="width:140px;flex-shrink:0;" onchange="onSortChange(this.value)">
+                <option value="newest">Newest</option>
+                <option value="price_asc">Price Low to High</option>
+                <option value="price_desc">Price High to Low</option>
+              </select>
+            </div>
           </header>
           <div class="products-section-heading realestate-section-heading">
             <h2>All Properties</h2>
@@ -152,6 +159,7 @@
     let done = false;
     let searchQ = '';
     let catFilter = '';
+    let sortMode = 'newest';
 
     renderNavbar();
     renderMobileNav('realestate');
@@ -213,8 +221,9 @@
       grid.scrollTop = 0;
       grid.innerHTML = '<div class="loading-center"><div class="spinner"></div></div>';
     }
-    window.onSearch = debounce((q) => { searchQ = q.toLowerCase(); reset(); load(); }, 400);
+    window.onSearch = debounce((q) => { searchQ = q.trim().toLowerCase(); reset(); load(); }, 400);
     window.onFilter = (v) => { catFilter = v; reset(); load(); };
+    window.onSortChange = (v) => { sortMode = v; reset(); load(); };
     window.setReType = (type, el) => {
       catFilter = type;
       document.querySelectorAll('.re-chip-side').forEach(c => c.classList.remove('active'));
@@ -228,7 +237,10 @@
     async function load() {
       if (loading || done) return;
       loading = true;
-      let q = supabase.from('houses').select('*').order('created_at', { ascending: false }).range(page * PER, (page + 1) * PER - 1);
+      const sortColumn = sortMode === 'newest' ? 'created_at' : 'price';
+      let q = supabase.from('houses').select('*')
+        .order(sortColumn, { ascending: sortMode === 'price_asc', nullsFirst: false })
+        .range(page * PER, (page + 1) * PER - 1);
       if (catFilter) q = q.eq('category', catFilter);
       if (searchQ) q = q.or(`title.ilike.%${searchQ}%,location.ilike.%${searchQ}%`);
       const { data } = await q;

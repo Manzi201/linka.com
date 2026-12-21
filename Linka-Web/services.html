@@ -53,8 +53,16 @@
               <button class="btn btn-primary" onclick="openListServiceModal()" style="flex-shrink:0;">+ Offer a
                 Service</button>
             </div>
-            <input class="input" id="svc-search" placeholder="Search services..." style="width:100%;max-width:360px;"
-              oninput="onSearch(this.value)">
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <input class="input" id="svc-search" placeholder="Search services..."
+                style="flex:1;min-width:160px;max-width:420px;" oninput="onSearch(this.value)">
+              <select class="input" id="svc-sort" aria-label="Sort services"
+                style="width:140px;flex-shrink:0;" onchange="onSortChange(this.value)">
+                <option value="newest">Newest</option>
+                <option value="price_asc">Price Low to High</option>
+                <option value="price_desc">Price High to Low</option>
+              </select>
+            </div>
             <!-- Mobile category chips & dropdown -->
             <div id="svc-mobile-cats" style="display:none;padding:10px 0 4px;">
               <select id="svc-cat-select" class="input svc-cat-dropdown" onchange="onCatSelect(this.value)"
@@ -289,6 +297,7 @@
     let user = null, profile = null;
     let activeCategory = '';
     let searchQuery = '';
+    let sortMode = 'newest';
     let page = 0, loading = false, done = false;
     const PER = 20;
     let services = [];
@@ -451,6 +460,7 @@
     window._so = signOut;
     window._hb = () => { document.getElementById('hamburger').classList.toggle('open'); document.getElementById('nav-drawer').classList.toggle('open'); };
     window.onSearch = debounce(q => { searchQuery = q.trim().toLowerCase(); reset(); loadServices(); }, 400);
+    window.onSortChange = value => { sortMode = value; reset(); loadServices(); };
 
     // ── Pagination helpers ───────────────────────────────────────────
     function reset() {
@@ -467,7 +477,10 @@
         let q = supabase.from('services')
           .select('*, seller:profiles!services_seller_id_fkey(id,username,full_name,profile_image,is_verified)')
           .eq('is_active', true)
-          .order('created_at', { ascending: false })
+          .order(sortMode === 'newest' ? 'created_at' : 'price', {
+            ascending: sortMode === 'price_asc',
+            nullsFirst: false,
+          })
           .range(page * PER, page * PER + PER - 1);
         if (activeCategory) q = q.eq('category', activeCategory);
         if (searchQuery) q = q.ilike('title', `%${searchQuery}%`);

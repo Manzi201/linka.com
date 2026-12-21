@@ -141,7 +141,7 @@
   <script type="module">
     import { supabase, getCurrentUser, getProfile, signOut } from './src/js/supabase.js';
     import { toast, timeAgo, avatarUrl, esc, whatsappLink, initTheme, toggleTheme, requireAuth, getOptionalUser, debounce } from './src/js/utils.js';
-    import { Home, ShoppingBag, Building2, MessageCircle, User, Sun, Moon, LogOut, MapPin, Bed, Bath, Maximize2, Instagram, Twitter, Facebook, Download, Briefcase } from './src/js/icons.js';
+    import { Home, ShoppingBag, Building2, User, Sun, Moon, LogOut, MapPin, Bed, Bath, Maximize2, Instagram, Twitter, Facebook, Download, Briefcase } from './src/js/icons.js';
     import { initNotifications, initNotificationsBell } from './src/js/notifications.js';
     import { renderMobileNav } from './src/js/mobile-nav.js';
 
@@ -286,7 +286,7 @@
     <div style="display:inline-flex;align-items:center;gap:4px;">${MapPin} ${esc(h.location)}</div>
     ${h.seller_phone ? `
     <button class="btn" style="background:var(--green-wa);color:#fff;width:100%;justify-content:center;border-radius:var(--r-md);" onclick="contactViaWA('${h.id}')">
-      ${MessageCircle} Contact via WhatsApp
+      Contact via WhatsApp
     </button>` : ''}
   </div>`;
       document.getElementById('modal-house').classList.add('open');

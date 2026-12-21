@@ -72,8 +72,15 @@
             </div>
           </div>
 
+          <div class="products-carousel-heading">
+            <h2>All Products</h2>
+            <div class="products-carousel-controls">
+              <button type="button" id="products-slide-prev" aria-label="Previous products" onclick="slideProducts(-1)">&#8249;</button>
+              <button type="button" id="products-slide-next" aria-label="Next products" onclick="slideProducts(1)">&#8250;</button>
+            </div>
+          </div>
           <div class="grid-auto" id="products-grid"
-            style="flex:1;overflow-y:auto;overflow-x:hidden;padding:16px 4px 80px;min-height:0;">
+            style="flex:1;padding:16px 4px 80px;min-height:0;">
             <div class="loading-center" style="grid-column: 1/-1">
               <div class="spinner"></div>
             </div>
@@ -459,7 +466,6 @@
       Home,
       LogOut,
       MapPin,
-      MessageCircle,
       Moon,
       ShoppingBag,
       ShoppingCart,
@@ -626,6 +632,30 @@
         document.body.offsetHeight - 300
       ) loadProducts();
     });
+    document.getElementById("products-grid").addEventListener("scroll", (event) => {
+      const grid = event.currentTarget;
+      updateProductCarouselControls();
+      if (
+        window.innerWidth > 768 && !loading && !done &&
+        grid.scrollLeft + grid.clientWidth >= grid.scrollWidth - 300
+      ) loadProducts();
+    });
+    window.slideProducts = (direction) => {
+      const grid = document.getElementById("products-grid");
+      grid.scrollBy({ left: direction * grid.clientWidth * 0.8, behavior: "smooth" });
+    };
+
+    function updateProductCarouselControls() {
+      const grid = document.getElementById("products-grid");
+      const previous = document.getElementById("products-slide-prev");
+      const next = document.getElementById("products-slide-next");
+      if (!grid || !previous || !next) return;
+      const canScroll = grid.scrollWidth > grid.clientWidth + 1;
+      previous.hidden = !canScroll;
+      next.hidden = !canScroll;
+      previous.disabled = grid.scrollLeft <= 1;
+      next.disabled = grid.scrollLeft + grid.clientWidth >= grid.scrollWidth - 1;
+    }
 
     // --Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬ Navbar Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬
     function renderNavbar() {
@@ -801,9 +831,12 @@
       page = 0;
       loading = false;
       done = false;
-      document.getElementById("products-grid").innerHTML =
+      const grid = document.getElementById("products-grid");
+      grid.scrollLeft = 0;
+      grid.innerHTML =
         '<div class="loading-center" style="grid-column:1/-1;"><div class="spinner"></div></div>';
       document.getElementById("products-end").innerHTML = "";
+      updateProductCarouselControls();
       loadProducts();
     }
 
@@ -825,7 +858,7 @@
             "id,seller_id,name,price,old_price,images,category,location,seller_phone,description,available_sizes,stock_quantity,is_negotiable,created_at",
           )
           .order(sortCol, { ascending: sortAsc })
-          .range(page * PER, page * PER + PER * 3 - 1);
+          .range(page * PER, (page + 1) * PER - 1);
 
         const catVals = activeCategoryValues();
         if (catVals) {
@@ -861,13 +894,10 @@
         if (rows.length < PER) done = true;
         if (page === 1) grid.innerHTML = "";
 
-        // Dedup: show only the latest product per seller
-        const shownSellers = new Set(
-          products.map((p) => p.seller_id),
-        );
+        const shownProductIds = new Set(products.map((p) => p.id));
         const newRows = rows.filter((r) => {
-          if (shownSellers.has(r.seller_id)) return false;
-          shownSellers.add(r.seller_id);
+          if (shownProductIds.has(r.id)) return false;
+          shownProductIds.add(r.id);
           return true;
         });
 
@@ -882,6 +912,7 @@
             products.push(p);
             grid.insertAdjacentHTML("beforeend", cardHTML(p));
           });
+          updateProductCarouselControls();
           if (done) {
             document.getElementById("products-end").innerHTML =
               '<p style="color:var(--text-muted);font-size:13px;">All products loaded &#10003;</p>';
@@ -947,21 +978,19 @@
         }
     </div>
     ${sellerName
-          ? `
-    <div style="display:flex;align-items:center;gap:5px;margin-top:6px;cursor:pointer;"
-         onclick="event.stopPropagation();openSellerProducts('${esc(seller.id ?? "")
-          }','${esc(sellerName)}')">
-      ${avatar}
-      <span style="font-size:12px;font-weight:600;color:var(--text-secondary);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(sellerName)
-          }</span>
-      <span style="font-size:10px;font-weight:800;color:var(--linka-pink);white-space:nowrap;">See all &#8594;</span>
-    </div>`
+          ? seller.id
+            ? `<a class="product-seller-link" href="seller-profile.html?id=${encodeURIComponent(seller.id)}" onclick="event.stopPropagation()">
+        ${avatar}
+        <span>${esc(sellerName)}</span>
+        <span class="product-seller-link-action">View seller &#8594;</span>
+      </a>`
+            : `<div class="product-seller-link">${avatar}<span>${esc(sellerName)}</span></div>`
           : ""
         }
     ${!soldOut && phone
           ? `
     <button class="product-whatsapp-btn" onclick="event.stopPropagation();doWhatsApp('${p.id}')">
-      ${MessageCircle} Order via WhatsApp
+      Order via WhatsApp
     </button>`
           : !soldOut
             ? `<div class="product-seller">${MapPin} ${esc(p.location ?? "Rwanda")
@@ -1078,7 +1107,7 @@
     </div>
     <div style="display:flex;flex-direction:column;gap:10px;margin-top:16px;">
       ${phone
-            ? `<button class="btn" style="background:#25D366;color:#fff;width:100%;justify-content:center;" onclick="doWhatsApp('${p.id}')">${MessageCircle} Order via WhatsApp</button>`
+            ? `<button class="btn" style="background:#25D366;color:#fff;width:100%;justify-content:center;" onclick="doWhatsApp('${p.id}')">Order via WhatsApp</button>`
             : ""
           }
       <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="openOrderModal('${p.id}')">${ShoppingCart} Place Order</button>
@@ -1212,74 +1241,6 @@
     });
 
     // --Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬ Seller all listings Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬
-    window.openSellerProducts = async (sellerId, sellerName) => {
-      if (!sellerId) return;
-      const title = document.getElementById("modal-prod-title");
-      const body = document.getElementById("modal-prod-body");
-      title.textContent = sellerName + "'s Listings";
-      body.innerHTML =
-        '<div class="loading-center" style="padding:48px;grid-column:1/-1;"><div class="spinner"></div></div>';
-      openProductModal_guard();
-      try {
-        const { data } = await supabase.from("products")
-          .select(
-            "id,name,price,old_price,images,category,location,seller_phone,stock_quantity,created_at",
-          )
-          .eq("seller_id", sellerId).order("created_at", {
-            ascending: false,
-          }).limit(50);
-        const seller = products.find((x) =>
-          x.seller_id === sellerId
-        )?.seller ?? {};
-        (data ?? []).forEach((p) => {
-          if (!products.find((x) => x.id === p.id)) {
-            products.push({ ...p, seller });
-          }
-        });
-        body.innerHTML = `
-<div style="grid-column:1/-1;padding:16px 24px 12px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;">
-  ${seller.profile_image
-            ? `<img src="${esc(seller.profile_image)
-            }" style="width:36px;height:36px;border-radius:50%;object-fit:cover;">`
-            : ""
-          }
-  <div>
-    <div style="font-weight:900;">${esc(sellerName)}</div>
-    <div style="font-size:12px;color:var(--text-muted);">${(data ?? []).length
-          } listings</div>
-  </div>
-</div>
-<div style="grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;padding:16px 24px;">
-  ${(data ?? []).map((p) => {
-            const soldOut = (p.stock_quantity ?? 1) <= 0;
-            return `<div style="cursor:pointer;border-radius:12px;overflow:hidden;border:1.5px solid var(--border);background:var(--surface);position:relative;${soldOut ? "opacity:.6" : ""
-              }"
-         onclick="closeModal('modal-product');setTimeout(()=>openProduct('${p.id}'),80)">
-      ${soldOut
-                ? "<div style=\"position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:1;\"><span style='background:rgba(0,0,0,.55);color:#fff;font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;'>SOLD OUT</span></div>"
-                : ""
-              }
-      <img src="${esc(p.images?.[0] ?? "")
-              }" style="width:100%;aspect-ratio:1/1;object-fit:cover;" onerror="this.style.background='var(--surface-2)'">
-      <div style="padding:8px;">
-        <div style="font-size:12px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(p.name)
-              }</div>
-        <div style="font-size:13px;font-weight:900;color:${soldOut ? "var(--text-muted)" : "var(--linka-pink)"
-              };">${soldOut
-                ? "Sold Out"
-                : Number(p.price).toLocaleString() + " RWF"
-              }</div>
-      </div>
-    </div>`;
-          }).join("")
-          }
-</div>`;
-      } catch {
-        body.innerHTML =
-          '<div class="empty-state" style="padding:48px;grid-column:1/-1;"><h3>Could not load</h3></div>';
-      }
-    };
-
     // --Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬ WhatsApp Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬
     // -- Product card image slideshow --
     window._cardImgs = window._cardImgs || {};

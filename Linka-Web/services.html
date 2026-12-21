@@ -124,12 +124,6 @@
               style="resize:none;"></textarea>
           </div>
           <button type="submit" class="svc-wa-btn" id="bk-btn">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-              <path
-                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
-              <path
-                d="M12 0C5.374 0 0 5.373 0 12c0 2.117.549 4.107 1.504 5.838L0 24l6.335-1.652A11.95 11.95 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.787 9.787 0 0 1-5.032-1.388l-.361-.214-3.741.975.998-3.648-.235-.374A9.77 9.77 0 0 1 2.182 12C2.182 6.57 6.569 2.182 12 2.182S21.818 6.57 21.818 12c0 5.431-4.387 9.818-9.818 9.818z" />
-            </svg>
             Confirm Booking via WhatsApp
           </button>
         </form>
@@ -286,7 +280,7 @@
   <script type="module">
     import { supabase, getProfile, signOut } from './src/js/supabase.js';
     import { toast, avatarUrl, esc, initTheme, toggleTheme, getOptionalUser, debounce, timeAgo } from './src/js/utils.js';
-    import { Home, ShoppingBag, Building2, MessageCircle, User, Sun, Moon, LogOut, MapPin, Briefcase, Heart, Settings, Package, Star } from './src/js/icons.js';
+    import { Home, ShoppingBag, Building2, User, Sun, Moon, LogOut, MapPin, Briefcase, Heart, Settings, Package, Star } from './src/js/icons.js';
     import { initNotifications, initNotificationsBell } from './src/js/notifications.js';
     import { renderMobileNav } from './src/js/mobile-nav.js';
     import { canSell, getAllowedCategories, getSellerBadgeLabel } from './src/js/seller-perms.js';
@@ -307,7 +301,6 @@
       || null;
 
     // ── SVG icon helpers ─────────────────────────────────────────────
-    const WA_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.374 0 0 5.373 0 12c0 2.117.549 4.107 1.504 5.838L0 24l6.335-1.652A11.95 11.95 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.787 9.787 0 0 1-5.032-1.388l-.361-.214-3.741.975.998-3.648-.235-.374A9.77 9.77 0 0 1 2.182 12C2.182 6.57 6.569 2.182 12 2.182S21.818 6.57 21.818 12c0 5.431-4.387 9.818-9.818 9.818z"/></svg>`;
     const PIN_SVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`;
     const NAV_SVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>`;
     const COPY_SVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
@@ -564,10 +557,10 @@
     <div class="svc-card-title">${esc(s.title)}</div>
     <div class="svc-card-actions">
       ${isHotel ? `
-        <button class="product-whatsapp-btn" onclick="event.stopPropagation();openBookingModal('${s.id}')">${WA_SVG} Book Room</button>
+        <button class="product-whatsapp-btn" onclick="event.stopPropagation();openBookingModal('${s.id}')">Book Room</button>
         <button class="btn btn-primary" onclick="event.stopPropagation();contactService('${s.id}')">Ask via WhatsApp</button>
       ` : `
-        <button class="product-whatsapp-btn" onclick="event.stopPropagation();contactService('${s.id}')">${WA_SVG} Order via WhatsApp</button>
+        <button class="product-whatsapp-btn" onclick="event.stopPropagation();contactService('${s.id}')">Order via WhatsApp</button>
         <button class="btn btn-primary" onclick="event.stopPropagation();openServiceOrderModal('${s.id}')">Place Order</button>
       `}
     </div>
@@ -628,14 +621,14 @@ ${locTxt ? `
 ${s.phone ? (isHotel ? `
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px;">
   <button class="svc-wa-btn" onclick="openBookingModal('${s.id}')" style="font-size:13px;padding:12px 14px;">
-    ${WA_SVG} Book Room
+    Book Room
   </button>
   <button class="svc-wa-btn" onclick="contactService('${s.id}')" style="background:#1a7ae0;box-shadow:0 4px 18px rgba(26,122,224,.4);font-size:13px;padding:12px 14px;">
-    ${WA_SVG} Ask a Question
+    Ask a Question
   </button>
 </div>` : `
 <button class="svc-wa-btn" onclick="contactService('${s.id}')">
-  ${WA_SVG} Order via WhatsApp
+  Order via WhatsApp
 </button>
 <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:8px;" onclick="openServiceOrderModal('${s.id}')">Request Service on Linka</button>`) : ''}`;
 

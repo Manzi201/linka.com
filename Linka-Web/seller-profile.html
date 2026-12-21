@@ -211,7 +211,7 @@
 
       const [productsRes, servicesRes, housesRes] = await Promise.all([
         supabase.from('products').select('name,price,images,category,location,description')
-          .eq('seller_id', sellerId).order('created_at', { ascending: false }).limit(12),
+          .eq('seller_id', sellerId).order('created_at', { ascending: false }).limit(50),
         supabase.from('services').select('title,price,image_url,category,location,description')
           .eq('seller_id', sellerId).eq('is_active', true).order('created_at', { ascending: false }).limit(12),
         supabase.from('houses').select('title,price,images,category,location,description,bedrooms,bathrooms,area')

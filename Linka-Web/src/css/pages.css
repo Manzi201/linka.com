@@ -1139,7 +1139,8 @@
 .house-img-wrap {
   position: relative;
   overflow: hidden;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 3 / 2;
+  flex: 0 0 auto;
   border-radius: 20px 20px 0 0;
   background: var(--surface-2);
 }
@@ -1147,7 +1148,7 @@
 .house-img-wrap img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   display: block;
 }
 

@@ -51,6 +51,34 @@ export function whatsappLink(phone, message) {
   return `https://wa.me/${raw}?text=${encodeURIComponent(message)}`;
 }
 
+/** Use Linka image routes in WhatsApp messages instead of exposing storage URLs. */
+export function whatsappImageUrl(imageUrl, type) {
+  if (typeof imageUrl !== 'string' || !imageUrl) return '';
+
+  const storagePrefix = 'https://xspvldealkcmxxmsomil.supabase.co/storage/v1/object/public/';
+  if (!imageUrl.startsWith(storagePrefix)) return imageUrl;
+
+  const suffixIndex = imageUrl.search(/[?#]/);
+  const storagePath = imageUrl.slice(
+    storagePrefix.length,
+    suffixIndex === -1 ? undefined : suffixIndex,
+  );
+  const suffix = suffixIndex === -1 ? '' : imageUrl.slice(suffixIndex);
+  let linkaPath = '';
+
+  if (type === 'product' && storagePath.startsWith('ads/products/')) {
+    linkaPath = `product/image/${storagePath.slice('ads/products/'.length)}`;
+  } else if (type === 'service' && storagePath.startsWith('ads/') && storagePath.includes('/services/')) {
+    linkaPath = `service/image/${storagePath.slice('ads/'.length)}`;
+  } else if (type === 'property' && storagePath.startsWith('ads/houses/')) {
+    linkaPath = `property/image/${storagePath.slice('ads/'.length)}`;
+  } else {
+    return imageUrl;
+  }
+
+  return `https://linkamarket.store/${linkaPath}${suffix}`;
+}
+
 /** Detect MTN / Airtel from Rwanda phone */
 export function detectProvider(phone) {
   const digits = phone.replace(/\D/g, '');

@@ -135,7 +135,7 @@
 
   <script type="module">
     import { supabase, getCurrentUser, getProfile, signOut } from './src/js/supabase.js';
-    import { toast, timeAgo, avatarUrl, esc, whatsappLink, initTheme, toggleTheme, requireAuth, getOptionalUser, debounce } from './src/js/utils.js';
+    import { toast, timeAgo, avatarUrl, esc, whatsappImageUrl, whatsappLink, initTheme, toggleTheme, requireAuth, getOptionalUser, debounce } from './src/js/utils.js';
     import { Home, ShoppingBag, Building2, User, Sun, Moon, LogOut, MapPin, Bed, Bath, Maximize2, Instagram, Twitter, Facebook, Download, Briefcase } from './src/js/icons.js';
     import { initNotifications, initNotificationsBell } from './src/js/notifications.js';
     import { renderMobileNav } from './src/js/mobile-nav.js';
@@ -323,7 +323,9 @@
     window.contactViaWA = (id) => {
       const h = houses.find(x => x.id === id);
       if (!h?.seller_phone) { toast('No WhatsApp number', 'error'); return; }
-      const msg = `Muraho!\n\nI'm interested in your property on Linka:\n\n*${h.title}*\nPrice: ${Number(h.price).toLocaleString()} RWF\nLocation: ${h.location}\n\nIs it still available?`;
+      const imageUrl = whatsappImageUrl(h.images?.[0], 'property');
+      const imageNote = imageUrl ? `\nPhoto: ${imageUrl}` : '';
+      const msg = `Muraho!\n\nI'm interested in your property on Linka:\n\n*${h.title}*\nPrice: ${Number(h.price).toLocaleString()} RWF\nLocation: ${h.location}${imageNote}\n\nIs it still available?`;
       window.open(whatsappLink(h.seller_phone, msg), '_blank');
     };
 

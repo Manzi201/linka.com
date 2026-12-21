@@ -229,14 +229,12 @@ ol {
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--r-lg);
-  box-shadow: var(--shadow-sm);
-  transition: box-shadow var(--mid);
+  border-radius: 14px;
   overflow: hidden;
 }
 
 .card:hover {
-  box-shadow: var(--shadow-sm);
+  box-shadow: none;
 }
 
 /* Badge */
@@ -671,13 +669,17 @@ transform: translateY(0);
   color: var(--text-primary);
 }
 
-/* Hover effects are disabled; keep all controls visually stable. */
+/* Keep cards visually stable on hover. */
 .card:hover,
 .post-card:hover,
 .product-card:hover,
 .house-card:hover,
 .svc-card:hover,
-.ads-card:hover,
+.ads-card:hover {
+  box-shadow: none;
+  transform: none !important;
+}
+
 .chat-item:hover,
 .story-item:hover,
 .story-ring:hover,

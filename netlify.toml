@@ -8,6 +8,22 @@
   to     = "/index.html"
   status = 302
 
+# Serve public listing photos through Linka's domain for WhatsApp messages.
+[[redirects]]
+  from = "/product/image/*"
+  to = "https://xspvldealkcmxxmsomil.supabase.co/storage/v1/object/public/ads/products/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/service/image/*"
+  to = "https://xspvldealkcmxxmsomil.supabase.co/storage/v1/object/public/ads/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/property/image/*"
+  to = "https://xspvldealkcmxxmsomil.supabase.co/storage/v1/object/public/ads/:splat"
+  status = 200
+
 [[redirects]]
   from = "/product/:id"
   to = "/marketplace.html?product=:id"

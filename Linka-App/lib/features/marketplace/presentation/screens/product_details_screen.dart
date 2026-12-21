@@ -141,7 +141,6 @@ class _ProductDetailsScreenState extends ConsumerState<ProductDetailsScreen> {
     return Scaffold(
       extendBodyBehindAppBar: true,
       appBar: AppBar(
-        
         elevation: 0,
         scrolledUnderElevation: 0,
         leading: Container(
@@ -1177,6 +1176,13 @@ class _ProductDetailsScreenState extends ConsumerState<ProductDetailsScreen> {
     );
   }
 
+  String _whatsappImageUrl(String imageUrl) {
+    const storagePrefix =
+        'https://xspvldealkcmxxmsomil.supabase.co/storage/v1/object/public/ads/products/';
+    if (!imageUrl.startsWith(storagePrefix)) return imageUrl;
+    return 'https://linkamarket.store/product/image/${imageUrl.substring(storagePrefix.length)}';
+  }
+
   /// Opens WhatsApp with a pre-filled order message to the seller's phone number.
   /// Priority: seller's profile phone → product's seller_phone field.
   Future<void> _orderViaWhatsApp() async {
@@ -1205,6 +1211,7 @@ class _ProductDetailsScreenState extends ConsumerState<ProductDetailsScreen> {
     final String selectedImageUrl = product.images.isNotEmpty
         ? product.images[_currentImageIndex]
         : '';
+    final String whatsappImage = _whatsappImageUrl(selectedImageUrl);
 
     final StringBuffer msg = StringBuffer();
     msg.writeln('👋 Muraho! Ndashaka guta order kuri Linka App:');
@@ -1221,9 +1228,9 @@ class _ProductDetailsScreenState extends ConsumerState<ProductDetailsScreen> {
     if (product.location != null && product.location!.isNotEmpty) {
       msg.writeln('📍 *Aho iherereye:* ${product.location}');
     }
-    if (selectedImageUrl.isNotEmpty) {
+    if (whatsappImage.isNotEmpty) {
       msg.writeln('');
-      msg.writeln('🖼️ Ifoto: $selectedImageUrl');
+      msg.writeln('🖼️ Ifoto: $whatsappImage');
     }
     msg.writeln('');
     msg.writeln('Murakoze! 🙏');
@@ -1272,4 +1279,3 @@ class _ProductDetailsScreenState extends ConsumerState<ProductDetailsScreen> {
     );
   }
 }
-

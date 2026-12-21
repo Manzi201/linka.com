@@ -279,7 +279,7 @@
 
   <script type="module">
     import { supabase, getProfile, signOut } from './src/js/supabase.js';
-    import { toast, avatarUrl, esc, initTheme, toggleTheme, getOptionalUser, debounce, timeAgo } from './src/js/utils.js';
+    import { toast, avatarUrl, esc, initTheme, toggleTheme, getOptionalUser, debounce, timeAgo, whatsappImageUrl } from './src/js/utils.js';
     import { Home, ShoppingBag, Building2, User, Sun, Moon, LogOut, MapPin, Briefcase, Heart, Settings, Package, Star } from './src/js/icons.js';
     import { initNotifications, initNotificationsBell } from './src/js/notifications.js';
     import { renderMobileNav } from './src/js/mobile-nav.js';
@@ -640,13 +640,15 @@ ${s.phone ? (isHotel ? `
       const s = services.find(x => x.id === id);
       if (!s?.phone) { toast('No WhatsApp number', 'error'); return; }
       const isHotel = s.category === 'Hotel Management';
+      const imageUrl = whatsappImageUrl(s.image_url, 'service');
+      const imageNote = imageUrl ? `\nPhoto: ${imageUrl}` : '';
       const serviceUrl = `https://linkamarket.store/service/${encodeURIComponent(s.id)}`;
       const priceNote = s.price
         ? `\nPrice: ${Number(s.price).toLocaleString()} RWF${isHotel ? ' / night' : ''}`
         : '\nPrice: On request';
       const intro = isHotel
-        ? `Hello! I found your hotel on Linka and have a question:\n\nHotel: ${s.title}${priceNote}\nService link: ${serviceUrl}`
-        : `Hello! I found your service on Linka and I'm interested:\n\nService: ${s.title}${priceNote}\nService link: ${serviceUrl}`;
+        ? `Hello! I found your hotel on Linka and have a question:\n\nHotel: ${s.title}${priceNote}\nService link: ${serviceUrl}${imageNote}`
+        : `Hello! I found your service on Linka and I'm interested:\n\nService: ${s.title}${priceNote}\nService link: ${serviceUrl}${imageNote}`;
       const waUrl = `https://wa.me/${s.phone.replace(/\D/g, '').replace(/^0/, '250')}?text=${encodeURIComponent(intro + '\n\nIs this still available? I would like to know more.')}`;
       if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) window.location.assign(waUrl);
       else window.open(waUrl, '_blank', 'noopener');
@@ -791,6 +793,7 @@ ${s.phone ? (isHotel ? `
 
       // Always send WhatsApp message
       const serviceUrl = `https://linkamarket.store/service/${encodeURIComponent(s.id)}`;
+      const imageUrl = whatsappImageUrl(s?.image_url, 'service');
       const bookingDetails = [
         `Hotel: ${s.title}`,
         `Name: ${name}`,
@@ -801,6 +804,7 @@ ${s.phone ? (isHotel ? `
         ...(total ? [`Total: ${total.toLocaleString()} RWF`] : []),
         ...(notes ? [`Notes: ${notes}`] : []),
         `Service link: ${serviceUrl}`,
+        ...(imageUrl ? [`Photo: ${imageUrl}`] : []),
       ].join('\n');
       const msg = `Hello! I would like to book a room on Linka.\n\n${bookingDetails}\n\nPlease confirm my booking. Thank you!`;
 

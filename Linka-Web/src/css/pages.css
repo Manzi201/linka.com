@@ -428,7 +428,7 @@
 /* Post card */
 .post-card {
   margin-bottom: 12px;
-  border-radius: 16px;
+  border-radius: 12px;
   overflow: hidden;
   transition: none;
 }
@@ -903,22 +903,22 @@
 
 .product-card {
   cursor: pointer;
-  border-radius: 20px;
+  border-radius: 14px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  transition: box-shadow 0.2s ease;
+  transition: none;
 }
 
 .product-card:hover {
-  box-shadow: var(--shadow-md);
+  box-shadow: none;
 }
 
 .product-img-wrap {
   position: relative;
   overflow: hidden;
   aspect-ratio: 16 / 10;
-  border-radius: 16px 16px 0 0;
+  border-radius: 14px 14px 0 0;
   background: var(--surface-2);
 }
 
@@ -1121,16 +1121,16 @@
   max-width: none;
   cursor: pointer;
   border: 1px solid var(--border);
-  border-radius: 20px;
+  border-radius: 14px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
   background: var(--surface);
-  transition: box-shadow 0.2s ease;
+  transition: none;
 }
 
 .house-card:hover {
-  box-shadow: var(--shadow-md);
+  box-shadow: none;
 }
 
 .house-img-wrap {
@@ -1139,7 +1139,7 @@
   width: 100%;
   aspect-ratio: 16 / 10;
   flex: 0 0 auto;
-  border-radius: 20px 20px 0 0;
+  border-radius: 14px 14px 0 0;
   background: var(--surface-2);
 }
 
@@ -1381,16 +1381,16 @@
 .ads-card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: 14px;
   overflow: hidden;
   cursor: pointer;
-  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+  transition: none;
   margin-bottom: 12px;
 }
 
 .ads-card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
+  transform: none;
+  box-shadow: none;
 }
 
 .ads-card img {
@@ -2698,15 +2698,15 @@
 /* Service card */
 .svc-card {
   cursor: pointer;
-  border-radius: 20px;
+  border-radius: 14px;
   overflow: hidden;
-  transition: box-shadow 0.2s ease, transform 0.2s ease;
+  transition: none;
   display: flex;
   flex-direction: column;
 }
 
 .svc-card:hover {
-  box-shadow: var(--shadow-md);
+  box-shadow: none;
 }
 
 /* Card image area */

@@ -462,7 +462,7 @@ transform: translateY(0);
 }
 
 .toast-success {
-  border-left: 4px solid #10b981;
+  border-left: 1px solid var(--border);
 }
 
 .toast-error {

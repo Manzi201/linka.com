@@ -2123,6 +2123,7 @@ ALTER TABLE public.orders ADD COLUMN IF NOT EXISTS delivery_option TEXT;
 ALTER TABLE public.orders ADD COLUMN IF NOT EXISTS total_price DECIMAL;
 ALTER TABLE public.orders ADD COLUMN IF NOT EXISTS note TEXT;
 ALTER TABLE public.orders ADD COLUMN IF NOT EXISTS payment_method TEXT DEFAULT 'Cash on Delivery';
+ALTER TABLE public.orders ADD COLUMN IF NOT EXISTS seller_deleted_at TIMESTAMPTZ;
 
 -- -- Approve seller function -------------------------------------------
 CREATE OR REPLACE FUNCTION approve_seller_application(app_id UUID)

@@ -452,6 +452,7 @@
           supabase.from('orders')
             .select('*, products(name,images,price), buyer:profiles!orders_buyer_id_fkey(username,profile_image)')
             .eq('seller_id', user.id)
+            .is('seller_deleted_at', null)
             .order('created_at', { ascending: false })
             .limit(50),
           supabase.from('service_orders')
@@ -506,7 +507,7 @@
   <!-- Stats row -->
   <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
     <div class="card" style="padding:16px;text-align:center;">
-      <div style="font-size:28px;font-weight:900;color:var(--linka-pink);">${orders.length + serviceOrders.length + hotelBookings.length}</div>
+      <div id="seller-orders-count" style="font-size:28px;font-weight:900;color:var(--linka-pink);">${orders.length + serviceOrders.length + hotelBookings.length}</div>
       <div style="font-size:12px;color:var(--text-muted);font-weight:600;">Orders</div>
     </div>
     <div class="card" style="padding:16px;text-align:center;">
@@ -547,9 +548,9 @@
   <!-- Orders received -->
   <div class="card" style="padding:20px;">
     <h3 style="font-weight:900;font-size:15px;margin-bottom:16px;">Product Orders</h3>
-    ${!orders.length ? '<p style="font-size:13px;color:var(--text-muted);">No orders yet</p>' :
-            `<div style="display:flex;flex-direction:column;gap:10px;">${orders.map(o => `
-    <div style="display:flex;align-items:center;gap:12px;padding:12px;background:var(--surface-2);border-radius:12px;">
+    ${ordersRes.error ? `<p style="font-size:13px;color:#EF4444;">Could not load orders: ${esc(ordersRes.error.message)}. Apply migration 008_seller_order_archive.sql.</p>` : !orders.length ? '<p style="font-size:13px;color:var(--text-muted);">No orders yet</p>' :
+            `<div id="seller-orders-list" style="display:flex;flex-direction:column;gap:10px;">${orders.map(o => `
+    <div data-seller-order-id="${esc(o.id)}" style="display:flex;align-items:center;gap:12px;padding:12px;background:var(--surface-2);border-radius:12px;">
       <img src="${esc(o.products?.images?.[0] ?? '')}" style="width:52px;height:52px;border-radius:10px;object-fit:cover;flex-shrink:0;" onerror="this.style.background='var(--border)'">
       <div style="flex:1;min-width:0;">
         <div style="font-weight:800;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(o.products?.name ?? 'Product')}</div>
@@ -563,6 +564,7 @@
         <select style="font-size:11px;padding:3px 6px;border-radius:6px;border:1px solid var(--border);background:var(--surface);cursor:pointer;" onchange="updateOrderStatus('${o.id}',this.value)">
           ${['pending', 'confirmed', 'shipped', 'delivered', 'cancelled'].map(s => `<option value="${s}"${o.status === s ? ' selected' : ''}>${s}</option>`).join('')}
         </select>
+        <button type="button" class="btn btn-sm" aria-label="Remove order" title="Remove order from your dashboard" style="padding:4px 7px;background:#EF444415;color:#EF4444;border:1px solid #EF444430;" onclick="deleteSellerOrder('${o.id}')">${Trash2}</button>
       </div>
     </div>`).join('')}</div>`}
   </div>
@@ -632,6 +634,35 @@
       const { error } = await supabase.from('orders').update({ status }).eq('id', orderId);
       if (error) toast(error.message, 'error');
       else toast('Order status updated', 'success');
+    };
+
+    window.deleteSellerOrder = async (orderId) => {
+      if (!window.confirm('Remove this order from your seller dashboard? The buyer will keep it in their order history.')) return;
+      const { data, error } = await supabase.from('orders')
+        .update({ seller_deleted_at: new Date().toISOString() })
+        .eq('id', orderId)
+        .eq('seller_id', user.id)
+        .is('seller_deleted_at', null)
+        .select('id')
+        .maybeSingle();
+      if (error) {
+        toast(error.message, 'error');
+        return;
+      }
+      if (!data) {
+        toast('Order not found or it has already been removed.', 'error');
+        return;
+      }
+      const row = Array.from(document.querySelectorAll('[data-seller-order-id]'))
+        .find(element => element.dataset.sellerOrderId === orderId);
+      row?.remove();
+      const list = document.getElementById('seller-orders-list');
+      if (list && !list.querySelector('[data-seller-order-id]')) {
+        list.innerHTML = '<p style="font-size:13px;color:var(--text-muted);">No orders yet</p>';
+      }
+      const count = document.getElementById('seller-orders-count');
+      if (count) count.textContent = String(Math.max(0, Number(count.textContent) - 1));
+      toast('Order removed from your dashboard.', 'success');
     };
 
     window.updateServiceOrderStatus = async (orderId, status) => {

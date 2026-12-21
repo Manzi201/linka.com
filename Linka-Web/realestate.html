@@ -246,8 +246,11 @@
     <div class="house-img-wrap" style="position:relative;overflow:hidden;">
       <img src="${esc(img)}" alt="${esc(h.title)}" loading="lazy" onerror="this.style.opacity='0';this.parentElement.style.background='var(--surface-2)'">
       <div class="house-price-overlay">
-        <span style="font-size:18px;font-weight:900;">${Number(h.price).toLocaleString()} RWF${h.category === 'For Rent' ? '/mo' : ''}</span>
-        <span class="badge ${h.category === 'For Sale' ? 'badge-pink' : 'badge-blue'}">${esc(h.category ?? 'For Rent')}</span>
+        <div class="house-price-row">
+          <span>${Number(h.price).toLocaleString()} RWF${h.category === 'For Rent' ? '/mo' : ''}</span>
+          <span class="badge ${h.category === 'For Sale' ? 'badge-pink' : 'badge-blue'}">${esc(h.category ?? 'For Rent')}</span>
+        </div>
+        ${metaItems.length ? `<div class="house-meta">${metaItems.map(m => `<span class="house-meta-item">${m}</span>`).join('')}</div>` : ''}
       </div>
       ${isOwner ? `
       <button class="product-like-btn" title="Delete property" style="background:rgba(239,68,68,.9);" onclick="event.stopPropagation();deleteHouseItem('${h.id}')">
@@ -260,7 +263,6 @@
     <div class="house-info">
       <div class="house-title">${esc(h.title)}</div>
       <div class="house-location">${MapPin} ${esc(h.location)}</div>
-      ${metaItems.length ? `<div class="house-meta">${metaItems.map(m => `<span class="house-meta-item">${m}</span>`).join('')}</div>` : ''}
     </div>
   </div>`;
     }

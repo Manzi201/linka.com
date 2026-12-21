@@ -1154,12 +1154,21 @@
   padding: 12px 14px;
   background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
   display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
   color: #fff;
 }
 
-.house-price-overlay span {
+.house-price-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.house-price-row > span:first-child {
   font-size: 1.2rem !important;
   font-weight: 900;
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
@@ -1201,9 +1210,9 @@
 .house-meta {
   display: flex;
   gap: 12px;
-  margin-top: 10px;
-  padding-top: 10px;
-  border-top: 1px solid var(--border);
+  margin-top: 0;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
   flex-wrap: wrap;
 }
 
@@ -1213,7 +1222,8 @@
   gap: 5px;
   font-size: 0.75rem;
   font-weight: 700;
-  color: var(--text-secondary);
+  color: #fff;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.45);
 }
 
 /* ── Chat ───────────────────────────────────── */
@@ -3171,9 +3181,15 @@
 
 /* ── Real Estate grid — wider cards ──────────── */
 #houses-grid.grid-auto {
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
   gap: 20px;
   align-items: stretch;
+}
+
+#houses-grid.grid-auto > .house-card {
+  width: 100%;
+  max-width: 574px;
+  justify-self: center;
 }
 
 /* Price overlay — larger text */
@@ -3203,7 +3219,7 @@
 
 @media (max-width: 768px) {
   #houses-grid.grid-auto {
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    grid-template-columns: 1fr !important;
     gap: 14px;
   }
 

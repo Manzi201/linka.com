@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:cached_network_image/cached_network_image.dart';
@@ -36,6 +37,7 @@ class _ProductDetailsScreenState extends ConsumerState<ProductDetailsScreen> {
   @override
   void initState() {
     super.initState();
+    unawaited(_recordProductView());
     _fetchOtherUserProfile();
     _fetchLikeStatus();
     if (widget.product.availableSizes.isNotEmpty) {
@@ -43,6 +45,16 @@ class _ProductDetailsScreenState extends ConsumerState<ProductDetailsScreen> {
     }
     if (widget.product.deliveryOptions.isNotEmpty) {
       _selectedDeliveryMethod = widget.product.deliveryOptions.first;
+    }
+  }
+
+  Future<void> _recordProductView() async {
+    try {
+      await ref
+          .read(marketplaceRepositoryProvider)
+          .incrementProductView(widget.product.id);
+    } catch (error) {
+      debugPrint('Failed to increment product views: $error');
     }
   }
 

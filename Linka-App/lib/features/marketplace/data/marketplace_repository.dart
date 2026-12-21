@@ -177,6 +177,13 @@ class MarketplaceRepository {
     await _supabase.from('products').delete().eq('id', productId);
   }
 
+  Future<void> incrementProductView(String productId) async {
+    await _supabase.rpc(
+      'increment_product_views',
+      params: {'product_id': productId},
+    );
+  }
+
   Future<List<Product>> getProductsBySeller(String sellerId) async {
     try {
       _ref.read(dataSaverProvider.notifier).addUsage(0.01);

@@ -2832,37 +2832,6 @@
   white-space: nowrap;
 }
 
-.svc-card-actions {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-  margin: 4px 0;
-}
-
-.svc-card-actions .product-whatsapp-btn,
-.svc-card-actions .btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  width: 100%;
-  min-width: 0;
-  min-height: 42px;
-  margin: 0;
-  padding: 8px 6px;
-  border-radius: 10px;
-  font-size: 12px;
-  line-height: 1.2;
-  white-space: nowrap;
-  text-align: center;
-}
-
-.svc-card-actions .product-whatsapp-btn {
-  background: #25D366;
-  color: #fff;
-  font-weight: 800;
-}
-
 /* Category dropdown on mobile */
 .svc-cat-dropdown {
   appearance: auto;
@@ -2905,11 +2874,6 @@
 
   .svc-card-img {
     aspect-ratio: 4 / 3;
-  }
-
-  .svc-card-actions {
-    grid-template-columns: 1fr;
-    gap: 6px;
   }
 
   .svc-card-title {

@@ -991,14 +991,7 @@
             : `<div class="product-seller-link">${avatar}<span>${esc(sellerName)}</span></div>`
           : ""
         }
-    ${!soldOut
-          ? `
-    <div style="display:flex;flex-direction:column;gap:6px;margin-top:6px;">
-      ${p.order_method !== "whatsapp" ? `<button class="btn btn-primary" style="width:100%;justify-content:center;min-height:38px;font-size:12px;" onclick="event.stopPropagation();openOrderModal('${p.id}')">Place Order</button>` : ""}
-      ${p.order_method !== "system" && phone ? `<button class="product-whatsapp-btn" onclick="event.stopPropagation();doWhatsApp('${p.id}')">Order via WhatsApp</button>` : ""}
-    </div>`
-          : `<div style="font-size:12px;font-weight:700;color:var(--text-muted);margin-top:6px;">This item is sold out</div>`
-        }
+    ${soldOut ? `<div style="font-size:12px;font-weight:700;color:var(--text-muted);margin-top:6px;">This item is sold out</div>` : ""}
   </div>
 </div>`;
     }

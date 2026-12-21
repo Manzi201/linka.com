@@ -555,15 +555,6 @@
   </div>
   <div class="svc-card-body">
     <div class="svc-card-title">${esc(s.title)}</div>
-    <div class="svc-card-actions">
-      ${isHotel ? `
-        <button class="product-whatsapp-btn" onclick="event.stopPropagation();openBookingModal('${s.id}')">Book Room</button>
-        <button class="btn btn-primary" onclick="event.stopPropagation();contactService('${s.id}')">Ask via WhatsApp</button>
-      ` : `
-        <button class="product-whatsapp-btn" onclick="event.stopPropagation();contactService('${s.id}')">Order via WhatsApp</button>
-        <button class="btn btn-primary" onclick="event.stopPropagation();openServiceOrderModal('${s.id}')">Place Order</button>
-      `}
-    </div>
     ${s.description ? `<div class="svc-card-desc">${esc(s.description.slice(0, 80))}${s.description.length > 80 ? '…' : ''}</div>` : ''}
     <div class="${s.price ? 'svc-card-price' : 'svc-card-price-req'}">${priceLabel}</div>
     ${(isHotel && locationText(s)) ? `<div class="svc-card-loc">${PIN_SVG} ${esc(locationText(s))}</div>` : ''}
@@ -618,19 +609,18 @@ ${locTxt ? `
   </div>
 </div>
 
-${s.phone ? (isHotel ? `
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px;">
+${isHotel ? `
+<div style="display:grid;grid-template-columns:${s.phone ? '1fr 1fr' : '1fr'};gap:10px;margin-top:4px;">
   <button class="svc-wa-btn" onclick="openBookingModal('${s.id}')" style="font-size:13px;padding:12px 14px;">
     Book Room
   </button>
+  ${s.phone ? `
   <button class="svc-wa-btn" onclick="contactService('${s.id}')" style="background:#1a7ae0;box-shadow:0 4px 18px rgba(26,122,224,.4);font-size:13px;padding:12px 14px;">
     Ask a Question
-  </button>
+  </button>` : ''}
 </div>` : `
-<button class="svc-wa-btn" onclick="contactService('${s.id}')">
-  Order via WhatsApp
-</button>
-<button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:8px;" onclick="openServiceOrderModal('${s.id}')">Request Service on Linka</button>`) : ''}`;
+${s.phone ? `<button class="svc-wa-btn" onclick="contactService('${s.id}')">Order via WhatsApp</button>` : ''}
+<button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:8px;" onclick="openServiceOrderModal('${s.id}')">Request Service on Linka</button>`}`;
 
       document.getElementById('modal-svc').classList.add('open');
     };

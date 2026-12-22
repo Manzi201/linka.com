@@ -246,10 +246,14 @@
     let currentUser = null;
     let currentProfile = null;
     let authResolved = false;
+    let postCreationAllowed = false;
+    let postEligibilityChecking = false;
+    let postEligibilityError = null;
     let postOffset = 0;
     const PAGE = 10;
     let loadingPosts = false;
     let noMorePosts = false;
+    const sellerPostCarouselStates = new Map();
     const uploadedImageUrls = [];
 
     // --├ó∩┐╜∩┐╜┬¥├ó∩┐╜a┬¼├Æ┬ó├ó∩┐╜∩┐╜┬¥├ó∩┐╜a┬¼ Init ├Æ┬ó├ó∩┐╜∩┐╜┬¥├ó∩┐╜a┬¼├Æ┬ó├ó∩┐╜∩┐╜┬¥├ó∩┐╜a┬¼├Æ┬ó├ó∩┐╜∩┐╜┬¥├ó∩┐╜a┬¼├Æ┬ó├ó∩┐╜∩┐╜┬¥├ó∩┐╜a┬¼├Æ┬ó├ó∩┐╜∩┐╜┬¥├ó∩┐╜a┬¼├Æ┬ó├ó∩┐╜∩┐╜┬¥├ó∩┐╜a┬¼├Æ┬ó├ó∩┐╜∩┐╜┬¥├ó∩┐╜a┬¼├Æ┬ó├ó∩┐╜∩┐╜┬¥├ó∩┐╜a┬¼├Æ┬ó├ó∩┐╜∩┐╜┬¥├ó∩┐╜a┬¼├Æ┬ó├ó∩┐╜∩┐╜┬¥├ó∩┐╜a┬¼├Æ┬ó├ó∩┐╜∩┐╜┬¥├ó∩┐╜a┬¼├Æ┬ó├ó∩┐╜∩┐╜┬¥├ó∩┐╜a┬¼├Æ┬ó├ó∩┐╜∩┐╜┬¥├ó∩┐╜a┬¼├Æ┬ó├ó∩┐╜∩┐╜┬¥├ó∩┐╜a┬¼├Æ┬ó├ó∩┐╜∩┐╜┬¥├ó∩┐╜a┬¼├Æ┬ó├ó∩┐╜∩┐╜┬¥├ó∩┐╜a┬¼├Æ┬ó├ó∩┐╜∩┐╜┬¥├ó∩┐╜a┬¼├Æ┬ó├ó∩┐╜∩┐╜┬¥├ó∩┐╜a┬¼├Æ┬ó├ó∩┐╜∩┐╜┬¥├ó∩┐╜a┬¼├Æ┬ó├ó∩┐╜∩┐╜┬¥├ó∩┐╜a┬¼├Æ┬ó├ó∩┐╜∩┐╜┬¥├ó∩┐╜a┬¼├Æ┬ó├ó∩┐╜∩┐╜┬¥├ó∩┐╜a┬¼├Æ┬ó├ó∩┐╜∩┐╜┬¥├ó∩┐╜a┬¼├Æ┬ó├ó∩┐╜∩┐╜┬¥├ó∩┐╜a┬¼├Æ┬ó├ó∩┐╜∩┐╜┬¥├ó∩┐╜a┬¼├Æ┬ó├ó∩┐╜∩┐╜┬¥├ó∩┐╜a┬¼├Æ┬ó├ó∩┐╜∩┐╜┬¥├ó∩┐╜a┬¼├Æ┬ó├ó∩┐╜∩┐╜┬¥├ó∩┐╜a┬¼├Æ┬ó├ó∩┐╜∩┐╜┬¥├ó∩┐╜a┬¼├Æ┬ó├ó∩┐╜∩┐╜┬¥├ó∩┐╜a┬¼├Æ┬ó├ó∩┐╜∩┐╜┬¥├ó∩┐╜a┬¼├Æ┬ó├ó∩┐╜∩┐╜┬¥├ó∩┐╜a┬¼├Æ┬ó├ó∩┐╜∩┐╜┬¥├ó∩┐╜a┬¼├Æ┬ó├ó∩┐╜∩┐╜┬¥├ó∩┐╜a┬¼├Æ┬ó├ó∩┐╜∩┐╜┬¥├ó∩┐╜a┬¼├Æ┬ó├ó∩┐╜∩┐╜┬¥├ó∩┐╜a┬¼├Æ┬ó├ó∩┐╜∩┐╜┬¥├ó∩┐╜a┬¼├Æ┬ó├ó∩┐╜∩┐╜┬¥├ó∩┐╜a┬¼
@@ -274,7 +278,9 @@
     renderSidebarProfile();
     renderSidebarNav();
     renderFooter();
+    if (currentProfile?.role === 'seller') postEligibilityChecking = true;
     renderFeedHero();
+    if (currentProfile?.role === 'seller') refreshPostEligibility();
     loadStories().catch(e => console.warn('stories', e));
     loadPosts().catch(e => console.warn('posts', e));
     loadFeaturedSellers().catch(e => console.warn('featured sellers', e));
@@ -486,20 +492,64 @@
       if (!card) return;
 
       if (currentUser && currentProfile) {
-        // Logged-in: show composer
-        card.style.display = 'block';
-        card.innerHTML = `
+        if (currentProfile.role === 'admin' || (currentProfile.role === 'seller' && postCreationAllowed)) {
+          card.style.display = 'block';
+          card.innerHTML = `
   <div style="display:flex;align-items:center;gap:12px;">
     <img id="create-post-avatar" class="avatar avatar-md avatar-circle"
          src="${avatarUrl(currentProfile.profile_image, currentProfile.username)}" alt="">
     <div class="input" style="cursor:pointer;color:var(--text-muted);flex:1;" onclick="openCreatePost()">What's on your mind?</div>
     <button class="btn btn-primary btn-sm" onclick="openCreatePost()">Post</button>
   </div>`;
-        const ma = document.getElementById('post-modal-avatar');
-        if (ma) ma.src = avatarUrl(currentProfile.profile_image, currentProfile.username);
+          const ma = document.getElementById('post-modal-avatar');
+          if (ma) ma.src = avatarUrl(currentProfile.profile_image, currentProfile.username);
+          return;
+        }
+
+        card.style.display = 'block';
+        if (currentProfile.role === 'seller' && postEligibilityChecking) {
+          card.innerHTML = '<div style="padding:14px;color:var(--text-muted);">Checking your seller listing...</div>';
+        } else if (currentProfile.role === 'seller' && postEligibilityError) {
+          card.innerHTML = '<div style="padding:14px;color:var(--text-muted);">Post access could not be verified. Reload the page to try again.</div>';
+        } else if (currentProfile.role === 'seller') {
+          const businessType = currentProfile.business_type;
+          const listingPage = businessType === 'Real Estate'
+            ? 'realestate.html'
+            : (businessType === 'Services' || businessType === 'Hotel Management')
+              ? 'services.html'
+              : 'marketplace.html';
+          card.innerHTML = `<div style="padding:14px;">
+            <strong>One listing is required before you can post.</strong>
+            <div style="margin-top:5px;color:var(--text-muted);">Create a listing in your approved business category first.</div>
+            <a class="btn btn-secondary btn-sm" style="display:inline-flex;margin-top:12px;" href="${listingPage}">Create a listing</a>
+          </div>`;
+        } else {
+          card.innerHTML = '<div style="padding:14px;color:var(--text-muted);">Only approved sellers and admins can create posts.</div>';
+        }
       } else {
         // Guest: hide the create post card entirely
         card.style.display = 'none';
+      }
+    }
+
+    async function checkPostCreationPermission() {
+      const { data, error } = await supabase.rpc('can_create_post');
+      if (error) throw error;
+      return data === true;
+    }
+
+    async function refreshPostEligibility() {
+      postEligibilityChecking = true;
+      postEligibilityError = null;
+      renderCreatePostCard();
+      try {
+        postCreationAllowed = await checkPostCreationPermission();
+      } catch (error) {
+        postEligibilityError = error;
+        console.error('post eligibility:', error);
+      } finally {
+        postEligibilityChecking = false;
+        renderCreatePostCard();
       }
     }
 
@@ -602,6 +652,34 @@
       loadStories(); // refresh rings
     };
 
+    async function enrichPostsWithSocialData(posts) {
+      if (!posts.length) return posts;
+
+      const userIds = [...new Set(posts.map(post => post.user_id).filter(Boolean))];
+      const postIds = posts.map(post => post.id);
+      const [profRes, likesRes, myLikesRes] = await Promise.all([
+        supabase.from('profiles').select('id, username, profile_image, is_verified, role').in('id', userIds),
+        supabase.from('post_likes').select('post_id').in('post_id', postIds),
+        currentUser
+          ? supabase.from('post_likes').select('post_id').in('post_id', postIds).eq('user_id', currentUser.id)
+          : Promise.resolve({ data: [] }),
+      ]);
+
+      const profMap = Object.fromEntries((profRes.data ?? []).map(profile => [profile.id, profile]));
+      const likeCounts = {};
+      for (const row of (likesRes.data ?? [])) {
+        likeCounts[row.post_id] = (likeCounts[row.post_id] ?? 0) + 1;
+      }
+      const myLikedSet = new Set((myLikesRes.data ?? []).map(row => row.post_id));
+
+      return posts.map(post => ({
+        ...post,
+        profiles: profMap[post.user_id] ?? {},
+        likeCount: likeCounts[post.id] ?? 0,
+        likedByMe: myLikedSet.has(post.id),
+      }));
+    }
+
     // --
     async function loadPosts() {
       if (loadingPosts || noMorePosts) return;
@@ -612,41 +690,10 @@
         const res = await supabase.from('posts')
           .select('id, user_id, content, media_urls, media_type, created_at')
           .order('created_at', { ascending: false })
+          .order('id', { ascending: false })
           .range(postOffset, postOffset + PAGE - 1);
         if (res.error) throw res.error;
-        data = res.data ?? [];
-
-        // Enrich with profile data + like counts in parallel
-        if (data.length) {
-          const userIds = [...new Set(data.map(p => p.user_id).filter(Boolean))];
-          const postIds = data.map(p => p.id);
-
-          const [profRes, likesRes, myLikesRes] = await Promise.all([
-            supabase.from('profiles').select('id, username, profile_image, is_verified').in('id', userIds),
-            supabase.from('post_likes').select('post_id').in('post_id', postIds),
-            currentUser
-              ? supabase.from('post_likes').select('post_id').in('post_id', postIds).eq('user_id', currentUser.id)
-              : Promise.resolve({ data: [] }),
-          ]);
-
-          const profMap = Object.fromEntries((profRes.data ?? []).map(p => [p.id, p]));
-
-          // Count likes per post
-          const likeCounts = {};
-          for (const row of (likesRes.data ?? [])) {
-            likeCounts[row.post_id] = (likeCounts[row.post_id] ?? 0) + 1;
-          }
-
-          // Set of post IDs liked by current user
-          const myLikedSet = new Set((myLikesRes.data ?? []).map(r => r.post_id));
-
-          data = data.map(p => ({
-            ...p,
-            profiles: profMap[p.user_id] ?? {},
-            likeCount: likeCounts[p.id] ?? 0,
-            likedByMe: myLikedSet.has(p.id),
-          }));
-        }
+        data = await enrichPostsWithSocialData(res.data ?? []);
       } catch (e) {
         console.warn('posts fetch', e);
         loadingPosts = false;
@@ -656,21 +703,188 @@
         return;
       }
 
-      loadingPosts = false;
       if (data.length < PAGE) noMorePosts = true;
 
       const container = document.getElementById('posts-feed');
-      if (postOffset === 0) container.innerHTML = '';
+      if (postOffset === 0) {
+        container.innerHTML = '';
+        sellerPostCarouselStates.clear();
+        window._sellerPostCarousels = {};
+      }
 
       if (!data.length && postOffset === 0) {
         container.innerHTML = `<div class="empty-state">${Package}<h3>No posts yet</h3><p>Be the first to share something!</p></div>`;
+        loadingPosts = false;
         return;
       }
 
       postOffset += data.length;
-      data.forEach(post => container.insertAdjacentHTML('beforeend', renderPost(post)));
+      const postMarkup = [];
+      data.forEach(post => {
+        const profile = post.profiles ?? {};
+        if (profile.role !== 'seller') {
+          postMarkup.push(renderPost(post));
+          return;
+        }
+
+        let state = sellerPostCarouselStates.get(post.user_id);
+        if (!state) {
+          const safeSellerId = String(post.user_id).replace(/[^a-zA-Z0-9_-]/g, '-');
+          state = {
+            count: 0,
+            username: profile.username ?? 'Seller',
+            carouselElementId: `seller-posts-${safeSellerId}`,
+            carouselId: `seller-post-carousel-${safeSellerId}`,
+            morePosts: [],
+            activeIndex: 0,
+            pendingAdvanceIndex: null,
+            seenPostIds: new Set(),
+            hasMore: true,
+            loadingMore: false,
+            additionalPostsInitialized: false,
+            loadError: null,
+          };
+          sellerPostCarouselStates.set(post.user_id, state);
+        }
+
+        if (state.seenPostIds.has(post.id)) return;
+        state.seenPostIds.add(post.id);
+        state.count++;
+        if (state.count <= 2) {
+          postMarkup.push(renderPost(post));
+          if (state.count === 2) {
+            postMarkup.push(`<div id="${state.carouselElementId}"></div>`);
+          }
+        } else {
+          state.morePosts.push(post);
+        }
+      });
+      if (postMarkup.length) container.insertAdjacentHTML('beforeend', postMarkup.join(''));
+      if (noMorePosts) {
+        for (const state of sellerPostCarouselStates.values()) state.hasMore = false;
+      }
+      refreshSellerPostCarousels();
+      const sellersToInitialize = [...sellerPostCarouselStates.entries()]
+        .filter(([, state]) => state.count >= 2 && !state.additionalPostsInitialized);
+      sellersToInitialize.forEach(([, state]) => { state.additionalPostsInitialized = true; });
+      await Promise.all(sellersToInitialize.map(([sellerId, state]) =>
+        fetchMoreSellerPosts(sellerId, state, true)));
+      loadingPosts = false;
       if (noMorePosts && postOffset > 0) document.getElementById('posts-load-more').innerHTML =
         `<p style="color:var(--text-muted);font-size:13px;padding:8px;">&#10003; You've seen it all</p>`;
+    }
+
+    function refreshSellerPostCarousels() {
+      window._sellerPostCarousels = window._sellerPostCarousels || {};
+      for (const [sellerId, state] of sellerPostCarouselStates) {
+        if (state.pendingAdvanceIndex !== null) {
+          if (state.morePosts.length > state.pendingAdvanceIndex) {
+            state.activeIndex = state.pendingAdvanceIndex;
+            state.pendingAdvanceIndex = null;
+          } else if (!state.hasMore && !state.loadingMore) {
+            state.pendingAdvanceIndex = null;
+          }
+        }
+
+        const placeholder = document.getElementById(state.carouselElementId);
+        if (!placeholder) continue;
+
+        window._sellerPostCarousels[state.carouselId] = { sellerId, state };
+        if (!state.morePosts.length) {
+          placeholder.innerHTML = state.loadingMore
+            ? `<div class="seller-post-carousel-status">Loading more posts from ${esc(state.username)}...</div>`
+            : state.loadError
+              ? `<div class="seller-post-carousel-status">Could not load this seller's other posts. <button type="button" onclick="window.retrySellerPostCarousel('${state.carouselId}')">Try again</button></div>`
+              : '';
+          continue;
+        }
+
+        state.activeIndex = Math.min(state.activeIndex, state.morePosts.length - 1);
+        placeholder.innerHTML = `
+  <div class="seller-posts-carousel" role="region" aria-label="More posts from ${esc(state.username)}">
+    <div class="seller-post-carousel-label">More posts from ${esc(state.username)}</div>
+    <div class="seller-post-carousel-slides">
+      ${state.morePosts.map((post, index) => `
+        <div class="seller-post-carousel-slide"${index === state.activeIndex ? '' : ' hidden'}>${renderPost(post)}</div>
+      `).join('')}
+    </div>
+    ${state.morePosts.length > 1 || state.hasMore ? `
+      <button class="seller-post-carousel-arrow seller-post-carousel-prev" type="button"
+        aria-label="Previous post from ${esc(state.username)}"
+        onclick="window.stepSellerPostCarousel('${state.carouselId}', -1)"
+        ${state.activeIndex === 0 ? 'disabled' : ''}>&#8249;</button>
+      <button class="seller-post-carousel-arrow seller-post-carousel-next" type="button"
+        aria-label="Next post from ${esc(state.username)}"
+        onclick="window.stepSellerPostCarousel('${state.carouselId}', 1)"
+        ${(state.activeIndex === state.morePosts.length - 1 && !state.hasMore) || state.loadingMore ? 'disabled' : ''}>&#8250;</button>
+      <span class="seller-post-carousel-count">${state.activeIndex + 3} / ${state.count}${state.hasMore ? '+' : ''}</span>
+    ` : ''}
+  </div>`;
+      }
+    }
+
+    async function fetchMoreSellerPosts(sellerId, state, isInitialLoad = false) {
+      state.loadingMore = true;
+      state.loadError = null;
+      refreshSellerPostCarousels();
+      try {
+        const { data, count, error } = await supabase.from('posts')
+          .select('id, user_id, content, media_urls, media_type, created_at', { count: 'exact' })
+          .eq('user_id', sellerId)
+          .order('created_at', { ascending: false })
+          .order('id', { ascending: false })
+          .range(state.count, state.count + PAGE - 1);
+        if (error) throw error;
+
+        const posts = await enrichPostsWithSocialData(data ?? []);
+        posts.forEach(post => {
+          if (state.seenPostIds.has(post.id)) return;
+          state.seenPostIds.add(post.id);
+          state.count++;
+          state.morePosts.push(post);
+        });
+        state.hasMore = count === null ? posts.length === PAGE : count > state.count;
+      } catch (error) {
+        console.warn('more seller posts fetch', error);
+        state.loadError = error;
+        if (!isInitialLoad) toast('Could not load more posts from this seller. Please try again.', 'error');
+      } finally {
+        state.loadingMore = false;
+        refreshSellerPostCarousels();
+      }
+    }
+
+    window.retrySellerPostCarousel = (carouselId) => {
+      const carousel = window._sellerPostCarousels?.[carouselId];
+      if (!carousel || carousel.state.loadingMore) return;
+      fetchMoreSellerPosts(carousel.sellerId, carousel.state, true);
+    };
+
+    window.stepSellerPostCarousel = (carouselId, direction) => {
+      const carousel = window._sellerPostCarousels?.[carouselId];
+      if (!carousel) return;
+
+      const { sellerId, state } = carousel;
+      const nextIndex = state.activeIndex + direction;
+      if (nextIndex < 0) return;
+      if (nextIndex >= state.morePosts.length) {
+        if (direction > 0 && state.hasMore && !state.loadingMore) {
+          state.pendingAdvanceIndex = nextIndex;
+          fetchMoreSellerPosts(sellerId, state);
+        }
+        return;
+      }
+
+      state.activeIndex = nextIndex;
+      refreshSellerPostCarousels();
+    };
+
+    function findSellerCarouselPost(postId) {
+      for (const state of sellerPostCarouselStates.values()) {
+        const post = state.morePosts.find(item => item.id === postId);
+        if (post) return { state, post };
+      }
+      return null;
     }
 
     // ── Virtual likes/views ─────────────────────────────────────────
@@ -836,6 +1050,13 @@
       const previousCount = normalizeLikeCount(c.dataset.count);
       const liked = !wasLiked;
       const nextCount = Math.max(0, previousCount + (liked ? 1 : -1));
+      const carouselEntry = findSellerCarouselPost(postId);
+      const previousCarouselLikeCount = carouselEntry?.post.likeCount;
+      const previousCarouselLikedByMe = carouselEntry?.post.likedByMe;
+      if (carouselEntry) {
+        carouselEntry.post.likeCount = Math.max(0, normalizeLikeCount(previousCarouselLikeCount) + (liked ? 1 : -1));
+        carouselEntry.post.likedByMe = liked;
+      }
 
       btn.disabled = true;
       btn.classList.toggle('liked', liked);
@@ -854,6 +1075,10 @@
         }
         if (result.error) throw result.error;
       } catch (error) {
+        if (carouselEntry) {
+          carouselEntry.post.likeCount = previousCarouselLikeCount;
+          carouselEntry.post.likedByMe = previousCarouselLikedByMe;
+        }
         btn.classList.toggle('liked', wasLiked);
         btn.setAttribute('aria-pressed', String(wasLiked));
         c.dataset.count = String(previousCount);
@@ -924,6 +1149,8 @@
           const { error } = await supabase.from('posts').update({ content: newContent }).eq('id', postId).eq('user_id', currentUser.id);
           submitBtn.textContent = 'Update Post'; submitBtn.disabled = false;
           if (error) { toast(error.message, 'error'); return; }
+          const carouselEntry = findSellerCarouselPost(postId);
+          if (carouselEntry) carouselEntry.post.content = newContent;
           if (captionEl) captionEl.innerHTML = linkifyContent(newContent);
           toast('Post updated! ✅', 'success');
           closeModal('modal-create-post');
@@ -1028,6 +1255,16 @@
           .eq('id', postId)
           .eq('user_id', currentUser.id); // RLS double-check
         if (error) throw error;
+        for (const state of sellerPostCarouselStates.values()) {
+          if (state.seenPostIds.delete(postId)) state.count = Math.max(0, state.count - 1);
+          const carouselIndex = state.morePosts.findIndex(post => post.id === postId);
+          if (carouselIndex >= 0) {
+            state.morePosts.splice(carouselIndex, 1);
+            if (carouselIndex < state.activeIndex) state.activeIndex--;
+            state.activeIndex = Math.min(state.activeIndex, Math.max(0, state.morePosts.length - 1));
+          }
+        }
+        refreshSellerPostCarousels();
         // animate out
         if (card) {
           card.style.transition = 'opacity .25s, transform .25s';
@@ -1095,8 +1332,21 @@
       }
     });
 
-    window.openCreatePost = () => {
+    window.openCreatePost = async () => {
       if (!currentUser) { sessionStorage.setItem('linka_next', location.href); window.location.href = 'login.html'; return; }
+      if (currentProfile?.role !== 'admin' && currentProfile?.role !== 'seller') {
+        toast('Only approved sellers and admins can create posts.', 'error');
+        return;
+      }
+      if (currentProfile.role === 'seller') {
+        await refreshPostEligibility();
+        if (!postCreationAllowed) {
+          toast(postEligibilityError
+            ? 'Could not verify your seller listing. Please try again later.'
+            : 'Create at least one listing in your business category before posting.', 'error');
+          return;
+        }
+      }
       document.getElementById('modal-create-post').classList.add('open');
     };
     window.closeModal = (id) => document.getElementById(id).classList.remove('open');
@@ -1126,6 +1376,26 @@
     window.submitPost = async () => {
       const content = document.getElementById('post-content').value.trim();
       if (!content && !uploadedImageUrls.length) { toast('Write something first!', 'error'); return; }
+      if (currentProfile?.role !== 'admin') {
+        if (currentProfile?.role !== 'seller') {
+          toast('Only approved sellers and admins can create posts.', 'error');
+          return;
+        }
+        try {
+          postCreationAllowed = await checkPostCreationPermission();
+          postEligibilityError = null;
+        } catch (error) {
+          postEligibilityError = error;
+          console.error('post eligibility:', error);
+          toast('Could not verify your seller listing. Please try again later.', 'error');
+          return;
+        }
+        if (!postCreationAllowed) {
+          toast('Create at least one listing in your business category before posting.', 'error');
+          renderCreatePostCard();
+          return;
+        }
+      }
       const hasVideo = document.getElementById('post-image-input').dataset.hasVideo === '1';
       const mediaType = uploadedImageUrls.length > 0 ? (hasVideo ? 'video' : 'image') : 'text';
       const { error } = await supabase.from('posts').insert({

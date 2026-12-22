@@ -5,13 +5,6 @@
   <meta name="netlify-identity-widget" content="false">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <script>
-    if (/^\/service\//.test(location.pathname)) {
-      const base = document.createElement('base');
-      base.href = '/';
-      document.head.prepend(base);
-    }
-  </script>
   <meta name="google-adsense-account" content="ca-pub-4895191113794498">
   <title>Services</title>
   <link rel="icon" href="assets/logo.png">
@@ -305,9 +298,6 @@
     let existingServiceImageUrl = null;
     const requestedServiceEditId = new URLSearchParams(location.search).get('edit')
       || sessionStorage.getItem('linka_edit_service');
-    const sharedServiceId = new URLSearchParams(location.search).get('service')
-      || location.pathname.match(/^\/service\/([^/]+)\/?$/)?.[1]
-      || null;
 
     // ── SVG icon helpers ─────────────────────────────────────────────
     const PIN_SVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`;
@@ -405,7 +395,6 @@
     renderMobileNav('services');
     renderCatSidebar();
     loadServices();
-    if (sharedServiceId) loadSharedService(sharedServiceId);
     renderFooter();
 
     getOptionalUser(supabase).then(async u => {
@@ -498,11 +487,7 @@
           </div>`;
           return;
         }
-        rows.forEach(s => {
-          if (services.some(existing => existing.id === s.id)) return;
-          services.push(s);
-          grid.insertAdjacentHTML('beforeend', serviceCard(s));
-        });
+        rows.forEach(s => { services.push(s); grid.insertAdjacentHTML('beforeend', serviceCard(s)); });
         if (done && page > 1) document.getElementById('services-end').innerHTML = '<p style="color:var(--text-muted);font-size:13px;">All services loaded &#10003;</p>';
       } catch (e) {
         console.error('loadServices:', e);
@@ -644,40 +629,19 @@ ${s.phone ? `<button class="svc-wa-btn" onclick="contactService('${s.id}')">Orde
       if (!s?.phone) { toast('No WhatsApp number', 'error'); return; }
       const isHotel = s.category === 'Hotel Management';
       const imageUrl = whatsappImageUrl(s.image_url, 'service');
-      const imageNote = imageUrl ? `\nPhoto: ${imageUrl}` : '';
-      const serviceUrl = `https://linkamarket.store/service/${encodeURIComponent(s.id)}`;
+      const imageNote = imageUrl ? `\n🖼️ Photo: ${imageUrl}` : '';
+      const locNote = locationText(s) ? `\n📍 Location: ${locationText(s)}` : '';
+      const mapNote = mapsUrl(s) ? `\n🗺️ Map: ${mapsUrl(s)}` : '';
       const priceNote = s.price
-        ? `\nPrice: ${Number(s.price).toLocaleString()} RWF${isHotel ? ' / night' : ''}`
-        : '\nPrice: On request';
+        ? `\n💰 Price: ${Number(s.price).toLocaleString()} RWF${isHotel ? ' / night' : ''}`
+        : '\n💰 Price: On request';
       const intro = isHotel
-        ? `Hello! I found your hotel on Linka and have a question:\n\nHotel: ${s.title}${priceNote}\nService link: ${serviceUrl}${imageNote}`
-        : `Hello! I found your service on Linka and I'm interested:\n\nService: ${s.title}${priceNote}\nService link: ${serviceUrl}${imageNote}`;
-      const waUrl = `https://wa.me/${s.phone.replace(/\D/g, '').replace(/^0/, '250')}?text=${encodeURIComponent(intro + '\n\nIs this still available? I would like to know more.')}`;
+        ? `Hello! 👋 I found your hotel on *Linka* and I have a question:\n\n🏨 *${s.title}*${priceNote}${locNote}${mapNote}${imageNote}`
+        : `Hello! 👋 I found your service on *Linka* and I'm interested:\n\n🛠️ *${s.title}*${priceNote}${locNote}${imageNote}`;
+      const waUrl = `https://wa.me/${s.phone.replace(/\D/g, '').replace(/^0/, '250')}?text=${encodeURIComponent(intro + '\n\nIs this still available? I\'d like to know more.')}`;
       if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) window.location.assign(waUrl);
       else window.open(waUrl, '_blank', 'noopener');
     };
-
-    async function loadSharedService(id) {
-      try {
-        const { data: service, error } = await supabase.from('services')
-          .select('*, seller:profiles!services_seller_id_fkey(id,username,full_name,profile_image,is_verified)')
-          .eq('id', id)
-          .eq('is_active', true)
-          .maybeSingle();
-        if (error) throw error;
-        if (!service) {
-          toast('This service is no longer available.', 'error');
-          return;
-        }
-        if (!services.some(existing => existing.id === service.id)) {
-          services.unshift(service);
-        }
-        window.openService(service.id);
-      } catch (error) {
-        console.error('loadSharedService:', error);
-        toast('Could not load this service. Please try again.', 'error');
-      }
-    }
 
     window.openServiceOrderModal = id => {
       if (!user) {
@@ -795,21 +759,10 @@ ${s.phone ? `<button class="svc-wa-btn" onclick="contactService('${s.id}')">Orde
       }
 
       // Always send WhatsApp message
-      const serviceUrl = `https://linkamarket.store/service/${encodeURIComponent(s.id)}`;
+      const mapNote = mapsUrl(s) ? `\n🗺️ Map: ${mapsUrl(s)}` : '';
       const imageUrl = whatsappImageUrl(s?.image_url, 'service');
-      const bookingDetails = [
-        `Hotel: ${s.title}`,
-        `Name: ${name}`,
-        `Phone: ${phone}`,
-        `Check-in: ${checkIn}`,
-        `Check-out: ${checkOut}`,
-        `Nights: ${nights}`,
-        ...(total ? [`Total: ${total.toLocaleString()} RWF`] : []),
-        ...(notes ? [`Notes: ${notes}`] : []),
-        `Service link: ${serviceUrl}`,
-        ...(imageUrl ? [`Photo: ${imageUrl}`] : []),
-      ].join('\n');
-      const msg = `Hello! I would like to book a room on Linka.\n\n${bookingDetails}\n\nPlease confirm my booking. Thank you!`;
+      const imgNote = imageUrl ? `\n🖼️ Photo: ${imageUrl}` : '';
+      const msg = `Hello! 🏨 I'd like to book a room via *Linka*!\n\n*${s?.title}*\n👤 Name: ${name}\n📞 My WhatsApp: ${phone}\n📅 Check-in: ${checkIn}\n📅 Check-out: ${checkOut}\n🌙 Nights: ${nights}\n${total ? `💰 Total: ${total.toLocaleString()} RWF` : ''}\n${notes ? `📝 Notes: ${notes}` : ''}${mapNote}${imgNote}\n\nPlease confirm my booking. Thank you!`;
 
       btn.disabled = false; btn.style.opacity = '1';
       closeModal('modal-booking');

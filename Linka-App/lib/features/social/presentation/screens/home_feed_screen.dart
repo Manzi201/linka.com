@@ -2020,6 +2020,20 @@ class _CreatePostSheetState extends State<_CreatePostSheet> {
     setState(() => _isLoading = true);
 
     try {
+      final canCreatePost = await _supabase.rpc('can_create_post');
+      if (canCreatePost != true) {
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text(
+                'Only admins and sellers with at least one listing in their business category can post.',
+              ),
+            ),
+          );
+        }
+        return;
+      }
+
       String? mediaUrl;
       List<String> mediaUrls = [];
 

@@ -62,6 +62,22 @@
     .admin-table thead { background:var(--surface-2); }
     .admin-table tbody tr:last-child td { border-bottom:0; }
     .admin-table tbody tr { transition:background .15s ease; }
+    .admin-pagination {
+      display:flex; align-items:center; justify-content:space-between; gap:16px;
+      padding:14px 18px; border-top:1px solid var(--border);
+    }
+    .admin-pagination-info { color:var(--text-secondary); font-size:12px; }
+    .admin-pagination-pages { display:flex; align-items:center; gap:6px; }
+    .admin-page-btn {
+      display:inline-flex; align-items:center; justify-content:center;
+      min-width:34px; height:34px; padding:0 10px;
+      border:1px solid var(--border); border-radius:9px;
+      color:var(--text-secondary); font-size:12px; font-weight:700;
+      transition:background .15s ease,color .15s ease,border-color .15s ease;
+    }
+    .admin-page-btn:hover:not(:disabled) { background:var(--surface-2); color:var(--text-primary); }
+    .admin-page-btn.active { border-color:var(--linka-pink); background:rgba(255,0,138,.08); color:var(--linka-pink); }
+    .admin-page-btn:disabled { cursor:not-allowed; opacity:.45; }
     .seller-apps-card { overflow:hidden; border-radius:16px; }
     .seller-applicant { display:flex; align-items:center; gap:12px; min-width:220px; }
     .seller-avatar {
@@ -179,6 +195,8 @@
       .admin-ad-grid { grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:12px; }
       .stat-card { padding:18px; border-radius:12px; }
       .ad-create-modal-card { padding:18px; border-radius:16px; }
+      .admin-pagination { align-items:flex-start; flex-direction:column; gap:10px; padding:14px; }
+      .admin-pagination-pages { width:100%; justify-content:flex-start; flex-wrap:wrap; }
     }
     @media (max-width:380px) {
       .admin-stat-grid { grid-template-columns:1fr; }
@@ -291,6 +309,9 @@
           <div class="admin-section-heading">
             <h1>Seller Applications</h1>
             <p>Review and approve users who want to become sellers</p>
+          </div>
+          <div class="admin-section-actions">
+            <input class="input admin-search" id="seller-search" type="search" aria-label="Search seller applications" placeholder="Search applicants or businesses" oninput="filterSellerApplications(this.value)">
           </div>
         </header>
         <div class="card admin-data-card seller-apps-card">
@@ -496,6 +517,41 @@ window.retryAdminSection = (name) => {
   if (retry) retry();
 };
 
+const ADMIN_PAGE_SIZE = 10;
+
+function renderAdminPagination(totalItems, currentPage, pageSize, onPageChange) {
+  const totalPages = Math.ceil(totalItems / pageSize);
+  if (totalPages <= 1) return '';
+
+  const firstItem = (currentPage - 1) * pageSize + 1;
+  const lastItem = Math.min(currentPage * pageSize, totalItems);
+  const firstPage = Math.max(1, currentPage - 2);
+  const lastPage = Math.min(totalPages, currentPage + 2);
+  const pageButtons = [];
+
+  if (firstPage > 1) {
+    pageButtons.push(`<button class="admin-page-btn" type="button" onclick="${onPageChange}(1)">1</button>`);
+    if (firstPage > 2) pageButtons.push('<span class="admin-pagination-info" aria-hidden="true">…</span>');
+  }
+  for (let page = firstPage; page <= lastPage; page++) {
+    pageButtons.push(`<button class="admin-page-btn${page === currentPage ? ' active' : ''}" type="button" aria-label="Page ${page}"${page === currentPage ? ' aria-current="page"' : ''} onclick="${onPageChange}(${page})">${page}</button>`);
+  }
+  if (lastPage < totalPages) {
+    if (lastPage < totalPages - 1) pageButtons.push('<span class="admin-pagination-info" aria-hidden="true">…</span>');
+    pageButtons.push(`<button class="admin-page-btn" type="button" onclick="${onPageChange}(${totalPages})">${totalPages}</button>`);
+  }
+
+  return `
+    <div class="admin-pagination">
+      <span class="admin-pagination-info">Showing ${firstItem}–${lastItem} of ${totalItems}</span>
+      <nav class="admin-pagination-pages" aria-label="Pagination">
+        <button class="admin-page-btn" type="button" aria-label="Previous page"${currentPage === 1 ? ' disabled' : ` onclick="${onPageChange}(${currentPage - 1})"`}>Previous</button>
+        ${pageButtons.join('')}
+        <button class="admin-page-btn" type="button" aria-label="Next page"${currentPage === totalPages ? ' disabled' : ` onclick="${onPageChange}(${currentPage + 1})"`}>Next</button>
+      </nav>
+    </div>`;
+}
+
 // ── Overview ──────────────────────────────────
 async function loadOverview() {
   const [users, products, orders, ads] = await Promise.all([
@@ -534,6 +590,7 @@ async function loadOverview() {
 
 // ── Users ─────────────────────────────────────
 let allUsers = [];
+let userPage = 1;
 async function loadUsers() {
   const { data, error } = await supabase.from('profiles')
     .select('id,username,full_name,email,profile_image,role,is_verified,followers_count,created_at')
@@ -543,30 +600,44 @@ async function loadUsers() {
     return;
   }
   allUsers = data ?? [];
-  renderUsersTable('users-table', allUsers);
+  renderUsersTable('users-table', allUsers, userPage);
 }
 
-window.filterUsers = (q) => {
-  const query = q.trim().toLowerCase();
-  const filtered = allUsers.filter(u =>
+function getFilteredUsers() {
+  const query = document.getElementById('user-search').value.trim().toLowerCase();
+  return allUsers.filter(u =>
     [u.username, u.full_name, u.email]
       .some(value => (value ?? '').toLowerCase().includes(query))
   );
-  renderUsersTable('users-table', filtered);
+}
+
+window.filterUsers = () => {
+  userPage = 1;
+  renderUsersTable('users-table', getFilteredUsers(), userPage);
 };
 
-function renderUsersTable(containerId, users) {
+window.goToUsersPage = (page) => {
+  userPage = page;
+  renderUsersTable('users-table', getFilteredUsers(), userPage);
+};
+
+function renderUsersTable(containerId, users, page = null) {
   if (!users.length) {
     document.getElementById(containerId).innerHTML = '<div class="empty-state admin-empty-state"><h3>No users found</h3><p>Try a different search or check back later.</p></div>';
     return;
   }
+  const totalPages = page === null ? 1 : Math.ceil(users.length / ADMIN_PAGE_SIZE);
+  const currentPage = page === null ? 1 : Math.min(Math.max(1, page), totalPages);
+  const visibleUsers = page === null
+    ? users
+    : users.slice((currentPage - 1) * ADMIN_PAGE_SIZE, currentPage * ADMIN_PAGE_SIZE);
   document.getElementById(containerId).innerHTML = `
   <div class="admin-table-wrap">
   <table class="admin-table">
     <thead><tr>
       <th>User</th><th>Email</th><th>Role</th><th>Followers</th><th>Joined</th><th>Actions</th>
     </tr></thead>
-    <tbody>${users.map(u => {
+    <tbody>${visibleUsers.map(u => {
       const role = ['admin', 'seller', 'user'].includes(u.role) ? u.role : 'user';
       const displayName = u.username ?? 'Unknown';
       const initial = (u.full_name || displayName).trim().charAt(0).toUpperCase();
@@ -597,7 +668,7 @@ function renderUsersTable(containerId, users) {
       </td>
     </tr>`;}).join('')}
     </tbody>
-  </table></div>`;
+  </table></div>${page === null ? '' : renderAdminPagination(users.length, currentPage, ADMIN_PAGE_SIZE, 'goToUsersPage')}`;
 }
 
 window.changeRole = async (userId, role, select) => {
@@ -708,6 +779,9 @@ async function loadOrders() {
 }
 
 // ── Seller Applications ───────────────────────
+let allSellerApplications = [];
+let sellerAppsPage = 1;
+
 async function loadSellerApplications() {
   const tbl = document.getElementById('sellers-table');
   tbl.innerHTML = '<div class="loading-center" style="padding:48px;"><div class="spinner"></div></div>';
@@ -718,10 +792,52 @@ async function loadSellerApplications() {
     renderAdminError('sellers-table', error, 'sellers');
     return;
   }
-  if (!data?.length) { tbl.innerHTML = '<div class="empty-state admin-empty-state"><h3>No applications yet</h3><p>Seller applications will appear here when submitted.</p></div>'; return; }
+  allSellerApplications = data ?? [];
+  renderSellerApplications();
+}
+
+function getFilteredSellerApplications() {
+  const query = document.getElementById('seller-search').value.trim().toLowerCase();
+  return allSellerApplications.filter(application =>
+    [
+      application.user?.full_name,
+      application.user?.username,
+      application.user?.email,
+      application.business_name,
+      application.business_type,
+      application.phone,
+      application.status,
+    ].some(value => (value ?? '').toLowerCase().includes(query))
+  );
+}
+
+window.filterSellerApplications = () => {
+  sellerAppsPage = 1;
+  renderSellerApplications();
+};
+
+window.goToSellerAppsPage = (page) => {
+  sellerAppsPage = page;
+  renderSellerApplications();
+};
+
+function renderSellerApplications() {
+  const tbl = document.getElementById('sellers-table');
+  const filteredApplications = getFilteredSellerApplications();
+  if (!filteredApplications.length) {
+    const hasApplications = allSellerApplications.length > 0;
+    tbl.innerHTML = `<div class="empty-state admin-empty-state"><h3>${hasApplications ? 'No matching applications' : 'No applications yet'}</h3><p>${hasApplications ? 'Try another applicant name, email, business, or status.' : 'Seller applications will appear here when submitted.'}</p></div>`;
+    return;
+  }
+  const totalPages = Math.ceil(filteredApplications.length / ADMIN_PAGE_SIZE);
+  sellerAppsPage = Math.min(Math.max(1, sellerAppsPage), totalPages);
+  const visibleApplications = filteredApplications.slice(
+    (sellerAppsPage - 1) * ADMIN_PAGE_SIZE,
+    sellerAppsPage * ADMIN_PAGE_SIZE
+  );
   const statusStyles = { pending:'pending', approved:'approved', rejected:'rejected' };
   tbl.innerHTML = `<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Applicant</th><th>Business</th><th>Type</th><th>Phone</th><th>Status</th><th>Actions</th></tr></thead><tbody>
-    ${data.map(a => `<tr>
+    ${visibleApplications.map(a => `<tr>
       <td>
         <div class="seller-applicant">
           <div class="seller-avatar">
@@ -741,7 +857,7 @@ async function loadSellerApplications() {
         <button class="btn btn-sm" style="background:rgba(239,68,68,.1);color:#EF4444;" onclick="rejectSellerApp('${a.id}')">Reject</button>` : '<span style="color:var(--text-muted);">—</span>'}</div>
       </td>
     </tr>`).join('')}
-  </tbody></table></div>`;
+  </tbody></table></div>${renderAdminPagination(filteredApplications.length, sellerAppsPage, ADMIN_PAGE_SIZE, 'goToSellerAppsPage')}`;
 }
 
 window.approveSellerApp = async (appId, userId) => {

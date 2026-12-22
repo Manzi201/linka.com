@@ -17,16 +17,6 @@
   to = "https://xspvldealkcmxxmsomil.supabase.co/storage/v1/object/public/ads/:splat"
   status = 200
 
-[[redirects]]
-  from = "/product/:id"
-  to = "/marketplace.html?product=:id"
-  status = 200
-
-[[redirects]]
-  from = "/service/:id"
-  to = "/services.html?service=:id"
-  status = 200
-
 # Canonicalize page URLs without the .html suffix.
 [[redirects]]
   from = "/index.html"

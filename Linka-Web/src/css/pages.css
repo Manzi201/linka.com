@@ -2598,8 +2598,110 @@
   backdrop-filter: blur(4px);
 }
 
+/* -- Seller's additional feed posts -- */
+.seller-posts-carousel {
+  position: relative;
+  margin-bottom: 12px;
+}
+
+.seller-post-carousel-label {
+  padding: 0 4px 8px;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.seller-post-carousel-slide[hidden] {
+  display: none !important;
+}
+
+.seller-post-carousel-status {
+  padding: 14px;
+  margin-bottom: 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text-muted);
+  text-align: center;
+  font-size: 13px;
+}
+
+.seller-post-carousel-status button {
+  margin-left: 6px;
+  border: 0;
+  background: transparent;
+  color: var(--link-color, #4f80c9);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.seller-post-carousel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 23, 42, .78);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .22);
+  font-size: 30px;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 4;
+}
+
+.seller-post-carousel-arrow:hover {
+  background: rgba(15, 23, 42, .92);
+}
+
+.seller-post-carousel-arrow:disabled {
+  opacity: .42;
+  cursor: default;
+}
+
+.seller-post-carousel-prev {
+  left: 12px;
+}
+
+.seller-post-carousel-next {
+  right: 12px;
+}
+
+.seller-post-carousel-count {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, .72);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  z-index: 4;
+}
+
 /* -- Profile Facebook layout responsive -- */
 @media (max-width: 768px) {
+  .seller-post-carousel-arrow {
+    width: 38px;
+    height: 38px;
+    font-size: 26px;
+  }
+
+  .seller-post-carousel-prev {
+    left: 8px;
+  }
+
+  .seller-post-carousel-next {
+    right: 8px;
+  }
+
   #profile-two-col {
     grid-template-columns: 1fr !important;
   }

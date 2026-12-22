@@ -13,15 +13,33 @@
   <link rel="stylesheet" href="src/css/navbar.css">
   <link rel="stylesheet" href="src/css/pages.css">
   <style>
-    .seller-page { max-width: 980px; margin: 32px auto 64px; padding: 0 18px; }
-    .seller-topbar { display:flex; align-items:center; justify-content:space-between; margin:0 auto; padding:14px 20px; border-bottom:1px solid var(--border); }
+    .seller-page { max-width: 1040px; margin: 36px auto 72px; padding: 0 22px; }
+    .seller-topbar { position:sticky; top:0; z-index:20; display:flex; align-items:center; justify-content:space-between; margin:0 auto; padding:12px 24px; border-bottom:1px solid var(--border); background:var(--surface); }
     .seller-brand { display:flex; align-items:center; gap:9px; color:var(--text-primary); font-size:18px; font-weight:900; text-decoration:none; }
     .seller-brand img { width:32px; height:32px; object-fit:contain; }
-    .seller-panel { padding:24px; margin-bottom:18px; }
-    .seller-identity { display:flex; align-items:center; gap:18px; }
-    .seller-avatar { width:92px; height:92px; border-radius:50%; object-fit:cover; background:var(--surface-2); flex:none; }
-    .seller-gallery { display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:10px; }
-    .seller-gallery-photo { display:block; width:100%; aspect-ratio:1; overflow:hidden; padding:0; border:0; border-radius:12px; background:var(--surface-2); cursor:zoom-in; }
+    .seller-panel { padding:28px; margin-bottom:20px; border-radius:20px; box-shadow:var(--shadow-sm); }
+    .seller-summary { position:relative; overflow:hidden; }
+    .seller-summary::before { content:""; position:absolute; inset:0 0 auto; height:5px; background:linear-gradient(90deg,var(--linka-orange),var(--linka-pink)); }
+    .seller-profile-heading { display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .seller-identity { display:flex; align-items:center; gap:20px; min-width:0; }
+    .seller-avatar { width:104px; height:104px; border:4px solid var(--surface); border-radius:50%; object-fit:cover; background:var(--surface-2); box-shadow:0 0 0 1px var(--border),var(--shadow-md); flex:none; }
+    .seller-name { font-size:clamp(22px,3vw,30px); font-weight:900; line-height:1.2; letter-spacing:-.7px; overflow-wrap:anywhere; }
+    .seller-username { margin-top:5px; font-size:14px; color:var(--text-secondary); }
+    .seller-details { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+    .seller-detail { display:inline-flex; align-items:center; gap:6px; padding:7px 10px; border:1px solid var(--border); border-radius:999px; background:var(--surface-2); color:var(--text-secondary); font-size:12px; font-weight:600; overflow-wrap:anywhere; }
+    .seller-contact { flex:none; }
+    .seller-bio { margin-top:24px; padding:18px 20px; border:1px solid var(--border); border-radius:14px; background:var(--surface-2); }
+    .seller-bio-label { margin:0 0 8px; color:var(--text-primary); font-size:13px; font-weight:800; }
+    .seller-bio-copy { max-height:8.4em; overflow:hidden; color:var(--text-secondary); font-size:14px; line-height:1.7; white-space:pre-wrap; overflow-wrap:anywhere; }
+    .seller-bio-copy.expanded { max-height:none; }
+    .seller-bio-toggle { display:inline-flex; align-items:center; gap:5px; margin-top:9px; padding:0; border:0; background:none; color:#2874c8; font:inherit; font-size:13px; font-weight:800; cursor:pointer; }
+    .seller-bio-toggle:hover { color:#185da8; text-decoration:underline; }
+    .seller-bio-toggle:focus-visible { outline:2px solid #2874c8; outline-offset:3px; border-radius:3px; }
+    .seller-section-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:0 0 18px; color:var(--text-primary); font-size:18px; font-weight:900; letter-spacing:-.3px; }
+    .seller-gallery { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:12px; }
+    .seller-gallery-photo { display:block; width:100%; aspect-ratio:1; overflow:hidden; padding:0; border:1px solid var(--border); border-radius:14px; background:var(--surface-2); cursor:zoom-in; }
+    .seller-gallery-photo img { transition:transform 220ms ease; }
+    .seller-gallery-photo:hover img { transform:scale(1.04); }
     .seller-gallery img,.listing-image { width:100%; height:100%; object-fit:cover; display:block; }
     .seller-lightbox { display:none; position:fixed; inset:0; z-index:1200; align-items:center; justify-content:center; gap:20px; padding:24px; background:rgba(0,0,0,.92); }
     .seller-lightbox.open { display:flex; }
@@ -34,24 +52,38 @@
     .seller-lightbox-control:focus-visible { outline:2px solid #fff; outline-offset:3px; }
     .seller-lightbox-close { position:absolute; top:18px; right:20px; font-size:28px; }
     .listing-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:12px; }
-    .listing-card { overflow:hidden; }
-    .listing-image-wrap { height:160px; background:var(--surface-2); }
+    .listing-card { overflow:hidden; border-radius:14px; transition:transform 180ms ease,box-shadow 180ms ease; }
+    .listing-card:hover { transform:translateY(-2px); box-shadow:var(--shadow-md); }
+    .listing-image-wrap { height:175px; background:var(--surface-2); }
     .listing-body { padding:13px; }
     .listing-title { font-weight:800; font-size:14px; margin-bottom:6px; }
-    .listing-meta { font-size:12px; color:var(--text-muted); line-height:1.5; }
+    .listing-meta { font-size:12px; color:var(--text-muted); line-height:1.6; overflow-wrap:anywhere; }
     .seller-badge { display:inline-flex; align-items:center; gap:5px; padding:4px 10px; border-radius:999px; background:rgba(16,185,129,.12); color:#059669; font-size:11px; font-weight:800; }
+    @media (max-width:700px) {
+      .seller-page { margin-top:22px; padding:0 14px; }
+      .seller-profile-heading { align-items:flex-start; flex-direction:column; }
+      .seller-contact { width:100%; }
+      .seller-contact .btn { width:100%; justify-content:center; }
+    }
     @media (max-width:560px) {
-      .seller-page { margin-top:18px; padding:0 12px; }
-      .seller-panel { padding:17px; }
-      .seller-avatar { width:72px; height:72px; }
-      .seller-identity { align-items:flex-start; gap:12px; }
-      .seller-gallery { grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; }
+      .seller-topbar { padding:10px 14px; }
+      .seller-page { margin-top:16px; padding:0 12px; }
+      .seller-panel { padding:18px; margin-bottom:14px; border-radius:16px; }
+      .seller-identity { align-items:flex-start; gap:14px; }
+      .seller-avatar { width:76px; height:76px; }
+      .seller-name { font-size:21px; }
+      .seller-bio { margin-top:19px; padding:15px; }
+      .seller-gallery { grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
       .seller-lightbox { gap:8px; padding:12px; }
       .seller-lightbox-content { max-width:calc(100vw - 112px); }
       .seller-lightbox-control { width:38px; height:38px; font-size:24px; }
       .seller-lightbox-close { top:10px; right:12px; }
       .listing-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
-      .listing-image-wrap { height:125px; }
+      .listing-image-wrap { height:140px; }
+      .listing-body { padding:10px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .seller-gallery-photo img,.listing-card { transition:none; }
     }
   </style>
 </head>
@@ -67,21 +99,21 @@
   <main class="seller-page">
     <div id="seller-profile-state" class="card seller-panel" role="status">Loading seller profile...</div>
     <div id="seller-profile-content" hidden>
-      <section id="seller-summary" class="card seller-panel"></section>
+      <section id="seller-summary" class="card seller-panel seller-summary"></section>
       <section class="card seller-panel">
-        <h2 style="font-size:18px;font-weight:900;margin:0 0 14px;">Seller Photos</h2>
+        <h2 class="seller-section-heading">Seller Photos</h2>
         <div id="seller-gallery" class="seller-gallery"></div>
       </section>
       <section class="card seller-panel">
-        <h2 style="font-size:18px;font-weight:900;margin:0 0 14px;">Products</h2>
+        <h2 class="seller-section-heading">Products</h2>
         <div id="seller-products"></div>
       </section>
       <section class="card seller-panel">
-        <h2 style="font-size:18px;font-weight:900;margin:0 0 14px;">Services</h2>
+        <h2 class="seller-section-heading">Services</h2>
         <div id="seller-services"></div>
       </section>
       <section class="card seller-panel">
-        <h2 style="font-size:18px;font-weight:900;margin:0 0 14px;">Properties</h2>
+        <h2 class="seller-section-heading">Properties</h2>
         <div id="seller-houses"></div>
       </section>
     </div>
@@ -226,6 +258,7 @@
       const verified = seller.is_verified || seller.is_seller_verified;
       const phoneDigits = String(seller.phone || '').replace(/\D/g, '');
       const whatsappNumber = phoneDigits.startsWith('0') ? `250${phoneDigits.slice(1)}` : phoneDigits;
+      const bio = String(seller.bio ?? '').trim();
       const details = [
         seller.location,
         seller.specialization,
@@ -235,22 +268,37 @@
 
       document.title = `${name} — Seller Profile | Linka`;
       document.getElementById('seller-summary').innerHTML = `
-        <div class="seller-identity">
-          ${avatar
-            ? `<img class="seller-avatar" src="${escapeHtml(avatar)}" alt="${escapeHtml(name)}">`
-            : `<div class="seller-avatar" style="display:grid;place-items:center;font-size:32px;font-weight:900;color:var(--text-muted);">${escapeHtml(name.slice(0, 1).toUpperCase())}</div>`}
-          <div style="min-width:0;">
-            <div style="display:flex;align-items:center;flex-wrap:wrap;gap:8px;">
-              <h1 style="font-size:24px;font-weight:900;margin:0;">${escapeHtml(name)}</h1>
-              ${verified ? '<span class="seller-badge">&#10003; Verified Seller</span>' : ''}
+        <div class="seller-profile-heading">
+          <div class="seller-identity">
+            ${avatar
+              ? `<img class="seller-avatar" src="${escapeHtml(avatar)}" alt="${escapeHtml(name)}">`
+              : `<div class="seller-avatar" style="display:grid;place-items:center;font-size:32px;font-weight:900;color:var(--text-muted);">${escapeHtml(name.slice(0, 1).toUpperCase())}</div>`}
+            <div style="min-width:0;">
+              <div style="display:flex;align-items:center;flex-wrap:wrap;gap:8px;">
+                <h1 class="seller-name" style="margin:0;">${escapeHtml(name)}</h1>
+                ${verified ? '<span class="seller-badge">&#10003; Verified seller</span>' : ''}
+              </div>
+              <div class="seller-username">@${escapeHtml(seller.username || 'seller')}</div>
+              <div class="seller-details">${details.map(detail => `<span class="seller-detail">${escapeHtml(detail)}</span>`).join('')}</div>
             </div>
-            <div class="listing-meta" style="margin-top:5px;">@${escapeHtml(seller.username)}</div>
-            <div class="listing-meta" style="margin-top:7px;">${details.map(escapeHtml).join(' · ')}</div>
           </div>
+          ${whatsappNumber ? `<div class="seller-contact"><a class="btn btn-primary btn-sm" href="https://wa.me/${encodeURIComponent(whatsappNumber)}" target="_blank" rel="noopener noreferrer">Contact seller on WhatsApp</a></div>` : ''}
         </div>
-        ${seller.bio ? `<p style="font-size:14px;line-height:1.7;color:var(--text-secondary);margin:18px 0 0;white-space:pre-wrap;">${escapeHtml(seller.bio)}</p>` : ''}
-        ${whatsappNumber ? `<a class="btn btn-primary btn-sm" href="https://wa.me/${encodeURIComponent(whatsappNumber)}" target="_blank" rel="noopener noreferrer" style="margin-top:16px;">Contact Seller on WhatsApp</a>` : ''}
+        ${bio ? `<div class="seller-bio">
+          <h2 class="seller-bio-label">About this seller</h2>
+          <div id="seller-bio-copy" class="seller-bio-copy">${escapeHtml(bio)}</div>
+          <button id="seller-bio-toggle" class="seller-bio-toggle" type="button" aria-expanded="false" aria-controls="seller-bio-copy" hidden>Learn more</button>
+        </div>` : ''}
       `;
+      const bioCopy = document.getElementById('seller-bio-copy');
+      const bioToggle = document.getElementById('seller-bio-toggle');
+      if (bioCopy && bioToggle) {
+        bioToggle.addEventListener('click', () => {
+          const expanded = bioCopy.classList.toggle('expanded');
+          bioToggle.setAttribute('aria-expanded', String(expanded));
+          bioToggle.textContent = expanded ? 'Show less' : 'Learn more';
+        });
+      }
 
       sellerGalleryImages = (Array.isArray(seller.profile_gallery) ? seller.profile_gallery : [])
         .filter(photo => safeImageUrl(photo));
@@ -273,6 +321,11 @@
 
       state.hidden = true;
       content.hidden = false;
+      if (bioCopy && bioToggle) {
+        requestAnimationFrame(() => {
+          bioToggle.hidden = bioCopy.scrollHeight <= bioCopy.clientHeight + 1;
+        });
+      }
     }
 
     loadSellerProfile().catch(error => {

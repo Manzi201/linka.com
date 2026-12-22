@@ -720,7 +720,13 @@
       return finalCount;
     }
 
-    function formatLikes(n) {
+    function normalizeLikeCount(value) {
+      const count = Number(value);
+      return Number.isFinite(count) ? Math.max(0, Math.floor(count)) : 0;
+    }
+
+    function formatLikes(value) {
+      const n = normalizeLikeCount(value);
       if (n >= 1000) return (n / 1000).toFixed(n >= 10000 ? 0 : 1).replace('.0', '') + 'K';
       return n.toString();
     }
@@ -739,8 +745,9 @@
       const media = Array.isArray(post.media_urls) ? post.media_urls.filter(Boolean) : [];
       const isMe = currentUser ? post.user_id === currentUser.id : false;
       const profileClick = !isMe && pr.id ? `onclick="window._openUserProfile('${esc(pr.id)}')" style="cursor:pointer;"` : '';
-      const likeCount = post.likeCount ?? 0;
+      const likeCount = normalizeLikeCount(post.likeCount);
       const likedByMe = post.likedByMe ?? false;
+      const totalLikes = likeCount + normalizeLikeCount(getVirtualLikes(post.id, post.created_at));
 
       // Build media section -- detect videos by URL extension or media_type field
       const isVideoUrl = (url) => /\.(mp4|webm|mov|ogg|m4v)(\?|$)/i.test(url);
@@ -810,7 +817,7 @@
     ${post.content ? `<div class="post-caption">${linkifyContent(post.content)}</div>` : ''}
     ${mediaHtml}
     <div class="post-actions">
-      <button class="post-action-btn${likedByMe ? ' liked' : ''}" onclick="likePost('${post.id}',this)">${Heart} <span class="like-count">${formatLikes(likeCount + getVirtualLikes(post.id, post.created_at))}</span></button>
+      <button class="post-action-btn${likedByMe ? ' liked' : ''}" aria-pressed="${likedByMe}" onclick="likePost('${post.id}',this)">${Heart} <span class="like-count" data-count="${totalLikes}">${formatLikes(totalLikes)}</span></button>
       <button class="post-action-btn">${MessageCircle} <span>0</span></button>
       <button class="post-action-btn" onclick="sharePost('${post.id}',event)">${Share2} Share</button>
     </div>
@@ -823,17 +830,38 @@
         window.location.href = 'login.html';
         return;
       }
-      const liked = btn.classList.toggle('liked');
+      if (btn.disabled) return;
       const c = btn.querySelector('span');
-      c.textContent = Math.max(0, Number(c.textContent) + (liked ? 1 : -1));
-      // Try to record in post_likes table; ignore error if table doesn't exist
+      const wasLiked = btn.classList.contains('liked');
+      const previousCount = normalizeLikeCount(c.dataset.count);
+      const liked = !wasLiked;
+      const nextCount = Math.max(0, previousCount + (liked ? 1 : -1));
+
+      btn.disabled = true;
+      btn.classList.toggle('liked', liked);
+      btn.setAttribute('aria-pressed', String(liked));
+      c.dataset.count = String(nextCount);
+      c.textContent = formatLikes(nextCount);
+
       try {
+        let result;
         if (liked) {
-          await supabase.from('post_likes').upsert({ post_id: postId, user_id: currentUser.id });
+          result = await supabase.from('post_likes')
+            .upsert({ post_id: postId, user_id: currentUser.id });
         } else {
-          await supabase.from('post_likes').delete().eq('post_id', postId).eq('user_id', currentUser.id);
+          result = await supabase.from('post_likes')
+            .delete().eq('post_id', postId).eq('user_id', currentUser.id);
         }
-      } catch { /* table may not exist yet -- UI already updated */ }
+        if (result.error) throw result.error;
+      } catch (error) {
+        btn.classList.toggle('liked', wasLiked);
+        btn.setAttribute('aria-pressed', String(wasLiked));
+        c.dataset.count = String(previousCount);
+        c.textContent = formatLikes(previousCount);
+        toast(`Could not update like: ${error.message}`, 'error');
+      } finally {
+        btn.disabled = false;
+      }
     };
     window.sharePost = (id, e) => {
       if (e) e.stopPropagation();

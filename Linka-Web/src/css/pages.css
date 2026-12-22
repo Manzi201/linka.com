@@ -642,7 +642,10 @@
 .post-caption {
   padding: 4px 16px 10px;
   font-size: 13px;
-  line-height: 1.5;
+  line-height: 1.65;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
 }
 
 .post-caption strong {
@@ -3041,17 +3044,28 @@
 
 /* Inline link inside post caption */
 .post-inline-link {
-  color: var(--text-primary);
+  color: #416D9A;
   font-weight: 700;
-  text-decoration: none;
-  word-break: break-all;
-  border-bottom: 1.5px solid var(--border);
-  transition: border-color 0.15s, color 0.15s;
+  text-decoration: underline;
+  text-decoration-color: rgba(65, 109, 154, 0.35);
+  text-underline-offset: 2px;
+  overflow-wrap: anywhere;
+  transition: color 0.15s, text-decoration-color 0.15s;
 }
 
 .post-inline-link:hover {
-  color: var(--text-primary);
-  border-bottom-color: var(--text-muted);
+  color: #315D91;
+  text-decoration-color: currentColor;
+}
+
+[data-theme="dark"] .post-inline-link {
+  color: #91B9E8;
+  text-decoration-color: rgba(145, 185, 232, 0.45);
+}
+
+[data-theme="dark"] .post-inline-link:hover {
+  color: #B5D2F2;
+  text-decoration-color: currentColor;
 }
 
 /* Link preview card below the caption */

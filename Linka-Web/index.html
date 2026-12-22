@@ -1016,7 +1016,7 @@
 
     // --
     // ΓöÇΓöÇ URL helpers ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
-    const URL_REGEX = /https?:\/\/(www\.)?[-a-zA-Z0-9@:%._+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b([-a-zA-Z0-9()@:%_+.~#?&/=]*)/gi;
+    const URL_REGEX = /https?:\/\/(?:www\.)?[-a-zA-Z0-9@:%._+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b[-a-zA-Z0-9()@:%_+~#?&/=;]*/gi;
 
     function extractFirstUrl(text) {
       if (!text) return null;
@@ -1026,15 +1026,31 @@
 
     function linkifyContent(text) {
       if (!text) return '';
-      // First escape HTML, then convert URLs to clickable links
-      const escaped = text
+      const escapeHtml = value => value
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-      return escaped.replace(URL_REGEX, url =>
-        `<a href="${url}" target="_blank" rel="noopener noreferrer" class="post-inline-link">${url}</a>`
-      );
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+      const urlRegex = new RegExp(URL_REGEX.source, URL_REGEX.flags);
+      let result = '';
+      let cursor = 0;
+      let match;
+
+      while ((match = urlRegex.exec(text)) !== null) {
+        const trailingPunctuation = match[0].match(/[.,!?;:]+$/)?.[0] ?? '';
+        const cleanUrl = trailingPunctuation
+          ? match[0].slice(0, -trailingPunctuation.length)
+          : match[0];
+        if (!cleanUrl) continue;
+
+        result += escapeHtml(text.slice(cursor, match.index));
+        const safeUrl = escapeHtml(cleanUrl);
+        result += `<a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="post-inline-link">${safeUrl}</a>${escapeHtml(trailingPunctuation)}`;
+        cursor = match.index + match[0].length;
+      }
+
+      return result + escapeHtml(text.slice(cursor));
     }
 
     // ΓöÇΓöÇ Live link preview in Create Post modal ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ

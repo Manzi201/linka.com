@@ -32,6 +32,9 @@
     .seller-bio { margin-top:24px; padding:18px 20px; border:1px solid var(--border); border-radius:14px; background:var(--surface-2); }
     .seller-bio-label { margin:0 0 8px; color:var(--text-primary); font-size:13px; font-weight:800; }
     .seller-bio-copy { max-height:8.4em; overflow:hidden; color:var(--text-secondary); font-size:14px; line-height:1.7; white-space:pre-wrap; overflow-wrap:anywhere; }
+    .seller-bio-link { color:#2874c8; font-weight:600; text-decoration:underline; text-decoration-color:rgba(40,116,200,.35); text-underline-offset:2px; overflow-wrap:anywhere; }
+    .seller-bio-link:hover { color:#185da8; text-decoration:underline; }
+    .seller-bio-link:focus-visible { outline:2px solid #2874c8; outline-offset:2px; border-radius:2px; }
     .seller-bio-copy.expanded { max-height:none; }
     .seller-bio-toggle { display:inline-flex; align-items:center; gap:5px; margin-top:9px; padding:0; border:0; background:none; color:#2874c8; font:inherit; font-size:13px; font-weight:800; cursor:pointer; }
     .seller-bio-toggle:hover { color:#185da8; text-decoration:underline; }
@@ -148,6 +151,23 @@
     const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, char => ({
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
     })[char]);
+    const linkifyBio = (value) => String(value ?? '').split(/((?:https?:\/\/|www\.)[^\s<>"']*?\.pdf(?:[?#][^\s<>"']*)?|(?:https?:\/\/|www\.)[^\s<>"']+)/gi).map(part => {
+      if (!/^(?:https?:\/\/|www\.)/i.test(part)) return escapeHtml(part);
+      let linkText = part;
+      let trailing = '';
+      const punctuation = '.,!?;:)]}';
+      while (linkText && punctuation.includes(linkText[linkText.length - 1])) {
+        trailing = linkText.slice(-1) + trailing;
+        linkText = linkText.slice(0, -1);
+      }
+      try {
+        const url = new URL(/^www\./i.test(linkText) ? `https://${linkText}` : linkText);
+        if (url.protocol !== 'http:' && url.protocol !== 'https:') return escapeHtml(part);
+        return `<a class="seller-bio-link" href="${escapeHtml(url.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(linkText)}</a>${escapeHtml(trailing)}`;
+      } catch {
+        return escapeHtml(part);
+      }
+    }).join('');
     const safeImageUrl = (value) => {
       if (typeof value !== 'string' || !value.trim()) return '';
       try {
@@ -291,7 +311,7 @@
         </div>
         ${bio ? `<div class="seller-bio">
           <h2 class="seller-bio-label">About this seller</h2>
-          <div id="seller-bio-copy" class="seller-bio-copy">${escapeHtml(bio)}</div>
+          <div id="seller-bio-copy" class="seller-bio-copy">${linkifyBio(bio)}</div>
           <button id="seller-bio-toggle" class="seller-bio-toggle" type="button" aria-expanded="false" aria-controls="seller-bio-copy" hidden>Learn more</button>
         </div>` : ''}
       `;

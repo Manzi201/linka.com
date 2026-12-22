@@ -2598,21 +2598,36 @@
   backdrop-filter: blur(4px);
 }
 
-/* -- Seller's additional feed posts -- */
+/* -- Seller post feed carousel -- */
 .seller-posts-carousel {
   position: relative;
   margin-bottom: 12px;
 }
 
-.seller-post-carousel-label {
-  padding: 0 4px 8px;
-  color: var(--text-muted);
-  font-size: 12px;
-  font-weight: 700;
+.seller-post-carousel-viewport {
+  width: 100%;
+  overflow: hidden;
+  transition: height .25s ease;
 }
 
-.seller-post-carousel-slide[hidden] {
-  display: none !important;
+.seller-post-carousel-track {
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  transition: transform .35s ease;
+  will-change: transform;
+}
+
+.seller-post-carousel-slide {
+  box-sizing: border-box;
+  flex: 0 0 100%;
+  min-width: 0;
+  padding: 0;
+}
+
+.seller-post-carousel-slide .post-card {
+  height: auto;
+  margin-bottom: 0;
 }
 
 .seller-post-carousel-status {
@@ -2636,28 +2651,31 @@
   cursor: pointer;
 }
 
+.seller-post-carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 8px;
+}
+
 .seller-post-carousel-arrow {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 44px;
-  height: 44px;
-  border: 0;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(15, 23, 42, .78);
-  color: #fff;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, .22);
-  font-size: 30px;
+  background: var(--surface);
+  color: var(--text-primary);
+  font-size: 24px;
   line-height: 1;
   cursor: pointer;
-  z-index: 4;
 }
 
 .seller-post-carousel-arrow:hover {
-  background: rgba(15, 23, 42, .92);
+  background: var(--surface-2);
 }
 
 .seller-post-carousel-arrow:disabled {
@@ -2665,25 +2683,14 @@
   cursor: default;
 }
 
-.seller-post-carousel-prev {
-  left: 12px;
-}
-
-.seller-post-carousel-next {
-  right: 12px;
-}
-
 .seller-post-carousel-count {
-  position: absolute;
-  top: 18px;
-  right: 18px;
-  padding: 4px 9px;
+  display: inline-flex;
+  padding: 3px 8px;
   border-radius: 999px;
-  background: rgba(15, 23, 42, .72);
-  color: #fff;
+  background: var(--surface-2);
+  color: var(--text-muted);
   font-size: 11px;
-  font-weight: 800;
-  z-index: 4;
+  font-weight: 700;
 }
 
 /* -- Profile Facebook layout responsive -- */
@@ -2692,14 +2699,6 @@
     width: 38px;
     height: 38px;
     font-size: 26px;
-  }
-
-  .seller-post-carousel-prev {
-    left: 8px;
-  }
-
-  .seller-post-carousel-next {
-    right: 8px;
   }
 
   #profile-two-col {

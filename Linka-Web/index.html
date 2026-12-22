@@ -251,6 +251,8 @@
     let postEligibilityError = null;
     let postOffset = 0;
     const PAGE = 10;
+    const SELLER_POST_INITIAL_BATCH = 3;
+    const SELLER_POST_BATCH = 6;
     let loadingPosts = false;
     let noMorePosts = false;
     const sellerPostCarouselStates = new Map();
@@ -680,13 +682,175 @@
       }));
     }
 
-    // --
+    function renderSellerPostCarousel(state) {
+      const placeholder = document.getElementById(state.carouselElementId);
+      if (!placeholder) return;
+
+      state.heightObserver?.disconnect();
+      state.heightObserver = null;
+      window._sellerPostCarousels = window._sellerPostCarousels || {};
+      window._sellerPostCarousels[state.carouselId] = { sellerId: state.sellerId, state };
+
+      if (!state.ready) {
+        placeholder.innerHTML = '<div class="seller-post-carousel-status">Loading seller posts...</div>';
+        return;
+      }
+
+      if (!state.posts.length) {
+        placeholder.innerHTML = `<div class="seller-post-carousel-status">Could not load seller posts. <button type="button" onclick="window.retrySellerPostCarousel('${state.carouselId}')">Try again</button></div>`;
+        return;
+      }
+
+      if (!state.isCarousel) {
+        placeholder.innerHTML = `${state.posts.map(renderPost).join('')}
+          ${state.loadError ? `<div class="seller-post-carousel-status">Some posts could not be loaded. <button type="button" onclick="window.retrySellerPostCarousel('${state.carouselId}')">Try again</button></div>` : ''}`;
+        return;
+      }
+
+      state.activeIndex = Math.min(state.activeIndex, Math.max(0, state.totalCount - 1));
+      const hasNext = state.activeIndex < state.totalCount - 1 || state.hasMore;
+
+      placeholder.innerHTML = `
+  <div class="seller-posts-carousel" role="region" aria-roledescription="carousel" aria-label="Posts from ${esc(state.username)}">
+    <div class="seller-post-carousel-viewport">
+      <div class="seller-post-carousel-track" style="transform:translateX(-${state.activeIndex * 100}%);">
+        ${state.posts.map((post, index) => `<div class="seller-post-carousel-slide" data-seller-post-index="${index}">${renderPost(post)}</div>`).join('')}
+      </div>
+    </div>
+    <div class="seller-post-carousel-controls">
+      ${state.activeIndex > 0 ? `
+        <button class="seller-post-carousel-arrow seller-post-carousel-prev" type="button"
+          aria-label="Previous post from ${esc(state.username)}"
+          onclick="window.stepSellerPostCarousel('${state.carouselId}', -1)">&#8249;</button>
+      ` : ''}
+      <span class="seller-post-carousel-count">${state.activeIndex + 1} / ${state.totalCount}${state.hasMore ? '+' : ''}</span>
+      ${hasNext ? `
+        <button class="seller-post-carousel-arrow seller-post-carousel-next" type="button"
+          aria-label="Next post from ${esc(state.username)}"
+          onclick="window.stepSellerPostCarousel('${state.carouselId}', 1)"
+          ${state.loadingMore ? 'disabled' : ''}>&#8250;</button>
+      ` : ''}
+    </div>
+    ${state.loadError ? `<div class="seller-post-carousel-status">Could not load all posts. <button type="button" onclick="window.retrySellerPostCarousel('${state.carouselId}')">Try again</button></div>` : ''}
+  </div>`;
+
+      const viewport = placeholder.querySelector('.seller-post-carousel-viewport');
+      const activeSlide = placeholder.querySelector(`[data-seller-post-index="${state.activeIndex}"]`);
+      const updateHeight = () => {
+        if (activeSlide && viewport) viewport.style.height = `${activeSlide.getBoundingClientRect().height}px`;
+      };
+      updateHeight();
+      if (activeSlide && typeof ResizeObserver !== 'undefined') {
+        state.heightObserver = new ResizeObserver(updateHeight);
+        state.heightObserver.observe(activeSlide);
+      }
+    }
+
+    function refreshSellerPostCarousels() {
+      for (const state of sellerPostCarouselStates.values()) {
+        renderSellerPostCarousel(state);
+      }
+    }
+
+    async function loadInitialSellerPosts(sellerId, state) {
+      state.loadingMore = true;
+      state.loadError = null;
+      renderSellerPostCarousel(state);
+      try {
+        const { data, count, error } = await supabase.from('posts')
+          .select('id, user_id, content, media_urls, media_type, created_at', { count: 'exact' })
+          .eq('user_id', sellerId)
+          .order('created_at', { ascending: false })
+          .order('id', { ascending: false })
+          .range(0, SELLER_POST_INITIAL_BATCH - 1);
+        if (error) throw error;
+
+        const firstBatch = await enrichPostsWithSocialData(data ?? []);
+        const postsById = new Map(firstBatch.map(post => [post.id, post]));
+        state.fallbackPosts.forEach(post => {
+          if (!postsById.has(post.id)) postsById.set(post.id, post);
+        });
+        state.posts = [...postsById.values()].sort((a, b) =>
+          String(b.created_at).localeCompare(String(a.created_at)) ||
+          String(b.id).localeCompare(String(a.id)));
+        state.seenPostIds = new Set(state.posts.map(post => post.id));
+        state.totalCount = Math.max(state.posts.length, Number.isFinite(count) ? count : state.posts.length);
+        state.isCarousel = state.totalCount > 2;
+        state.hasMore = state.posts.length < state.totalCount;
+        state.ready = true;
+        state.initialLoadFailed = false;
+      } catch (error) {
+        console.warn('seller posts fetch', error);
+        state.posts = state.fallbackPosts;
+        state.seenPostIds = new Set(state.posts.map(post => post.id));
+        state.totalCount = state.posts.length;
+        state.isCarousel = state.posts.length > 2;
+        state.hasMore = false;
+        state.ready = true;
+        state.initialLoadFailed = true;
+        state.loadError = error;
+      } finally {
+        state.loadingMore = false;
+        renderSellerPostCarousel(state);
+      }
+    }
+
+    async function fetchMoreSellerPosts(sellerId, state) {
+      state.loadingMore = true;
+      state.loadError = null;
+      renderSellerPostCarousel(state);
+      try {
+        const offset = state.posts.length;
+        const { data, count, error } = await supabase.from('posts')
+          .select('id, user_id, content, media_urls, media_type, created_at', { count: 'exact' })
+          .eq('user_id', sellerId)
+          .order('created_at', { ascending: false })
+          .order('id', { ascending: false })
+          .range(offset, offset + SELLER_POST_BATCH - 1);
+        if (error) throw error;
+
+        const posts = await enrichPostsWithSocialData(data ?? []);
+        posts.forEach(post => {
+          if (state.seenPostIds.has(post.id)) return;
+          state.seenPostIds.add(post.id);
+          state.posts.push(post);
+        });
+        state.totalCount = Math.max(state.posts.length, Number.isFinite(count) ? count : state.totalCount);
+        state.hasMore = state.posts.length < state.totalCount;
+
+        if (state.pendingIndex !== null) {
+          if (state.pendingIndex < state.posts.length) {
+            state.activeIndex = state.pendingIndex;
+            state.pendingIndex = null;
+          } else if (!state.hasMore) {
+            state.pendingIndex = null;
+          }
+        }
+      } catch (error) {
+        console.warn('more seller posts fetch', error);
+        state.loadError = error;
+        toast('Could not load more posts from this seller. Please try again.', 'error');
+      } finally {
+        state.loadingMore = false;
+        renderSellerPostCarousel(state);
+      }
+    }
+
+    window.retrySellerPostCarousel = (carouselId) => {
+      const carousel = window._sellerPostCarousels?.[carouselId];
+      if (!carousel || carousel.state.loadingMore) return;
+      if (carousel.state.initialLoadFailed) {
+        loadInitialSellerPosts(carousel.sellerId, carousel.state);
+      } else {
+        fetchMoreSellerPosts(carousel.sellerId, carousel.state);
+      }
+    };
+
     async function loadPosts() {
       if (loadingPosts || noMorePosts) return;
       loadingPosts = true;
       let data = [];
       try {
-        // Fetch posts without join -- avoids FK ambiguity that blocks the whole query
         const res = await supabase.from('posts')
           .select('id, user_id, content, media_urls, media_type, created_at')
           .order('created_at', { ascending: false })
@@ -694,24 +858,22 @@
           .range(postOffset, postOffset + PAGE - 1);
         if (res.error) throw res.error;
         data = await enrichPostsWithSocialData(res.data ?? []);
-      } catch (e) {
-        console.warn('posts fetch', e);
+      } catch (error) {
+        console.warn('posts fetch', error);
         loadingPosts = false;
         noMorePosts = true;
-        const container = document.getElementById('posts-feed');
-        container.innerHTML = `<div class="empty-state">${Package}<h3>No posts yet</h3><p>Be the first to share something!</p></div>`;
+        document.getElementById('posts-feed').innerHTML =
+          `<div class="empty-state">${Package}<h3>No posts yet</h3><p>Be the first to share something!</p></div>`;
         return;
       }
 
       if (data.length < PAGE) noMorePosts = true;
-
       const container = document.getElementById('posts-feed');
       if (postOffset === 0) {
         container.innerHTML = '';
         sellerPostCarouselStates.clear();
         window._sellerPostCarousels = {};
       }
-
       if (!data.length && postOffset === 0) {
         container.innerHTML = `<div class="empty-state">${Package}<h3>No posts yet</h3><p>Be the first to share something!</p></div>`;
         loadingPosts = false;
@@ -719,6 +881,7 @@
       }
 
       postOffset += data.length;
+      const newSellerIds = new Set();
       const postMarkup = [];
       data.forEach(post => {
         const profile = post.profiles ?? {};
@@ -731,157 +894,84 @@
         if (!state) {
           const safeSellerId = String(post.user_id).replace(/[^a-zA-Z0-9_-]/g, '-');
           state = {
-            count: 0,
+            sellerId: post.user_id,
             username: profile.username ?? 'Seller',
             carouselElementId: `seller-posts-${safeSellerId}`,
             carouselId: `seller-post-carousel-${safeSellerId}`,
-            morePosts: [],
-            activeIndex: 0,
-            pendingAdvanceIndex: null,
+            posts: [],
+            fallbackPosts: [],
             seenPostIds: new Set(),
-            hasMore: true,
+            totalCount: 0,
+            activeIndex: 0,
+            pendingIndex: null,
+            heightObserver: null,
+            isCarousel: false,
+            ready: false,
+            placeholderInserted: false,
+            hasMore: false,
             loadingMore: false,
-            additionalPostsInitialized: false,
+            initialLoadFailed: false,
             loadError: null,
           };
           sellerPostCarouselStates.set(post.user_id, state);
+          newSellerIds.add(post.user_id);
         }
 
-        if (state.seenPostIds.has(post.id)) return;
-        state.seenPostIds.add(post.id);
-        state.count++;
-        if (state.count <= 2) {
-          postMarkup.push(renderPost(post));
-          if (state.count === 2) {
-            postMarkup.push(`<div id="${state.carouselElementId}"></div>`);
+        if (!state.placeholderInserted) {
+          postMarkup.push(`<div id="${state.carouselElementId}"></div>`);
+          state.placeholderInserted = true;
+        }
+
+        if (!state.ready) {
+          if (!state.seenPostIds.has(post.id)) {
+            state.seenPostIds.add(post.id);
+            state.fallbackPosts.push(post);
           }
-        } else {
-          state.morePosts.push(post);
+        } else if (state.initialLoadFailed && !state.seenPostIds.has(post.id)) {
+          state.seenPostIds.add(post.id);
+          state.posts.push(post);
+          state.totalCount = state.posts.length;
+          state.isCarousel = state.posts.length > 2;
+        } else if (state.isCarousel && !state.seenPostIds.has(post.id)) {
+          state.seenPostIds.add(post.id);
+          state.posts.push(post);
+          state.hasMore = state.posts.length < state.totalCount;
         }
       });
+
       if (postMarkup.length) container.insertAdjacentHTML('beforeend', postMarkup.join(''));
-      if (noMorePosts) {
-        for (const state of sellerPostCarouselStates.values()) state.hasMore = false;
-      }
       refreshSellerPostCarousels();
-      const sellersToInitialize = [...sellerPostCarouselStates.entries()]
-        .filter(([, state]) => state.count >= 2 && !state.additionalPostsInitialized);
-      sellersToInitialize.forEach(([, state]) => { state.additionalPostsInitialized = true; });
-      await Promise.all(sellersToInitialize.map(([sellerId, state]) =>
-        fetchMoreSellerPosts(sellerId, state, true)));
+      await Promise.all([...newSellerIds].map(sellerId =>
+        loadInitialSellerPosts(sellerId, sellerPostCarouselStates.get(sellerId))));
       loadingPosts = false;
-      if (noMorePosts && postOffset > 0) document.getElementById('posts-load-more').innerHTML =
-        `<p style="color:var(--text-muted);font-size:13px;padding:8px;">&#10003; You've seen it all</p>`;
-    }
-
-    function refreshSellerPostCarousels() {
-      window._sellerPostCarousels = window._sellerPostCarousels || {};
-      for (const [sellerId, state] of sellerPostCarouselStates) {
-        if (state.pendingAdvanceIndex !== null) {
-          if (state.morePosts.length > state.pendingAdvanceIndex) {
-            state.activeIndex = state.pendingAdvanceIndex;
-            state.pendingAdvanceIndex = null;
-          } else if (!state.hasMore && !state.loadingMore) {
-            state.pendingAdvanceIndex = null;
-          }
-        }
-
-        const placeholder = document.getElementById(state.carouselElementId);
-        if (!placeholder) continue;
-
-        window._sellerPostCarousels[state.carouselId] = { sellerId, state };
-        if (!state.morePosts.length) {
-          placeholder.innerHTML = state.loadingMore
-            ? `<div class="seller-post-carousel-status">Loading more posts from ${esc(state.username)}...</div>`
-            : state.loadError
-              ? `<div class="seller-post-carousel-status">Could not load this seller's other posts. <button type="button" onclick="window.retrySellerPostCarousel('${state.carouselId}')">Try again</button></div>`
-              : '';
-          continue;
-        }
-
-        state.activeIndex = Math.min(state.activeIndex, state.morePosts.length - 1);
-        placeholder.innerHTML = `
-  <div class="seller-posts-carousel" role="region" aria-label="More posts from ${esc(state.username)}">
-    <div class="seller-post-carousel-label">More posts from ${esc(state.username)}</div>
-    <div class="seller-post-carousel-slides">
-      ${state.morePosts.map((post, index) => `
-        <div class="seller-post-carousel-slide"${index === state.activeIndex ? '' : ' hidden'}>${renderPost(post)}</div>
-      `).join('')}
-    </div>
-    ${state.morePosts.length > 1 || state.hasMore ? `
-      <button class="seller-post-carousel-arrow seller-post-carousel-prev" type="button"
-        aria-label="Previous post from ${esc(state.username)}"
-        onclick="window.stepSellerPostCarousel('${state.carouselId}', -1)"
-        ${state.activeIndex === 0 ? 'disabled' : ''}>&#8249;</button>
-      <button class="seller-post-carousel-arrow seller-post-carousel-next" type="button"
-        aria-label="Next post from ${esc(state.username)}"
-        onclick="window.stepSellerPostCarousel('${state.carouselId}', 1)"
-        ${(state.activeIndex === state.morePosts.length - 1 && !state.hasMore) || state.loadingMore ? 'disabled' : ''}>&#8250;</button>
-      <span class="seller-post-carousel-count">${state.activeIndex + 3} / ${state.count}${state.hasMore ? '+' : ''}</span>
-    ` : ''}
-  </div>`;
+      if (noMorePosts && postOffset > 0) {
+        document.getElementById('posts-load-more').innerHTML =
+          `<p style="color:var(--text-muted);font-size:13px;padding:8px;">&#10003; You've seen it all</p>`;
       }
     }
 
-    async function fetchMoreSellerPosts(sellerId, state, isInitialLoad = false) {
-      state.loadingMore = true;
-      state.loadError = null;
-      refreshSellerPostCarousels();
-      try {
-        const { data, count, error } = await supabase.from('posts')
-          .select('id, user_id, content, media_urls, media_type, created_at', { count: 'exact' })
-          .eq('user_id', sellerId)
-          .order('created_at', { ascending: false })
-          .order('id', { ascending: false })
-          .range(state.count, state.count + PAGE - 1);
-        if (error) throw error;
-
-        const posts = await enrichPostsWithSocialData(data ?? []);
-        posts.forEach(post => {
-          if (state.seenPostIds.has(post.id)) return;
-          state.seenPostIds.add(post.id);
-          state.count++;
-          state.morePosts.push(post);
-        });
-        state.hasMore = count === null ? posts.length === PAGE : count > state.count;
-      } catch (error) {
-        console.warn('more seller posts fetch', error);
-        state.loadError = error;
-        if (!isInitialLoad) toast('Could not load more posts from this seller. Please try again.', 'error');
-      } finally {
-        state.loadingMore = false;
-        refreshSellerPostCarousels();
-      }
-    }
-
-    window.retrySellerPostCarousel = (carouselId) => {
+    window.stepSellerPostCarousel = async (carouselId, direction) => {
       const carousel = window._sellerPostCarousels?.[carouselId];
       if (!carousel || carousel.state.loadingMore) return;
-      fetchMoreSellerPosts(carousel.sellerId, carousel.state, true);
-    };
-
-    window.stepSellerPostCarousel = (carouselId, direction) => {
-      const carousel = window._sellerPostCarousels?.[carouselId];
-      if (!carousel) return;
 
       const { sellerId, state } = carousel;
       const nextIndex = state.activeIndex + direction;
-      if (nextIndex < 0) return;
-      if (nextIndex >= state.morePosts.length) {
-        if (direction > 0 && state.hasMore && !state.loadingMore) {
-          state.pendingAdvanceIndex = nextIndex;
-          fetchMoreSellerPosts(sellerId, state);
-        }
+      if (nextIndex < 0 || nextIndex >= state.totalCount) return;
+
+      if (direction > 0 && nextIndex >= state.posts.length && state.hasMore) {
+        state.pendingIndex = nextIndex;
+        await fetchMoreSellerPosts(sellerId, state);
         return;
       }
+      if (nextIndex >= state.posts.length) return;
 
       state.activeIndex = nextIndex;
-      refreshSellerPostCarousels();
+      renderSellerPostCarousel(state);
     };
 
     function findSellerCarouselPost(postId) {
       for (const state of sellerPostCarouselStates.values()) {
-        const post = state.morePosts.find(item => item.id === postId);
+        const post = state.posts.find(item => item.id === postId);
         if (post) return { state, post };
       }
       return null;
@@ -1256,13 +1346,16 @@
           .eq('user_id', currentUser.id); // RLS double-check
         if (error) throw error;
         for (const state of sellerPostCarouselStates.values()) {
-          if (state.seenPostIds.delete(postId)) state.count = Math.max(0, state.count - 1);
-          const carouselIndex = state.morePosts.findIndex(post => post.id === postId);
+          const carouselIndex = state.posts.findIndex(post => post.id === postId);
           if (carouselIndex >= 0) {
-            state.morePosts.splice(carouselIndex, 1);
+            state.posts.splice(carouselIndex, 1);
+            state.seenPostIds.delete(postId);
+            state.totalCount = Math.max(0, state.totalCount - 1);
+            state.hasMore = state.posts.length < state.totalCount;
             if (carouselIndex < state.activeIndex) state.activeIndex--;
-            state.activeIndex = Math.min(state.activeIndex, Math.max(0, state.morePosts.length - 1));
+            state.activeIndex = Math.min(state.activeIndex, Math.max(0, state.posts.length - 1));
           }
+          state.fallbackPosts = state.fallbackPosts.filter(post => post.id !== postId);
         }
         refreshSellerPostCarousels();
         // animate out

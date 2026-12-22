@@ -18,6 +18,7 @@
     .seller-brand { display:flex; align-items:center; gap:9px; color:var(--text-primary); font-size:18px; font-weight:900; text-decoration:none; }
     .seller-brand img { width:32px; height:32px; object-fit:contain; }
     .seller-panel { padding:28px; margin-bottom:20px; border-radius:20px; box-shadow:var(--shadow-sm); }
+    .seller-section-panel { padding:21px; margin-bottom:14px; border-radius:16px; box-shadow:none; }
     .seller-summary { position:relative; overflow:hidden; }
     .seller-summary::before { content:""; position:absolute; inset:0 0 auto; height:5px; background:linear-gradient(90deg,var(--linka-orange),var(--linka-pink)); }
     .seller-profile-heading { display:flex; align-items:center; justify-content:space-between; gap:20px; }
@@ -35,8 +36,11 @@
     .seller-bio-toggle { display:inline-flex; align-items:center; gap:5px; margin-top:9px; padding:0; border:0; background:none; color:#2874c8; font:inherit; font-size:13px; font-weight:800; cursor:pointer; }
     .seller-bio-toggle:hover { color:#185da8; text-decoration:underline; }
     .seller-bio-toggle:focus-visible { outline:2px solid #2874c8; outline-offset:3px; border-radius:3px; }
-    .seller-section-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:0 0 18px; color:var(--text-primary); font-size:18px; font-weight:900; letter-spacing:-.3px; }
+    .seller-section-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:0 0 12px; color:var(--text-primary); font-size:17px; font-weight:850; letter-spacing:-.3px; }
+    .seller-empty-state { display:flex; align-items:center; gap:10px; margin:0; padding:10px 12px; border:1px solid var(--border); border-radius:12px; background:var(--surface-2); color:var(--text-muted); font-size:13px; line-height:1.45; }
+    .seller-empty-mark { display:grid; place-items:center; width:27px; height:27px; flex:none; border-radius:50%; background:var(--surface); color:var(--text-muted); font-size:17px; line-height:1; }
     .seller-gallery { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:12px; }
+    .seller-gallery .seller-empty-state { grid-column:1/-1; }
     .seller-gallery-photo { display:block; width:100%; aspect-ratio:1; overflow:hidden; padding:0; border:1px solid var(--border); border-radius:14px; background:var(--surface-2); cursor:zoom-in; }
     .seller-gallery-photo img { transition:transform 220ms ease; }
     .seller-gallery-photo:hover img { transform:scale(1.04); }
@@ -69,6 +73,7 @@
       .seller-topbar { padding:10px 14px; }
       .seller-page { margin-top:16px; padding:0 12px; }
       .seller-panel { padding:18px; margin-bottom:14px; border-radius:16px; }
+      .seller-section-panel { padding:16px; }
       .seller-identity { align-items:flex-start; gap:14px; }
       .seller-avatar { width:76px; height:76px; }
       .seller-name { font-size:21px; }
@@ -100,19 +105,19 @@
     <div id="seller-profile-state" class="card seller-panel" role="status">Loading seller profile...</div>
     <div id="seller-profile-content" hidden>
       <section id="seller-summary" class="card seller-panel seller-summary"></section>
-      <section class="card seller-panel">
+      <section class="card seller-panel seller-section-panel">
         <h2 class="seller-section-heading">Seller Photos</h2>
         <div id="seller-gallery" class="seller-gallery"></div>
       </section>
-      <section class="card seller-panel">
+      <section class="card seller-panel seller-section-panel">
         <h2 class="seller-section-heading">Products</h2>
         <div id="seller-products"></div>
       </section>
-      <section class="card seller-panel">
+      <section class="card seller-panel seller-section-panel">
         <h2 class="seller-section-heading">Services</h2>
         <div id="seller-services"></div>
       </section>
-      <section class="card seller-panel">
+      <section class="card seller-panel seller-section-panel">
         <h2 class="seller-section-heading">Properties</h2>
         <div id="seller-houses"></div>
       </section>
@@ -201,7 +206,7 @@
     const renderListings = (targetId, listings, { titleKey, imageKey, metaKey, descriptionKey }) => {
       const target = document.getElementById(targetId);
       if (!listings.length) {
-        target.innerHTML = '<p class="listing-meta">No listings yet.</p>';
+        target.innerHTML = '<div class="seller-empty-state"><span class="seller-empty-mark" aria-hidden="true">&#8226;</span><span>No listings to show yet.</span></div>';
         return;
       }
       target.innerHTML = `<div class="listing-grid">${listings.map(item => {
@@ -307,7 +312,7 @@
         ? gallery.map((photo, index) => `<button type="button" class="seller-gallery-photo" aria-label="Open seller photo ${index + 1}" onclick="openSellerGalleryPhoto(${index})">
             <img src="${escapeHtml(photo)}" alt="${escapeHtml(name)} photo ${index + 1}" loading="lazy">
           </button>`).join('')
-        : '<p class="listing-meta">This seller has not added profile photos yet.</p>';
+        : '<div class="seller-empty-state"><span class="seller-empty-mark" aria-hidden="true">&#8226;</span><span>No profile photos to show yet.</span></div>';
 
       renderListings('seller-products', productsRes.data ?? [], {
         titleKey: 'name', imageKey: 'images', metaKey: 'location', descriptionKey: 'description'

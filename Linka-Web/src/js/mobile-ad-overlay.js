@@ -2,9 +2,13 @@ import { supabase } from './supabase.js';
 
 const MOBILE_QUERY = '(max-width: 767px)';
 const DISPLAY_DURATION = 8000;
-const FREQUENCY_LIMIT = 5 * 60 * 60 * 1000;
+const FREQUENCY_LIMIT = 15 * 60 * 1000;
+const RETRY_DELAY = 60 * 1000;
 const STORAGE_KEY = 'linka_mobile_ad_last_shown';
 const STYLE_ID = 'linka-mobile-ad-style';
+const mobileMediaQuery = window.matchMedia(MOBILE_QUERY);
+let nextAdTimer = 0;
+let adRequestInProgress = false;
 
 function addStyles() {
   if (document.getElementById(STYLE_ID)) return;
@@ -224,27 +228,69 @@ function buildOverlay(ad) {
 }
 
 async function showMobileAd() {
-  if (!window.matchMedia(MOBILE_QUERY).matches) return;
-  if (Date.now() - getLastShown() < FREQUENCY_LIMIT) return;
+  if (!mobileMediaQuery.matches || adRequestInProgress) return;
+  if (document.querySelector('.linka-mobile-ad')) {
+    scheduleNextMobileAd(FREQUENCY_LIMIT);
+    return;
+  }
 
-  const now = new Date().toISOString();
-  const { data, error } = await supabase
-    .from('ads')
-    .select('title, type, image_url, media_urls, target_url, typing_text')
-    .eq('is_active', true)
-    .eq('status', 'active')
-    .lte('start_date', now)
-    .gte('end_date', now)
-    .order('created_at', { ascending: false })
-    .limit(1);
+  const remainingTime = FREQUENCY_LIMIT - (Date.now() - getLastShown());
+  if (remainingTime > 0) {
+    scheduleNextMobileAd(remainingTime);
+    return;
+  }
+  if (document.hidden) {
+    scheduleNextMobileAd(RETRY_DELAY);
+    return;
+  }
 
-  if (error) throw error;
-  if (!data?.length || !document.body) return;
+  adRequestInProgress = true;
+  try {
+    const now = new Date().toISOString();
+    const { data, error } = await supabase
+      .from('ads')
+      .select('title, type, image_url, media_urls, target_url, typing_text')
+      .eq('is_active', true)
+      .eq('status', 'active')
+      .lte('start_date', now)
+      .gte('end_date', now)
+      .order('created_at', { ascending: false })
+      .limit(1);
 
-  saveLastShown(Date.now());
-  buildOverlay(data[0]);
+    if (error) throw error;
+    if (!data?.length || !document.body) {
+      scheduleNextMobileAd(FREQUENCY_LIMIT);
+      return;
+    }
+
+    saveLastShown(Date.now());
+    buildOverlay(data[0]);
+    scheduleNextMobileAd(FREQUENCY_LIMIT);
+  } finally {
+    adRequestInProgress = false;
+  }
+}
+
+function scheduleNextMobileAd(delay) {
+  window.clearTimeout(nextAdTimer);
+  if (!mobileMediaQuery.matches) return;
+  nextAdTimer = window.setTimeout(requestMobileAd, Math.max(0, delay));
+}
+
+function requestMobileAd() {
+  showMobileAd().catch(error => {
+    console.warn('Mobile ad overlay failed:', error);
+    scheduleNextMobileAd(RETRY_DELAY);
+  });
 }
 
 if (document.body && !window.location.pathname.endsWith('/admin.html')) {
-  showMobileAd().catch(error => console.warn('Mobile ad overlay failed:', error));
+  requestMobileAd();
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) requestMobileAd();
+  });
+  mobileMediaQuery.addEventListener('change', event => {
+    if (event.matches) requestMobileAd();
+    else window.clearTimeout(nextAdTimer);
+  });
 }

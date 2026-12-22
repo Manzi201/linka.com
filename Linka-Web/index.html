@@ -376,11 +376,9 @@
       const navLinks = [
         { href: currentUser ? 'profile.html' : 'login.html', icon: User, label: 'Profile' },
         { href: currentUser ? 'profile.html#settings' : 'login.html', icon: Settings, label: 'Settings' },
-        ...(!isSeller ? [{
-          href: currentUser ? 'profile.html#apply' : 'login.html?tab=signup',
-          icon: Briefcase,
-          label: 'Apply to Become a Seller',
-        }] : []),
+        { href: 'marketplace.html', icon: ShoppingBag, label: 'Marketplace' },
+        { href: 'realestate.html', icon: Building2, label: 'Real Estate' },
+        { href: 'services.html', icon: Briefcase, label: 'Services' },
       ];
 
       document.getElementById('sidebar-nav').innerHTML = `
@@ -711,7 +709,7 @@
       const hasNext = state.activeIndex < state.totalCount - 1 || state.hasMore;
 
       placeholder.innerHTML = `
-  <div class="seller-posts-carousel" role="region" aria-roledescription="carousel" aria-label="Posts from ${esc(state.username)}">
+  <div class="seller-posts-carousel" data-carousel-id="${esc(state.carouselId)}" role="region" aria-roledescription="carousel" aria-label="Posts from ${esc(state.username)}">
     <div class="seller-post-carousel-viewport">
       <div class="seller-post-carousel-track" style="transform:translateX(-${state.activeIndex * 100}%);">
         ${state.posts.map((post, index) => `<div class="seller-post-carousel-slide" data-seller-post-index="${index}">${renderPost(post)}</div>`).join('')}
@@ -1065,7 +1063,7 @@
         const isVideo = post.media_type === 'video' || isVideoUrl(url);
         mediaHtml = isVideo
           ? `<video class="post-media-video" src="${esc(url)}" controls playsinline preload="metadata" onerror="this.style.display='none'"></video>`
-          : `<img class="post-media" src="${esc(url)}" alt="post" loading="lazy" tabindex="-1" onerror="this.style.display='none'" data-post-gallery-id="${esc(postGalleryId)}" data-post-gallery-index="0" onclick="openPostImageViewer(this)">`;
+          : `<div class="post-single-media"><img class="post-media" src="${esc(url)}" alt="post" loading="lazy" tabindex="-1" onerror="this.style.display='none'" data-post-gallery-id="${esc(postGalleryId)}" data-post-gallery-index="0" onclick="window.handlePostImageTap(this,event)"></div>`;
       } else if (media.length > 1) {
         // Facebook-style carousel with prev/next arrows and dot indicators
         const postCarouselId = `carousel_${post.id}`;
@@ -1079,7 +1077,7 @@
         };
         mediaHtml = `
   <div class="post-carousel" id="${postCarouselId}" style="position:relative;overflow:hidden;background:var(--surface-2);">
-    <img class="post-media post-carousel-img" src="${esc(media[0])}" alt="post" loading="lazy" tabindex="-1" style="max-height:500px;width:100%;object-fit:contain;display:block;" data-post-gallery-id="${esc(postGalleryId)}" data-post-gallery-index="${imageMedia.indexOf(media[0])}" onclick="openPostImageViewer(this)">
+    <img class="post-media post-carousel-img" src="${esc(media[0])}" alt="post" loading="lazy" tabindex="-1" style="max-height:500px;width:100%;object-fit:contain;display:block;" data-post-gallery-id="${esc(postGalleryId)}" data-post-gallery-index="${imageMedia.indexOf(media[0])}" onclick="window.handlePostImageTap(this,event)">
     <button class="post-carousel-btn post-carousel-prev" onclick="postCarouselStep('${postCarouselId}',-1)">&#8249;</button>
     <button class="post-carousel-btn post-carousel-next" onclick="postCarouselStep('${postCarouselId}',1)">&#8250;</button>
     <div class="post-carousel-dots">
@@ -1269,10 +1267,101 @@
       if (counter) counter.textContent = `${c.idx + 1} / ${c.imgs.length}`;
     };
 
+    let activePostTouchSwipe = null;
+    document.addEventListener('touchstart', event => {
+      if (event.touches.length !== 1 || !(event.target instanceof Element)) {
+        activePostTouchSwipe = null;
+        return;
+      }
+      if (event.target.closest('button, a, input, textarea, select, video, [contenteditable="true"]')) return;
+      const surface = event.target.closest('.post-carousel, .seller-post-carousel-viewport');
+      if (!surface) return;
+      const touch = event.touches[0];
+      activePostTouchSwipe = { surface, x: touch.clientX, y: touch.clientY };
+    }, { passive: true });
+
+    document.addEventListener('touchend', event => {
+      if (!activePostTouchSwipe || !event.changedTouches.length) return;
+      const swipe = activePostTouchSwipe;
+      activePostTouchSwipe = null;
+      if (!swipe.surface.isConnected) return;
+
+      const touch = event.changedTouches[0];
+      const deltaX = touch.clientX - swipe.x;
+      const deltaY = touch.clientY - swipe.y;
+      if (Math.abs(deltaX) < 52 || Math.abs(deltaX) <= Math.abs(deltaY) * 1.25) return;
+
+      event.preventDefault();
+      const direction = deltaX < 0 ? 1 : -1;
+      if (swipe.surface.matches('.post-carousel')) {
+        window.postCarouselStep(swipe.surface.id, direction);
+        return;
+      }
+
+      const carousel = swipe.surface.closest('.seller-posts-carousel');
+      if (carousel?.dataset.carouselId) {
+        window.stepSellerPostCarousel(carousel.dataset.carouselId, direction);
+      }
+    }, { passive: false });
+
+    document.addEventListener('touchcancel', () => {
+      activePostTouchSwipe = null;
+    }, { passive: true });
+
     let postImageViewerGallery = [];
     let postImageViewerIndex = 0;
     let postImageViewerReturnFocus = null;
     let postImageViewerPreviousOverflow = '';
+    const postImageTapTimers = new WeakMap();
+
+    function showPostLikeHearts(image) {
+      const surface = image.closest('.post-carousel, .post-single-media');
+      if (!surface) return;
+
+      const burst = document.createElement('span');
+      burst.className = 'post-double-tap-heart-burst';
+      burst.setAttribute('aria-hidden', 'true');
+      const directions = [[-48, -42], [-26, -66], [18, -70], [46, -48], [-52, 10], [50, 16], [0, 38]];
+      directions.forEach(([x, y], index) => {
+        const heart = document.createElement('span');
+        heart.className = 'post-double-tap-heart post-double-tap-heart-particle';
+        heart.textContent = '♥';
+        heart.style.setProperty('--heart-x', `${x}px`);
+        heart.style.setProperty('--heart-y', `${y}px`);
+        heart.style.setProperty('--heart-delay', `${index * 24}ms`);
+        burst.appendChild(heart);
+      });
+      const mainHeart = document.createElement('span');
+      mainHeart.className = 'post-double-tap-heart post-double-tap-heart-main';
+      mainHeart.textContent = '♥';
+      burst.appendChild(mainHeart);
+      surface.appendChild(burst);
+      setTimeout(() => burst.remove(), 1000);
+    }
+
+    window.handlePostImageTap = (image, event) => {
+      event.preventDefault();
+      const pendingTap = postImageTapTimers.get(image);
+      if (pendingTap) {
+        clearTimeout(pendingTap);
+        postImageTapTimers.delete(image);
+
+        const postCard = image.closest('.post-card');
+        const likeButton = postCard?.querySelector('.post-actions .post-action-btn');
+        if (likeButton && !likeButton.classList.contains('liked')) {
+          window.likePost(postCard.id.slice(5), likeButton);
+        }
+        showPostLikeHearts(image);
+        return;
+      }
+
+      const timer = setTimeout(() => {
+        postImageTapTimers.delete(image);
+        window.openPostImageViewer(image);
+      }, 280);
+      postImageTapTimers.set(image, timer);
+    };
+
     const renderPostImageViewer = () => {
       document.getElementById('post-image-full').src = postImageViewerGallery[postImageViewerIndex];
       document.getElementById('post-image-full').alt = `Post photo ${postImageViewerIndex + 1} of ${postImageViewerGallery.length}`;
@@ -1766,7 +1855,7 @@
     </svg>
   </a>
 
-  <script type="module" src="src/js/mobile-ad-overlay.js?v=20261220"></script>
+  <script type="module" src="src/js/mobile-ad-overlay.js?v=20261222"></script>
 </body>
 
 </html>

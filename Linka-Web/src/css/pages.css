@@ -433,6 +433,68 @@
   transition: none;
 }
 
+.post-single-media {
+  position: relative;
+  overflow: visible;
+  touch-action: pan-y;
+}
+
+.post-carousel,
+.seller-post-carousel-viewport {
+  touch-action: pan-y;
+}
+
+.post-double-tap-heart-burst {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.post-double-tap-heart {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  color: #ff304f;
+  line-height: 1;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, .28);
+  animation: post-double-tap-heart-pop .85s cubic-bezier(.18, .75, .32, 1) var(--heart-delay, 0ms) forwards;
+}
+
+.post-double-tap-heart-particle {
+  font-size: clamp(20px, 5vw, 34px);
+  --heart-x: 0px;
+  --heart-y: 0px;
+}
+
+.post-double-tap-heart-main {
+  font-size: clamp(54px, 12vw, 84px);
+  --heart-x: 0px;
+  --heart-y: -12px;
+}
+
+@keyframes post-double-tap-heart-pop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(.2);
+  }
+
+  16% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.15);
+  }
+
+  72% {
+    opacity: .9;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--heart-x)), calc(-50% + var(--heart-y))) scale(.55);
+  }
+}
+
 .post-card:hover {
   box-shadow: none;
   transform: none;

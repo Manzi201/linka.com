@@ -3120,8 +3120,9 @@
 
 .services-toolbar {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 150px;
+  grid-template-columns: minmax(0, 1fr) 140px;
   gap: 10px;
+  max-width: 570px;
 }
 
 .services-toolbar .input {

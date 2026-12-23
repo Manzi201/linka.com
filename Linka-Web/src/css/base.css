@@ -427,8 +427,12 @@ transform: translateY(0);
 }
 
 .input:focus {
-  border-color: var(--linka-orange);
+  border-color: rgba(255, 122, 0, .65);
   box-shadow: none;
+}
+
+.input:focus-visible {
+  outline: none;
 }
 
 .input::placeholder {

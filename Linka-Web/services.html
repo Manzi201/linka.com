@@ -14,43 +14,39 @@
   <link rel="stylesheet" href="src/css/variables.css">
   <link rel="stylesheet" href="src/css/base.css">
   <link rel="stylesheet" href="src/css/navbar.css">
-  <link rel="stylesheet" href="src/css/pages.css">
+  <link rel="stylesheet" href="src/css/pages.css?v=20261223-services-mobile-spacing">
 </head>
 
 <body>
   <nav class="navbar" id="navbar"></nav>
 
-  <main class="page-root">
+  <main class="page-root services-page">
     <div class="container">
-      <div class="marketplace-layout">
+      <div class="marketplace-layout services-layout">
 
         <!-- Left sidebar: service categories -->
-        <aside class="marketplace-left-col">
-          <div class="card" style="padding:14px;">
-            <div
-              style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.7px;color:var(--text-muted);padding:0 6px 10px;">
-              Categories</div>
+        <aside class="marketplace-left-col services-sidebar">
+          <div class="card services-category-card">
+            <div class="services-category-title">Categories</div>
             <div id="svc-cat-sidebar"></div>
           </div>
         </aside>
 
         <!-- Main area -->
-        <div class="marketplace-main">
-          <div class="marketplace-header">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;">
+        <div class="marketplace-main services-main">
+          <div class="marketplace-header services-header">
+            <div class="services-header-top">
               <div>
                 <h1 class="marketplace-title">Services</h1>
-                <p style="color:var(--text-secondary);font-size:13px;margin-top:2px;">Professionals offering services in
-                  Rwanda</p>
+                <p>Professional services in Rwanda. Find trusted experts near you.</p>
               </div>
-              <button class="btn btn-primary" onclick="openListServiceModal()" style="flex-shrink:0;">+ Offer a
-                Service</button>
+              <button class="btn btn-primary services-list-btn" onclick="openListServiceModal()">+ Offer a Service</button>
             </div>
-            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <div class="services-toolbar">
               <input class="input" id="svc-search" placeholder="Search services..."
-                style="flex:1;min-width:160px;max-width:420px;" oninput="onSearch(this.value)">
+                oninput="onSearch(this.value)">
               <select class="input" id="svc-sort" aria-label="Sort services"
-                style="width:140px;flex-shrink:0;" onchange="onSortChange(this.value)">
+                onchange="onSortChange(this.value)">
                 <option value="newest">Newest</option>
                 <option value="price_asc">Price Low to High</option>
                 <option value="price_desc">Price High to Low</option>
@@ -64,8 +60,7 @@
                 style="overflow-x:auto;white-space:nowrap;scrollbar-width:none;-webkit-overflow-scrolling:touch;"></div>
             </div>
           </div>
-          <div class="services-grid" id="services-grid"
-            style="flex:1;overflow-y:auto;overflow-x:hidden;padding:16px 4px 80px;min-height:0;">
+          <div class="services-grid" id="services-grid">
             <div class="loading-center" style="grid-column:1/-1;">
               <div class="spinner"></div>
             </div>
@@ -117,7 +112,7 @@
             </div>
           </div>
           <div id="bk-price-preview"
-            style="display:none;padding:12px;background:rgba(255,0,138,.06);border:1.5px solid rgba(255,0,138,.2);border-radius:12px;font-size:14px;font-weight:700;color:var(--linka-pink);text-align:center;">
+            style="display:none;padding:12px;background:rgba(255,122,0,.07);border:1px solid rgba(255,122,0,.24);border-radius:12px;font-size:14px;font-weight:700;color:var(--linka-orange);text-align:center;">
           </div>
           <div>
             <label class="form-label">Special Requests (optional)</label>
@@ -200,7 +195,7 @@
           <!-- Hotel-only fields (hidden by default) -->
           <div id="hotel-fields" style="display:none;flex-direction:column;gap:14px;">
             <div
-              style="padding:10px 14px;background:rgba(99,102,241,.07);border-radius:10px;font-size:12px;font-weight:700;color:#6366f1;">
+              style="padding:10px 14px;background:rgba(255,122,0,.08);border-radius:10px;font-size:12px;font-weight:700;color:var(--linka-orange);">
               🏨 Hotel / Accommodation fields
             </div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
@@ -239,7 +234,7 @@
             </div>
             <div style="font-size:11px;color:var(--text-muted);margin-top:-8px;">
               💡 To get lat/lng: open <a href="https://maps.google.com" target="_blank"
-                style="color:var(--linka-pink);">Google Maps</a>, right-click your hotel location → "What's here?" →
+                style="color:var(--linka-orange);">Google Maps</a>, right-click your hotel location → "What's here?" →
               copy the coordinates.
             </div>
           </div>
@@ -307,7 +302,7 @@
 
     // ── Category definitions ─────────────────────────────────────────
     const CATS = [
-      { label: 'All', value: '', icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>` },
+      { label: 'All Services', value: '', icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>` },
       { label: 'Cleaning', icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 3 1.5 1.5"/><path d="M9 9l2.5 2.5"/><path d="m15 15 2.5 2.5"/><path d="m21 21-1.5-1.5"/><path d="M21 3 3 21"/></svg>` },
       { label: 'Plumbing', icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>` },
       { label: 'Electrical', icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>` },
@@ -329,7 +324,7 @@
           const val = c.value ?? c.label;
           const isActive = activeCategory === val;
           return `<button type="button" data-catval="${esc(val)}"
-            style="display:flex;align-items:center;gap:8px;width:100%;padding:8px 10px;border-radius:10px;font-size:13px;font-weight:${isActive ? '800' : '600'};color:${isActive ? 'var(--linka-pink)' : 'var(--text-secondary)'};background:${isActive ? 'rgba(255,0,138,.07)' : 'transparent'};border:none;cursor:pointer;font-family:inherit;text-align:left;transition:background .15s;"
+            style="display:flex;align-items:center;gap:8px;width:100%;padding:8px 10px;border-radius:10px;font-size:13px;font-weight:${isActive ? '800' : '600'};color:${isActive ? 'var(--linka-orange)' : 'var(--text-secondary)'};background:${isActive ? 'rgba(255,122,0,.1)' : 'transparent'};border:none;cursor:pointer;font-family:inherit;text-align:left;transition:background .15s;"
             ${isActive ? 'data-active="1"' : ''}>${c.icon} ${c.label}</button>`;
         }).join('');
         sidebar.addEventListener('click', e => {
@@ -364,7 +359,7 @@
           const val = c.value ?? c.label;
           const isActive = activeCategory === val;
           return `<button type="button" data-chipval="${esc(val)}"
-            style="display:inline-flex;align-items:center;gap:5px;padding:6px 12px;margin-right:6px;border-radius:999px;font-size:12px;font-weight:700;border:1.5px solid ${isActive ? 'var(--linka-pink)' : 'var(--border)'};background:${isActive ? 'rgba(255,0,138,.1)' : 'var(--surface)'};color:${isActive ? 'var(--linka-pink)' : 'var(--text-secondary)'};cursor:pointer;font-family:inherit;white-space:nowrap;flex-shrink:0;">
+            style="display:inline-flex;align-items:center;gap:5px;padding:6px 12px;margin-right:6px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid ${isActive ? 'var(--linka-orange)' : 'var(--border)'};background:${isActive ? 'rgba(255,122,0,.1)' : 'var(--surface)'};color:${isActive ? 'var(--linka-orange)' : 'var(--text-secondary)'};cursor:pointer;font-family:inherit;white-space:nowrap;flex-shrink:0;">
             ${c.icon} ${c.label}</button>`;
         }).join('');
         chips.addEventListener('click', e => {
@@ -565,6 +560,13 @@
     }
 
     // ── Service detail modal ─────────────────────────────────────────
+    window.toggleDetailText = button => {
+      const description = button.previousElementSibling;
+      const expanded = description.classList.toggle('is-expanded');
+      button.textContent = expanded ? 'Read less' : 'Read more';
+      button.setAttribute('aria-expanded', String(expanded));
+    };
+
     window.openService = id => {
       const s = services.find(x => x.id === id);
       if (!s) return;
@@ -573,23 +575,26 @@
       const mapLink = mapsUrl(s);
       const dirLink = directionsUrl(s);
       const locTxt = locationText(s);
+      const description = s.description ?? '';
+      const showReadMore = description.length > 240;
 
       document.getElementById('modal-svc-title').textContent = s.title;
       document.getElementById('modal-svc-body').innerHTML = `
 ${s.image_url ? `<img src="${esc(s.image_url)}" style="width:100%;max-height:280px;object-fit:cover;border-radius:12px;margin-bottom:16px;">` : ''}
 <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
-  <span class="badge badge-blue" style="display:inline-flex;align-items:center;gap:4px;">${getCatIcon(s.category)} ${esc(s.category ?? 'Service')}</span>
-  ${isHotel && s.room_type ? `<span class="badge" style="background:rgba(99,102,241,.12);color:#6366f1;">${esc(s.room_type)}</span>` : ''}
+  <span class="badge svc-detail-category-badge" style="display:inline-flex;align-items:center;gap:4px;">${getCatIcon(s.category)} ${esc(s.category ?? 'Service')}</span>
+  ${isHotel && s.room_type ? `<span class="badge svc-detail-room-badge">${esc(s.room_type)}</span>` : ''}
 </div>
 
-${s.price ? `<div style="font-size:26px;font-weight:900;color:var(--linka-pink);margin-bottom:8px;">${Number(s.price).toLocaleString()} RWF${isHotel ? ' / night' : ''}</div>` : ''}
+${s.price ? `<div class="svc-detail-price">${Number(s.price).toLocaleString()} RWF${isHotel ? ' / night' : ''}</div>` : ''}
 
-<p style="font-size:14px;color:var(--text-secondary);line-height:1.65;margin-bottom:14px;">${esc(s.description ?? '')}</p>
+<p class="detail-description svc-detail-description${showReadMore ? ' is-collapsed' : ''}">${esc(description)}</p>
+${showReadMore ? '<button type="button" class="detail-read-more" aria-expanded="false" onclick="toggleDetailText(this)">Read more</button>' : ''}
 
 ${locTxt ? `
 <div class="svc-location-box">
   <div style="display:flex;align-items:flex-start;gap:8px;flex:1;min-width:0;">
-    <span style="color:var(--linka-pink);flex-shrink:0;margin-top:1px;">${PIN_SVG}</span>
+    <span class="svc-detail-location-icon">${PIN_SVG}</span>
     <span style="font-size:13px;font-weight:600;word-break:break-word;">${esc(locTxt)}</span>
   </div>
   <div class="svc-loc-actions">

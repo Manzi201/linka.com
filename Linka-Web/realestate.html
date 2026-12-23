@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="src/css/variables.css">
   <link rel="stylesheet" href="src/css/base.css">
   <link rel="stylesheet" href="src/css/navbar.css">
-  <link rel="stylesheet" href="src/css/pages.css">
+  <link rel="stylesheet" href="src/css/pages.css?v=20261223-realestate-mobile-spacing">
 </head>
 
 <body>
@@ -28,23 +28,55 @@
           <div class="card realestate-category-card">
             <div class="realestate-category-title">Property Type</div>
             <nav id="re-cat-sidebar" class="realestate-type-filters" aria-label="Filter by property type">
-              <button class="re-chip-side active" data-type="" onclick="setReType('',this)">
+              <button class="re-chip-side active" data-type="" onclick="setReType('')">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
                 All Properties
               </button>
-              <button class="re-chip-side" data-type="For Rent" onclick="setReType('For Rent',this)">
+              <button class="re-chip-side" data-type="For Rent" onclick="setReType('For Rent')">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
                 For Rent
               </button>
-              <button class="re-chip-side" data-type="For Sale" onclick="setReType('For Sale',this)">
+              <button class="re-chip-side" data-type="For Sale" onclick="setReType('For Sale')">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
                 For Sale
               </button>
-              <button class="re-chip-side" data-type="Land" onclick="setReType('Land',this)">
+              <button class="re-chip-side" data-type="Land" onclick="setReType('Land')">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l4-8 4 4 3-6 4 10"/><path d="M3 21h18"/></svg>
                 Land
               </button>
             </nav>
+            <label class="sr-only" for="re-cat-mobile">Property type</label>
+            <select id="re-cat-mobile" class="input realestate-mobile-category" aria-label="Property type"
+              onchange="setReType(this.value)">
+              <option value="">All Properties</option>
+              <option value="For Rent">For Rent</option>
+              <option value="For Sale">For Sale</option>
+              <option value="Land">Land</option>
+            </select>
+            <section class="realestate-more-filters" aria-labelledby="re-more-filters-title">
+              <h2 class="realestate-filter-heading" id="re-more-filters-title">Location &amp; Price</h2>
+              <div class="realestate-filter-fields">
+                <label class="realestate-filter-group">
+                  <span>Location</span>
+                  <input class="input" id="re-location-filter" type="search" placeholder="Any location" aria-label="Filter by location">
+                </label>
+                <label class="realestate-filter-group">
+                  <span>Price Range</span>
+                  <select class="input" id="re-price-filter" aria-label="Filter by price range">
+                    <option value="">Any Price</option>
+                    <option value="0:1000000">Under 1M RWF</option>
+                    <option value="1000000:50000000">1M–50M RWF</option>
+                    <option value="50000000:150000000">50M–150M RWF</option>
+                    <option value="150000000:300000000">150M–300M RWF</option>
+                    <option value="300000000:">300M+ RWF</option>
+                  </select>
+                </label>
+                <div class="realestate-filter-actions">
+                  <button type="button" class="btn btn-primary" onclick="applyReFilters()">Apply Filters</button>
+                  <button type="button" class="realestate-clear-filters" onclick="clearReFilters()">Clear All</button>
+                </div>
+              </div>
+            </section>
           </div>
         </aside>
 
@@ -54,12 +86,12 @@
               <h1>Real Estate</h1>
               <button class="btn btn-primary" onclick="openListModal()">+ List Property</button>
             </div>
-            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-              <label class="realestate-search" style="flex:1;min-width:160px;width:auto;">
+            <div class="realestate-search-sort">
+              <label class="realestate-search">
                 <span class="sr-only">Search properties by location or title</span>
                 <input class="input" placeholder="Search location, title..." id="re-search" oninput="onSearch(this.value)">
               </label>
-              <select class="input" id="re-sort" aria-label="Sort properties" style="width:140px;flex-shrink:0;" onchange="onSortChange(this.value)">
+              <select class="input" id="re-sort" aria-label="Sort properties" onchange="onSortChange(this.value)">
                 <option value="newest">Newest</option>
                 <option value="price_asc">Price Low to High</option>
                 <option value="price_desc">Price High to Low</option>
@@ -75,6 +107,15 @@
             </div>
           </div>
         </div>
+        <aside class="house-detail-panel" id="house-detail-panel" aria-label="Selected property details">
+          <div class="house-detail-empty">
+            <span class="house-detail-empty-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></svg>
+            </span>
+            <strong>Select a property</strong>
+            <span>Property details will appear here.</span>
+          </div>
+        </aside>
       </div>
     </div>
   </main>
@@ -160,6 +201,11 @@
     let searchQ = '';
     let catFilter = '';
     let sortMode = 'newest';
+    let locationFilter = '';
+    let minPriceFilter = null;
+    let maxPriceFilter = null;
+    let selectedHouseId = null;
+    const ownersById = new Map();
 
     renderNavbar();
     renderMobileNav('realestate');
@@ -216,18 +262,53 @@
       houses = [];
       page = 0;
       done = false;
+      selectedHouseId = null;
       window.scrollTo({ top: 0, behavior: 'smooth' });
       const grid = document.getElementById('houses-grid');
       grid.scrollTop = 0;
       grid.innerHTML = '<div class="loading-center"><div class="spinner"></div></div>';
+      document.getElementById('house-detail-panel').innerHTML = `
+        <div class="house-detail-empty">
+          <span class="house-detail-empty-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></svg>
+          </span>
+          <strong>Select a property</strong>
+          <span>Property details will appear here.</span>
+        </div>`;
     }
     window.onSearch = debounce((q) => { searchQ = q.trim().toLowerCase(); reset(); load(); }, 400);
     window.onFilter = (v) => { catFilter = v; reset(); load(); };
     window.onSortChange = (v) => { sortMode = v; reset(); load(); };
-    window.setReType = (type, el) => {
+    window.applyReFilters = () => {
+      locationFilter = document.getElementById('re-location-filter').value.trim();
+      const [minPrice, maxPrice] = document.getElementById('re-price-filter').value.split(':');
+      minPriceFilter = minPrice ? Number(minPrice) : null;
+      maxPriceFilter = maxPrice ? Number(maxPrice) : null;
+      reset();
+      load();
+    };
+    window.clearReFilters = () => {
+      locationFilter = '';
+      minPriceFilter = null;
+      maxPriceFilter = null;
+      catFilter = '';
+      searchQ = '';
+      document.getElementById('re-location-filter').value = '';
+      document.getElementById('re-price-filter').value = '';
+      document.getElementById('re-search').value = '';
+      document.querySelectorAll('.re-chip-side').forEach(button => {
+        button.classList.toggle('active', button.dataset.type === '');
+      });
+      document.getElementById('re-cat-mobile').value = '';
+      reset();
+      load();
+    };
+    window.setReType = (type) => {
       catFilter = type;
       document.querySelectorAll('.re-chip-side').forEach(c => c.classList.remove('active'));
-      el.classList.add('active');
+      const activeChip = document.querySelector(`.re-chip-side[data-type="${type}"]`);
+      if (activeChip) activeChip.classList.add('active');
+      document.getElementById('re-cat-mobile').value = type;
       const lCat = document.getElementById('l-cat');
       if (lCat && type) lCat.value = type;
       toggleLandFields(type);
@@ -243,17 +324,36 @@
         .range(page * PER, (page + 1) * PER - 1);
       if (catFilter) q = q.eq('category', catFilter);
       if (searchQ) q = q.or(`title.ilike.%${searchQ}%,location.ilike.%${searchQ}%`);
+      if (locationFilter) q = q.ilike('location', `%${locationFilter}%`);
+      if (minPriceFilter !== null) q = q.gte('price', minPriceFilter);
+      if (maxPriceFilter !== null) q = q.lt('price', maxPriceFilter);
       const { data } = await q;
-      loading = false;
       if (!data || data.length < PER) done = true;
       page++;
       const grid = document.getElementById('houses-grid');
       if (page === 1) grid.innerHTML = '';
       if (!data?.length && page === 1) {
         grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">${Building2}<h3>No listings yet</h3></div>`;
+        loading = false;
         return;
       }
+      const ownerIds = [...new Set((data ?? []).map(house => house.owner_id).filter(Boolean))];
+      if (ownerIds.length) {
+        const { data: owners, error: ownersError } = await supabase
+          .from('profiles')
+          .select('id, full_name, username, profile_image')
+          .in('id', ownerIds);
+        if (ownersError) {
+          console.warn('Could not load property owner profiles:', ownersError);
+        } else {
+          (owners ?? []).forEach(owner => ownersById.set(owner.id, owner));
+        }
+      }
+      loading = false;
       (data ?? []).forEach(h => { houses.push(h); grid.insertAdjacentHTML('beforeend', renderCard(h)); });
+      if (page === 1 && data.length && window.matchMedia('(min-width: 1200px)').matches) {
+        window.openHouse(data[0].id);
+      }
     }
 
     function renderCard(h) {
@@ -266,7 +366,7 @@
         h.area != null && h.area !== '' ? `${Maximize2} ${h.area}m²` : '',
       ].filter(Boolean);
       return `
-  <div class="card house-card fade-up" onclick="openHouse('${h.id}')">
+  <div class="card house-card fade-up${selectedHouseId === h.id ? ' is-selected' : ''}" data-house-id="${esc(h.id)}" onclick="openHouse('${esc(h.id)}')">
     <div class="house-img-wrap">
       <img class="house-main-img" src="${esc(img)}" alt="${esc(h.title)}" loading="lazy" onerror="this.style.opacity='0';this.parentElement.style.background='var(--surface-2)'">
       ${isOwner ? `
@@ -285,7 +385,7 @@
     <div class="house-info">
       <div class="house-card-price-row">
         <span class="house-card-price">${Number(h.price).toLocaleString()} RWF${h.category === 'For Rent' ? '/mo' : ''}</span>
-        <span class="badge ${h.category === 'For Sale' ? 'badge-pink' : 'badge-blue'}">${esc(h.category ?? 'For Rent')}</span>
+        <span class="re-category-badge">${esc(h.category ?? 'For Rent')}</span>
       </div>
       ${metaItems.length ? `<div class="house-meta">${metaItems.map(m => `<span class="house-meta-item">${m}</span>`).join('')}</div>` : ''}
       <div class="house-title">${esc(h.title)}</div>
@@ -293,6 +393,70 @@
     </div>
   </div>`;
     }
+
+    function renderHouseDetails(h) {
+      const images = Array.isArray(h.images) ? h.images.filter(Boolean) : [];
+      const owner = ownersById.get(h.owner_id);
+      const ownerName = owner?.full_name ?? owner?.username ?? 'Property Owner';
+      const ownerImage = avatarUrl(owner?.profile_image, owner?.username ?? 'owner');
+      const description = h.description ?? 'No description provided.';
+      const showReadMore = description.length > 240;
+      const specs = [
+        h.bedrooms != null && h.bedrooms !== '' ? `${Bed}<span>${esc(h.bedrooms)} Bedrooms</span>` : '',
+        h.bathrooms != null && h.bathrooms !== '' ? `${Bath}<span>${esc(h.bathrooms)} Bathrooms</span>` : '',
+        h.area != null && h.area !== '' ? `${Maximize2}<span>${esc(h.area)} m²</span>` : '',
+      ].filter(Boolean);
+      return `
+        <article class="house-detail-content">
+          <div class="house-detail-hero">
+            ${images[0]
+              ? `<img src="${esc(images[0])}" alt="${esc(h.title)}" onerror="this.style.opacity='0'">`
+              : '<div class="house-detail-image-placeholder" aria-hidden="true"></div>'}
+            <span class="re-category-badge">${esc(h.category ?? 'For Rent')}</span>
+          </div>
+          ${images.length > 1 ? `<div class="house-detail-thumbnails" aria-label="Property photos">${images.map((image, index) => `
+            <button type="button" class="house-detail-thumbnail${index === 0 ? ' active' : ''}" aria-label="Show photo ${index + 1}" onclick="selectDetailImage('${esc(h.id)}',${index},this)">
+              <img src="${esc(image)}" alt="" loading="lazy">
+            </button>`).join('')}
+          </div>` : ''}
+          <div class="house-detail-info">
+            <div class="house-detail-title-row">
+              <h2 class="house-detail-title">${esc(h.title)}</h2>
+            </div>
+            <div class="house-detail-location">${MapPin}<span>${esc(h.location ?? 'Location not specified')}</span></div>
+            <div class="house-detail-price">${Number(h.price).toLocaleString()} RWF${h.category === 'For Rent' ? ' / month' : ''}</div>
+            <p class="house-detail-description detail-description${showReadMore ? ' is-collapsed' : ''}">${esc(description)}</p>
+            ${showReadMore ? '<button type="button" class="detail-read-more" aria-expanded="false" onclick="toggleDetailText(this)">Read more</button>' : ''}
+            ${specs.length ? `<div class="house-detail-specs">${specs.map(spec => `<span class="house-detail-spec">${spec}</span>`).join('')}</div>` : ''}
+            <div class="house-detail-owner">
+              <img src="${esc(ownerImage)}" alt="" loading="lazy">
+              <div class="house-detail-owner-copy">
+                <strong>${esc(ownerName)}</strong>
+                <span>Property Owner</span>
+              </div>
+              ${h.seller_phone
+                ? `<button type="button" class="house-detail-contact" onclick="contactViaWA('${esc(h.id)}')">Contact</button>`
+                : '<button type="button" class="house-detail-contact" disabled title="No contact number provided">Contact</button>'}
+            </div>
+          </div>
+        </article>`;
+    }
+    window.toggleDetailText = button => {
+      const description = button.previousElementSibling;
+      const expanded = description.classList.toggle('is-expanded');
+      button.textContent = expanded ? 'Read less' : 'Read more';
+      button.setAttribute('aria-expanded', String(expanded));
+    };
+    window.selectDetailImage = (id, index, button) => {
+      const house = houses.find(item => item.id === id);
+      const image = house?.images?.filter(Boolean)?.[index];
+      const detail = button.closest('.house-detail-content');
+      const mainImage = detail?.querySelector('.house-detail-hero > img');
+      if (!image || !mainImage) return;
+      mainImage.src = image;
+      detail.querySelectorAll('.house-detail-thumbnail').forEach(item => item.classList.remove('active'));
+      button.classList.add('active');
+    };
 
     window.selectHouseCardImage = (id, index, button) => {
       const house = houses.find(item => item.id === id);
@@ -303,32 +467,30 @@
       mainImage.src = image;
       card.querySelectorAll('.house-thumbnail').forEach(item => item.classList.remove('active'));
       button.classList.add('active');
+      if (selectedHouseId === id) {
+        const detailImage = document.querySelector('#house-detail-panel .house-detail-hero > img');
+        if (detailImage) detailImage.src = image;
+        document.querySelectorAll('#house-detail-panel .house-detail-thumbnail').forEach((item, detailIndex) => {
+          item.classList.toggle('active', detailIndex === index);
+        });
+      }
     };
 
     window.openHouse = (id) => {
       const h = houses.find(x => x.id === id);
       if (!h) return;
+      if (window.matchMedia('(min-width: 1200px)').matches) {
+        selectedHouseId = id;
+        document.querySelectorAll('.house-card[data-house-id]').forEach(card => {
+          const selected = card.dataset.houseId === id;
+          card.classList.toggle('is-selected', selected);
+          card.setAttribute('aria-pressed', String(selected));
+        });
+        document.getElementById('house-detail-panel').innerHTML = renderHouseDetails(h);
+        return;
+      }
       document.getElementById('modal-house-title').textContent = h.title;
-      document.getElementById('modal-house-body').innerHTML = `
-  ${h.images?.length ? `<div style="position:relative;"><img src="${esc(h.images[0])}" style="width:100%;height:280px;object-fit:cover;" onerror="this.style.background='var(--surface-2)'">
-  ${h.images.length > 1 ? `<div style="display:flex;gap:6px;padding:8px;overflow-x:auto;">${h.images.map(u => `<img src="${esc(u)}" style="width:60px;height:60px;object-fit:cover;border-radius:8px;cursor:pointer;" onclick="this.closest('.modal').querySelector('img').src='${esc(u)}'">`).join('')}</div>` : ''}</div>` : ''}
-  <div style="padding:20px;display:flex;flex-direction:column;gap:14px;">
-    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-      <span class="badge ${h.category === 'For Sale' ? 'badge-pink' : 'badge-blue'}">${esc(h.category)}</span>
-      <span style="font-size:28px;font-weight:900;color:var(--linka-pink);">${Number(h.price).toLocaleString()} RWF${h.category === 'For Rent' ? '/mo' : ''}</span>
-    </div>
-    <div style="display:flex;gap:20px;flex-wrap:wrap;">
-      ${h.bedrooms ? `<span style="font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:4px;">${Bed} ${h.bedrooms} Bedrooms</span>` : ''}
-      ${h.bathrooms ? `<span style="font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:4px;">${Bath} ${h.bathrooms} Bathrooms</span>` : ''}
-      ${h.area ? `<span style="font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:4px;">${Maximize2} ${h.area} m²</span>` : ''}
-    </div>
-    <p style="color:var(--text-secondary);font-size:14px;line-height:1.6;">${esc(h.description ?? 'No description.')}</p>
-    <div style="display:inline-flex;align-items:center;gap:4px;">${MapPin} ${esc(h.location)}</div>
-    ${h.seller_phone ? `
-    <button class="btn" style="background:var(--green-wa);color:#fff;width:100%;justify-content:center;border-radius:var(--r-md);" onclick="contactViaWA('${h.id}')">
-      Contact via WhatsApp
-    </button>` : ''}
-  </div>`;
+      document.getElementById('modal-house-body').innerHTML = renderHouseDetails(h);
       document.getElementById('modal-house').classList.add('open');
     };
 

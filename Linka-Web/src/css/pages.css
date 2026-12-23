@@ -2799,12 +2799,6 @@
   cursor: pointer;
   font-family: inherit;
   text-align: left;
-  transition: background 0.15s, color 0.15s;
-}
-
-.re-chip-side:hover {
-  background: var(--surface-2);
-  color: var(--text-primary);
 }
 
 .re-chip-side.active {
@@ -3006,7 +3000,7 @@
   font-size: 14px;
   font-weight: 700;
   border-radius: var(--r-md);
-  border: 1.5px solid var(--linka-pink);
+  border: 1px solid rgba(255, 122, 0, .45);
   background: var(--surface);
   color: var(--text-primary);
   cursor: pointer;
@@ -3015,7 +3009,8 @@
 
 .svc-cat-dropdown:focus {
   outline: none;
-  box-shadow: 0 0 0 3px rgba(255, 0, 138, 0.2);
+  border-color: var(--linka-orange);
+  box-shadow: none;
 }
 
 /* ── Responsive breakpoints for services grid ── */
@@ -3064,6 +3059,281 @@
     -webkit-line-clamp: 2;
   }
 
+}
+
+/* ── Services page polish ───────────────────── */
+.services-layout {
+  grid-template-columns: minmax(190px, 220px) minmax(0, 1fr);
+  gap: 20px;
+}
+
+.services-category-card {
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.services-category-title {
+  padding: 0 8px 10px;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.services-main {
+  min-width: 0;
+}
+
+.services-header {
+  padding: 18px 0 14px;
+}
+
+.services-header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.services-header-top .marketplace-title {
+  font-size: clamp(1.6rem, 3vw, 2rem);
+  font-weight: 900;
+  letter-spacing: -.04em;
+}
+
+.services-header-top p {
+  margin-top: 3px;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.services-list-btn {
+  flex-shrink: 0;
+  min-height: 42px;
+  padding: 0 16px;
+  border-radius: 12px;
+}
+
+.services-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 150px;
+  gap: 10px;
+}
+
+.services-toolbar .input {
+  min-width: 0;
+  min-height: 44px;
+  border-radius: 12px;
+}
+
+.services-grid {
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+  padding: 16px 2px 80px;
+}
+
+.svc-card {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.svc-card-img {
+  aspect-ratio: 16 / 9;
+}
+
+.svc-card-cat-badge {
+  background: rgba(255, 255, 255, .94);
+  color: var(--linka-orange);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, .12);
+}
+
+.svc-card-body {
+  min-width: 0;
+  gap: 7px;
+  padding: 14px;
+}
+
+.svc-card-title {
+  font-size: 15px;
+}
+
+.svc-card-desc {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.svc-card-price {
+  color: var(--linka-orange);
+  background: none;
+  -webkit-text-fill-color: currentColor;
+}
+
+.svc-card-price-req {
+  color: var(--linka-orange);
+}
+
+.svc-card-seller {
+  margin-top: auto;
+  padding-top: 9px;
+  border-top: 1px solid var(--border);
+}
+
+.svc-card-room-badge {
+  background: rgba(255, 122, 0, .92);
+}
+
+.svc-detail-category-badge {
+  background: rgba(255, 122, 0, .1);
+  color: var(--linka-orange);
+}
+
+.svc-detail-room-badge {
+  background: rgba(255, 122, 0, .12);
+  color: var(--linka-orange);
+}
+
+.svc-detail-price {
+  margin-bottom: 8px;
+  color: var(--linka-orange);
+  font-size: 26px;
+  font-weight: 900;
+}
+
+.svc-detail-location-icon {
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: var(--linka-orange);
+}
+
+@media (max-width: 768px) {
+  .services-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .services-header {
+    position: static;
+    top: auto;
+    padding: 4px 0 10px;
+  }
+
+  .services-header-top {
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .services-header-top .marketplace-title {
+    font-size: 1.45rem;
+  }
+
+  .services-header-top p {
+    max-width: 38ch;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  .services-list-btn {
+    min-height: 38px;
+    padding: 0 11px;
+    border-radius: 10px;
+    font-size: 11px;
+  }
+
+  .services-toolbar {
+    grid-template-columns: minmax(0, 1fr) 128px;
+    gap: 8px;
+  }
+
+  .services-toolbar .input {
+    min-height: 42px;
+    padding: 9px 11px;
+    font-size: 13px;
+  }
+
+  .services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px;
+    margin-top: 10px;
+    padding: 12px 0 80px !important;
+  }
+
+  .svc-card-body {
+    padding: 11px;
+  }
+
+  .svc-card-title {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 420px) {
+  .services-header-top .marketplace-title {
+    font-size: 1.3rem;
+  }
+
+  .services-header-top p {
+    max-width: 22ch;
+  }
+
+  .services-list-btn {
+    padding: 0 9px;
+    font-size: 10px;
+  }
+
+  .services-toolbar {
+    grid-template-columns: minmax(0, 1fr) 112px;
+  }
+
+  .services-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 12px;
+  }
+
+  .svc-card {
+    display: grid;
+    grid-template-columns: minmax(135px, 46%) minmax(0, 1fr);
+    min-height: 148px;
+  }
+
+  .svc-card-img {
+    height: 100%;
+    min-height: 148px;
+    aspect-ratio: auto;
+  }
+
+  .svc-card-body {
+    gap: 5px;
+    padding: 10px;
+  }
+
+  .svc-card-title {
+    font-size: 12px;
+  }
+
+  .svc-card-desc {
+    font-size: 11px;
+    -webkit-line-clamp: 2;
+  }
+
+  .svc-card-price,
+  .svc-card-price-req {
+    font-size: 12px;
+  }
+
+  .svc-card-seller {
+    gap: 5px;
+    padding-top: 6px;
+    font-size: 10px;
+  }
 }
 
 /* ── WhatsApp Order Button — services ───────── */
@@ -3185,6 +3455,10 @@
   color: #fff;
   backdrop-filter: blur(4px);
   letter-spacing: 0.3px;
+}
+
+.services-page .svc-card-room-badge {
+  background: rgba(255, 122, 0, .92);
 }
 
 /* Location line on card */
@@ -3368,6 +3642,25 @@
   letter-spacing: -0.5px;
 }
 
+.realestate-search-sort {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.realestate-search-sort .realestate-search {
+  flex: 1 1 160px;
+  min-width: 160px;
+  width: auto;
+}
+
+.realestate-search-sort #re-sort {
+  flex: 0 0 140px;
+  width: 140px;
+}
+
 .realestate-header .realestate-search {
   display: block;
   width: 100%;
@@ -3538,7 +3831,6 @@
   }
 
   .realestate-header {
-    padding-top: 10px;
     top: calc(var(--nav-h) + 42px);
   }
 
@@ -3641,6 +3933,603 @@
 
   .house-location {
     font-size: 12px;
+  }
+}
+
+/* ── Real Estate discovery and selected-property layout ── */
+.realestate-page .house-card-price {
+  color: var(--linka-orange);
+}
+
+.realestate-page .re-chip-side.active {
+  background: rgba(255, 122, 0, .1);
+  color: var(--linka-orange);
+}
+
+.realestate-page .house-thumbnail.active {
+  border-color: var(--linka-orange);
+}
+
+.re-category-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 9px;
+  border-radius: var(--r-full);
+  background: rgba(255, 122, 0, .12);
+  color: var(--linka-orange);
+  font-size: 10px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.realestate-more-filters {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.realestate-filter-heading {
+  margin-bottom: 10px;
+  color: var(--linka-orange);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .7px;
+  text-transform: uppercase;
+}
+
+.realestate-filter-fields {
+  display: grid;
+  gap: 14px;
+}
+
+.realestate-filter-group {
+  display: grid;
+  gap: 7px;
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.realestate-filter-group .input {
+  min-width: 0;
+  padding: 10px 11px;
+  border-radius: 10px;
+  font-size: 12px;
+}
+
+.realestate-page .input:focus-visible {
+  outline: none;
+}
+
+.realestate-page .input:focus {
+  border-color: var(--linka-orange);
+  box-shadow: none;
+}
+
+.realestate-mobile-category {
+  display: none;
+}
+
+.realestate-filter-actions {
+  display: grid;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.realestate-filter-actions .btn {
+  min-height: 40px;
+  justify-content: center;
+  border-radius: 10px;
+  background: var(--linka-orange);
+  box-shadow: none;
+}
+
+.realestate-clear-filters {
+  min-height: 32px;
+  border: 0;
+  background: transparent;
+  color: var(--linka-orange);
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.house-detail-panel {
+  display: none;
+}
+
+.house-detail-empty {
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px;
+  border: 1px dashed var(--border);
+  border-radius: 18px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.house-detail-empty strong {
+  color: var(--text-primary);
+  font-size: 15px;
+}
+
+.house-detail-empty span:last-child {
+  font-size: 12px;
+}
+
+.house-detail-empty-icon {
+  color: var(--linka-orange);
+}
+
+.house-card.is-selected {
+  border-color: var(--linka-orange);
+  box-shadow: 0 0 0 2px rgba(255, 122, 0, .12);
+}
+
+.house-detail-content {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+}
+
+.house-detail-hero {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: var(--surface-2);
+}
+
+.house-detail-hero > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.house-detail-image-placeholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, var(--surface-2), var(--border));
+}
+
+.house-detail-hero .re-category-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: var(--linka-orange);
+  color: #fff;
+}
+
+.house-detail-thumbnails {
+  display: flex;
+  gap: 7px;
+  padding: 9px 10px 0;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.house-detail-thumbnail {
+  flex: 0 0 68px;
+  width: 68px;
+  height: 48px;
+  overflow: hidden;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background: var(--surface-2);
+  cursor: pointer;
+}
+
+.house-detail-thumbnail.active {
+  border-color: var(--linka-orange);
+}
+
+.house-detail-thumbnail img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.house-detail-info {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+}
+
+.house-detail-title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.house-detail-title {
+  min-width: 0;
+  font-size: clamp(17px, 1.4vw, 21px);
+  font-weight: 900;
+  line-height: 1.25;
+}
+
+.house-detail-price {
+  color: var(--linka-orange);
+  font-size: clamp(18px, 1.5vw, 22px);
+  font-weight: 900;
+  letter-spacing: -.4px;
+  line-height: 1.2;
+}
+
+.house-detail-location {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.house-detail-location svg {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 15px;
+  color: var(--linka-orange);
+}
+
+.house-detail-description {
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.detail-description {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.house-detail-description.detail-description {
+  font-size: 13px;
+}
+
+.svc-detail-description {
+  margin-bottom: 14px;
+}
+
+.detail-description.is-collapsed:not(.is-expanded) {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+}
+
+.detail-read-more {
+  display: block;
+  width: fit-content;
+  margin-top: -8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--linka-orange);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  text-align: left;
+}
+
+.house-detail-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.house-detail-spec {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.house-detail-spec svg {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  color: var(--linka-orange);
+}
+
+.house-detail-owner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.house-detail-owner img {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--surface-2);
+}
+
+.house-detail-owner-copy {
+  display: grid;
+  min-width: 0;
+  gap: 2px;
+}
+
+.house-detail-owner-copy strong {
+  overflow: hidden;
+  color: var(--text-primary);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.house-detail-owner-copy span {
+  color: var(--text-muted);
+  font-size: 10px;
+}
+
+.house-detail-contact {
+  min-height: 42px;
+  margin-left: auto;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--linka-orange);
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.house-detail-contact:disabled {
+  background: var(--text-muted);
+  cursor: not-allowed;
+}
+
+.realestate-layout .house-detail-panel {
+  scrollbar-width: thin;
+}
+
+@media (min-width: 1200px) {
+  .realestate-layout {
+    grid-template-columns: minmax(185px, .7fr) minmax(340px, 1fr) minmax(380px, 1.08fr);
+    gap: 16px;
+  }
+
+  .realestate-layout .realestate-main {
+    min-width: 0;
+  }
+
+  .realestate-main > .realestate-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .realestate-grid > .house-card {
+    display: grid;
+    grid-template-columns: minmax(126px, 42%) minmax(0, 1fr);
+    grid-template-rows: minmax(110px, 1fr) auto;
+    grid-template-areas: "photo info" "thumbs info";
+    min-height: 132px;
+    border-radius: 14px;
+  }
+
+  .realestate-grid > .house-card .house-img-wrap {
+    grid-area: photo;
+    width: auto;
+    height: 100%;
+    min-height: 110px;
+    margin: 8px 0 0 8px;
+    aspect-ratio: auto;
+    border-radius: 10px;
+  }
+
+  .realestate-grid > .house-card .house-thumbnails {
+    grid-area: thumbs;
+    gap: 5px;
+    max-height: 46px;
+    padding: 7px 8px 8px;
+    overflow: hidden;
+    background: transparent;
+  }
+
+  .realestate-grid > .house-card .house-thumbnail {
+    flex-basis: 38px;
+    width: 38px;
+    height: 30px;
+    border-radius: 6px;
+  }
+
+  .realestate-grid > .house-card .house-info {
+    grid-area: info;
+    justify-content: center;
+    gap: 6px;
+    padding: 12px;
+  }
+
+  .realestate-grid > .house-card .house-card-price-row {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 6px 8px;
+  }
+
+  .realestate-grid > .house-card .house-card-price {
+    font-size: 15px;
+  }
+
+  .realestate-grid > .house-card .house-meta {
+    gap: 6px;
+    margin-top: 0;
+    padding-top: 5px;
+  }
+
+  .realestate-grid > .house-card .house-meta-item {
+    gap: 3px;
+    font-size: 10px;
+  }
+
+  .realestate-grid > .house-card .house-meta-item svg {
+    width: 13px;
+    height: 13px;
+    flex-basis: 13px;
+  }
+
+  .realestate-grid > .house-card .house-title {
+    font-size: 13px;
+  }
+
+  .realestate-layout .house-detail-panel {
+    display: block;
+    height: calc(100vh - var(--nav-h) - 16px);
+    min-width: 0;
+    padding: 16px 2px 80px 0;
+    overflow: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  #modal-house {
+    z-index: 1300;
+  }
+
+  .realestate-layout {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .realestate-main,
+  .realestate-header {
+    display: contents;
+  }
+
+  .realestate-header-top {
+    order: 1;
+    width: 100%;
+    margin-top: 14px;
+  }
+
+  .realestate-sidebar {
+    order: 2;
+    position: static;
+    z-index: auto;
+  }
+
+  .realestate-search-sort {
+    order: 4;
+    display: none;
+    width: 100%;
+  }
+
+  .realestate-section-heading {
+    order: 5;
+  }
+
+  .realestate-main > .realestate-grid {
+    order: 6;
+  }
+
+  .realestate-header {
+    position: static;
+    top: auto;
+  }
+
+  .realestate-category-card {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .realestate-type-filters {
+    display: none;
+  }
+
+  .realestate-mobile-category {
+    display: block;
+    order: 3;
+    width: 100%;
+    min-height: 42px;
+    margin: 10px 0 0;
+  }
+
+  .realestate-more-filters {
+    order: 2;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 0;
+  }
+
+  .realestate-filter-heading {
+    margin-bottom: 4px;
+    font-size: 11px;
+  }
+
+  .realestate-filter-fields {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 10px;
+    margin-top: 10px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .realestate-filter-actions {
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    margin: 0;
+  }
+
+  .realestate-clear-filters {
+    padding: 0 10px;
+  }
+
+  .realestate-header-top h1 {
+    font-size: 1.25rem;
+  }
+
+  .realestate-header-top .btn {
+    min-height: 38px;
+    padding: 0 12px;
+    font-size: 12px;
+  }
+
+  #modal-house .modal {
+    max-height: calc(100dvh - 24px);
+    border-radius: 20px;
+  }
+
+  #modal-house .modal-header {
+    padding: 18px 18px 0;
+  }
+
+  #modal-house-body .house-detail-content {
+    border: 0;
+    border-radius: 0;
+  }
+
+  #modal-house-body .house-detail-title-row {
+    display: none;
+  }
+
+  #modal-house-body .house-detail-hero {
+    aspect-ratio: 16 / 10;
   }
 }
 

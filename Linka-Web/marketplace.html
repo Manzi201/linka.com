@@ -2,6 +2,8 @@
 <html lang="en" data-theme="light">
 
 <head>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4895191113794498"
+     crossorigin="anonymous"></script>
   <!-- Block Netlify Identity widget -->
   <meta name="netlify-identity-widget" content="false">
   <meta charset="UTF-8">
@@ -15,7 +17,7 @@
   <link rel="stylesheet" href="src/css/variables.css">
   <link rel="stylesheet" href="src/css/base.css">
   <link rel="stylesheet" href="src/css/navbar.css">
-  <link rel="stylesheet" href="src/css/pages.css">
+  <link rel="stylesheet" href="src/css/pages.css?v=20261223-marketplace-filters">
 </head>
 
 <body>
@@ -55,20 +57,27 @@
               </div>
             </div>
             <!-- Filter row: single row on desktop, stacked on mobile -->
-            <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap">
+            <div class="marketplace-filter-row">
               <input class="input" id="search-input" placeholder="Search products..."
-                style="flex: 1; min-width: 160px; max-width: 320px" oninput="onSearch(this.value)">
+                aria-label="Search products" oninput="onSearch(this.value)">
               <!-- Category dropdown -- only on mobile (desktop uses sidebar) -->
               <select class="input" id="mobile-cat-select"
-                style="display: none; flex: 1; min-width: 0; max-width: 200px" onchange="onMobileCatChange(this.value)">
+                aria-label="Filter by category" onchange="onMobileCatChange(this.value)">
                 <option value="All Items">All Categories</option>
               </select>
-              <select class="input" id="sort-select" style="width: 140px; flex-shrink: 0"
-                onchange="onSortChange(this.value)">
-                <option value="newest">Newest</option>
-                <option value="price_asc">Price Low to High</option>
-                <option value="price_desc">Price High to Low</option>
+              <select class="input" id="price-filter" aria-label="Filter by price range">
+                <option value="">Any Price</option>
+                <option value="0:10000">Under 10,000 RWF</option>
+                <option value="10000:50000">10,000–50,000 RWF</option>
+                <option value="50000:250000">50,000–250,000 RWF</option>
+                <option value="250000:1000000">250,000–1M RWF</option>
+                <option value="1000000:5000000">1M–5M RWF</option>
+                <option value="5000000:">5M+ RWF</option>
               </select>
+              <div class="marketplace-price-actions">
+                <button type="button" class="btn btn-primary" onclick="applyProductFilters()">Apply Filters</button>
+                <button type="button" class="marketplace-clear-filters" onclick="clearProductFilters()">Clear All</button>
+              </div>
             </div>
           </div>
 
@@ -477,7 +486,6 @@
     import { canSell, getAllowedCategories, getSellerBadgeLabel } from "./src/js/seller-perms.js";
     import {
       avatarUrl,
-      debounce,
       esc,
       getOptionalUser,
       initTheme,
@@ -510,7 +518,9 @@
     let user = null, profile = null;
     let activeCategory = "All Items";
     let searchQuery = "";
-    let sortMode = "newest";
+    let searchTimeout = null;
+    let minPriceFilter = null;
+    let maxPriceFilter = null;
     let products = [];
     let page = 0, loading = false, done = false;
     const PER = 20;
@@ -821,12 +831,30 @@
     }
 
     // --Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬ Search & sort Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬Ò�� �"Ò⬠â����Ò�â��šÒ�a�¢Ò�� �"Ò�a�¢Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�â��šÒ�a�Ò�� �"Ò�a�¢Ò��¢Ò¢â��š�¬Ò⬦�¡Ò�â��šÒ�a�¬
-    window.onSearch = debounce((q) => {
-      searchQuery = q.trim().toLowerCase();
+    window.onSearch = (q) => {
+      clearTimeout(searchTimeout);
+      searchTimeout = setTimeout(() => {
+        searchQuery = q.trim().toLowerCase();
+        resetAndLoad();
+      }, 400);
+    };
+    window.applyProductFilters = () => {
+      const [minPrice, maxPrice] = document.getElementById("price-filter").value.split(":");
+      minPriceFilter = minPrice ? Number(minPrice) : null;
+      maxPriceFilter = maxPrice ? Number(maxPrice) : null;
       resetAndLoad();
-    }, 400);
-    window.onSortChange = (val) => {
-      sortMode = val;
+    };
+    window.clearProductFilters = () => {
+      clearTimeout(searchTimeout);
+      searchTimeout = null;
+      activeCategory = "All Items";
+      searchQuery = "";
+      minPriceFilter = null;
+      maxPriceFilter = null;
+      document.getElementById("search-input").value = "";
+      document.getElementById("price-filter").value = "";
+      document.getElementById("mobile-cat-select").value = "All Items";
+      renderSidebar();
       resetAndLoad();
     };
 
@@ -848,24 +876,19 @@
       loading = true;
       const grid = document.getElementById("products-grid");
       try {
-        // Sort
-        const sortCol =
-          sortMode === "price_asc" || sortMode === "price_desc"
-            ? "price"
-            : "created_at";
-        const sortAsc = sortMode === "price_asc";
-
         const catVals = activeCategoryValues();
         const buildQuery = (selectColumns) => {
           let query = supabase.from("products")
             .select(selectColumns)
-            .order(sortCol, { ascending: sortAsc })
+            .order("created_at", { ascending: false })
             .range(page * PER, (page + 1) * PER - 1);
           if (catVals) {
             if (catVals.length === 1) query = query.eq("category", catVals[0]);
             else query = query.in("category", catVals);
           }
           if (searchQuery) query = query.ilike("name", `%${searchQuery}%`);
+          if (minPriceFilter !== null) query = query.gte("price", minPriceFilter);
+          if (maxPriceFilter !== null) query = query.lt("price", maxPriceFilter);
           return query;
         };
         let result = await buildQuery(

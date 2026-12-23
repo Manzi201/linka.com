@@ -794,6 +794,57 @@
   z-index: 10;
 }
 
+.marketplace-filter-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.marketplace-filter-row #search-input {
+  flex: 1 1 220px;
+  min-width: 160px;
+  max-width: 320px;
+}
+
+.marketplace-filter-row #mobile-cat-select {
+  display: none;
+}
+
+.marketplace-filter-row #price-filter {
+  flex: 0 1 180px;
+  min-width: 150px;
+}
+
+.marketplace-price-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.marketplace-price-actions .btn {
+  min-height: 40px;
+  justify-content: center;
+  border-radius: 10px;
+  background: var(--linka-orange);
+}
+
+.marketplace-clear-filters {
+  padding: 8px 2px;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.marketplace-clear-filters:hover {
+  color: var(--linka-orange);
+}
+
 @media (max-width: 1024px) {
   .marketplace-layout {
     grid-template-columns: 180px 1fr;
@@ -2438,21 +2489,35 @@
     grid-template-columns: 1fr;
   }
 
-  #search-input {
-    flex: 1 1 100% !important;
-    max-width: 100% !important;
+  .marketplace-filter-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  #mobile-cat-select {
-    display: block !important;
-    flex: 1;
+  .marketplace-filter-row #search-input {
+    grid-column: 1 / -1;
     min-width: 0;
+    max-width: none;
   }
 
-  #sort-select {
-    flex: 1;
+  .marketplace-filter-row #mobile-cat-select {
+    display: block;
+    max-width: none;
+  }
+
+  .marketplace-filter-row #price-filter {
+    width: 100%;
     min-width: 0;
-    width: auto !important;
+    max-width: none;
+  }
+
+  .marketplace-price-actions {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+  }
+
+  .marketplace-price-actions .btn {
+    flex: 1;
   }
 }
 

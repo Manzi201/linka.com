@@ -503,6 +503,7 @@
     if (currentProfile?.role === 'seller') refreshPostEligibility();
     loadStories().catch(e => console.warn('stories', e));
     loadPosts().catch(e => console.warn('posts', e));
+    openSharedPost(getSharedPostId()).catch(e => console.warn('shared post', e));
     loadFeaturedSellers().catch(e => console.warn('featured sellers', e));
     loadTrending().catch(e => console.warn('trending', e));
     loadHomeAds().catch(e => console.warn('ads', e));
@@ -521,6 +522,9 @@
       if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 300) {
         if (!loadingPosts && !noMorePosts) loadPosts();
       }
+    });
+    window.addEventListener('hashchange', () => {
+      openSharedPost(getSharedPostId()).catch(e => console.warn('shared post', e));
     });
 
     // --├ó∩┐╜∩┐╜┬¥├ó∩┐╜a┬¼├Æ┬ó├ó∩┐╜∩┐╜┬¥├ó∩┐╜a┬¼ Navbar ├Æ┬ó├ó∩┐╜∩┐╜┬¥├ó∩┐╜a┬¼├Æ┬ó├ó∩┐╜∩┐╜┬¥├ó∩┐╜a┬¼├Æ┬ó├ó∩┐╜∩┐╜┬¥├ó∩┐╜a┬¼├Æ┬ó├ó∩┐╜∩┐╜┬¥├ó∩┐╜a┬¼├Æ┬ó├ó∩┐╜∩┐╜┬¥├ó∩┐╜a┬¼├Æ┬ó├ó∩┐╜∩┐╜┬¥├ó∩┐╜a┬¼├Æ┬ó├ó∩┐╜∩┐╜┬¥├ó∩┐╜a┬¼├Æ┬ó├ó∩┐╜∩┐╜┬¥├ó∩┐╜a┬¼├Æ┬ó├ó∩┐╜∩┐╜┬¥├ó∩┐╜a┬¼├Æ┬ó├ó∩┐╜∩┐╜┬¥├ó∩┐╜a┬¼├Æ┬ó├ó∩┐╜∩┐╜┬¥├ó∩┐╜a┬¼├Æ┬ó├ó∩┐╜∩┐╜┬¥├ó∩┐╜a┬¼├Æ┬ó├ó∩┐╜∩┐╜┬¥├ó∩┐╜a┬¼├Æ┬ó├ó∩┐╜∩┐╜┬¥├ó∩┐╜a┬¼├Æ┬ó├ó∩┐╜∩┐╜┬¥├ó∩┐╜a┬¼├Æ┬ó├ó∩┐╜∩┐╜┬¥├ó∩┐╜a┬¼├Æ┬ó├ó∩┐╜∩┐╜┬¥├ó∩┐╜a┬¼├Æ┬ó├ó∩┐╜∩┐╜┬¥├ó∩┐╜a┬¼├Æ┬ó├ó∩┐╜∩┐╜┬¥├ó∩┐╜a┬¼├Æ┬ó├ó∩┐╜∩┐╜┬¥├ó∩┐╜a┬¼├Æ┬ó├ó∩┐╜∩┐╜┬¥├ó∩┐╜a┬¼├Æ┬ó├ó∩┐╜∩┐╜┬¥├ó∩┐╜a┬¼├Æ┬ó├ó∩┐╜∩┐╜┬¥├ó∩┐╜a┬¼├Æ┬ó├ó∩┐╜∩┐╜┬¥├ó∩┐╜a┬¼├Æ┬ó├ó∩┐╜∩┐╜┬¥├ó∩┐╜a┬¼├Æ┬ó├ó∩┐╜∩┐╜┬¥├ó∩┐╜a┬¼├Æ┬ó├ó∩┐╜∩┐╜┬¥├ó∩┐╜a┬¼├Æ┬ó├ó∩┐╜∩┐╜┬¥├ó∩┐╜a┬¼├Æ┬ó├ó∩┐╜∩┐╜┬¥├ó∩┐╜a┬¼├Æ┬ó├ó∩┐╜∩┐╜┬¥├ó∩┐╜a┬¼├Æ┬ó├ó∩┐╜∩┐╜┬¥├ó∩┐╜a┬¼├Æ┬ó├ó∩┐╜∩┐╜┬¥├ó∩┐╜a┬¼├Æ┬ó├ó∩┐╜∩┐╜┬¥├ó∩┐╜a┬¼├Æ┬ó├ó∩┐╜∩┐╜┬¥├ó∩┐╜a┬¼├Æ┬ó├ó∩┐╜∩┐╜┬¥├ó∩┐╜a┬¼├Æ┬ó├ó∩┐╜∩┐╜┬¥├ó∩┐╜a┬¼
@@ -1404,9 +1408,62 @@
         btn.disabled = false;
       }
     };
+
+    function getSharedPostId() {
+      const queryPostId = new URLSearchParams(location.search).get('post');
+      if (queryPostId) return queryPostId;
+      const hashMatch = location.hash.match(/^#post-(.+)$/);
+      return hashMatch ? decodeURIComponent(hashMatch[1]) : null;
+    }
+
+    async function openSharedPost(postId) {
+      if (!postId) return;
+      const cardId = `post-${postId}`;
+
+      const scrollToPost = () => {
+        const card = document.getElementById(cardId);
+        if (!card) return false;
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        card.style.transition = 'box-shadow .25s ease, border-color .25s ease';
+        card.style.boxShadow = '0 0 0 3px rgba(236, 72, 153, .35), var(--shadow-lg)';
+        setTimeout(() => {
+          card.style.boxShadow = '';
+        }, 3500);
+        return true;
+      };
+
+      for (let attempt = 0; attempt < 30; attempt++) {
+        if (scrollToPost()) return;
+        await new Promise(resolve => setTimeout(resolve, 150));
+      }
+
+      try {
+        const res = await supabase.from('posts')
+          .select('id, user_id, content, media_urls, media_type, created_at')
+          .eq('id', postId)
+          .maybeSingle();
+        if (res.error) throw res.error;
+        if (!res.data) {
+          toast('This post is no longer available.', 'error');
+          return;
+        }
+
+        const [post] = await enrichPostsWithSocialData([res.data]);
+        const container = document.getElementById('posts-feed');
+        if (!container) return;
+        container.insertAdjacentHTML('afterbegin', renderPost(post));
+        scrollToPost();
+      } catch (error) {
+        console.warn('shared post fetch', error);
+        toast('Could not open this post.', 'error');
+      }
+    }
+
+    window.openSharedPost = openSharedPost;
+
     window.sharePost = (id, e) => {
       if (e) e.stopPropagation();
-      const postUrl = `${location.origin}/#post-${id}`;
+      const postUrl = `${location.origin}/index.html?post=${encodeURIComponent(id)}#post-${encodeURIComponent(id)}`;
       const enc = encodeURIComponent(postUrl);
       const txt = encodeURIComponent('Check this out on Linka! ');
       const ex = document.getElementById('share-modal');

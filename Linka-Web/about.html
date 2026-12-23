@@ -21,7 +21,9 @@
     .about-intro h1 { max-width: 760px; font-size: clamp(38px, 7vw, 72px); line-height: 1.02; letter-spacing: -3px; margin: 0 0 24px; }
     .about-intro p { max-width: 700px; color: var(--text-secondary); font-size: 18px; line-height: 1.75; }
     .about-story { display: grid; grid-template-columns: 280px 1fr; gap: 64px; align-items: start; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 56px 0; margin-bottom: 56px; }
-    .founder-photo { width: 280px; aspect-ratio: 4 / 5; object-fit: cover; object-position: center top; border-radius: 24px; background: var(--surface-2); }
+    .founder-photo-link { display: block; width: 280px; border-radius: 24px; }
+    .founder-photo-link:hover { opacity: .92; }
+    .founder-photo { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center top; border-radius: 24px; background: var(--surface-2); }
     .founder-label { color: var(--linka-pink); font-size: 12px; font-weight: 900; text-transform: uppercase; letter-spacing: 1px; margin: 18px 0 6px; }
     .founder-name { font-size: 22px; font-weight: 900; margin: 0 0 4px; }
     .founder-role { color: var(--text-secondary); font-size: 14px; }
@@ -35,7 +37,8 @@
       .about-wrap { padding-top: 40px; }
       .about-intro h1 { letter-spacing: -2px; }
       .about-story { grid-template-columns: 1fr; gap: 32px; }
-      .founder-photo { width: 100%; max-height: 460px; }
+      .founder-photo-link { width: 100%; }
+      .founder-photo { max-height: 460px; }
       .about-values { grid-template-columns: 1fr; gap: 28px; }
     }
   </style>
@@ -59,7 +62,9 @@
 
       <section class="about-story">
         <div>
-          <img class="founder-photo" src="assets/manzi-kwizera-gad.png" alt="MANZI KWIZERA Gad">
+          <a class="founder-photo-link" href="https://manziportifolio.netlify.app/" target="_blank" rel="noopener noreferrer" aria-label="Visit MANZI KWIZERA Gad's portfolio">
+            <img class="founder-photo" src="assets/manzi-kwizera-gad.png" alt="MANZI KWIZERA Gad">
+          </a>
           <div class="founder-label">Founder of Linkamarket</div>
           <h2 class="founder-name">MANZI KWIZERA Gad</h2>
           <div class="founder-role">Founder &amp; Leader</div>

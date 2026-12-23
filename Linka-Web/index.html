@@ -17,9 +17,145 @@
     rel="stylesheet">
   <link rel="stylesheet" href="src/css/variables.css?v=20261220">
   <link rel="stylesheet" href="src/css/base.css?v=20261220">
-  <link rel="stylesheet" href="src/css/navbar.css?v=20261220">
+  <link rel="stylesheet" href="src/css/navbar.css?v=20261223">
   <link rel="stylesheet" href="src/css/pages.css?v=20261220">
   <style>
+    body.index-page {
+      position: relative;
+      isolation: isolate;
+    }
+
+    body.index-page::before,
+    body.index-page::after {
+      content: '';
+      position: fixed;
+      inset: var(--nav-h) 0 0;
+      z-index: -1;
+      pointer-events: none;
+      background-repeat: repeat;
+      will-change: background-position;
+    }
+
+    body.index-page::before {
+      opacity: .22;
+      background-image: url("assets/linka-confetti.svg");
+      background-size: 220px 260px;
+      background-position: 18px 0;
+      animation: index-confetti-fall 16s linear infinite;
+    }
+
+    body.index-page::after {
+      opacity: .13;
+      background-image: url("assets/linka-confetti.svg");
+      background-size: 320px 380px;
+      background-position: 86px -60px;
+      animation: index-confetti-fall-back 23s linear infinite;
+    }
+
+    @keyframes index-confetti-fall {
+      to {
+        background-position: 18px 260px;
+      }
+    }
+
+    @keyframes index-confetti-fall-back {
+      to {
+        background-position: 86px 320px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      body.index-page::before,
+      body.index-page::after {
+        display: none;
+      }
+    }
+
+    .index-quick-links {
+      position: fixed;
+      top: 50%;
+      left: 0;
+      z-index: 850;
+      transform: translateY(-50%);
+    }
+
+    .index-quick-links summary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      min-height: 58px;
+      border: 1px solid rgba(255, 255, 255, .35);
+      border-left: 0;
+      border-radius: 0 10px 10px 0;
+      background: var(--linka-orange);
+      color: #fff;
+      cursor: pointer;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: .7px;
+      list-style: none;
+      text-transform: uppercase;
+      writing-mode: vertical-rl;
+      box-shadow: var(--shadow-md);
+      transition: background var(--fast), width var(--fast);
+    }
+
+    .index-quick-links summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .index-quick-links summary::marker {
+      content: '';
+    }
+
+    .index-quick-links summary:hover,
+    .index-quick-links summary:focus-visible {
+      background: var(--linka-pink);
+      width: 36px;
+    }
+
+    .index-quick-links summary:focus-visible,
+    .index-quick-links a:focus-visible {
+      outline: 2px solid var(--linka-blue);
+      outline-offset: 3px;
+    }
+
+    .index-quick-links nav {
+      position: absolute;
+      top: 50%;
+      left: calc(100% + 8px);
+      display: none;
+      min-width: 132px;
+      padding: 6px;
+      transform: translateY(-50%);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .index-quick-links:hover nav,
+    .index-quick-links[open] nav {
+      display: grid;
+      gap: 2px;
+    }
+
+    .index-quick-links a {
+      padding: 8px 10px;
+      border-radius: 8px;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .index-quick-links a:hover {
+      background: var(--surface-2);
+      color: var(--linka-pink);
+    }
+
     @keyframes slideUp {
       from {
         transform: translateY(100%);
@@ -34,9 +170,19 @@
   </style>
 </head>
 
-<body>
+<body class="index-page">
 
   <nav class="navbar" id="navbar"></nav>
+
+  <details class="index-quick-links">
+    <summary aria-label="Open or close quick links">Links</summary>
+    <nav aria-label="Quick links">
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact Us</a>
+      <a href="terms.html">Terms</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+  </details>
 
   <main class="page-root">
     <div class="container">

@@ -34,52 +34,42 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  padding-left: 48px;
   font-size: 1.5rem;
   font-weight: 900;
   letter-spacing: -1px;
   flex-shrink: 0;
-  margin-right: 8px;
+  margin-right: 76px;
   text-decoration: none;
-}
-.nav-logo::before {
-  content: '';
-  position: absolute;
-  z-index: 1;
-  top: -15px;
-  left: 51px;
-  width: 25px;
-  height: 18px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 32'%3E%3Cpath fill='%23D9232E' d='M2 23C8 12 16 6 29 4c-3 7-1 12 7 14-3 3-3 6-2 9-10-5-22-5-32-2Z'/%3E%3Cpath fill='%23fff' d='M2 23c10-4 23-4 32 1l1 5c-10-5-22-5-34-1Z'/%3E%3Ccircle cx='36' cy='18' r='4' fill='%23fff'/%3E%3C/svg%3E") center / contain no-repeat;
-  pointer-events: none;
 }
 .nav-logo::after {
   content: '';
   position: absolute;
-  left: 0;
+  right: -76px;
   top: 50%;
-  width: 40px;
-  height: 40px;
+  width: 76px;
+  height: 38px;
   background-image: url("../../assets/holiday-navbar-sprite.svg");
   background-position: 0 50%;
   background-size: 200% 100%;
   background-repeat: no-repeat;
   transform: translateY(-50%);
   transform-origin: center;
-  animation: nav-holiday-sequence 4.8s ease-in-out infinite;
+  animation: nav-holiday-sequence 5.2s ease-in-out infinite;
   pointer-events: none;
 }
 
 @keyframes nav-holiday-sequence {
-  0% { opacity: 0; transform: translateY(-50%) scale(.2); background-position: 0 50%; }
-  8% { opacity: 1; transform: translateY(-50%) scale(.7); }
-  28% { opacity: 1; transform: translateY(-50%) scale(1.1); }
-  36% { opacity: 0; transform: translateY(-50%) scale(.8); background-position: 0 50%; }
+  0% { opacity: 0; transform: translateY(-50%) scale(.25); background-position: 0 50%; }
+  8% { opacity: .8; transform: translateY(-50%) scale(.86); }
+  24% { opacity: .9; transform: translateY(-50%) scale(1.04); }
+  34% { opacity: 0; transform: translateY(-50%) scale(.82); background-position: 0 50%; }
   39% { background-position: 100% 50%; }
-  46% { opacity: 1; transform: translateY(-50%) scale(1); }
-  88% { opacity: 1; transform: translateY(-50%) scale(1); }
-  96% { opacity: 0; transform: translateY(-50%) scale(.9); background-position: 100% 50%; }
-  100% { opacity: 0; transform: translateY(-50%) scale(.2); background-position: 0 50%; }
+  46% { opacity: .85; transform: translateY(-50%) scale(.9); }
+  52% { opacity: 1; transform: translateY(-50%) scale(1.12); }
+  58% { opacity: .9; transform: translateY(-50%) scale(1); }
+  88% { opacity: .9; transform: translateY(-50%) scale(1); }
+  96% { opacity: 0; transform: translateY(-50%) scale(.86); background-position: 100% 50%; }
+  100% { opacity: 0; transform: translateY(-50%) scale(.25); background-position: 0 50%; }
 }
 
 @media (prefers-reduced-motion: reduce) {

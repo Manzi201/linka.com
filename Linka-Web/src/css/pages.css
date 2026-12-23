@@ -1257,35 +1257,6 @@
   gap: 4px;
 }
 
-.house-thumbnails {
-  display: flex;
-  gap: 8px;
-  padding: 8px 10px;
-  overflow-x: auto;
-  background: var(--surface);
-  scrollbar-width: thin;
-}
-
-.house-thumbnail {
-  flex: 0 0 72px;
-  width: 72px;
-  height: 56px;
-  overflow: hidden;
-  border: 2px solid transparent;
-  border-radius: 9px;
-  background: var(--surface-2);
-}
-
-.house-thumbnail.active {
-  border-color: var(--linka-pink);
-}
-
-.house-thumbnail img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
 .house-meta {
   display: flex;
   flex-wrap: wrap;
@@ -3871,12 +3842,6 @@
     flex-basis: 12px;
   }
 
-  .house-thumbnail {
-    flex-basis: 58px;
-    width: 58px;
-    height: 46px;
-  }
-
   .house-card-price-row {
     align-items: flex-start;
     flex-wrap: wrap;
@@ -3922,12 +3887,6 @@
     width: 14px;
     height: 14px;
     flex-basis: 14px;
-  }
-
-  .house-thumbnail {
-    flex-basis: 64px;
-    width: 64px;
-    height: 50px;
   }
 
   .house-card-price {
@@ -4316,10 +4275,6 @@
 }
 
 @media (min-width: 1200px) {
-  .house-detail-thumbnails {
-    display: none;
-  }
-
   .realestate-layout {
     grid-template-columns: minmax(185px, .7fr) minmax(340px, 1fr) minmax(380px, 1.08fr);
     gap: 16px;
@@ -4336,8 +4291,8 @@
   .realestate-grid > .house-card {
     display: grid;
     grid-template-columns: minmax(126px, 42%) minmax(0, 1fr);
-    grid-template-rows: minmax(110px, 1fr) auto;
-    grid-template-areas: "photo info" "thumbs info";
+    grid-template-rows: minmax(110px, 1fr);
+    grid-template-areas: "photo info";
     min-height: 132px;
     border-radius: 14px;
   }
@@ -4350,22 +4305,6 @@
     margin: 8px 0 0 8px;
     aspect-ratio: auto;
     border-radius: 10px;
-  }
-
-  .realestate-grid > .house-card .house-thumbnails {
-    grid-area: thumbs;
-    gap: 5px;
-    max-height: 46px;
-    padding: 7px 8px 8px;
-    overflow: hidden;
-    background: transparent;
-  }
-
-  .realestate-grid > .house-card .house-thumbnail {
-    flex-basis: 38px;
-    width: 38px;
-    height: 30px;
-    border-radius: 6px;
   }
 
   .realestate-grid > .house-card .house-info {

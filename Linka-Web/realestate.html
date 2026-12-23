@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="src/css/variables.css">
   <link rel="stylesheet" href="src/css/base.css">
   <link rel="stylesheet" href="src/css/navbar.css">
-  <link rel="stylesheet" href="src/css/pages.css?v=20261223-realestate-detail-preview">
+  <link rel="stylesheet" href="src/css/pages.css?v=20261223-realestate-photo-gallery">
 </head>
 
 <body>
@@ -377,11 +377,6 @@
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
       </button>` : ''}
     </div>
-    ${images.length > 1 ? `<div class="house-thumbnails" aria-label="Property photos">${images.map((url, index) => `
-      <button type="button" class="house-thumbnail${index === 0 ? ' active' : ''}" aria-label="Show photo ${index + 1}" onclick="event.stopPropagation();selectHouseCardImage('${h.id}',${index},this)">
-        <img src="${esc(url)}" alt="" loading="lazy">
-      </button>`).join('')}
-    </div>` : ''}
     <div class="house-info">
       <div class="house-card-price-row">
         <span class="house-card-price">${Number(h.price).toLocaleString()} RWF${h.category === 'For Rent' ? '/mo' : ''}</span>
@@ -456,24 +451,6 @@
       mainImage.src = image;
       detail.querySelectorAll('.house-detail-thumbnail').forEach(item => item.classList.remove('active'));
       button.classList.add('active');
-    };
-
-    window.selectHouseCardImage = (id, index, button) => {
-      const house = houses.find(item => item.id === id);
-      const image = house?.images?.filter(Boolean)?.[index];
-      const card = button.closest('.house-card');
-      const mainImage = card?.querySelector('.house-main-img');
-      if (!image || !mainImage) return;
-      mainImage.src = image;
-      card.querySelectorAll('.house-thumbnail').forEach(item => item.classList.remove('active'));
-      button.classList.add('active');
-      if (selectedHouseId === id) {
-        const detailImage = document.querySelector('#house-detail-panel .house-detail-hero > img');
-        if (detailImage) detailImage.src = image;
-        document.querySelectorAll('#house-detail-panel .house-detail-thumbnail').forEach((item, detailIndex) => {
-          item.classList.toggle('active', detailIndex === index);
-        });
-      }
     };
 
     window.openHouse = (id) => {

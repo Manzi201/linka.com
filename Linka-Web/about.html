@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-adsense-account" content="ca-pub-4895191113794498">
+  <title>About Us - Linka</title>
+  <link rel="icon" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="src/css/variables.css">
+  <link rel="stylesheet" href="src/css/base.css">
+  <link rel="stylesheet" href="src/css/navbar.css">
+  <link rel="stylesheet" href="src/css/pages.css">
+  <style>
+    .about-wrap { max-width: 980px; margin: 0 auto; padding: 64px 20px 100px; }
+    .back-link { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: var(--text-secondary); text-decoration: none; margin-bottom: 36px; }
+    .back-link:hover { color: var(--linka-orange); }
+    .about-intro { margin-bottom: 64px; }
+    .about-eyebrow { color: var(--linka-orange); font-size: 12px; font-weight: 900; text-transform: uppercase; letter-spacing: 1.2px; margin-bottom: 12px; }
+    .about-intro h1 { max-width: 760px; font-size: clamp(38px, 7vw, 72px); line-height: 1.02; letter-spacing: -3px; margin: 0 0 24px; }
+    .about-intro p { max-width: 700px; color: var(--text-secondary); font-size: 18px; line-height: 1.75; }
+    .about-story { display: grid; grid-template-columns: 280px 1fr; gap: 64px; align-items: start; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 56px 0; margin-bottom: 56px; }
+    .founder-photo { width: 280px; aspect-ratio: 4 / 5; object-fit: cover; object-position: center top; border-radius: 24px; background: var(--surface-2); }
+    .founder-label { color: var(--linka-pink); font-size: 12px; font-weight: 900; text-transform: uppercase; letter-spacing: 1px; margin: 18px 0 6px; }
+    .founder-name { font-size: 22px; font-weight: 900; margin: 0 0 4px; }
+    .founder-role { color: var(--text-secondary); font-size: 14px; }
+    .story-copy h2 { font-size: 30px; letter-spacing: -1px; margin: 0 0 18px; }
+    .story-copy p { color: var(--text-secondary); font-size: 16px; line-height: 1.8; margin: 0 0 16px; }
+    .about-values { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
+    .about-value { border-top: 3px solid var(--linka-orange); padding-top: 18px; }
+    .about-value h3 { font-size: 18px; margin: 0 0 10px; }
+    .about-value p { color: var(--text-secondary); line-height: 1.7; margin: 0; }
+    @media (max-width: 720px) {
+      .about-wrap { padding-top: 40px; }
+      .about-intro h1 { letter-spacing: -2px; }
+      .about-story { grid-template-columns: 1fr; gap: 32px; }
+      .founder-photo { width: 100%; max-height: 460px; }
+      .about-values { grid-template-columns: 1fr; gap: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-logo"><img src="assets/logo.png" onerror="this.style.display='none'"><span>Linka</span></a>
+    </div>
+  </nav>
+
+  <main class="page-root">
+    <div class="about-wrap">
+      <a href="index.html" class="back-link">&larr; Back to Linka</a>
+
+      <section class="about-intro">
+        <div class="about-eyebrow">About Linka</div>
+        <h1>One place to connect, trade and grow.</h1>
+        <p>Linka is a Rwanda-based super app designed to bring social connection, marketplace shopping, real estate and services closer together. We help people discover opportunities, build trust and do business with confidence.</p>
+      </section>
+
+      <section class="about-story">
+        <div>
+          <img class="founder-photo" src="assets/manzi-kwizera-gad.png" alt="MANZI KWIZERA Gad">
+          <div class="founder-label">Founder of Linkamarket</div>
+          <h2 class="founder-name">MANZI KWIZERA Gad</h2>
+          <div class="founder-role">Founder &amp; Leader</div>
+        </div>
+        <div class="story-copy">
+          <h2>Building a platform for local opportunities</h2>
+          <p>MANZI KWIZERA Gad founded Linkamarket with a clear vision: make buying, selling, communication and local discovery easier for communities across Rwanda and beyond.</p>
+          <p>Linka continues to grow around simple, practical tools that help individuals, sellers and businesses reach the right people from one connected experience.</p>
+        </div>
+      </section>
+
+      <section class="about-values" aria-label="Linka values">
+        <div class="about-value">
+          <h3>Connect</h3>
+          <p>Create meaningful connections between people, communities and businesses.</p>
+        </div>
+        <div class="about-value">
+          <h3>Empower</h3>
+          <p>Give local sellers and service providers the tools to grow their visibility.</p>
+        </div>
+        <div class="about-value">
+          <h3>Build Trust</h3>
+          <p>Make every interaction clear, accessible and focused on real opportunities.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-logo-sm"><img src="assets/logo.png" onerror="this.style.display='none'"><span>Linka</span></div>
+        <span class="footer-copy-sm">&copy; 2026 Linkamarket &middot; Rwanda</span>
+        <div class="footer-links-sm">
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
+          <a href="about.html">About Us</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script type="module" src="src/js/mobile-ad-overlay.js?v=20261220"></script>
+</body>
+</html>

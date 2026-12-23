@@ -143,9 +143,10 @@ export function renderFooter() {
     <div class="footer-bottom">
       <span class="footer-copy">© ${new Date().getFullYear()} Linkamarket. All rights reserved. · Rwanda</span>
       <div class="footer-bottom-links">
-        <a href="#">Privacy Policy</a>
-        <a href="#">Terms of Service</a>
-        <a href="#">Contact Us</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact Us</a>
       </div>
     </div>
   </div>`;

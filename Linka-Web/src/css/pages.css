@@ -3662,6 +3662,12 @@
   width: 140px;
 }
 
+@media (min-width: 769px) {
+  .realestate-search-sort #re-sort {
+    display: none;
+  }
+}
+
 .realestate-header .realestate-search {
   display: block;
   width: 100%;
@@ -4310,6 +4316,10 @@
 }
 
 @media (min-width: 1200px) {
+  .house-detail-thumbnails {
+    display: none;
+  }
+
   .realestate-layout {
     grid-template-columns: minmax(185px, .7fr) minmax(340px, 1fr) minmax(380px, 1.08fr);
     gap: 16px;

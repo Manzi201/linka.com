@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="src/css/variables.css?v=20261220">
   <link rel="stylesheet" href="src/css/base.css?v=20261220">
   <link rel="stylesheet" href="src/css/navbar.css?v=20261223">
-  <link rel="stylesheet" href="src/css/pages.css?v=20261220">
+  <link rel="stylesheet" href="src/css/pages.css?v=20261223-post-read-more-alignment">
   <style>
     body.index-page {
       position: relative;
@@ -1250,6 +1250,13 @@
       return n.toString();
     }
 
+    window.togglePostCaption = button => {
+      const caption = button.previousElementSibling;
+      const expanded = caption.classList.toggle('is-expanded');
+      button.textContent = expanded ? 'Read less' : 'Read more';
+      button.setAttribute('aria-expanded', String(expanded));
+    };
+
     function virtualExtra(id, type) {
       // kept for views only (comments stay 0)
       let h = 0;
@@ -1263,6 +1270,8 @@
       const pr = post.profiles ?? {};
       const media = Array.isArray(post.media_urls) ? post.media_urls.filter(Boolean) : [];
       const isMe = currentUser ? post.user_id === currentUser.id : false;
+      const content = post.content ?? '';
+      const showReadMore = content.length > 240;
       const profileClick = !isMe && pr.id ? `onclick="window._openUserProfile('${esc(pr.id)}')" style="cursor:pointer;"` : '';
       const likeCount = normalizeLikeCount(post.likeCount);
       const likedByMe = post.likedByMe ?? false;
@@ -1333,7 +1342,7 @@
       </div>
       ${menuBtn}
     </div>
-    ${post.content ? `<div class="post-caption">${linkifyContent(post.content)}</div>` : ''}
+    ${content ? `<div class="post-caption${showReadMore ? ' is-collapsed' : ''}">${linkifyContent(content)}</div>${showReadMore ? '<button type="button" class="post-read-more" aria-expanded="false" onclick="window.togglePostCaption(this)">Read more</button>' : ''}` : ''}
     ${mediaHtml}
     <div class="post-actions">
       <button class="post-action-btn${likedByMe ? ' liked' : ''}" aria-pressed="${likedByMe}" onclick="likePost('${post.id}',this)">${Heart} <span class="like-count" data-count="${totalLikes}">${formatLikes(totalLikes)}</span></button>

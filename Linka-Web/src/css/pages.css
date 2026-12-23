@@ -710,6 +710,27 @@
   text-wrap: pretty;
 }
 
+.post-caption.is-collapsed:not(.is-expanded) {
+  display: -webkit-box;
+  overflow: hidden;
+  padding-bottom: 0;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+}
+
+.post-read-more {
+  display: block;
+  margin: 4px 16px 12px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--linka-orange);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 800;
+}
+
 .post-caption strong {
   font-weight: 800;
 }
@@ -1798,6 +1819,11 @@
   .post-caption {
     padding: 0 14px 12px;
     font-size: 13px;
+  }
+
+  .post-read-more {
+    margin-right: 14px;
+    margin-left: 14px;
   }
 
   /* post images show fully on mobile */

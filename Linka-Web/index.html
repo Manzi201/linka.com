@@ -944,7 +944,6 @@
           aria-label="Previous post from ${esc(state.username)}"
           onclick="window.stepSellerPostCarousel('${state.carouselId}', -1)">&#8249;</button>
       ` : ''}
-      <span class="seller-post-carousel-count">${state.activeIndex + 1} / ${state.totalCount}${state.hasMore ? '+' : ''}</span>
       ${hasNext ? `
         <button class="seller-post-carousel-arrow seller-post-carousel-next" type="button"
           aria-label="Next post from ${esc(state.username)}"

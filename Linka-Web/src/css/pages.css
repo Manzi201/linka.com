@@ -4249,6 +4249,16 @@
   font-size: 14px;
   line-height: 1.65;
   overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.detail-description-link {
+  color: var(--linka-pink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  overflow-wrap: anywhere;
 }
 
 .house-detail-description.detail-description {

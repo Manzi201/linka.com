@@ -168,7 +168,7 @@
           </div>
           <input class="input" id="l-loc" placeholder="Location *" required>
           <textarea class="input" id="l-desc" rows="3" placeholder="Description" style="resize:none;"></textarea>
-          <input class="input" id="l-phone" type="tel" placeholder="Contact WhatsApp number">
+          <input class="input" id="l-phone" type="text" placeholder="Contact WhatsApp number or link">
           <div>
             <label class="form-label" id="l-images-label">Photos *</label>
             <input type="file" class="input" id="l-images" accept="image/*" multiple required>
@@ -422,7 +422,7 @@
             </div>
             <div class="house-detail-location">${MapPin}<span>${esc(h.location ?? 'Location not specified')}</span></div>
             <div class="house-detail-price">${Number(h.price).toLocaleString()} RWF${h.category === 'For Rent' ? ' / month' : ''}</div>
-            <p class="house-detail-description detail-description${showReadMore ? ' is-collapsed' : ''}">${esc(description)}</p>
+            <p class="house-detail-description detail-description${showReadMore ? ' is-collapsed' : ''}">${linkifyText(description)}</p>
             ${showReadMore ? '<button type="button" class="detail-read-more" aria-expanded="false" onclick="toggleDetailText(this)">Read more</button>' : ''}
             ${specs.length ? `<div class="house-detail-specs">${specs.map(spec => `<span class="house-detail-spec">${spec}</span>`).join('')}</div>` : ''}
             <div class="house-detail-owner">
@@ -438,6 +438,28 @@
           </div>
         </article>`;
     }
+    function linkifyText(value) {
+        return String(value ?? '').split(/((?:https?:\/\/|www\.)[^\s<>"']+)/gi).map(part => {
+          if (!/^(?:https?:\/\/|www\.)/i.test(part)) return esc(part);
+          const href = /^https?:\/\//i.test(part) ? part : `https://${part}`;
+          return `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer" class="detail-description-link">${esc(part)}</a>`;
+        }).join('');
+    }
+
+    function getPropertyContactUrl(contact) {
+        const value = String(contact ?? '').trim();
+        if (!value) return null;
+        if (/^(?:https?:\/\/|www\.)/i.test(value)) {
+          return /^https?:\/\//i.test(value) ? value : `https://${value}`;
+        }
+        if (/^[^\s]+\.[a-z]{2,}(?:\/[^\s]*)?$/i.test(value)) {
+          return `https://${value}`;
+        }
+        const digits = value.replace(/\D/g, '');
+        if (!digits) return null;
+        return whatsappLink(value, '');
+    }
+
     window.toggleDetailText = button => {
       const description = button.previousElementSibling;
       const expanded = description.classList.toggle('is-expanded');
@@ -475,11 +497,17 @@
 
     window.contactViaWA = (id) => {
       const h = houses.find(x => x.id === id);
-      if (!h?.seller_phone) { toast('No WhatsApp number', 'error'); return; }
-      const imageUrl = whatsappImageUrl(h.images?.[0], 'property');
-      const imageNote = imageUrl ? `\nPhoto: ${imageUrl}` : '';
-      const msg = `Muraho!\n\nI'm interested in your property on Linka:\n\n*${h.title}*\nPrice: ${Number(h.price).toLocaleString()} RWF\nLocation: ${h.location}${imageNote}\n\nIs it still available?`;
-      window.open(whatsappLink(h.seller_phone, msg), '_blank');
+      if (!h?.seller_phone) { toast('No contact provided', 'error'); return; }
+      const contactUrl = getPropertyContactUrl(h.seller_phone);
+      if (!contactUrl) { toast('Invalid contact number or link', 'error'); return; }
+      if (!/^(?:https?:\/\/)/i.test(h.seller_phone.trim()) && !/^(?:www\.)/i.test(h.seller_phone.trim()) && !/^[^\s]+\.[a-z]{2,}(?:\/[^\s]*)?$/i.test(h.seller_phone.trim())) {
+        const imageUrl = whatsappImageUrl(h.images?.[0], 'property');
+        const imageNote = imageUrl ? `\nPhoto: ${imageUrl}` : '';
+        const msg = `Muraho!\n\nI'm interested in your property on Linka:\n\n*${h.title}*\nPrice: ${Number(h.price).toLocaleString()} RWF\nLocation: ${h.location}${imageNote}\n\nIs it still available?`;
+        window.open(whatsappLink(h.seller_phone, msg), '_blank');
+        return;
+      }
+      window.open(contactUrl, '_blank', 'noopener,noreferrer');
     };
 
     window.openListModal = () => {

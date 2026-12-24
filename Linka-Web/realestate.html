@@ -208,6 +208,8 @@
     let maxPriceFilter = null;
     let selectedHouseId = null;
     const ownersById = new Map();
+    const requestedHouseEditId = new URLSearchParams(location.search).get('edit')
+      || sessionStorage.getItem('linka_edit_house');
 
     renderNavbar();
     renderMobileNav('realestate');
@@ -398,6 +400,7 @@
       const ownerImage = avatarUrl(owner?.profile_image, owner?.username ?? 'owner');
       const description = h.description ?? 'No description provided.';
       const showReadMore = description.length > 240;
+      const canManage = Boolean(user && h.owner_id === user.id);
       const specs = [
         h.bedrooms != null && h.bedrooms !== '' ? `${Bed}<span>${esc(h.bedrooms)} Bedrooms</span>` : '',
         h.bathrooms != null && h.bathrooms !== '' ? `${Bath}<span>${esc(h.bathrooms)} Bathrooms</span>` : '',
@@ -431,9 +434,13 @@
                 <strong>${esc(ownerName)}</strong>
                 <span>Property Lister </span>
               </div>
-              ${h.seller_phone
-                ? `<button type="button" class="house-detail-contact" onclick="contactViaWA('${esc(h.id)}')">Contact</button>`
-                : '<button type="button" class="house-detail-contact" disabled title="No contact number provided">Contact</button>'}
+              <div style="margin-left:auto;display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end;">
+                ${h.seller_phone
+                  ? `<button type="button" class="house-detail-contact" onclick="contactViaWA('${esc(h.id)}')">Contact</button>`
+                  : '<button type="button" class="house-detail-contact" disabled title="No contact provided">Contact</button>'}
+                ${canManage ? `<button type="button" class="house-detail-contact" style="background:var(--surface-2);color:var(--text-primary);border:1px solid var(--border);" onclick="openEditHouseModal('${esc(h.id)}')">Edit</button>
+                <button type="button" class="house-detail-contact" style="background:#EF444415;color:#DC2626;border:1px solid #EF444430;" onclick="deleteHouseItem('${esc(h.id)}')">Delete</button>` : ''}
+              </div>
             </div>
           </div>
         </article>`;
@@ -610,9 +617,20 @@
       reset(); load();
     };
 
-    window.openEditHouseModal = id => {
-      const h = houses.find(x => x.id === id);
-      if (!h) return;
+    window.openEditHouseModal = async id => {
+      let h = houses.find(x => x.id === id);
+      if (!h) {
+        const { data, error } = await supabase.from('houses').select('*').eq('id', id).maybeSingle();
+        if (error) {
+          toast('Could not load this property.', 'error');
+          return;
+        }
+        h = data;
+      }
+      if (!h) {
+        toast('Property not found.', 'error');
+        return;
+      }
       if (!user || h.owner_id !== user.id) {
         toast('You can only edit your own property.', 'error');
         return;
@@ -682,6 +700,16 @@
       closeModal('modal-house');
       document.getElementById('modal-list').classList.add('open');
     };
+
+    if (requestedHouseEditId) {
+      sessionStorage.removeItem('linka_edit_house');
+      if (!user) {
+        sessionStorage.setItem('linka_next', location.href);
+        location.href = 'login.html';
+      } else {
+        window.openEditHouseModal(requestedHouseEditId);
+      }
+    }
 
     function renderFooter() {
       const el = document.getElementById('site-footer');

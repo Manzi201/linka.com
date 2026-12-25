@@ -43,12 +43,6 @@
   force = true
 
 [[redirects]]
-  from = "/decrypt-test.html"
-  to = "/decrypt-test"
-  status = 301
-  force = true
-
-[[redirects]]
   from = "/forgot.html"
   to = "/forgot"
   status = 301
@@ -108,6 +102,12 @@
   status = 301
   force = true
 
+[[redirects]]
+  from = "/how-to-use-linka.html"
+  to = "/how-to-use-linka"
+  status = 301
+  force = true
+
 # Serve the existing static HTML pages at their clean paths.
 [[redirects]]
   from = "/"
@@ -127,11 +127,6 @@
 [[redirects]]
   from = "/contact"
   to = "/contact.html"
-  status = 200
-
-[[redirects]]
-  from = "/decrypt-test"
-  to = "/decrypt-test.html"
   status = 200
 
 [[redirects]]
@@ -182,6 +177,11 @@
 [[redirects]]
   from = "/terms"
   to = "/terms.html"
+  status = 200
+
+[[redirects]]
+  from = "/how-to-use-linka"
+  to = "/how-to-use-linka.html"
   status = 200
 
 # Disable Netlify Identity widget injection

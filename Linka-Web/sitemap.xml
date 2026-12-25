@@ -5,15 +5,35 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://linkamarket.store/marketplace.html</loc>
+    <loc>https://linkamarket.store/about</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://linkamarket.store/contact</loc>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://linkamarket.store/how-to-use-linka</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://linkamarket.store/realestate.html</loc>
+    <loc>https://linkamarket.store/privacy</loc>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://linkamarket.store/marketplace</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://linkamarket.store/services.html</loc>
+    <loc>https://linkamarket.store/realestate</loc>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://linkamarket.store/services</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://linkamarket.store/terms</loc>
+    <priority>0.3</priority>
   </url>
 </urlset>

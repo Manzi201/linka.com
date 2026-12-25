@@ -25,6 +25,17 @@
   status = 200
 
 [[redirects]]
+  from   = "/how-to-use-linka.html"
+  to     = "/how-to-use-linka"
+  status = 301
+  force  = true
+
+[[redirects]]
+  from   = "/how-to-use-linka"
+  to     = "/how-to-use-linka.html"
+  status = 200
+
+[[redirects]]
   from   = "/:page.html"
   to     = "/:page.html"
   status = 200

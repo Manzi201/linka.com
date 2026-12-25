@@ -6,6 +6,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="google-adsense-account" content="ca-pub-4895191113794498">
+  <meta name="description" content="Contact Linka in Kigali, Rwanda, for help with accounts, seller applications, listings, payments, or technical support.">
+  <link rel="canonical" href="https://linkamarket.store/contact">
   <title>Contact Us — Linka</title>
   <link rel="icon" href="assets/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -157,8 +159,8 @@
             <label>Message</label>
             <textarea id="c-message" placeholder="Describe your question or issue in detail." required></textarea>
           </div>
-          <button type="submit" class="submit-btn" id="contact-btn">Send Message</button>
-          <div class="submit-msg" id="contact-success">Your message has been sent. We will get back to you within one business day.</div>
+          <button type="submit" class="submit-btn" id="contact-btn">Continue in WhatsApp</button>
+          <div class="submit-msg" id="contact-success">WhatsApp should open with your message ready. Send it there to contact the Linka team; if it does not open, use the WhatsApp contact link above and paste your message.</div>
         </form>
       </div>
 
@@ -174,6 +176,7 @@
           <a href="privacy.html">Privacy</a>
           <a href="terms.html">Terms</a>
           <a href="about.html">About Us</a>
+          <a href="how-to-use-linka.html">How to use Linka</a>
           <a href="contact.html">Contact</a>
         </div>
       </div>
@@ -186,22 +189,20 @@
     function submitContact(e) {
       e.preventDefault();
       const btn = document.getElementById('contact-btn');
-      btn.textContent = 'Sending...';
+      btn.textContent = 'Opening WhatsApp...';
       btn.disabled = true;
-      // Send via WhatsApp as fallback (no backend required)
       const name    = document.getElementById('c-name').value.trim();
       const email   = document.getElementById('c-email').value.trim();
       const subject = document.getElementById('c-subject').value || 'General';
       const msg     = document.getElementById('c-message').value.trim();
       const waMsg   = `Contact via Linka Website\n\nName: ${name}\nEmail: ${email}\nSubject: ${subject}\n\nMessage:\n${msg}`;
-      window.open('https://wa.me/250781776348?text=' + encodeURIComponent(waMsg), '_blank');
+      window.open('https://wa.me/250781776348?text=' + encodeURIComponent(waMsg), '_blank', 'noopener,noreferrer');
       document.getElementById('contact-success').classList.add('show');
-      btn.textContent = 'Send Message';
+      btn.textContent = 'Continue in WhatsApp';
       btn.disabled = false;
       document.getElementById('contact-form').reset();
     }
     (function(){function r(){document.querySelectorAll('a[href*="netlify.com"]').forEach(function(e){e.remove();});}r();new MutationObserver(r).observe(document.documentElement,{childList:true,subtree:true});})();
   </script>
-  <script type="module" src="src/js/mobile-ad-overlay.js?v=20261220"></script>
 </body>
 </html>

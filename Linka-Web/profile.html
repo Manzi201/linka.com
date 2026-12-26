@@ -285,7 +285,7 @@
 
   <script type="module">
     import { supabase, getCurrentUser, getProfile, signOut as _signOut } from './src/js/supabase.js';
-    import { toast, timeAgo, avatarUrl, esc, whatsappLink, initTheme, toggleTheme, requireAuth } from './src/js/utils.js';
+    import { toast, timeAgo, avatarUrl, esc, whatsappLink, initTheme, toggleTheme, requireAuth, uploadToCloudinary } from './src/js/utils.js';
     import {
       Home, ShoppingBag, Building2, MessageCircle, User,
       Sun, Moon, LogOut, Pencil, Trash2, Settings, Package,
@@ -1011,16 +1011,10 @@ ${data.map(p => `
         return;
       }
 
-      const uploadedPaths = [];
       const uploadedUrls = [];
       try {
-        for (const [index, file] of files.entries()) {
-          const extension = file.name.split('.').pop()?.toLowerCase().replace(/[^a-z0-9]/g, '') || 'jpg';
-          const path = `${user.id}/seller-gallery/${Date.now()}-${index}-${Math.random().toString(36).slice(2)}.${extension}`;
-          const { error } = await supabase.storage.from('ads').upload(path, file, { cacheControl: '3600', upsert: false });
-          if (error) throw error;
-          uploadedPaths.push(path);
-          uploadedUrls.push(supabase.storage.from('ads').getPublicUrl(path).data.publicUrl);
+        for (const file of files) {
+          uploadedUrls.push(await uploadToCloudinary(file, 'linkamarket/seller-gallery'));
         }
 
         const nextGallery = [...currentGallery, ...uploadedUrls];
@@ -1034,10 +1028,6 @@ ${data.map(p => `
         toast('Profile photos uploaded!', 'success');
         await loadTab('seller');
       } catch (error) {
-        if (uploadedPaths.length) {
-          const { error: cleanupError } = await supabase.storage.from('ads').remove(uploadedPaths);
-          if (cleanupError) console.warn('Could not clean up incomplete seller gallery upload:', cleanupError.message);
-        }
         toast(error.message ?? 'Could not upload profile photos.', 'error');
       }
     };
@@ -1067,14 +1057,16 @@ ${data.map(p => `
       const file = input.files[0];
       if (!file) return;
       toast('Uploading...', 'info');
-      const path = `avatars/${user.id}_${Date.now()}.${file.name.split('.').pop()}`;
-      const { error } = await supabase.storage.from('ads').upload(path, file, { upsert: true });
-      if (error) { toast(error.message, 'error'); return; }
-      const url = supabase.storage.from('ads').getPublicUrl(path).data.publicUrl;
-      await supabase.from('profiles').update({ profile_image: url }).eq('id', user.id);
-      profile.profile_image = url;
-      document.getElementById('profile-img').src = url;
-      toast('Avatar updated!', 'success');
+      try {
+        const url = await uploadToCloudinary(file, 'linkamarket/avatars');
+        const { error } = await supabase.from('profiles').update({ profile_image: url }).eq('id', user.id);
+        if (error) throw error;
+        profile.profile_image = url;
+        document.getElementById('profile-img').src = url;
+        toast('Avatar updated!', 'success');
+      } catch (error) {
+        toast(error.message, 'error');
+      }
     };
 
     // --Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬ Delete product Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬Ò�� �"Ò�a�¢"Ò��¢Ò¢â�a¬�&¡Ò�a�¬
@@ -1176,6 +1168,7 @@ ${data.map(p => `
         d="M12 0C5.374 0 0 5.373 0 12c0 2.117.549 4.107 1.504 5.838L0 24l6.335-1.652A11.95 11.95 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.787 9.787 0 0 1-5.032-1.388l-.361-.214-3.741.975.998-3.648-.235-.374A9.77 9.77 0 0 1 2.182 12C2.182 6.57 6.569 2.182 12 2.182S21.818 6.57 21.818 12c0 5.431-4.387 9.818-9.818 9.818z" />
     </svg>
   </a>
+  <script type="module" src="/src/js/i18n.js?v=20261226"></script>
 </body>
 
 </html>

@@ -25,6 +25,61 @@
   status = 200
 
 [[redirects]]
+  from = "/rw"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/rw/"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/rw/:page"
+  to = "/:page.html"
+  status = 200
+
+[[redirects]]
+  from = "/rw/src/*"
+  to = "/src/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/rw/assets/*"
+  to = "/assets/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/fr"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/fr/"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/fr/:page"
+  to = "/:page.html"
+  status = 200
+
+[[redirects]]
+  from = "/fr/src/*"
+  to = "/src/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/fr/assets/*"
+  to = "/assets/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/buying-guides"
+  to = "/buying-guides.html"
+  status = 200
+
+[[redirects]]
   from   = "/how-to-use-linka.html"
   to     = "/how-to-use-linka"
   status = 301

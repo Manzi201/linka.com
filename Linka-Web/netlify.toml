@@ -17,6 +17,57 @@
   to = "https://xspvldealkcmxxmsomil.supabase.co/storage/v1/object/public/ads/:splat"
   status = 200
 
+# Localized routes share static files while the language module renders copy.
+[[redirects]]
+  from = "/rw"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/rw/"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/rw/:page"
+  to = "/:page.html"
+  status = 200
+
+[[redirects]]
+  from = "/rw/src/*"
+  to = "/src/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/rw/assets/*"
+  to = "/assets/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/fr"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/fr/"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/fr/:page"
+  to = "/:page.html"
+  status = 200
+
+[[redirects]]
+  from = "/fr/src/*"
+  to = "/src/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/fr/assets/*"
+  to = "/assets/:splat"
+  status = 200
+
 # Canonicalize page URLs without the .html suffix.
 [[redirects]]
   from = "/index.html"
@@ -182,6 +233,17 @@
 [[redirects]]
   from = "/how-to-use-linka"
   to = "/how-to-use-linka.html"
+  status = 200
+
+[[redirects]]
+  from = "/buying-guides.html"
+  to = "/buying-guides"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/buying-guides"
+  to = "/buying-guides.html"
   status = 200
 
 # Disable Netlify Identity widget injection

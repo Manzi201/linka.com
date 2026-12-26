@@ -2513,11 +2513,42 @@
 
   .marketplace-price-actions {
     grid-column: 1 / -1;
-    justify-content: flex-start;
+    width: 100%;
+    max-width: 220px;
+    justify-content: stretch;
   }
 
   .marketplace-price-actions .btn {
-    flex: 1;
+    flex: 1 1 auto;
+    min-height: 44px;
+    width: 100%;
+  }
+
+  .marketplace-clear-filters {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 480px) {
+  .marketplace-price-actions {
+    max-width: 280px;
+  }
+
+  .realestate-filter-actions {
+    max-width: 280px;
+  }
+
+  .marketplace-price-actions .btn,
+  .marketplace-clear-filters,
+  .realestate-filter-actions .btn,
+  .realestate-clear-filters {
+    min-height: 46px;
+  }
+
+  .marketplace-price-actions .btn,
+  .realestate-filter-actions .btn {
+    padding: 8px 12px;
+    font-size: 13px;
   }
 }
 
@@ -4547,10 +4578,16 @@
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
     margin: 0;
+    max-width: 220px;
   }
 
   .realestate-clear-filters {
+    min-height: 42px;
     padding: 0 10px;
+  }
+
+  .realestate-filter-actions .btn {
+    min-height: 42px;
   }
 
   .realestate-header-top h1 {

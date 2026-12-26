@@ -7,6 +7,33 @@ export function fmtPrice(n) {
   return Number(n).toLocaleString('en-RW') + ' RWF';
 }
 
+const CLOUDINARY_CLOUD_NAME = 'jxltkos5';
+const CLOUDINARY_UPLOAD_PRESET = 'linka_upload';
+
+/** Upload an image or video directly to Cloudinary and return its public URL. */
+export async function uploadToCloudinary(file, folder = 'linkamarket') {
+  if (!(file instanceof Blob)) throw new Error('Invalid file.');
+  const formData = new FormData();
+  formData.append('file', file);
+  formData.append('upload_preset', CLOUDINARY_UPLOAD_PRESET);
+  formData.append('cloud_name', CLOUDINARY_CLOUD_NAME);
+  formData.append('folder', folder);
+
+  const response = await fetch(
+    `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/auto/upload`,
+    { method: 'POST', body: formData },
+  );
+  const data = await response.json();
+  if (!response.ok || !data.secure_url) {
+    throw new Error(data.error?.message || 'Could not upload file.');
+  }
+
+  if (file.type.startsWith('image/') && data.secure_url.includes('/upload/')) {
+    return data.secure_url.replace('/upload/', '/upload/f_auto,q_auto,w_1600/');
+  }
+  return data.secure_url;
+}
+
 /** Time ago (simple) */
 export function timeAgo(dateStr) {
   if (!dateStr) return '';

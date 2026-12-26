@@ -415,7 +415,7 @@
 
 <script type="module">
 import { supabase, getProfile, signOut } from './src/js/supabase.js';
-import { toast, avatarUrl, esc, timeAgo, initTheme, toggleTheme, requireAuth } from './src/js/utils.js';
+import { toast, avatarUrl, esc, timeAgo, initTheme, toggleTheme, requireAuth, uploadToCloudinary } from './src/js/utils.js';
 import { Home, ShoppingBag, Building2, MessageCircle, User, Sun, Moon, LogOut } from './src/js/icons.js';
 import { initNotifications } from './src/js/notifications.js';
 
@@ -1093,11 +1093,7 @@ window.createAd = async (event) => {
   try {
     for (const file of files) {
       if (!file.type.startsWith('image/')) continue;
-      const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
-      const path = `admin-ads/${user.id}/${Date.now()}_${safeName}`;
-      const { error } = await supabase.storage.from('ads').upload(path, file, { upsert: true });
-      if (error) throw error;
-      mediaUrls.push(supabase.storage.from('ads').getPublicUrl(path).data.publicUrl);
+      mediaUrls.push(await uploadToCloudinary(file, 'linkamarket/admin-ads'));
     }
     if (!mediaUrls.length) throw new Error('No valid image was uploaded.');
 
@@ -1129,5 +1125,6 @@ window.createAd = async (event) => {
   }
 };
 </script>
+  <script type="module" src="/src/js/i18n.js?v=20261226"></script>
 </body>
 </html>

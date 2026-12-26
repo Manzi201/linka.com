@@ -42,7 +42,7 @@
             <div class="services-header-top">
               <div>
                 <h1 class="marketplace-title">Services</h1>
-                <p>Professional services in Rwanda. Find trusted experts near you.</p>
+                <p>Find trusted local professionals and services in Rwanda.</p>
               </div>
               <button class="btn btn-primary services-list-btn" onclick="openListServiceModal()">+ Offer a Service</button>
             </div>
@@ -279,7 +279,7 @@
 
   <script type="module">
     import { supabase, getProfile, signOut } from './src/js/supabase.js';
-    import { toast, avatarUrl, esc, initTheme, toggleTheme, getOptionalUser, debounce, timeAgo, whatsappImageUrl } from './src/js/utils.js';
+    import { toast, avatarUrl, esc, initTheme, toggleTheme, getOptionalUser, debounce, timeAgo, whatsappImageUrl, uploadToCloudinary } from './src/js/utils.js';
     import { Home, ShoppingBag, Building2, User, Sun, Moon, LogOut, MapPin, Briefcase, Heart, Settings, Package, Star } from './src/js/icons.js';
     import { initNotifications, initNotificationsBell } from './src/js/notifications.js';
     import { renderMobileNav } from './src/js/mobile-nav.js';
@@ -867,7 +867,6 @@ ${s.phone ? `<button class="svc-wa-btn" onclick="contactService('${s.id}')">Orde
       const isEditing = Boolean(editingServiceId);
       btn.textContent = isEditing ? 'Saving...' : 'Publishing...';
       btn.disabled = true;
-      let uploadedPath = null;
 
       try {
         const cat = document.getElementById('sv-cat').value;
@@ -875,11 +874,7 @@ ${s.phone ? `<button class="svc-wa-btn" onclick="contactService('${s.id}')">Orde
         let imageUrl = existingServiceImageUrl;
         const imageFile = document.getElementById('sv-image').files[0];
         if (imageFile) {
-          const extension = imageFile.name.split('.').pop()?.toLowerCase().replace(/[^a-z0-9]/g, '') || 'jpg';
-          uploadedPath = `${user.id}/services/${Date.now()}-${Math.random().toString(36).slice(2)}.${extension}`;
-          const { error: uploadError } = await supabase.storage.from('ads').upload(uploadedPath, imageFile, { cacheControl: '3600', upsert: false });
-          if (uploadError) throw uploadError;
-          imageUrl = supabase.storage.from('ads').getPublicUrl(uploadedPath).data.publicUrl;
+          imageUrl = await uploadToCloudinary(imageFile, 'linkamarket/services');
         }
 
         const payload = {
@@ -914,10 +909,6 @@ ${s.phone ? `<button class="svc-wa-btn" onclick="contactService('${s.id}')">Orde
         reset();
         await loadServices();
       } catch (error) {
-        if (uploadedPath) {
-          const { error: cleanupError } = await supabase.storage.from('ads').remove([uploadedPath]);
-          if (cleanupError) console.warn('Could not clean up failed service photo upload:', cleanupError.message);
-        }
         toast(error.message ?? 'Could not save this service.', 'error');
       } finally {
         btn.disabled = false;
@@ -975,6 +966,6 @@ ${s.phone ? `<button class="svc-wa-btn" onclick="contactService('${s.id}')">Orde
         d="M12 0C5.374 0 0 5.373 0 12c0 2.117.549 4.107 1.504 5.838L0 24l6.335-1.652A11.95 11.95 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.787 9.787 0 0 1-5.032-1.388l-.361-.214-3.741.975.998-3.648-.235-.374A9.77 9.77 0 0 1 2.182 12C2.182 6.57 6.569 2.182 12 2.182S21.818 6.57 21.818 12c0 5.431-4.387 9.818-9.818 9.818z" />
     </svg>
   </a>
+  <script type="module" src="/src/js/i18n.js?v=20261226"></script>
 </body>
-
 </html>

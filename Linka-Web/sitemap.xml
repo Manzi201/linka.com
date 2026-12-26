@@ -17,6 +17,26 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://linkamarket.store/rw/how-to-use-linka</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://linkamarket.store/fr/how-to-use-linka</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://linkamarket.store/buying-guides</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://linkamarket.store/rw/buying-guides</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://linkamarket.store/fr/buying-guides</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://linkamarket.store/privacy</loc>
     <priority>0.3</priority>
   </url>

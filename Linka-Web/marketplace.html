@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="src/css/variables.css">
   <link rel="stylesheet" href="src/css/base.css">
   <link rel="stylesheet" href="src/css/navbar.css">
-  <link rel="stylesheet" href="src/css/pages.css?v=20261226-desktop-scroll">
+  <link rel="stylesheet" href="src/css/pages.css?v=20261226-category-scroll">
 </head>
 
 <body>
@@ -985,7 +985,7 @@
 <div class="card product-card fade-up${soldOut ? " sold-out" : ""}"
   id="${cardId}"
   onclick="${soldOut ? "" : "openProduct('" + p.id + "')"}">
-  <div class="product-img-wrap" style="position:relative;">
+  <div class="product-img-wrap product-full-image" style="position:relative;--product-bg:url('${esc(imgs[0]).replace(/'/g, '%27')}');">
     <img src="${esc(imgs[0])}" alt="${esc(p.name)}" loading="lazy" onerror="this.src=''">
     ${hasMultiple ? `
     <div style="position:absolute;bottom:6px;left:50%;transform:translateX(-50%);display:flex;gap:4px;pointer-events:none;">

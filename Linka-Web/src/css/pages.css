@@ -758,7 +758,8 @@
 
   .marketplace-left-col>.card {
     height: calc(100vh - var(--nav-h) - 24px);
-    overflow: hidden !important;
+    overflow-y: auto !important;
+    overflow-x: hidden;
     scrollbar-width: thin;
     margin-top: 16px;
   }
@@ -1054,7 +1055,7 @@
 .product-img-wrap {
   position: relative;
   overflow: hidden;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 8.5;
   border-radius: 14px 14px 0 0;
   background: var(--surface-2);
 }
@@ -1275,7 +1276,7 @@
   position: relative;
   overflow: hidden;
   width: 100%;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 8.5;
   flex: 0 0 auto;
   border-radius: 14px 14px 0 0;
   background: var(--surface-2);
@@ -3165,6 +3166,19 @@
   background: var(--surface);
 }
 
+@media (min-width: 769px) {
+  .services-category-card {
+    position: sticky;
+    top: calc(var(--nav-h) + 12px);
+    height: calc(100vh - var(--nav-h) - 24px);
+    max-height: calc(100vh - var(--nav-h) - 24px);
+    margin-top: 16px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+  }
+}
+
 .services-category-title {
   padding: 0 8px 10px;
   color: var(--text-muted);
@@ -3866,7 +3880,7 @@
 
 @media (min-width: 1600px) {
   .realestate-main > .realestate-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
@@ -4713,20 +4727,84 @@
   grid-column: 1 / -1;
 }
 
+@media (min-width: 769px) {
+  .product-img-wrap,
+  .house-img-wrap {
+    aspect-ratio: 16 / 10;
+  }
+
+  #products-grid .product-info,
+  .house-info {
+    padding: 3px 6px;
+  }
+
+  #products-grid .product-name {
+    margin-bottom: 1px;
+    font-size: 12px;
+  }
+
+  #products-grid .product-price {
+    font-size: 0.9rem;
+  }
+
+  .house-info {
+    gap: 4px;
+  }
+
+  .house-card-price {
+    font-size: 15px;
+  }
+
+  .house-meta {
+    margin-top: 2px;
+  }
+}
+
 #products-grid .product-img-wrap {
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 10;
   flex: 0 0 auto;
 }
 
 #products-grid .product-img-wrap img {
   object-fit: contain;
+  object-position: center;
   background: var(--surface-2);
+  position: relative;
+  z-index: 1;
+}
+
+#products-grid .product-full-image {
+  background: var(--surface-2);
+}
+
+#products-grid .product-full-image::before {
+  content: "";
+  position: absolute;
+  inset: -10px;
+  z-index: 0;
+  background-image: var(--product-bg);
+  background-position: center;
+  background-size: cover;
+  filter: blur(10px);
+  opacity: 0.72;
+  transform: scale(1.08);
 }
 
 #products-grid .product-info {
   flex: 1 0 auto;
-  padding: 10px;
+  padding: 3px 6px;
+}
+
+@media (min-width: 769px) {
+  #products-grid .product-seller-link-action,
+  #products-grid .product-price-old {
+    display: none;
+  }
+
+  #products-grid .product-seller-link {
+    margin-top: 0;
+  }
 }
 
 #products-grid .product-name {
@@ -4746,7 +4824,7 @@
   display: flex;
   align-items: center;
   gap: 4px;
-  margin-top: 4px;
+  margin-top: 1px;
   color: var(--text-secondary);
   font-size: 11px;
   font-weight: 600;

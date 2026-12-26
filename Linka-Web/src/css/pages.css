@@ -758,7 +758,7 @@
 
   .marketplace-left-col>.card {
     height: calc(100vh - var(--nav-h) - 24px);
-    overflow-y: auto;
+    overflow: hidden !important;
     scrollbar-width: thin;
     margin-top: 16px;
   }
@@ -3688,7 +3688,7 @@
   max-height: calc(100vh - var(--nav-h) - 32px);
   margin-top: 16px;
   padding: 14px;
-  overflow-y: auto;
+  overflow-y: hidden;
   scrollbar-width: thin;
 }
 

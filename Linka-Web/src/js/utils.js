@@ -54,7 +54,7 @@ export function timeAgo(dateStr) {
     return new Date(dateStr).toLocaleDateString(locale);
   }
   if (locale === 'fr-FR') {
-    if (s < 60) return 'à l'instant';
+    if (s < 60) return "à l'instant";
     const m = Math.floor(s / 60);
     if (m < 60) return `il y a ${m} min`;
     const h = Math.floor(m / 60);

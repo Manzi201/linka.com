@@ -460,7 +460,7 @@
     import {
       toast, timeAgo, avatarUrl, esc,
       initTheme, toggleTheme, requireAuth, getOptionalUser, uploadToCloudinary
-    } from './src/js/utils.js';
+    } from './src/js/utils.js?v=20261226-feed2';
     import {
       Home, ShoppingBag, Building2, MessageCircle, User,
       Heart, Share2, Sun, Moon, LogOut,
@@ -799,6 +799,11 @@
     }
 
     async function loadStories() {
+      // Stories are hidden until their database schema is finalized.
+      // This prevents invalid/obsolete column queries from blocking the rest of the feed.
+      const row = document.getElementById('stories-row');
+      if (row) row.style.display = 'none';
+      return;
       const seen = getSeenStories();
       const p = currentProfile;
       const addBtn = currentUser ? `
@@ -817,10 +822,25 @@
       let data = [];
       try {
         const res = await supabase.from('stories')
-          .select('id, image_url, media_url, created_at, profiles(id, username, profile_image)')
+          .select('id, user_id, media_url, created_at')
           .order('created_at', { ascending: false }).limit(18);
         if (res.error) throw res.error;
         data = res.data ?? [];
+        if (data.length) {
+          const ownerIds = [...new Set(data.map(story => story.user_id).filter(Boolean))];
+          if (ownerIds.length) {
+            const profileRes = await supabase.from('profiles')
+              .select('id, username, profile_image')
+              .in('id', ownerIds);
+            if (!profileRes.error) {
+              const profilesById = new Map((profileRes.data ?? []).map(profile => [profile.id, profile]));
+              data = data.map(story => ({
+                ...story,
+                profiles: profilesById.get(story.user_id) ?? {},
+              }));
+            }
+          }
+        }
       } catch (e) {
         console.warn('stories fetch', e);
         // hide the row entirely -- no distracting error message
@@ -1084,11 +1104,15 @@
       loadingPosts = true;
       let data = [];
       try {
-        const res = await supabase.from('posts')
+        const postsQuery = supabase.from('posts')
           .select('id, user_id, content, media_urls, media_type, created_at')
           .order('created_at', { ascending: false })
           .order('id', { ascending: false })
           .range(postOffset, postOffset + PAGE - 1);
+        const timeout = new Promise((_, reject) => {
+          setTimeout(() => reject(new Error('Posts request timed out')), 12000);
+        });
+        const res = await Promise.race([postsQuery, timeout]);
         if (res.error) throw res.error;
         data = await enrichPostsWithSocialData(res.data ?? []);
       } catch (error) {

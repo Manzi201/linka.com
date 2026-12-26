@@ -83,9 +83,36 @@ const translations = {
     'Price Range': 'Urugero rw\'ibiciro',
     '+ List Property': '+ Shyiraho inzu cyangwa ikibanza',
     'Browse houses, rentals, properties for sale, and land listings from listers in Rwanda. Use the location and price filters to find options, then review the description, photos, and contact details. Contact the lister to confirm availability, ownership or authority to rent or sell, viewing arrangements, and all costs before making a decision.': 'Reba amatangazo y’amazu, ayo gukodesha, ibigurishwa n’ibibanza byo mu Rwanda. Koresha utuyunguruzo tw’aho biherereye n’igiciro, hanyuma usome ibisobanuro, urebe amafoto n’amakuru yo kuvugana n’uwashyizeho itangazo. Mbere yo gufata icyemezo, wemeze ko bikiboneka, nyirabyo cyangwa uburenganzira bwo kubikodesha/kubigurisha, uko uzabisura n’amafaranga yose.',
+    'Explore houses, rentals, properties for sale, and land across Rwanda. Filter by location and price, view photos and details, and contact listers directly to confirm availability, ownership, viewing arrangements, and costs before making a decision.': 'Reba amazu, aya gukodesha, ibigurishwa n’ibibanza byo mu Rwanda. Koresha utuyunguruzo tw’aho biherereye n’igiciro, urebe amafoto n’ibisobanuro, hanyuma uvugane n’uwashyizeho itangazo wemeze ko bikiboneka, nyirabyo, igihe cyo kubisura n’amafaranga yose mbere yo gufata icyemezo.',
+    'Property type': 'Ubwoko bw’umutungo',
+    'Property listings': 'Amatangazo y’amazu n’ibibanza',
+    'Filter by location': 'Yungurura ukurikije aho biherereye',
+    'Filter by property type': 'Yungurura ukurikije ubwoko bw’umutungo',
+    'Location': 'Aho biherereye',
+    'Location *': 'Aho biherereye *',
     'All Properties': 'Amazu n\'ibibanza byose',
     'Select a property': 'Hitamo inzu cyangwa ikibanza',
     'Property details will appear here.': 'Ibisobanuro by\'umutungo bizagaragara hano.',
+    'No listings yet': 'Nta matangazo arahari',
+    'No description provided.': 'Nta bisobanuro byatanzwe.',
+    'Property Owner': 'Nyiri umutungo',
+    'Property Lister': 'Uwashyizeho itangazo',
+    'Location not specified': 'Aho biherereye ntiherekanwa',
+    'Delete property': 'Siba itangazo ry’umutungo',
+    'Edit property': 'Hindura itangazo ry’umutungo',
+    'Property photos': 'Amafoto y’umutungo',
+    'Show photo': 'Erekana ifoto',
+    'Read more': 'Soma byinshi',
+    'Read less': 'Hagarika',
+    'Contact': 'Vugana',
+    'No contact provided': 'Nta nzira yo kuvugana yatanzwe',
+    'Edit': 'Hindura',
+    'Delete': 'Siba',
+    'beds': 'ibyumba',
+    'baths': 'ubwiherero',
+    'area': 'ubuso',
+    'Bedrooms': 'Ibyumba byo kuryamamo',
+    'Bathrooms': 'Ubwiherero',
     'Search properties by location or title': 'Shakisha inzu n\'ibibanza ukurikije aho biri cyangwa umutwe wabyo',
     'Search location, title...': 'Shakisha ahantu cyangwa umutwe...',
     'Sort properties': 'Tondeka amazu n\'ibibanza',
@@ -277,6 +304,13 @@ const translations = {
     'Price Range': 'Fourchette de prix',
     '+ List Property': '+ Publier un bien',
     'Browse houses, rentals, properties for sale, and land listings from listers in Rwanda. Use the location and price filters to find options, then review the description, photos, and contact details. Contact the lister to confirm availability, ownership or authority to rent or sell, viewing arrangements, and all costs before making a decision.': 'Parcourez les annonces de maisons, locations, biens à vendre et terrains au Rwanda. Filtrez par lieu et prix, puis consultez la description, les photos et les coordonnées. Avant de décider, confirmez la disponibilité, la propriété ou l’autorisation de louer ou vendre, les modalités de visite et tous les frais auprès de l’annonceur.',
+    'Explore houses, rentals, properties for sale, and land across Rwanda. Filter by location and price, view photos and details, and contact listers directly to confirm availability, ownership, viewing arrangements, and costs before making a decision.': 'Découvrez les maisons, locations, biens à vendre et terrains au Rwanda. Filtrez par lieu et prix, consultez les photos et les détails, puis contactez directement les annonceurs pour confirmer la disponibilité, la propriété, les visites et tous les frais avant de décider.',
+    'Property type': 'Type de bien',
+    'Property listings': 'Annonces immobilières',
+    'Filter by location': 'Filtrer par emplacement',
+    'Filter by property type': 'Filtrer par type de bien',
+    'Location': 'Emplacement',
+    'Location *': 'Emplacement *',
     'Search properties by location or title': 'Rechercher un bien par lieu ou par titre',
     'Search location, title...': 'Rechercher un lieu ou un titre...',
     'Sort properties': 'Trier les biens',
@@ -284,6 +318,26 @@ const translations = {
     'Price High to Low': 'Prix décroissant',
     'Select a property': 'Sélectionner un bien',
     'Property details will appear here.': 'Les détails du bien apparaîtront ici.',
+    'No listings yet': 'Aucune annonce',
+    'No description provided.': 'Aucune description fournie.',
+    'Property Owner': 'Propriétaire',
+    'Property Lister': 'Annonceur',
+    'Location not specified': 'Emplacement non indiqué',
+    'Delete property': 'Supprimer le bien',
+    'Edit property': 'Modifier le bien',
+    'Property photos': 'Photos du bien',
+    'Show photo': 'Afficher la photo',
+    'Read more': 'Lire plus',
+    'Read less': 'Lire moins',
+    'Contact': 'Contacter',
+    'No contact provided': 'Aucun moyen de contact',
+    'Edit': 'Modifier',
+    'Delete': 'Supprimer',
+    'beds': 'chambres',
+    'baths': 'salles de bain',
+    'area': 'superficie',
+    'Bedrooms': 'Chambres',
+    'Bathrooms': 'Salles de bain',
     'Find trusted local professionals and services in Rwanda.': 'Trouvez des professionnels locaux fiables et des services au Rwanda.',
     '+ Offer a Service': '+ Proposer un service',
     'Search services': 'Rechercher des services',
@@ -571,7 +625,7 @@ function ensureLanguagePicker(locale) {
   if (document.getElementById('linka-language-picker')) return;
   const host = document.querySelector('.nav-right') || document.querySelector('.navbar .container') || document.querySelector('.navbar') || document.body;
   const label = document.createElement('div');
-  label.className = `linka-language-picker${host === document.body ? ' linka-language-picker-floating' : ''}`;
+  label.className = `linka-language-picker${host === document.body || host.matches?.('.navbar') || host.matches?.('.navbar .container') ? ' linka-language-picker-floating' : ''}`;
   label.innerHTML = `
     <button id="linka-language-picker" class="linka-language-picker-button" type="button" aria-label="${localeLabels[locale]}" aria-haspopup="menu" aria-expanded="false">
       <span class="linka-language-flag linka-language-flag-${locale}" aria-hidden="true"></span>
@@ -629,7 +683,7 @@ function applyLocale(locale) {
 const initialLocale = getLocale();
 const stylesheet = document.createElement('link');
 stylesheet.rel = 'stylesheet';
-stylesheet.href = '/src/css/i18n.css?v=20261226';
+stylesheet.href = '/src/css/i18n.css?v=20261226-desktop';
 document.head.appendChild(stylesheet);
 applyLocale(initialLocale);
 

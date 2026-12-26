@@ -4595,9 +4595,10 @@
   }
 
   .realestate-header-top .btn {
-    min-height: 38px;
-    padding: 0 12px;
-    font-size: 12px;
+    min-height: 46px;
+    min-width: min(280px, 58vw);
+    padding: 10px 14px;
+    font-size: 13px;
   }
 
   #modal-house .modal {

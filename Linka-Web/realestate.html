@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="src/css/variables.css">
   <link rel="stylesheet" href="src/css/base.css">
   <link rel="stylesheet" href="src/css/navbar.css">
-  <link rel="stylesheet" href="src/css/pages.css?v=20261226-mobile-filters">
+  <link rel="stylesheet" href="src/css/pages.css?v=20261226-realestate">
 </head>
 
 <body>
@@ -212,6 +212,79 @@
     let minPriceFilter = null;
     let maxPriceFilter = null;
     let selectedHouseId = null;
+    const reLocale = document.documentElement.lang || 'en';
+    const reText = {
+      rw: {
+        beds: 'ibyumba',
+        baths: 'ubwiherero',
+        area: 'ubuso',
+        bedrooms: 'Ibyumba byo kuryamamo',
+        bathrooms: 'Ubwiherero',
+        month: '/ukwezi',
+        noListings: 'Nta matangazo arahari',
+        owner: 'Nyiri umutungo',
+        noDescription: 'Nta bisobanuro byatanzwe.',
+        notSpecified: 'Aho biherereye ntiherekanwa',
+        deleteProperty: 'Siba itangazo ry’umutungo',
+        editProperty: 'Hindura itangazo ry’umutungo',
+        showPhoto: 'Erekana ifoto',
+        propertyPhotos: 'Amafoto y’umutungo',
+        readMore: 'Soma byinshi',
+        readLess: 'Hagarika',
+        propertyLister: 'Uwashyizeho itangazo',
+        contact: 'Vugana',
+        noContact: 'Nta nzira yo kuvugana yatanzwe',
+        edit: 'Hindura',
+        delete: 'Siba',
+      },
+      fr: {
+        beds: 'chambres',
+        baths: 'salles de bain',
+        area: 'superficie',
+        bedrooms: 'Chambres',
+        bathrooms: 'Salles de bain',
+        month: '/mois',
+        noListings: 'Aucune annonce',
+        owner: 'Propriétaire',
+        noDescription: 'Aucune description fournie.',
+        notSpecified: 'Emplacement non indiqué',
+        deleteProperty: 'Supprimer le bien',
+        editProperty: 'Modifier le bien',
+        showPhoto: 'Afficher la photo',
+        propertyPhotos: 'Photos du bien',
+        readMore: 'Lire plus',
+        readLess: 'Lire moins',
+        propertyLister: 'Annonceur',
+        contact: 'Contacter',
+        noContact: 'Aucun moyen de contact',
+        edit: 'Modifier',
+        delete: 'Supprimer',
+      },
+      en: {
+        beds: 'beds',
+        baths: 'baths',
+        area: 'area',
+        bedrooms: 'Bedrooms',
+        bathrooms: 'Bathrooms',
+        month: '/month',
+        noListings: 'No listings yet',
+        owner: 'Property Owner',
+        noDescription: 'No description provided.',
+        notSpecified: 'Location not specified',
+        deleteProperty: 'Delete property',
+        editProperty: 'Edit property',
+        showPhoto: 'Show photo',
+        propertyPhotos: 'Property photos',
+        readMore: 'Read more',
+        readLess: 'Read less',
+        propertyLister: 'Property Lister',
+        contact: 'Contact',
+        noContact: 'No contact provided',
+        edit: 'Edit',
+        delete: 'Delete',
+      },
+    };
+    const reLabels = reText[reLocale] || reText.en;
     const ownersById = new Map();
     const requestedHouseEditId = new URLSearchParams(location.search).get('edit')
       || sessionStorage.getItem('linka_edit_house');
@@ -342,7 +415,7 @@
       const grid = document.getElementById('houses-grid');
       if (page === 1) grid.innerHTML = '';
       if (!data?.length && page === 1) {
-        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">${Building2}<h3>No listings yet</h3></div>`;
+        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">${Building2}<h3>${esc(reLabels.noListings)}</h3></div>`;
         loading = false;
         return;
       }
@@ -370,25 +443,25 @@
       const img = images[0] ?? '';
       const isOwner = user && h.owner_id === user.id;
       const metaItems = [
-        h.bedrooms != null && h.bedrooms !== '' ? `${Bed} ${h.bedrooms} beds` : '',
-        h.bathrooms != null && h.bathrooms !== '' ? `${Bath} ${h.bathrooms} baths` : '',
-        h.area != null && h.area !== '' ? `${Maximize2} ${h.area}m²` : '',
+        h.bedrooms != null && h.bedrooms !== '' ? `${Bed} ${h.bedrooms} ${reLabels.beds}` : '',
+        h.bathrooms != null && h.bathrooms !== '' ? `${Bath} ${h.bathrooms} ${reLabels.baths}` : '',
+        h.area != null && h.area !== '' ? `${Maximize2} ${h.area} m² ${reLabels.area}` : '',
       ].filter(Boolean);
       return `
   <div class="card house-card fade-up${selectedHouseId === h.id ? ' is-selected' : ''}" data-house-id="${esc(h.id)}" onclick="openHouse('${esc(h.id)}')">
     <div class="house-img-wrap">
       <img class="house-main-img" src="${esc(img)}" alt="${esc(h.title)}" loading="lazy" onerror="this.style.opacity='0';this.parentElement.style.background='var(--surface-2)'">
       ${isOwner ? `
-      <button class="product-like-btn" title="Delete property" style="background:rgba(239,68,68,.9);" onclick="event.stopPropagation();deleteHouseItem('${h.id}')">
+      <button class="product-like-btn" title="${esc(reLabels.deleteProperty)}" style="background:rgba(239,68,68,.9);" onclick="event.stopPropagation();deleteHouseItem('${h.id}')">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
       </button>
-      <button class="product-like-btn" title="Edit property" style="background:rgba(99,102,241,.9);right:44px;" onclick="event.stopPropagation();openEditHouseModal('${h.id}')">
+      <button class="product-like-btn" title="${esc(reLabels.editProperty)}" style="background:rgba(99,102,241,.9);right:44px;" onclick="event.stopPropagation();openEditHouseModal('${h.id}')">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
       </button>` : ''}
     </div>
     <div class="house-info">
       <div class="house-card-price-row">
-        <span class="house-card-price">${Number(h.price).toLocaleString()} RWF${h.category === 'For Rent' ? '/mo' : ''}</span>
+        <span class="house-card-price">${Number(h.price).toLocaleString()} RWF${h.category === 'For Rent' ? ` ${reLabels.month}` : ''}</span>
         <span class="re-category-badge">${esc(h.category ?? 'For Rent')}</span>
       </div>
       ${metaItems.length ? `<div class="house-meta">${metaItems.map(m => `<span class="house-meta-item">${m}</span>`).join('')}</div>` : ''}
@@ -401,15 +474,15 @@
     function renderHouseDetails(h) {
       const images = Array.isArray(h.images) ? h.images.filter(Boolean) : [];
       const owner = ownersById.get(h.owner_id);
-      const ownerName = owner?.full_name ?? owner?.username ?? 'Property Owner';
+      const ownerName = owner?.full_name ?? owner?.username ?? reLabels.owner;
       const ownerImage = avatarUrl(owner?.profile_image, owner?.username ?? 'owner');
-      const description = h.description ?? 'No description provided.';
+      const description = h.description ?? reLabels.noDescription;
       const showReadMore = description.length > 240;
       const canManage = Boolean(user && h.owner_id === user.id);
       const specs = [
-        h.bedrooms != null && h.bedrooms !== '' ? `${Bed}<span>${esc(h.bedrooms)} Bedrooms</span>` : '',
-        h.bathrooms != null && h.bathrooms !== '' ? `${Bath}<span>${esc(h.bathrooms)} Bathrooms</span>` : '',
-        h.area != null && h.area !== '' ? `${Maximize2}<span>${esc(h.area)} m²</span>` : '',
+        h.bedrooms != null && h.bedrooms !== '' ? `${Bed}<span>${esc(h.bedrooms)} ${reLabels.bedrooms}</span>` : '',
+        h.bathrooms != null && h.bathrooms !== '' ? `${Bath}<span>${esc(h.bathrooms)} ${reLabels.bathrooms}</span>` : '',
+        h.area != null && h.area !== '' ? `${Maximize2}<span>${esc(h.area)} m² ${reLabels.area}</span>` : '',
       ].filter(Boolean);
       return `
         <article class="house-detail-content">
@@ -419,8 +492,8 @@
               : '<div class="house-detail-image-placeholder" aria-hidden="true"></div>'}
             <span class="re-category-badge">${esc(h.category ?? 'For Rent')}</span>
           </div>
-          ${images.length > 1 ? `<div class="house-detail-thumbnails" aria-label="Property photos">${images.map((image, index) => `
-            <button type="button" class="house-detail-thumbnail${index === 0 ? ' active' : ''}" aria-label="Show photo ${index + 1}" onclick="selectDetailImage('${esc(h.id)}',${index},this)">
+          ${images.length > 1 ? `<div class="house-detail-thumbnails" aria-label="${esc(reLabels.propertyPhotos)}">${images.map((image, index) => `
+            <button type="button" class="house-detail-thumbnail${index === 0 ? ' active' : ''}" aria-label="${esc(reLabels.showPhoto)} ${index + 1}" onclick="selectDetailImage('${esc(h.id)}',${index},this)">
               <img src="${esc(image)}" alt="" loading="lazy">
             </button>`).join('')}
           </div>` : ''}
@@ -428,23 +501,23 @@
             <div class="house-detail-title-row">
               <h2 class="house-detail-title">${esc(h.title)}</h2>
             </div>
-            <div class="house-detail-location">${MapPin}<span>${esc(h.location ?? 'Location not specified')}</span></div>
-            <div class="house-detail-price">${Number(h.price).toLocaleString()} RWF${h.category === 'For Rent' ? ' / month' : ''}</div>
+            <div class="house-detail-location">${MapPin}<span>${esc(h.location ?? reLabels.notSpecified)}</span></div>
+            <div class="house-detail-price">${Number(h.price).toLocaleString()} RWF${h.category === 'For Rent' ? ` ${reLabels.month}` : ''}</div>
             <p class="house-detail-description detail-description${showReadMore ? ' is-collapsed' : ''}">${linkifyText(description)}</p>
-            ${showReadMore ? '<button type="button" class="detail-read-more" aria-expanded="false" onclick="toggleDetailText(this)">Read more</button>' : ''}
+            ${showReadMore ? `<button type="button" class="detail-read-more" aria-expanded="false" onclick="toggleDetailText(this)">${esc(reLabels.readMore)}</button>` : ''}
             ${specs.length ? `<div class="house-detail-specs">${specs.map(spec => `<span class="house-detail-spec">${spec}</span>`).join('')}</div>` : ''}
             <div class="house-detail-owner">
               <img src="${esc(ownerImage)}" alt="" loading="lazy">
               <div class="house-detail-owner-copy">
                 <strong>${esc(ownerName)}</strong>
-                <span>Property Lister </span>
+                <span>${esc(reLabels.propertyLister)}</span>
               </div>
               <div style="margin-left:auto;display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end;">
                 ${h.seller_phone
-                  ? `<button type="button" class="house-detail-contact" onclick="contactViaWA('${esc(h.id)}')">Contact</button>`
-                  : '<button type="button" class="house-detail-contact" disabled title="No contact provided">Contact</button>'}
-                ${canManage ? `<button type="button" class="house-detail-contact" style="background:var(--surface-2);color:var(--text-primary);border:1px solid var(--border);" onclick="openEditHouseModal('${esc(h.id)}')">Edit</button>
-                <button type="button" class="house-detail-contact" style="background:#EF444415;color:#DC2626;border:1px solid #EF444430;" onclick="deleteHouseItem('${esc(h.id)}')">Delete</button>` : ''}
+                  ? `<button type="button" class="house-detail-contact" onclick="contactViaWA('${esc(h.id)}')">${esc(reLabels.contact)}</button>`
+                  : `<button type="button" class="house-detail-contact" disabled title="${esc(reLabels.noContact)}">${esc(reLabels.contact)}</button>`}
+                ${canManage ? `<button type="button" class="house-detail-contact" style="background:var(--surface-2);color:var(--text-primary);border:1px solid var(--border);" onclick="openEditHouseModal('${esc(h.id)}')">${esc(reLabels.edit)}</button>
+                <button type="button" class="house-detail-contact" style="background:#EF444415;color:#DC2626;border:1px solid #EF444430;" onclick="deleteHouseItem('${esc(h.id)}')">${esc(reLabels.delete)}</button>` : ''}
               </div>
             </div>
           </div>
@@ -475,7 +548,7 @@
     window.toggleDetailText = button => {
       const description = button.previousElementSibling;
       const expanded = description.classList.toggle('is-expanded');
-      button.textContent = expanded ? 'Read less' : 'Read more';
+      button.textContent = expanded ? reLabels.readLess : reLabels.readMore;
       button.setAttribute('aria-expanded', String(expanded));
     };
     window.selectDetailImage = (id, index, button) => {
@@ -760,7 +833,7 @@
     style="position:fixed;bottom:80px;right:20px;z-index:800;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;width:48px;height:48px;padding:0;border-radius:50%;box-shadow:0 4px 20px rgba(37,211,102,.4);text-decoration:none;transition:transform .2s,box-shadow .2s;">
     <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.374 0 0 5.373 0 12c0 2.117.549 4.107 1.504 5.838L0 24l6.335-1.652A11.95 11.95 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.787 9.787 0 0 1-5.032-1.388l-.361-.214-3.741.975.998-3.648-.235-.374A9.77 9.77 0 0 1 2.182 12C2.182 6.57 6.569 2.182 12 2.182S21.818 6.57 21.818 12c0 5.431-4.387 9.818-9.818 9.818z"/></svg>
   </a>
-  <script type="module" src="/src/js/i18n.js?v=20261226"></script>
+  <script type="module" src="/src/js/i18n.js?v=20261226-desktop"></script>
 </body>
 
 </html>

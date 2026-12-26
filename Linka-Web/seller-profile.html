@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="light" translate="no">
 <head>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4895191113794498"
      crossorigin="anonymous"></script>
@@ -286,11 +286,17 @@
       const phoneDigits = String(seller.phone || '').replace(/\D/g, '');
       const whatsappNumber = phoneDigits.startsWith('0') ? `250${phoneDigits.slice(1)}` : phoneDigits;
       const bio = String(seller.bio ?? '').trim();
+      const locale = document.documentElement.lang || 'en';
+      const sellerLabels = {
+        rw: { experience: 'imyaka y’uburambe', followers: 'abagukurikira', verified: 'Umucuruzi wemejwe', contact: 'Vugana n’umucuruzi kuri WhatsApp', about: 'Ibyerekeye uyu mucuruzi', photos: 'Amafoto y’umucuruzi', learn: 'Menya byinshi' },
+        fr: { experience: 'ans d’expérience', followers: 'abonnés', verified: 'Vendeur vérifié', contact: 'Contacter le vendeur sur WhatsApp', about: 'À propos de ce vendeur', photos: 'Photos du vendeur', learn: 'En savoir plus' },
+        en: { experience: 'years experience', followers: 'followers', verified: 'Verified seller', contact: 'Contact seller on WhatsApp', about: 'About this seller', photos: 'Seller Photos', learn: 'Learn more' },
+      }[locale] ?? { experience: 'years experience', followers: 'followers', verified: 'Verified seller', contact: 'Contact seller on WhatsApp', about: 'About this seller', photos: 'Seller Photos', learn: 'Learn more' };
       const details = [
         seller.location,
         seller.specialization,
-        seller.experience_years > 0 ? `${seller.experience_years} years experience` : null,
-        `${seller.followers_count ?? 0} followers`
+        seller.experience_years > 0 ? `${seller.experience_years} ${sellerLabels.experience}` : null,
+        `${seller.followers_count ?? 0} ${sellerLabels.followers}`
       ].filter(Boolean);
 
       document.title = `${name} — Seller Profile | Linka`;
@@ -303,18 +309,18 @@
             <div style="min-width:0;">
               <div style="display:flex;align-items:center;flex-wrap:wrap;gap:8px;">
                 <h1 class="seller-name" style="margin:0;">${escapeHtml(name)}</h1>
-                ${verified ? '<span class="seller-badge">&#10003; Verified seller</span>' : ''}
+                ${verified ? `<span class="seller-badge">&#10003; ${sellerLabels.verified}</span>` : ''}
               </div>
               <div class="seller-username">@${escapeHtml(seller.username || 'seller')}</div>
               <div class="seller-details">${details.map(detail => `<span class="seller-detail">${escapeHtml(detail)}</span>`).join('')}</div>
             </div>
           </div>
-          ${whatsappNumber ? `<div class="seller-contact"><a class="btn btn-primary btn-sm" href="https://wa.me/${encodeURIComponent(whatsappNumber)}" target="_blank" rel="noopener noreferrer">Contact seller on WhatsApp</a></div>` : ''}
+          ${whatsappNumber ? `<div class="seller-contact"><a class="btn btn-primary btn-sm" href="https://wa.me/${encodeURIComponent(whatsappNumber)}" target="_blank" rel="noopener noreferrer">${sellerLabels.contact}</a></div>` : ''}
         </div>
         ${bio ? `<div class="seller-bio">
-          <h2 class="seller-bio-label">About this seller</h2>
+          <h2 class="seller-bio-label">${sellerLabels.about}</h2>
           <div id="seller-bio-copy" class="seller-bio-copy">${linkifyBio(bio)}</div>
-          <button id="seller-bio-toggle" class="seller-bio-toggle" type="button" aria-expanded="false" aria-controls="seller-bio-copy" hidden>Learn more</button>
+          <button id="seller-bio-toggle" class="seller-bio-toggle" type="button" aria-expanded="false" aria-controls="seller-bio-copy" hidden>${sellerLabels.learn}</button>
         </div>` : ''}
       `;
       const bioCopy = document.getElementById('seller-bio-copy');
@@ -360,6 +366,6 @@
       showState(`Could not load this seller profile: ${error.message ?? 'Please try again later.'}`);
     });
   </script>
-  <script type="module" src="/src/js/i18n.js?v=20261226-desktop"></script>
+  <script type="module" src="/src/js/i18n.js?v=20261226-notranslate"></script>
 </body>
 </html>

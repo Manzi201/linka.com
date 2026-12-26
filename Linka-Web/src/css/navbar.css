@@ -677,6 +677,23 @@
   /* Tighten right controls */
   .nav-right { gap: 2px; }
   .theme-toggle, .nav-sign-out { width: 32px; height: 32px; }
+  .nav-right {
+    min-width: 0;
+    margin-left: auto;
+  }
+  .nav-bell,
+  .theme-toggle {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+  }
+  .navbar .container {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+  .navbar .nav-logo {
+    min-width: 0;
+  }
 }
 
 /* ════════════════════════════════════════════

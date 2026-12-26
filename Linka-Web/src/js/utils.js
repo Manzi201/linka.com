@@ -39,7 +39,30 @@ export function timeAgo(dateStr) {
   if (!dateStr) return '';
   const diff = Date.now() - new Date(dateStr).getTime();
   if (isNaN(diff) || diff < 0) return '';
+  const locale = document.documentElement.lang === 'fr' ? 'fr-FR'
+    : document.documentElement.lang === 'rw' ? 'rw-RW'
+      : 'en-US';
   const s = Math.floor(diff / 1000);
+  if (locale === 'rw-RW') {
+    if (s < 60) return 'ubu';
+    const m = Math.floor(s / 60);
+    if (m < 60) return `iminota ${m}`;
+    const h = Math.floor(m / 60);
+    if (h < 24) return `amasaha ${h}`;
+    const d = Math.floor(h / 24);
+    if (d < 7) return `iminsi ${d}`;
+    return new Date(dateStr).toLocaleDateString(locale);
+  }
+  if (locale === 'fr-FR') {
+    if (s < 60) return 'à l'instant';
+    const m = Math.floor(s / 60);
+    if (m < 60) return `il y a ${m} min`;
+    const h = Math.floor(m / 60);
+    if (h < 24) return `il y a ${h} h`;
+    const d = Math.floor(h / 24);
+    if (d < 7) return `il y a ${d} j`;
+    return new Date(dateStr).toLocaleDateString(locale);
+  }
   if (s < 60) return 'just now';
   const m = Math.floor(s / 60);
   if (m < 60) return `${m}m ago`;

@@ -739,8 +739,8 @@
 /* ── Marketplace & Services — fixed viewport layout (desktop only) ── */
 .marketplace-layout {
   display: grid;
-  grid-template-columns: 220px 1fr;
-  gap: 24px;
+  grid-template-columns: 180px 1fr;
+  gap: 16px;
   align-items: start;
 }
 
@@ -4627,8 +4627,8 @@
 /* ── Marketplace grid — wider min card width so WA button fits ── */
 #products-grid.grid-auto,
 .marketplace-main > .grid-auto {
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
   align-content: start;
   align-items: stretch;
 }
@@ -4644,8 +4644,8 @@
 @media (max-width: 768px) {
   #products-grid.grid-auto,
   .marketplace-main > .grid-auto {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
   }
 
   .product-whatsapp-btn {
@@ -4658,7 +4658,25 @@
 @media (max-width: 400px) {
   #products-grid.grid-auto,
   .marketplace-main > .grid-auto {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .product-info {
+    padding: 8px;
+  }
+
+  .product-name {
+    font-size: 13px;
+  }
+
+  .product-price {
+    font-size: 15px;
+  }
+
+  .product-whatsapp-btn {
+    min-height: 40px;
+    font-size: 11px;
+    padding: 7px 6px;
   }
 }
 
@@ -4687,6 +4705,7 @@
 #products-grid.grid-auto > .product-card {
   min-width: 0;
   max-width: none;
+  overflow: hidden;
 }
 
 #products-grid.grid-auto > .loading-center,
@@ -4773,20 +4792,48 @@
 
   #products-grid.grid-auto {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 10px;
+    gap: 8px;
     overflow: visible !important;
   }
 
+  #products-grid .product-info {
+    min-width: 0;
+    padding: 8px;
+  }
+
+  #products-grid .product-name,
+  #products-grid .product-price {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  #products-grid .product-name {
+    white-space: nowrap;
+  }
+
+  .product-seller-link-action {
+    display: none;
+  }
+
+  .product-seller-link {
+    min-width: 0;
+  }
+
+  #products-grid .product-whatsapp-btn {
+    min-height: 40px;
+  }
 }
 
 @media (min-width: 1360px) {
   #products-grid.grid-auto {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 340px) {
   #products-grid.grid-auto {
-    grid-template-columns: 1fr !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 6px;
   }
 }

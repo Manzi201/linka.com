@@ -137,8 +137,11 @@
 
 @media (max-width: 768px) {
   .linka-language-picker-button {
-    width: 54px;
+    width: 48px;
+    min-width: 48px;
     min-height: 32px;
+    padding: 4px 5px;
+    gap: 3px;
   }
 
   .linka-language-menu {
